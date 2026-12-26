@@ -1,0 +1,21 @@
+{
+  "experiment_id": "MA-1068",
+  "title": "VQ-Rec item codes with Mirror domain residual",
+  "status": "UNTESTED",
+  "evidence_lane": "RECOMMENDATION/TRANSFER/QUALITY/STORAGE/RUNTIME",
+  "base_commit": "c935a903daca5c7d1d48aa50d05b5bd50f239cba",
+  "prior_art_refs": ["PA341"],
+  "hypothesis": "A compact domain View over the VQ-Rec shared item-code representation improves transfer/cold-start quality over the best native VQ-Rec and generic adapter controls, with a favorable complete-payload frontier.",
+  "physical_object": "VQ-Rec shared quantized item-code embedding table and sequential recommender.",
+  "mirror_coordinate": "Domain m applied to the VQ item-code decode/readout.",
+  "logical_multiplicity": "Transferable logical catalog embeddings across domains.",
+  "controls": ["official native VQ-Rec", "VQ-Rec plus generic domain adapter", "independent per-domain item representation", "hard-shared no-view control"],
+  "dataset": {"status": "not acquired", "required": "official VQ-Rec/UniSRec processed multi-domain sequential datasets", "source": "upstream README points to Google Drive and Baidu downloads"},
+  "development": {"seeds": [], "audit_opened": false, "selection": "development only after valid dataset/control setup"},
+  "fresh": {"seeds": [], "audit_opened": false, "locked_before_access": true},
+  "storage": {"authority": "actual serialized inference payload bytes", "paid_objects": ["native VQ-Rec checkpoint", "item code tables/index", "domain codes", "adapters", "metadata", "reconstruction state"]},
+  "compute": {"measure": ["updates", "examples", "training time", "nDCG/HR@K", "cold-start slices", "latency"]},
+  "success_gate": "To freeze after official dataset/source review and development setup; before any fresh data access.",
+  "failure_gate": "Fail if native VQ-Rec or generic adapter matches Mirror at comparable complete bytes and compute, or Mirror misses the held-domain utility gate.",
+  "boundary": "No local training or audit occurred. Do not call CPU synthetic data an official VQ-Rec reproduction."
+}
