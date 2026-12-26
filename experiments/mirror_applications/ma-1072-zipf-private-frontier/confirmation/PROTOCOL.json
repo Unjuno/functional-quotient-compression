@@ -1,0 +1,76 @@
+{
+  "experiment_id": "MA-1072",
+  "amendment": "AM-03",
+  "date": "2026-12-26",
+  "parent": "fa708f6d47f95b2c365c09f43d555eab814dfaf4",
+  "source_commit": "e822251422ecbd031ae01ac31ca3a92d45d8e40e",
+  "reason": "Large post hoc unknown-user effect in AM-02. AM-03 is a separate confirmation using untouched dates and different user groups. Does not replace the MA-1072 FAIL or amend the original thresholds.",
+  "prior_art_refs": [
+    "PA338",
+    "PA339",
+    "PA340"
+  ],
+  "physical_object": "Original shared static ID-to-embedding decoder at the AM-02 development budget.",
+  "mirror_coordinate": "A deterministic one-bit known/unknown address substitutes a paid mean representation for unseen users. The proposed mechanism is a simple native fallback. Separately compare the effect of the selected item rotations and matched simple controls on the same inputs.",
+  "hypothesis": "Most of the full-table logloss gap comes from scoring a new user with an untrained ID hash. A training membership test plus the average of distinct training-user embeddings improves DHE by >=.015 BCE and >=.01 AUC relative to DHE and preserves ordinary personalization on a new user cohort. Compare to no user representation, all-mean and ordinary item-only predictors.",
+  "source": "Same pinned MovieLens 32M release as AM-02. No targets from panels C/D observed at design time. C uses 2011–13 with userId mod 12 = 2. D uses 2021 through September 2023 with userId mod 12 = 3. Both are disjoint from A/B in both time and users. Reuse timestamps, masks, ID domains and scoring from AM-02. Hold the entire middle interval aside. No new tuning.",
+  "panels": [
+    {
+      "name": "C",
+      "start": "2011-01-01",
+      "utility": "2012-07-01",
+      "dev": "2013-01-01",
+      "audit": "2013-07-01",
+      "end": "2014-01-01",
+      "remainder": 2
+    },
+    {
+      "name": "D",
+      "start": "2021-01-01",
+      "utility": "2022-07-01",
+      "dev": "2023-01-01",
+      "audit": "2023-07-01",
+      "end": "2023-10-01",
+      "remainder": 3
+    }
+  ],
+  "development": "AM-02 supplied all budget choices and the exploratory trigger. Only unit tests with artificial IDs before C/D. No C/D dev targets needed. No access to either audit before committing freeze of AM-03 and code.",
+  "fresh": {
+    "seeds": [
+      107240,
+      107241,
+      107242
+    ],
+    "locked_before_access": true,
+    "rule": "Three training seeds per panel. Same frozen GMF training code, hash coefficients, bytes, target >=4 and paired order. Train full 3 epochs, TT rank 8 for 10, DHE for 6. Train the selected item methods for 3 extra epochs on affected training rows with same train-only prospective utility cutoff of counts 1..5, budget 2048. No reselection. If <2048 such IDs or held labels are single-class, affected assessment is NOT ESTABLISHED."
+  },
+  "controls": [
+    "Unchanged DHE",
+    "DHE with an unknown-only learned-population mean using int32 key lookup",
+    "same unknown-only mean with a packed training-membership bitset",
+    "DHE with zeros on unrecognized users",
+    "DHE with a global mean for every user, no membership state",
+    "DHE with a frequency-weighted user mean on unknown users",
+    "full tables",
+    "TT8",
+    "smoothed item rate",
+    "rotation, paired gain or bias on the same 2048 IDs, each with and without the compact mean fallback"
+  ],
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "original full AM-02 inference payload",
+      "fallback rule and dimensions",
+      "mean vector if used",
+      "membership list or bitmap including modulus, remainder and size. Reject non-cohort membership and values beyond last packed bucket. No audit-dependent dictionary."
+    ]
+  },
+  "compute": "Report complete bytes, training time, examples, updates, single-thread direct CPU p50/p95 and QPS on deterministic batch of 512, interleaved and rotated with 8 warmups then 32 repeats per method. Export wall separately including user state. Count original MACs and additional lookup and mask. Known-user preservation checked bitwise. All-mean can skip user decoder. Report actual executed compute.",
+  "metrics": "Global BCE and ROC AUC, by known user, unknown user, head, cold movies and tail. Compare user-mean bitset to raw DHE, full, TT, count prior and all-mean. Paired user bootstrap 2000 draws per panel PCG64(107299) of seed-averaged BCE delta vs DHE, all-mean, and prior. No bootstrap selection.",
+  "success_gate": "Primary simple-fallback PROMISING signal only if every panel-seed improves BCE by >=.015 and AUC by >=.01 vs DHE, exact known logits, <=1.10x DHE payload and >=.70x DHE QPS with packed membership, and mean BCE per panel better than all-mean. The byte and speed tests are reported separately from the predictive mechanism. A stronger personalization win additionally needs BCE no worse than both the full and smoothed prior on every panel average. No Mirror-specific benefit unless matched rotations with bitset also clear .005 over the better of paired gain and bias in tail AUC and are no worse in overall loss on all six fits.",
+  "failure_gate": "Any miss rejects that joint claim. Use separate diagnoses for loss, identification, storage, serving and matched-operator claims. Invalid separation or broken reference yields NOT ESTABLISHED.",
+  "boundaries": [
+    "Known means a training ID only. Missing users are not necessarily new to the platform.",
+    "Different user and calendar subsets of one service. User IDs carry no external semantic features. CPU timing includes membership work, excludes input parsing. No production or capacity claim."
+  ]
+}
