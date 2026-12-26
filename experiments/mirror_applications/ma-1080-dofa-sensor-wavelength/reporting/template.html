@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MA-1080｜衛星と波長を切り分ける</title>
+<style>
+:root{--ink:#152e35;--dim:#53656a;--paper:#f8f8f3;--teal:#086e61;--clay:#a83a22;--rule:#cdd8d4;--cool:#26599e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;line-height:1.63;letter-spacing:.01em}
+main{max-width:1110px;margin:auto;padding:0 32px 68px}
+small,.small{font-size:.84rem;color:var(--dim)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:22px 0;font-weight:700}
+mark{color:#fff;background:var(--ink);padding:.24em .7em;border-radius:4px;letter-spacing:.025em}
+h1{font-size:clamp(1.6rem,4.5vw,2.9rem);line-height:1.25;letter-spacing:-.055em;margin:32px 0 10px}
+p{margin:6px 0 15px}
+h2{margin:0 0 12px;letter-spacing:-.025em;line-height:1.35;font-size:1.21rem}
+b,strong,output,td{font-variant-numeric:tabular-nums}
+section{margin-top:30px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:20px;border-top:1px solid var(--rule)}
+fieldset{display:flex;border:0;padding:0;gap:6px;min-width:0;margin:0}
+legend{padding:0;margin-bottom:8px;color:var(--dim);font-weight:650;font-size:.85rem}
+button,select{background:white;border-radius:5px;padding:10px 12px;font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--rule);color:var(--ink);min-height:44px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,select:focus-visible{outline:3px solid #c58218;outline-offset:2px}
+section:first-of-type button{flex:1}
+#bands{margin:15px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#bands span{padding:4px 10px;border-radius:4px;color:#214a57;background:#e0e9eb;font-size:.84rem}
+#bands .held{background:#f7ded3;color:#903114;font-weight:700}
+.readout{padding:20px 0 18px;border-block:1px solid var(--rule);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.readout small{display:block}
+.readout output{display:block;font-size:clamp(1.3rem,3vw,1.8rem);letter-spacing:-.025em;font-weight:650}
+#summary{margin:12px 0 0;max-width:900px}
+.compare{display:grid;grid-template-columns:1.6fr 1fr;gap:30px}
+.bound{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chart{padding:13px 0 8px;margin-top:5px}
+.graphrow{display:grid;grid-template-columns:minmax(110px,145px) 1fr 78px;align-items:center;gap:8px;padding:6px 0;font-size:.86rem}
+.graphrow span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.graphrow strong{font-weight:570}
+.bar{height:13px;background:#e2e8e5;border-radius:2px}
+.bar>div{height:100%;background:#7f9695;border-radius:2px}
+.key-mirror .bar>div{background:var(--clay)}
+.key-mirror strong{font-weight:780;color:var(--clay)}
+.key-best .bar>div{background:var(--teal)}
+.key-best strong{font-weight:780;color:var(--teal)}
+.key-native .bar>div{background:var(--cool)}
+.panel{border-left:1px solid var(--rule);padding:8px 0 0 26px}
+.panel h2+p{font-size:.89rem;color:var(--dim)}
+dl,dt,dd{margin:0}
+dl>div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:.91rem}
+dd{font-variant-numeric:tabular-nums;font-weight:680}
+.wrap{max-width:100%;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.86rem;white-space:nowrap}
+th,td{text-align:right;padding:8px 11px;border-bottom:1px solid var(--rule)}
+th{color:var(--dim);font-weight:650}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--paper)}
+td:first-child{font-weight:650}
+tr.key-mirror td{color:var(--clay)}
+tr.key-best td{color:var(--teal)}
+.end{max-width:890px;color:var(--dim);font-size:.88rem}
+.end b{color:var(--ink)}
+@media (max-width:780px){main{padding:0 17px 45px}.form,.compare{grid-template-columns:1fr}.form{gap:12px}.compare{gap:10px}.panel{padding:20px 0 0;border-top:1px solid var(--rule);border-left:none}.readout{grid-template-columns:1fr 1fr}.readout div:last-child{grid-column:1/-1}#bands{font-size:.8rem}#bands span{padding:3px 6px}.graphrow{font-size:.81rem;grid-template-columns:117px 1fr 67px}.bound{gap:4px}h2{font-size:1.1rem}nav{font-size:.87rem}button{padding:8px} }
+</style>
+</head>
+<body>
+<main>
+<nav><span>MA-1080　／　DOFA</span><mark id="status"></mark></nav>
+<h1>センサーの補正は、別の波長でも効くか</h1>
+<p>同じ110地点を撮影した2系列の衛星画像で、都市の土地被覆を7種類に分類します。補正は青と近赤外から求め、中間の波長に適用しました。</p>
+<section class="form">
+<fieldset id="sensor"><legend>センサー系列</legend><button data-id="L">Landsat 8/9</button><button data-id="S">Sentinel-2</button></fieldset>
+<fieldset id="context"><legend>評価する帯域</legend><button data-id="test">未使用の組み合わせ</button><button data-id="fit">既知の組み合わせ</button></fieldset>
+</section>
+<div id="bands"></div>
+<div class="readout" aria-live="polite">
+<div><small>回転の mIoU</small><output id="mirror"></output></div>
+<div><small id="besttitle"></small><output id="best"></output></div>
+<div><small>回転 − 最強の圧縮対照</small><output id="delta"></output><small id="interval"></small></div>
+</div>
+<p id="summary"></p>
+<section class="compare">
+<div>
+<div class="bound"><h2>方式ごとの測定値</h2><select id="metric" aria-label="比較する指標"><option value="miou">mIoU（高いほど良い）</option><option value="pixel_acc">画素正解率</option><option value="token_miou">パッチ多数決 mIoU</option><option value="stem_bytes">生成器の保存量 MB</option><option value="bytes">全体の保存量 MB</option><option value="gen_ms">生成時間 ms</option><option value="batch_ms">4枚の推論時間 ms</option><option value="feature_rel">特徴量の相対誤差</option></select></div>
+<div class="chart" id="bars"></div>
+<small>棒は0から表示。赤は回転、緑はmIoUが最も高い圧縮対照です。センサー別の分類器と事前保存方式は別枠の参考値です。</small>
+</div>
+<div class="panel">
+<h2>同じ分類器で補正だけを変える</h2>
+<p>回転方式で学習した分類器を固定したときのmIoUです。ほかの表の各方式は、符号反転と事前保存を除き、それぞれの特徴で分類器を学習しています。</p>
+<dl id="ablation"></dl>
+<h2 style="margin-top:27px">追加した保存量</h2>
+<p id="cost"></p>
+<small>正規化、分類器、波長、センサー情報を含む実際のファイルサイズを使っています。1 MBは100万バイトです。</small>
+</div></section>
+<section><h2>3つの学習標本と総費用</h2>
+<div class="wrap" tabindex="0" aria-label="測定結果の一覧"><table>
+<thead><tr><th>方式</th><th>108021</th><th>108022</th><th>108023</th><th>全体 B</th><th>生成器 B</th><th>CPU 枚/秒</th></tr></thead><tbody id="table"></tbody>
+</table></div>
+</section>
+<section class="end"><h2>どこまで分かるか</h2>
+<p><b>評価単位</b>　9つの撮影シーンをまとめて2,000回引き直し、同じ場所での精度差の95%区間を求めました。表示の差は小数で表したmIoUを100倍したポイントです。3つの学習標本は同じ訓練集合から抽出しています。対照は事前指定の5方式から各条件の平均値が最も高いものを選んでいます。</p>
+<p><b>対象範囲</b>　ACG都市土地被覆データの学習用アーカイブを独自にシーン分割しました。1パッチが48 × 48画素を一括して予測します。公開されたセンサー系列の中心波長を用いています。新しい衛星機種、画像の完全な位置合わせ、公式の超解像ベンチマークの成績は確認していません。</p>
+<p><b>費用の範囲</b>　CPU 3スレッドを使用。4枚の推論は正規化済み画像から分類出力までを測定し、フィルター生成を含みます。事前保存版で使えるのは指定の2リストのみです。既知の帯域では速度測定をしていません。</p>
+<p>ACG Landsat–Sentinel-2 Benchmark（ODbL 1.0）を使用。Contains modified Copernicus Sentinel data. Landsat data courtesy of the U.S. Geological Survey. EcoVision © Zhang, Huang, Li &amp; Zhou 2025, CC BY 4.0. 7分類への統合後、中央領域を切り出して集計。</p>
+</section>
+</main>
+<script>
+const DATA=__PAYLOAD__;
+const el=id=>document.getElementById(id);
+const title={native:"公式 DOFA",native_sensor:"公式＋センサー補正",compiled:"2リスト事前保存",rank8:"低ランク＋平均",embedding:"センサー別オフセット",gate:"波長別ゲート",stationary:"固定角の回転",mirror:"波長別の回転",reverse:"回転の符号反転",free:"自由な2×2変換",independent:"センサー別分類器"};
+const signed=v=>(v>0?"+":"")+(100*v).toFixed(3);
+const asBytes=n=>n.toLocaleString("ja-JP");
+const state={sensor:"L",context:"test"};
+const round=n=>n.toFixed(5);
+function render(){
+ const {sensor,context}=state;
+ const p=DATA.panels[context+"-"+sensor], R=p.rows,best=R[p.closest];
+ const active=DATA.sensors[sensor], newPair=context==="test";
+ for(const id of ["sensor","context"])for(const btn of el(id).querySelectorAll("button"))btn.setAttribute("aria-pressed",btn.dataset.id===state[id]?"true":"false");
+ el("status").textContent=DATA.decision.decision;
+ el("bands").innerHTML="入力する中心波長　"+active[context].map(i=>'<span class="'+(!active.fit.includes(i)?"held":"")+'">'+["青","緑","赤","近赤外"][i]+" "+active.nm[i]+" nm"+(!active.fit.includes(i)?"・未使用":"")+"</span>").join("");
+ el("mirror").value=round(R.mirror.miou);
+ el("besttitle").textContent=title[p.closest]+" の mIoU";
+ el("best").value=round(best.miou);
+ el("delta").value=signed(best.mirror_delta)+" pt";
+ el("interval").textContent="95%区間　"+best.mirror_ci.map(signed).join(" ～ ")+" pt";
+ const gain=best.mirror_delta;
+ el("summary").textContent=(newPair?"未使用の組み合わせ":"同じ場所での既知の組み合わせ")+"では、回転の精度が"+title[p.closest]+"を"+Math.abs(gain*100).toFixed(3)+"ポイント"+(gain>0?"上回りました。":gain<0?"下回りました。":"異ならず同点でした。")+(newPair?" 判定条件は両系列で0.5ポイント以上の改善です。":" こちらは比較用で、正式判定には使いません。");
+ for(const opt of el("metric").options)opt.disabled=!newPair&&opt.value.endsWith("_ms");
+ if(el("metric").selectedOptions[0].disabled)el("metric").value="miou";
+ const mode=el("metric").value;
+ const array=Object.entries(R);
+ const raw=mode.endsWith("bytes"),tm=mode.endsWith("ms");
+ const max=Math.max(1e-12,...array.map(([k,r])=>r[mode]));
+ const key=k=>k===p.closest?"key-best":"key-"+k;
+ const format=v=>raw?(v/1e6).toFixed(4):tm?(v<1?v.toFixed(4):v.toFixed(2)):round(v);
+ el("bars").innerHTML=array.map(([k,r])=>'<div class="graphrow '+key(k)+'"><strong>'+title[k]+'</strong><div class="bar"><div style="width:'+(100*r[mode]/max)+'%"></div></div><span>'+format(r[mode])+'</span></div>').join("");
+ el("ablation").innerHTML=["mirror","reverse","stationary","rank8"].map(k=>"<div><dt>"+title[k]+"</dt><dd>"+round(R[k].fixed)+"</dd></div>").join("");
+ el("cost").textContent="回転の追加は "+asBytes(R.mirror.bytes-R.rank8.bytes)+" バイト。公式版からの全体の削減率は "+(100-100*R.mirror.bytes/R.native.bytes).toFixed(2)+"% です。";
+ el("table").innerHTML=array.map(([k,r])=>'<tr class="'+key(k)+'"><td>'+title[k]+'</td>'+r.seeds.map(n=>'<td>'+round(n)+'</td>').join("")+"<td>"+asBytes(r.bytes)+"</td><td>"+asBytes(r.stem_bytes)+"</td><td>"+(r.ips===null?"—":r.ips.toFixed(2))+"</td></tr>").join("");
+}
+for(const id of ["sensor","context"])for(const btn of el(id).querySelectorAll("button"))btn.addEventListener("click",()=>{state[id]=btn.dataset.id;render()});
+el("metric").addEventListener("change",render);render();
+</script>
+</body>
+</html>

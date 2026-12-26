@@ -1,19 +1,128 @@
 {
-  "experiment_id": "MA-XXX",
-  "commit": "<sha>",
+  "experiment_id": "MA-1080",
+  "verification_passed": true,
   "tests": {
-    "command": "<command>",
-    "passed": null,
-    "failed": null
+    "command": "PYTHONPATH=source python -B -m unittest discover -s tests",
+    "passed": 16,
+    "failed": 0
   },
   "serialization": {
-    "roundtrip_checked": false,
-    "byte_exact": false
+    "roundtrip_checked": true,
+    "byte_exact": true,
+    "files": 37
   },
   "metric_replay": {
-    "checked": false,
-    "max_difference": null
+    "checked": true,
+    "max_difference": 0.0
   },
-  "fresh_split_integrity_checked": false,
-  "notes": []
+  "fresh_split_integrity_checked": true,
+  "decision": "FAIL",
+  "audit_opened": true,
+  "unit_tests_passed": 16,
+  "hashes": {
+    "FREEZE.json": "410ac05acdcb29d4fe49dafa2510b593c816b82004b180a82ef0f14f04374057",
+    "PROTOCOL.json": "9fc0fbc909d2b0b12ec7f4795d2c0b11e0b856d49bd956132ba0f53021005b59",
+    "RESULTS_CORE.csv": "19502eb6715df68aa21ca25ba330b64094b3f93229d6325f6b1fdc9cdc3bc468",
+    "runs/AUDIT_FIT.json": "9889baf4247585ef8d051f910e9da731298ad84e1a895d85de254f35c65f8ce7",
+    "runs/AUDIT_OPENED.json": "18444dc3604277768b724238a925a1ab100b6ebb4f79ba803b50b74dba0f7584",
+    "runs/AUDIT_TEST.json": "06a2d62a51c9ed5793c8a7944376617f8ea420248beb5f45d9a5d33af28dd8df",
+    "runs/CLOCK.json": "587440ac9da7a1ed89dd1e1e4b1af75a524e8e93a305ac392281a7ec13fbf628",
+    "runs/DECISION.json": "4b9932d9ffca4fcc649d2ea2dd44007022bedd2080e5306d5668b22e3c6a1f2b",
+    "runs/DEVELOPMENT.json": "b84eba41110584d940e6f7d515363a6a9dfd846f692db72f73b4e295e5d4f15d",
+    "runs/FIXED_MIRROR_HEAD.json": "0879189546ba659feee172ea7df6902045f0dcf8e431660452cb280d24accfde",
+    "runs/METRICS.json": "ddc0c6f84094237d9fff4978a9a44eab1d0c4009638f8661d8db693434de99a1",
+    "runs/SCORES.json": "f377e5d7f52d34be5527fad73ebcade6ed10fa934cc070a1cd49dc1a06397a45"
+  },
+  "code_revision": "c4f9994981bc61aab77c7f734132a1a164d719a5",
+  "freeze_revision": "ad2e4773aa6588fffba3014c32cd7fdd1600d7de",
+  "checks": {
+    "all_file_hashes": {
+      "trunk.st": "f2c92a66c6707df8dc88fd99adb3b4893cc5cf1292cb69b43c7f728b1f3ff169",
+      "native.st": "9a7dd22a815094617010fe70be4c2717873878a319b9e1b968dedbf37d6ebe9e",
+      "rank8.st": "7955dbfe1c3a45e876ad61ce707a2d872c314c4963809ecd1ba8d32329663bde",
+      "native_sensor.st": "400a50ea8978a2e058a87bbcb4325dcc5eb35fc71c89e2b0771a946074bc8b82",
+      "embedding.st": "a5ad211dfa87db6bb61a9a01d9277f7ddf14db600109b3477d988e6599f8fd08",
+      "gate.st": "3940deb6e2555212265b540261647dbf2dbbf58ee14068be6d5cbbf47232afa5",
+      "stationary.st": "c6865ef06cfe180eb57157d624a2132c12e29031c6e556e464bd1a75d6d83abe",
+      "mirror.st": "dbbe07df04c068a534ac98bb0611ee8cafce106de788d9c28a5e0deb419bd559",
+      "free.st": "f571c20948cd47d67cd68c6499cbf0ad8656e44f542a9894149c58dc6eb8b7e6",
+      "compiled.st": "6082098c9a03cd7e598845ebcad2505a4722c98e4efebef7c177ce42a744aba6",
+      "native-108021.st": "9a0387901533b524ca16891f166c73610067d2026d5d44c793bd5d2c1716fb9d",
+      "native-108022.st": "b21a11c8a27edbd7966698180cdb93dd201e9e5f0627d2760c451f2a0c264c17",
+      "native-108023.st": "0f57bc9917486154f25b482f20f0cf53b0df70b94089be0d2a7b0226a3199ad7",
+      "native_sensor-108021.st": "c88f8f50eea58635f4484964e1d5058fa86378002a680a594a5f130035fe0cf8",
+      "native_sensor-108022.st": "3c2bd57dfc9c48eba6d91fd0fb2123f1d9a4014b91055bac4bb193daebb914d2",
+      "native_sensor-108023.st": "9c6bcf191479ce4f1619f88bc2237d518fb2eb32a7f3604d948bcd53aaa41a74",
+      "rank8-108021.st": "a1ca4b996d9875c333f325ce682b372c939fb048da20a0dcc0ff804c9fdd46ad",
+      "rank8-108022.st": "fef9685eea3d6498113301c69b9b056002a92fdb93f49715e121b793c2deeb5a",
+      "rank8-108023.st": "97b5f9a45f780fedfd35f09669b09bc5836837566e340c3d2b0843c45323c0cf",
+      "embedding-108021.st": "f8e83579a7b4fa6e1b7b4ac4bdd06386f7ccd64a40bf772e5388b0a081ca071a",
+      "embedding-108022.st": "cfbc1154473afb1e9fc150f2c3a0ca48e0af2069c54dff0828d1b71c5fa59173",
+      "embedding-108023.st": "d8685ac98970ed5d034c646641fedd5b4fe71a278439badd3dbffc7d0913333b",
+      "gate-108021.st": "9ad395ab5c96600b815e9241848fefd7bc231c1695c0e36fac507badf2fe673e",
+      "gate-108022.st": "b2be40edb4c2462c9e060b5c3393f1bc388ae0a63afafde7dea905e70ce488e4",
+      "gate-108023.st": "c91c1d6999ebf9f65d10edbf412092932d5b7e4f55b322ab866b6bad0f56a1bc",
+      "stationary-108021.st": "9b2c9a56d959fdac63c1206ba261ecc37bc121f5a6c8856b2059d5d1f63aa909",
+      "stationary-108022.st": "2c949f51ce300b19d780656d4df917198a92fcbebed52cf0ae879456b266b286",
+      "stationary-108023.st": "f7ace9066a3fae8dfd10d7a01330d71f5381f00ea9ae1fdf85b2bb16a33085a1",
+      "mirror-108021.st": "ea12c0abed4c107e777d2d7d70f5dc41168065ad74199ea3e087c6e024f04841",
+      "mirror-108022.st": "7b20642de54d5f49535a0130885a3ebf5c7cba3dc32bb04d25cb23cd1148bd4e",
+      "mirror-108023.st": "43dbf75e0c8101c69d1d9fd3bfca1973a12de838c2bfa16ec45c4fac0eac3226",
+      "free-108021.st": "7e6f76b574330082a12fe80cb71f542357822959b1e3d4324201820bab934691",
+      "free-108022.st": "26b372b0e3513c80763b49b860c4032e8da8a3a08d62742dbdcfea4544b5e163",
+      "free-108023.st": "ee27b88e4754771d704d7e376deaadb3d13ccd812c4ca8a750ff28c1ec73f827",
+      "independent-108021.st": "0c77c39ab2596106ffbac1cacbfca712207ed9469df16e089f6046a41817f9ad",
+      "independent-108022.st": "c280a30c4cc6c05901feb2cbf72d50ec272ba154dd0b2466720e710147fe83d2",
+      "independent-108023.st": "f07592c9fdee00b7efd8f5e9d58c589ed16bf40ba643f4818cfb2bbaa797589a"
+    },
+    "payloads_recreated_exactly": 37,
+    "feature_files_checked": 70,
+    "examples_reencoded": 1110,
+    "coverage": "all file hashes and first and final original minibatches of each",
+    "maximum_feature_error": 0.0,
+    "exact_pixel_and_token_confusion_rows": 126,
+    "max_quality_error": 0.0,
+    "observed_bytes": {
+      "native": 444882332,
+      "native_sensor": 444885484,
+      "rank8": 350124716,
+      "embedding": 350127860,
+      "gate": 350130932,
+      "stationary": 350126324,
+      "mirror": 350127852,
+      "reverse": 350127852,
+      "free": 350149452,
+      "independent": 444903984,
+      "compiled": 345188572
+    },
+    "interval_pairs": 84,
+    "max_interval_error": 0.0,
+    "envelope_checks": 4,
+    "timing_windows": 660
+  },
+  "environment": {
+    "python": "3.12.14",
+    "system": "Linux",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "threads": 3,
+    "packages": {
+      "torch": "2.6.0+cpu",
+      "numpy": "2.2.6",
+      "scipy": "1.18.1",
+      "timm": "0.9.2",
+      "torchvision": "0.21.0+cpu",
+      "safetensors": "0.8.0",
+      "pyproj": "3.8.0",
+      "tifffile": "2026.12.12",
+      "scikit-learn": "1.7.2"
+    }
+  },
+  "wall_s": 252.15171881400238,
+  "verifier_correction": {
+    "command": "PYTHONPATH=source python -B verification/check.py",
+    "before": "TypeError on indexing a PosixPath in reference_scores after feature verification",
+    "after": "DEST[filename] resolves to DEST / filename. No scoring, byte gate or coverage changes.",
+    "original_sha256": "2af8947fd63a56fd9fe9f1d9fc8c86491632b36da9c58ad04062b274452c81f8",
+    "wrapper_sha256": "59e0701b66372fa2bce7ddff94bda3599ffa4685582e42965c4c2c444bfe71c9"
+  }
 }

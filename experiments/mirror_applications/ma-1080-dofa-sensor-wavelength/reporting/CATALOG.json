@@ -1,0 +1,149 @@
+{
+  "experiment_id": "MA-1080",
+  "source_sha256": "a51c7a47f7573c123c1f18a0a4bbe0c39aa47804b5e46edace58ecd03b8ad32b",
+  "scope": "Descriptive cost only",
+  "model": "One exact FP32 filter and bias per sensor-list, stored with full list dispatch. The shared trunk includes instrument wavelengths and layout, one shared head. Two lists repeat the audited static comparator byte for byte. All other counts describe storage with no predictions. No precision change, entropy coding, or deduplication of subcomponents. Dynamic bundle length says nothing about fidelity.",
+  "rows": [
+    {
+      "file": "catalog1.st",
+      "bytes": 2362704,
+      "sha256": "946a3f31de63660418946f1f6e63a9f657ce403e74b1c32be8eba9eef80f0095",
+      "lists": 1,
+      "added_sensor": "L",
+      "added_nm": [
+        480,
+        650,
+        870
+      ],
+      "catalog_total_bytes": 342826036,
+      "paired_scope": "storage only"
+    },
+    {
+      "file": "catalog2.st",
+      "bytes": 4725240,
+      "sha256": "6082098c9a03cd7e598845ebcad2505a4722c98e4efebef7c177ce42a744aba6",
+      "lists": 2,
+      "added_sensor": "S",
+      "added_nm": [
+        490,
+        560,
+        842
+      ],
+      "catalog_total_bytes": 345188572,
+      "paired_scope": "two held lists"
+    },
+    {
+      "file": "catalog3.st",
+      "bytes": 7087776,
+      "sha256": "71cfe1936f21f6a9b9ff62dc55fae687c9c70131715ac6e1896f74510ec8f588",
+      "lists": 3,
+      "added_sensor": "L",
+      "added_nm": [
+        480,
+        560,
+        870
+      ],
+      "catalog_total_bytes": 347551108,
+      "paired_scope": "storage only"
+    },
+    {
+      "file": "catalog4.st",
+      "bytes": 9450304,
+      "sha256": "7a401190c7bf87f9ae121dfb90a91e3717091921465e1eb4e8e2220f9fffd339",
+      "lists": 4,
+      "added_sensor": "S",
+      "added_nm": [
+        490,
+        665,
+        842
+      ],
+      "catalog_total_bytes": 349913636,
+      "paired_scope": "storage only"
+    },
+    {
+      "file": "catalog5.st",
+      "bytes": 11812840,
+      "sha256": "441da08c0a24742002676b751ff078438f8460f89d799783a34465de5b97084a",
+      "lists": 5,
+      "added_sensor": "L",
+      "added_nm": [
+        480,
+        560,
+        650
+      ],
+      "catalog_total_bytes": 352276172,
+      "paired_scope": "storage only"
+    },
+    {
+      "file": "catalog6.st",
+      "bytes": 14175376,
+      "sha256": "d69a068f6832ca870913b36f0bf2ec75e3bfe8ab58b0aa2a83ea3ff41846d794",
+      "lists": 6,
+      "added_sensor": "L",
+      "added_nm": [
+        560,
+        650,
+        870
+      ],
+      "catalog_total_bytes": 354638708,
+      "paired_scope": "storage only"
+    },
+    {
+      "file": "catalog7.st",
+      "bytes": 16537920,
+      "sha256": "52875d7817c054e066836338f82b01cbdd01f4cffc08fd222c047a3c8ba3558d",
+      "lists": 7,
+      "added_sensor": "S",
+      "added_nm": [
+        490,
+        560,
+        665
+      ],
+      "catalog_total_bytes": 357001252,
+      "paired_scope": "storage only"
+    },
+    {
+      "file": "catalog8.st",
+      "bytes": 18900456,
+      "sha256": "a8bcade0e52dc5e4c28723c93a774b7611a818f61af37f5a6d836c0a6750ae81",
+      "lists": 8,
+      "added_sensor": "S",
+      "added_nm": [
+        560,
+        665,
+        842
+      ],
+      "catalog_total_bytes": 359363788,
+      "paired_scope": "storage only"
+    }
+  ],
+  "dynamic": {
+    "native": {
+      "stem_bytes": 104419000,
+      "total_bytes": 444882332,
+      "first_smaller_than_catalog": null
+    },
+    "rank8": {
+      "stem_bytes": 9661384,
+      "total_bytes": 350124716,
+      "first_smaller_than_catalog": 5
+    },
+    "mirror": {
+      "stem_bytes": 9664520,
+      "total_bytes": 350127852,
+      "first_smaller_than_catalog": 5
+    },
+    "gate": {
+      "stem_bytes": 9667600,
+      "total_bytes": 350130932,
+      "first_smaller_than_catalog": 5
+    },
+    "free": {
+      "stem_bytes": 9686120,
+      "total_bytes": 350149452,
+      "first_smaller_than_catalog": 5
+    }
+  },
+  "roundtrip_tensors_exact": true,
+  "head_and_trunk_bytes": 340463332
+}
