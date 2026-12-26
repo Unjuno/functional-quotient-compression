@@ -7,10 +7,10 @@ Canonical branch: `research/mirror-application-worker-ready-20261007`
 
 - Registered candidates: **1155**
 - Claim ledger entries: **484**
-- P0: **630** (400 FAIL; 54 PROMISING; 164 UNTESTED; 11 NOT ESTABLISHED; 1 SCREENING)
+- P0: **630** (400 FAIL; 54 PROMISING; 164 UNTESTED; 12 NOT ESTABLISHED; 1 SCREENING)
 - P1: **422** (17 completed; 405 UNTESTED)
 - P2: **103** (103 UNTESTED)
-- Current MA statuses: **408 FAIL, 11 NOT ESTABLISHED, 63 PROMISING, 2 SCREENING, 671 UNTESTED**
+- Current MA statuses: **408 FAIL, 12 NOT ESTABLISHED, 63 PROMISING, 1 SCREENING, 671 UNTESTED**
 - 47 baseline experiment directories remain present; verified external outcomes are linked to their dedicated branches in the registry and claim ledger.
 - New research: MA-876..935 (60 candidates), PA236..PA265 (30 primary sources). See the current Next candidate section for the live queue.
 - Twelfth literature sweep added MA-936..995 (60 UNTESTED; 47 P0/13 P1) and PA266..PA295. No new experiment results were claimed. see the current Next candidate section.
@@ -27,7 +27,7 @@ MA-1046 is a scoped FAIL: Chronos distribution View loses on fresh Weather and A
 
 MA-1066 remains **UNTESTED**. A hash-locked GPU Control manifest and dependency lock are committed on its dedicated branch, but exact-commit inspection/preview return `TRAINING_EXPERIMENT_MANIFEST_INVALID`; no plan or job could be prepared. The local worker also has no CUDA. No model, audit, payload or QPS measurement ran. Reopen only after manifest acceptance and a reviewed optimized TTEmbeddingBag GPU profile are available. See `ma-1066-ttrec-role-mirror/FEASIBILITY.md`.
 
-MA-1067 is **SCREENING** only: its own branch and protocol scaffold exist, but no model or data ran. Before training, review PA340/PA343 and establish a CPU-admissible controlled scope or a compatible GPU profile. Do not count this as an MA result.
+MA-1067 is **NOT ESTABLISHED**: MovieLens GMF is single-task and cannot test the registered field×task claim; the official Criteo multi-objective dataset is 1 TB (CC-BY-NC-SA 4.0). No training or audit ran. See `ma-1067-ttrec-field-task-view/STATUS.md` on its dedicated branch.
 
 ### MA-1059 result — 2026-11-26
 
