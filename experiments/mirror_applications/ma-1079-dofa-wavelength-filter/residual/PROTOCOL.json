@@ -1,0 +1,30 @@
+{
+  "experiment_id": "MA-1079",
+  "amendment": "AM-03",
+  "date_utc": "2026-12-26",
+  "status": "DESCRIPTIVE",
+  "parent_freeze": "0ed62203b83a0256d0657c45ad81a0fb623641bd",
+  "prior_art_refs": [
+    "PA345"
+  ],
+  "motivation": "C native accuracy recovered with matched heads but the orthogonal map lost ~10 points vs the free map. The largest relative error in C was at 705 nm. This intervention was defined after examining C. It is a diagnosis only. D is retained as a different catalog entry in all payload counts.",
+  "hypothesis": "Measured against the native-minus-compressed accuracy gap on C, restoring only the 705 nm filter recovers >=50% of the gap. A small rank-4 residual may recover at least half without storing the full filter. The result is informative only with an original gap >=0.03.",
+  "physical_object": "One paid shared generator, full trunk and matched pair of primary AM-02 heads. Optional private correction stored for the C wavelength list, leaving D unchanged.",
+  "mirror_coordinate": "No change to the base view. A paid list-specific residual addresses the worst observed band to localize approximation errors.",
+  "logical_multiplicity": "One pair of configuration-specific responses. Any recovered utility uses charged private state.",
+  "data": "Reuse C only, same 461 images, same three fitted matched probe seeds, no new bands, locations, seeds or optimizer updates. No new independent confirmation.",
+  "controls": [
+    "mirror",
+    "rank_r",
+    "rank_equal",
+    "ls_map",
+    "compiled primary exact catalog",
+    "native"
+  ],
+  "design": "For each of mirror, rank_r, rank_equal and ls_map evaluate unmodified predictions, add a 705 nm rank-1, rank-4 or rank-16 SVD correction from native minus generated weight on [256,768], replace only the 705 nm filter exactly, and replace all other filters exactly (leave 705 nm compressed). Native bias shared for all methods. Use FP64 construction and FP32 storage. Exact replacement stores the entire chosen output filters instead of adding a rounded difference. Charge all indices, list and dispatch metadata and reconstruction state. Keep compiled and native as anchors. For the unmodified and anchor conditions reuse hash-verified AM-02 dossiers.",
+  "metrics": "Report matched accuracy, macro F1, mean agreement with native, kernel and feature error, relative gap closure where defined, and actual bundle size for C+D. Also record projection times, generation and feature wall times, MAC proxies, and occupied-cell paired 95% bootstrap intervals on the primary full-705 change. Do not tune a residual on C or revise the parent gates.",
+  "boundaries": [
+    "Catalog known to compressor at materialization of exception only. Paid private state. The original compression problem forbids using these teacher kernels at fit time. All repaired variants are outside the initial competition.",
+    "Follow-up after exposure of C. No fresh data or adoption claim. No latency comparison across reused and new sweeps. Repaired C evaluated only. D behavior must stay unchanged."
+  ]
+}
