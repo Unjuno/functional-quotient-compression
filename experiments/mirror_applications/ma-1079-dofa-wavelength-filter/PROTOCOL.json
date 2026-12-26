@@ -1,0 +1,182 @@
+{
+  "experiment_id": "MA-1079",
+  "title": "A shared orthogonal view for the DOFA wavelength projection",
+  "status": "SCREENING",
+  "amendment": 0,
+  "evidence_lane": "STORAGE / MECHANISM / CPU RUNTIME",
+  "base_commit": "f1a724ad853da0e3d4f611032f41ff7e0eea2c09",
+  "prior_art_refs": [
+    "PA345"
+  ],
+  "date_utc": "2026-12-26",
+  "hypothesis": "Replacing DOFA's final wavelength-to-kernel matrix with r base filters plus one shared orthogonal output-channel view preserves unseen-configuration accuracy and speeds generation at lower total bytes while adding value over a comparable simple linear factorization.",
+  "physical_object": "Released DOFA ViT-B/16 backbone and DOFA continuous wavelength encoder. One bank of r tensors of shape [768,256] plus one 768x768 shared output map, reused across all spectral bands. The native final dense weight and offset are removed.",
+  "mirror_coordinate": "The paid affine projection of the native wavelength-context hidden vector yields two r-vectors a,b. Decode each band as sum_j [a_j B_j + b_j Q B_j]. Q is a single orthogonal Procrustes transform learned on calibration kernels. The ordinary branch sets b to zero. The shared channel map can be applied to the b combination without storing transformed atoms.",
+  "logical_multiplicity": "One function from a wavelength list to distinct band filters and one contextual bias. Check the withheld list outputs and observed classifications. No count of independent experts.",
+  "references": {
+    "model": "https://huggingface.co/earthflow/DOFA",
+    "model_rev": "7a5219e48d2f8848511b0fabea7920a8836bc480",
+    "model_file": "DOFA_ViT_base_e100.pth",
+    "model_sha256": "4720985e42b918ac0307009eb06121a3435d9bbce6fd95446f84824a538165b1",
+    "source": "https://github.com/zhu-xlab/DOFA",
+    "source_rev": "0cfb7e1099f4d4c4022946ff7862c7cd7b8411b9",
+    "sources": {
+      "dofa_v1.py": "f9aad1cd07ab03e7ba838e132a7c5a14ef82c62926f955dbdc738918ba62883e",
+      "wave_dynamic_layer.py": "f3ab4b3af85b73765bc4a48e39b12d2ed6c81d2c06936b3e9ca16b1b10e25a28"
+    },
+    "dataset": "https://huggingface.co/datasets/torchgeo/eurosat",
+    "data_rev": "68508cef507a0dca26a913adda91d5fc60b28d89",
+    "archive": "EuroSATallBands.zip",
+    "archive_sha256": "751f070f9bffa2eed48b24ca2dd0b02959280c08837e8c9a5532a67ba611df59",
+    "spatial_list_sha256": {
+      "train": "2db7d455afb8dcbca898ea19a00f1f90c091734efdbba89e22aaf24056da243f",
+      "val": "6c758477604b7057a0fd990d7f6327b63b99a6725aac11a6a9d0174a7fdd8f0b",
+      "test": "de22dec83d350cac3b3e4ca8e285cb6733c81ab94bf5bcf9213a567993402452"
+    }
+  },
+  "data": {
+    "sensor": "EuroSAT multispectral Sentinel-2 MSI, 64x64 at delivered resolution, 10 classes, georeferenced GeoTIFF; TorchGeo spatial lists. All 12 transformer blocks. Bicubic interpolation of fixed 14x14 position grid to 4x4 (align_corners=False). Global patch pool then default fc_norm. No external supervised head.",
+    "bands_nm": {
+      "B01": 443,
+      "B02": 490,
+      "B03": 560,
+      "B04": 665,
+      "B05": 705,
+      "B06": 740,
+      "B07": 783,
+      "B08": 842,
+      "B09": 945,
+      "B10": 1375,
+      "B11": 1610,
+      "B12": 2190,
+      "B8A": 865
+    },
+    "tiff_order": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B8A"
+    ],
+    "train": [
+      "B04",
+      "B03",
+      "B02",
+      "B06",
+      "B07",
+      "B08",
+      "B11",
+      "B12"
+    ],
+    "val": [
+      "B04",
+      "B03",
+      "B02",
+      "B06",
+      "B08",
+      "B11"
+    ],
+    "A": [
+      "B04",
+      "B03",
+      "B02",
+      "B05",
+      "B08",
+      "B11"
+    ],
+    "B": [
+      "B01",
+      "B03",
+      "B06",
+      "B07",
+      "B8A",
+      "B12"
+    ],
+    "held_nm": [
+      443,
+      705,
+      865
+    ],
+    "normalization": "Per-band pixel mean and population std over sampled spatial training images only. Same statistics for each method including bands absent from fitting. Held bands calibrated for radiometry only, never in probe features or kernel fit. Nominal centers, not full spectral response functions.",
+    "sample": "SHA256 ordering within each class, seed 107900 for training, 107901 for validation, 107910 for test. At most 220/class train, 40/class validation, 75/class per test panel. Require validation centers >=5 km from sampled train centers and test centers >=5 km from both sampled train and validation. Partition spatial test by SHA256 parity of 0.5 degree latitude/longitude cells into A and B. Keep all eligible up to caps. Report counts, class coverage, min distances and spatial cluster counts. No selection by outputs."
+  },
+  "calibration": {
+    "seed": 107902,
+    "distribution": "96 wavelength contexts. Include train set once, then 95 with 3..10 distinct wavelengths from 420..2250 nm in 5 nm steps plus train centers. Forbid within 15 nm of 443,705,865. Add all train centers to each 5th context as a separate train configuration instead of the random list. No audit contexts, measured outputs or evaluation imagery in basis fit.",
+    "solver": "Use the full native affine matrix W including intercept and calibration covariance of hidden activations to compute uncentered SVD of outputs via small Gram matrices in FP64. Compute r leading atoms, then fit one orthogonal Q from matching the residual atoms r+1..2r to their first r partners, weighted by squared singular values of the target atoms. Refit the compact linear coordinates by least squares from W to the joint span. Save FP32. Reuse identical encoder and bias for all contextual factorizations.",
+    "ranks": [
+      4,
+      8,
+      16,
+      24
+    ],
+    "selection": "Choose smallest r with <=0.08 relative Frobenius error on dev list kernels, else largest. Only this r enters downstream evaluation. All compressed controls use the same r or stated equal-cost rank. Scalar product of kernel errors excludes the independently generated bias, whose error is reported separately."
+  },
+  "controls": [
+    "native: unmodified published dynamic filter generator",
+    "constant: train-set mean filter and bias, hard sharing",
+    "linear_nm: independent native train-band kernels with linear wavelength interpolation and endpoint hold, train-context bias",
+    "rank_r: plain contextual rank r basis, ablates the second branch",
+    "rank_equal: ordinary contextual rank r+3, replacing the 768x768 map with three more 768x256 atoms",
+    "ls_map: same tensor layout and cost as Mirror, unconstrained least-squares shared channel map",
+    "mirror: orthogonal common channel map",
+    "private: sparse wavelength-specific exception, rank r plus the three largest train-band residuals with exact center lookup, contextual bias",
+    "rank_2r: full independent second bank, upper factorization",
+    "compiled: offline exact per-list adapter filters and bias for both A and B, generated from teacher after freeze with public wavelengths only. Closed catalog cannot handle new lists. Charge both sets, no running generator; report offline generation separately."
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      107903,
+      107904
+    ],
+    "selection_metric": "Train-only frozen native features, three ridge penalties [0.001,0.01,0.1] on mean centered squared loss per sample, FP64 solve, global validation mean correct classification then lower squared loss then larger penalty. Fit 80% within-class samples without replacement per seed. Same frozen native-trained probe across all methods within a seed. No tuning on compressed evaluation or test data."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      107911,
+      107912,
+      107913
+    ],
+    "locked_before_access": true,
+    "access": "Test image or split content, teacher response to held configurations and spatial metadata accessed only after committed code/selection freeze. Prior retrieval of immutable archive and list digests and counts only. Each seed draws a new probe subset of spatial-train, fixed encoder and same test panels. A/B are disjoint places with distinct lists on one sensor. Record accuracy, macro F1, per-class recall, centered ridge score MSE, agreement and relative feature error vs native. Paired 95% cluster bootstrap, 2000 resamples per panel averaging three probes."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "common ViT tensors incl. positions and fc_norm",
+      "probe and feature centering or folded intercept",
+      "radiometry statistics, labels, band centers/order and reconstruction metadata",
+      "all generator or adapter state incl. affine offsets, coordinates, projections, biases, private exceptions and IDs",
+      "both exact adapters for compiled"
+    ],
+    "format": "Sum of common, per-probe and method files as actually serialized on disk with SHA256. Portable safetensors with required metadata. No training factors, native model or teacher needed for compressed replay. No serialized pre-expanded view. Report generated scratch separately."
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true,
+    "threads": 3,
+    "batch": 48,
+    "latency": "CPU inference_mode FP32. Preload weights, per-list generation and complete dynamic forward separately. 3 warmups. 21 interleaved cyclic order measurements per list for generation and 9 for full batch of 16 including generation, report median, p95 and images/s. No training updates beyond analytic solves. Wall includes feature extraction. MAC proxies for main dense operations only."
+  },
+  "success_gate": "PROMISING if both panels have native mean accuracy >=0.55 and >=8 classes with >=200 examples and >=12 occupied half-degree cells, and Mirror has (1) accuracy and macro F1 within 0.015 of native on every probe, (2) relative kernel error <=0.15, (3) <=40% of native generator file bytes and <=85% total bytes, (4) median generation speed >=1.10x native and batch throughput >=0.90x native, (5) at least +0.005 mean accuracy vs best comparable ordinary method on each panel including rank_equal and ls_map and (6) strictly better kernel error than rank_r. Comparable means open-list simple methods at <=1.01 times Mirror generator bytes. PASS additionally requires cluster lower accuracy-gain bound >0 vs the best such control on both panels with no disqualifying verification issue.",
+  "failure_gate": "FAIL on any joint miss given valid native and replay. NOT ESTABLISHED if native, eligible spatial support, official parity or verified replay missing. Count compiled separately in closed catalog. Show all partial gates, including whether cheaper non-Mirror replacement succeeds. Never relabel a simpler partial success as Mirror-specific.",
+  "boundaries": [
+    "Spatial train/val/test are from the same dataset and hardware. DOFA pretraining may include Sentinel-2 and these wavelengths. Only teacher distillation, classification probe and panel selection holdouts are controlled.",
+    "No capacity, full 224x224 benchmark, new satellite or GPU claim. Test places and spectral differences confounded across panels. No fine-tuning or new examples of unknown sensors.",
+    "No calibrated spectral response function modeling. Spatially held and nominal band-center transfer only. Report CPU timing noise and closed-set tradeoffs."
+  ],
+  "verification": {
+    "official": "Match native tokens and pooled features within 3e-5 absolute plus 1e-5 relative on a training subset with 64 grid. Test original 224 resolution on random images for source parity.",
+    "replay": "Regenerate all paid method tensors and probes and verify file digests, zero label differences from saved FP32 scores and independently recompute metrics, reload each payload and check sample features on both panels. Static execution environment, no internet in replay."
+  }
+}
