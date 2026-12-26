@@ -1,0 +1,17 @@
+{
+  "experiment_id": "MA-1067",
+  "title": "TT-Rec field x task Mirror view",
+  "status": "SCREENING",
+  "prior_art_refs": ["PA340", "PA343"],
+  "hypothesis": "A factorized field x task coordinate over shared TT-Rec cores recovers held-out logical embedding behavior, improves the primary task metric over the strongest matched non-Mirror shared control, and uses fewer actual serialized bytes than independent TT tables.",
+  "scope": "Registered table-level TT-Rec insertion; no Criteo/MLPerf claim unless exact benchmark and GPU controls are run.",
+  "mirror_coordinate": "Factorized field x task role code applied to the shared TT embedding readout.",
+  "controls": ["independent native TT tables", "hard-shared TT", "native additive/diagonal factorization", "matched low-rank or FiLM control"],
+  "development": {"audit_opened": false, "tuning": "development data only"},
+  "fresh": {"seeds": [], "audit_opened": false, "must_be_frozen_before_access": true},
+  "storage": {"authority": "actual serialized inference payload bytes", "charge": ["TT cores", "Mirror codes", "router or role indices", "metadata", "reconstruction state", "head", "all required runtime state"]},
+  "compute": {"separate": ["training examples", "optimizer updates", "wall time", "active compute", "latency", "throughput"]},
+  "success_gate": "To be frozen after checking registered metric, native backend, hardware availability, and prior art, before fresh/audit access.",
+  "failure_gate": "Mirror-specific claim fails if native additive/diagonal/low-rank/FiLM controls match quality, or if complete payload/compute frontier does not improve.",
+  "boundary": "MA-1066 GPU Control manifest failure does not establish a model result. Do not substitute unregistered CPU metrics for GPU-required registered claims."
+}
