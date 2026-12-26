@@ -1,0 +1,33 @@
+{
+  "bootstrap_replayed": true,
+  "commit": "10364bfd7469e39556fb2872bd29b6eefc3096f5",
+  "decision": "FAIL",
+  "evidence_sha256": "8189e757e28e9d89f5ad1e180719a1d546b5682d93d711bc1232b5caaed85468",
+  "experiment_id": "MA-1071",
+  "freeze_sha256": "834325dc83b0e684276520ddc6ce4c72d96214f330746dbd06ea08c5b8481c52",
+  "fresh_split_integrity_checked": true,
+  "metric_replay": {
+    "cells": 540,
+    "checked": true,
+    "max_difference": 3.3306690738754696e-16,
+    "reducer": "Explicit positive-negative pairs with half ties and stable logistic identity",
+    "sets": 60
+  },
+  "notes": [
+    "No interaction appears across splits. Primary methods see only six cells.",
+    "Two fully supervised controls use all training labels. No audit interactions trained.",
+    "Five seeds, one panel. CPU timings are recorded observations."
+  ],
+  "serialization": {
+    "byte_exact": true,
+    "matched_after_retraining": 45,
+    "max_logit_error": 0,
+    "roundtrip_checked": true,
+    "sets": 45
+  },
+  "tests": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "failed": 0,
+    "passed": 9
+  }
+}
