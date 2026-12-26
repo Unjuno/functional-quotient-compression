@@ -1,0 +1,24 @@
+{
+  "experiment_id": "MA-1079",
+  "amendment": "AM-01",
+  "date": "2026-12-26",
+  "status": "DESCRIPTIVE",
+  "base": "318c53ad7ad7071b758321c67ae896f89cf090e9",
+  "hypothesis": "The fixed native probe is sensitive to replacing its fitting bands. Loss of at least 0.05 mean accuracy on each panel's assigned list relative to the original training list on exactly the same images would support spectral mismatch. A drop of 0.05 on both spatial panels relative to validation using the same training list would also implicate geography or case mix.",
+  "timing": "Triggered after primary A fell below the eligibility floor. B feature files in progress. Primary verdict and all primary settings are immutable. Entirely descriptive using already designated images, no new fresh evaluation.",
+  "data": "Use the identical 400 validation and two audit panels of MA-1079. Reuse the 3 frozen probes and normalized image tensors. No new fitting or filters optimized on test.",
+  "controls": [
+    "native with training list",
+    "native with validation list",
+    "native with A",
+    "native with B",
+    "A replacement control using measured B06 740nm instead of B05 705nm, identical to validation list",
+    "Within A, keep the measured band but replace only its filter by the paired B06 filter with A context and bias unchanged",
+    "Within A, replace the B05 image with B06, keep all A filters and bias",
+    "Within A, replace both at fixed remaining filters and bias",
+    "Subtract A versus validation-list shift from the replacement decomposition to isolate changes in other filters and bias"
+  ],
+  "metrics": "Accuracy, macro F1, agreement, MSE, total inference payload, MACs and feature sweep seconds. All same-probe comparisons paired by 0.5-degree cell, means across three ridge seeds. For the 2x2 band-by-filter intervention report image and filter changes at the actual A setting, their interaction and the remaining joint-context gap. No tuning, confidence or reclassification from this follow-up.",
+  "storage": "Re-use paid native trunk, generator and head from primary. Charge serialized instruction containing requested list and any image/filter substitution, including wavelengths and mode. Assemble replacements once per list and use the same trunk.",
+  "interpretation": "A single sensor family, selection by prior poor result and previously opened labels. Correlational geography and case mix. Counterfactual mismatched wavelengths are diagnostic probes with no physical transfer claim. No independent capacity."
+}
