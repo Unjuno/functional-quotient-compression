@@ -1,3 +1,3 @@
-# MA-1079 AM-04 · SCREENING
+# AM-04 · Completed
 
-Protocol registered after the known-site AM-03 diagnosis. The new sites have no evaluation results. The primary target is an ordinary generator correction. Orthogonal specificity is a second, independent decision.
+**PROMISING** for ordinary preservation of spatial means. **FAIL** for the added orthogonal view. Results from two lists on 455 common new locations, with the original known-spectrum heads. [Report](RESULTS.md) · [Verification](VERIFICATION.json) · [Tables](TABLES.md) · [Japanese explorer](EXPLORER.html)
