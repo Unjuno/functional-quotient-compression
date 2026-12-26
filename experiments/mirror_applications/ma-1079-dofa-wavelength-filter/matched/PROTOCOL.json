@@ -1,0 +1,93 @@
+{
+  "experiment_id": "MA-1079",
+  "amendment": "AM-02",
+  "date_utc": "2026-12-26",
+  "status": "SCREENING",
+  "base_commit": "1f4e0e7df61fea12b4e4e1f45aeb864ad3fb0298",
+  "prior_art_refs": [
+    "PA345"
+  ],
+  "hypothesis": "With a separately paid native probe trained for each measured configuration, a single orthogonal shared view will retain utility, reduce storage and latency and beat the best simple open-list control on two held configurations of the fixed compressor.",
+  "motivation": "The original unmatched native probe failed the predeclared accuracy floor. AM-01 found large cross-list effects. Preserve this result. Change the task head deployment to match both configurations. Expose the target wavelengths to training-place probe calibration and exact catalog preparation only. Compression is immutable, with no fitting on these lists. This tests filter replacement, not zero-shot task transfer.",
+  "physical_object": "Same paid MA-1079 ViT, generator variants and all learned compression files verified by digest against the parent, same rank and weights. Bank of 8 filters with one orthogonal view and paid affine coordinate decoder.",
+  "mirror_coordinate": "Dynamic wavelength-context coefficient pair weighting the direct and transformed banks.",
+  "logical_multiplicity": "Two real nine-band configuration responses, one shared generator. No new expert count.",
+  "data": {
+    "C": [
+      "B04",
+      "B03",
+      "B02",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B11",
+      "B12"
+    ],
+    "D": [
+      "B01",
+      "B04",
+      "B03",
+      "B02",
+      "B06",
+      "B08",
+      "B8A",
+      "B11",
+      "B12"
+    ],
+    "source": "Same verified EuroSAT archives, training 2200 and development 400 locations and statistics. Two new, previously unused configurations, including centers 705 and 443/865 nm held from compressor fit. Target wavelength responses on training places allowed for fitting the linear classifier only.",
+    "sampling": "Use remaining spatial test sites with no overlap of image IDs with the primary A/B panels or training/validation. Minimum 5 km from sampled train and validation, 2 km from prior A/B (chord approximation), at least one 640m tile apart. Keep at most 60 per class per panel from SHA256 ordering 107950:name.tif. Split C/D by SHA256 parity of 107950:cell, same half-degree grid. Sites may share a region with the earlier study. No performance-based filtering. Both panels have distinct evaluation cells. Report minimum distances and counts.",
+    "access": "Parent audit already public. Only old sites and training plus validation pixels available prior to commit of new selection and source. The remaining test IDs derived from prior lists are eligible if no pixel/label metric accessed. No test targets or scores for selection."
+  },
+  "controls": [
+    "native",
+    "constant",
+    "linear_nm",
+    "rank_r",
+    "rank_equal",
+    "ls_map",
+    "mirror",
+    "private",
+    "rank_2r",
+    "compiled"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      107951,
+      107952
+    ],
+    "selection_metric": "For each list separately fit a native-only linear probe on 80% per training class. Choose ridge on 0.001,0.01,0.1,1.0 by greatest mean accuracy on the same configuration at validation places, then minimum squared error, then larger alpha. No other adaptation."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      107961,
+      107962,
+      107963
+    ],
+    "locked_before_access": true,
+    "readouts": "Three fresh independent training subsets, fixed before test, same head and trunk across generators for a given seed and configuration. Report native unmatched control using original probe seeds and all eight parent fitting bands for the source head. Also report a single shared probe trained jointly on both configurations, using the geometric mean of chosen alphas, same seed samples in both. Auxiliary heads never enter primary selection."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "Parent trunk with normalization, centers and positions",
+      "generator file including all bases, context or two exact compiled lists",
+      "both per-configuration heads for the primary, one for the joint or source arms",
+      "serialized dispatch metadata and band IDs"
+    ],
+    "aggregation": "Always charge both supported configurations together, one seed. Report overall ratio vs matched native and the price and quality of a second classifier."
+  },
+  "compute": {
+    "report_optimizer_updates": true,
+    "report_tokens_or_examples": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true,
+    "measure": "Use same CPU and deterministic 3-thread FP32 runtime, normalized inputs, 3 warmups, 21 cyclic calls for generation, 9 batch-16 calls including generation as parent. Dispatch list known at entry. Charge preprocessing outside model timing in experiment wall clock. Numerical work proxy as parent with nine bands. Report all seeds and all raw timings."
+  },
+  "success_gate": "Each spatial panel must have >=150 sites, >=8 represented categories, >=10 occupied half-degree cells and native matched mean accuracy >=0.55. Otherwise NOT ESTABLISHED. Same seven joint criteria as primary. Within each panel (i) every matched probe within 0.015 of native in both accuracy and macro F1 or better, (ii) relative filter error <=0.15, (iii) generator bytes <=40% native, total <=85% native, (iv) generator speed >=1.10x native, (v) batch throughput >=0.90x native, (vi) mean accuracy >=0.005 better than the best open control up to 101% of Mirror generator bytes and (vii) lower filter error than simple rank 8. PROMISING on both panels, PASS only with cluster paired lower bound >0 on each. Geographic bootstrap 2,000 samples of occupied cells, averaging the three seeds. Descriptive intervals after control selection.",
+  "failure_gate": "If both support and implementation checks pass, FAIL any joint miss. If file reload, official parity or split integrity fails return NOT ESTABLISHED. Report auxiliary matched versus shared versus transferred source readout and compiled tradeoffs independently. No revised claim about the original zero-shot failure.",
+  "boundaries": [
+    "Only new test sites and configurations, not independent sensors or a new dataset. Target spectra were used for downstream head training before test. Original teacher pretraining unknown. Case mix can vary by geographic panel.",
+    "AM-02 is registered following AM-01 on the original samples. Rank, transform, trunk, preprocessing, and original projections unchanged. No per-compressor readout fitting. No capacity or GPU claim."
+  ]
+}
