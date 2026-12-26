@@ -21,3 +21,20 @@
 [GroupLens MovieLens 32M](https://grouplens.org/datasets/movielens/32m/), Harper and Konstan, *The MovieLens Datasets: History and Context*, ACM TiiS (2015), [DOI](https://doi.org/10.1145/2827872). Use subject to the [research conditions](https://files.grouplens.org/datasets/movielens/ml-32m-README.html), including redistribution and commercial restrictions. Raw samples and trained files stay outside Git. The panels use disjoint calendar intervals and disjoint user groups from [MA-1072](../ma-1072-zipf-private-frontier/README.md), which supplies the native model implementations. Movie support can overlap.
 
 [The older ML-1M pilot](initial_feasibility/STATUS.md) is preserved, with line endings normalized, alongside the earlier protocol and results. [AM-01](AMENDMENTS.md) explains the differences. No earlier score is treated as fresh.
+
+
+## Reproduce AM-01
+
+Use Linux x86-64, Python 3.12, PyTorch 2.6.0 CPU, NumPy 2.2.6 and SciPy 1.18.1. Keep this directory together with the sibling MA-1072 native sources. The audit hashes are specific to the pinned versions and device, and wall-clock measurements are not expected to repeat exactly. Set `ML32_ARCHIVE` to the external source ZIP and `MA1073_CACHE` to an external writable private directory to override defaults. If the ZIP is absent, the download routine acquires the hash-pinned research dataset from GroupLens. No ratings or predictor files belong in Git. These commands from the experiment directory validate the recorded comparison in a full checkout. Do not enable Python assertion stripping.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -B -m unittest discover -s tests -v
+python -B source/rebuild.py
+python -B source/field_report.py --check
+python -B source/verify.py
+```
+
+[Development](runs/development.json) was collected by preparing the two early periods with `python -B source/panels.py`, then running `python -B source/study.py development E 107320` and the other combinations of E/F and 107320/107321 in separate processes. `combine` selected the epochs and rotation with the registered rule. A commit of those development results preceded `freeze`. Commit [162c97e4](https://github.com/Unjuno/functional-quotient-compression/commit/162c97e408adfe9e7178b08277cb3596560d0998) recorded the [freeze](FREEZE.json) before `python -B source/study.py audit`. Audit timing used one process and a single CPU thread. The original driver intentionally refuses to overwrite evidence. `source/rebuild.py` works from the recorded freeze, recomputes each model and checks the original lengths and hashes. `--panel E --seed 107330` limits it to one block. `source/verify.py` expects all six rebuilt blocks. It also checks one record per method and block, independent field ablations, paired gates and user-level bootstrap reductions.
+
+[Core table](RESULTS_CORE.csv) contains each method per seed, each folded deployment, and all subsets. For a fold, the wall-time column is the one-time conversion cost and additional updates and training rows are zero. For the item rate, it is the estimation cost and there are zero gradient updates. For fitted models it is training time including initialization and mean recomputation. The active compute column is a MAC proxy per row. The operations outside it are listed alongside. Each latency covers a 512-row batch. See [seed means](runs/summary.csv), [frontiers](runs/frontiers.json) and [AM-02](packaging/README.md) for the deployment sensitivity analysis.
