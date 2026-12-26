@@ -2,6 +2,18 @@
 
 Storage, mechanism and CPU screen. The baseline is the frozen official DOFA ViT-B/16 (PA345) and an ordinary ridge readout on the EuroSAT spatial split. [Protocol](PROTOCOL.json) defines calibration, held band lists, spatial checks, controls, timing and gates before development.
 
+## Outcome map
+
+| Evidence | Scope | Decision |
+|---|---|---|
+| [Primary](RESULTS.md) | Transfer one fixed classifier across spectra | NOT ESTABLISHED |
+| [AM-01](diagnostic/RESULTS.md) | Cross image and filter substitutions at fixed places | Descriptive |
+| [AM-02](matched/RESULTS.md) | New places, matched native probes, same compressed generators | **FAIL**, ledger scope |
+| [AM-03](residual/RESULTS.md) | Localize the C loss with a paid exception | Descriptive |
+| [AM-04](mean_filter/RESULTS.md) | Both lists on new paired sites, preserve a single spatial component | **PROMISING** ordinary mean, **FAIL** for an added orthogonal map |
+
+[Explore the complete study in Japanese](mean_filter/EXPLORER.html). The original primary result stays in place. The independent eligibility threshold passed for AM-02 and AM-04. No combination of the listed outcomes establishes new sensor support.
+
 ## H · Hypothesis
 
 Can one orthogonal channel map supply a second bank of useful band filters at fixed footprint? The candidate must both retain native quality and beat simple linear controls at comparable cost.
