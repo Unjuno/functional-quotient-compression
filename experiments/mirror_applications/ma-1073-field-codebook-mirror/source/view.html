@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MA-1073 ｜ 共有表の価値と辞書のコスト</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f1;color:#142e37;font-family:system-ui,"Hiragino Sans",sans-serif;font-size:14px;line-height:1.65;font-variant-numeric:tabular-nums}
+main{width:min(1160px,95%);margin:0 auto;padding:38px 0}h1{margin:8px 0 12px;font-size:clamp(23px,3vw,35px);line-height:1.4;letter-spacing:.02em}h2{margin:0;font-size:17px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:650;letter-spacing:.11em;color:#31656d}
+#result{border:1px solid #913924;color:#913924;border-radius:5px;padding:2px 12px}
+p{margin:.55em 0;color:#3f5961}section{background:white;border:1px solid #d3dedf;border-radius:14px;padding:20px;margin-top:18px}
+label{display:flex;flex-direction:column;gap:4px;color:#486268;font-size:13px;font-weight:600}
+select,button{font:inherit;max-width:100%;color:#193c45;background:white;border:1px solid #abbfc2;border-radius:7px;cursor:pointer;padding:9px 10px}
+select:focus,button:focus,[tabindex]:focus{outline:3px solid #34809a;outline-offset:2px}
+#controls{display:grid;grid-template-columns:1.3fr 1.6fr 1.35fr 1.3fr;gap:12px}
+#chart{width:100%;display:block;overflow:visible;font-size:12px}
+.muted{color:#526b72;font-size:12px}.bubble{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:13px;padding:8px 0}
+#pick{display:flex;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #d3dedf;padding-top:15px}
+#pick select{max-width:245px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}.metric{padding:13px 14px;background:#f0f6f5;border-radius:8px}
+strong{display:block;font-size:21px;font-weight:600;letter-spacing:.005em}.bar{display:flex;height:16px;border-radius:4px;overflow:hidden;margin:15px 0 6px}
+#note{font-size:14px;margin-top:12px}.scroll{overflow:auto;max-height:380px;margin-top:16px}
+table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap}
+th,td{border-bottom:1px solid #e0e6e6;text-align:right;padding:7px 12px}
+th{color:#284650;font-size:12px;position:sticky;top:0;background:#f5f8f7;z-index:1}
+td:first-child,th:first-child{text-align:left}td button{border:0;padding:3px;font-size:13px;background:none;font-weight:600}
+tr.selected{background:#e2f0ed}td button:hover{text-decoration:underline}
+#math{font:16px ui-monospace,monospace;padding:10px 14px;border-left:3px solid #137c77;background:#f4f8f8}
+details{margin-top:16px}summary{cursor:pointer;font-weight:650}code{overflow-wrap:anywhere;font-size:12px}
+@media(max-width:720px){main{padding-top:22px}section{padding:13px}#controls,.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}strong{font-size:18px}.metric{padding:10px}header{font-size:12px}#pick select{width:100%;max-width:100%}select{padding:9px 6px}}
+</style>
+<main>
+<header><span>MIRROR / VIEW　　MA-1073</span><span id="result"></span></header>
+<h1>共有表の効果を、ID辞書の重さから切り分ける</h1>
+<p>MovieLens 32M の観測済み評価で、星4以上を予測する。ユーザーと映画の表を共有する方法を、独立表や単純な小行列と比較した。各点は3シードの平均。辞書を切り替えると保存量とCPU速度が変わり、予測値は変わらない。</p>
+<section>
+<div id="controls">
+<label>最終評価期間<select id="panel"><option value="E">E ｜ 2006年下期</option><option value="F">F ｜ 2010年下期</option></select></label>
+<label>辞書の保存形式<select id="mode"><option value="native">元の32ビット整数</option><option value="offsets">正規化した相対位置</option><option value="bitset">ビット列と累積件数</option><option value="gaps">差分保存・読込時展開</option></select></label>
+<label>縦軸<select id="metric"><option value="auc">全体のAUC</option><option value="warm">両方既知のAUC</option><option value="loss">全体の損失</option><option value="qps">処理件数 / 秒</option></select></label>
+<label>表示対象<select id="subset"><option value="all">全方式</option><option value="compact">全表を除いて拡大</option><option value="pairs">映画単体を除く</option><option value="shared">共有QRのみ</option><option value="matched">選定条件の比較</option></select></label>
+</div>
+<div class="legend" id="legend"></div>
+<svg id="chart" role="group" aria-label="実測バイトと評価指標の散布図"></svg>
+<p id="direction" class="muted"></p>
+<div id="pick"><label>方式を選択<select id="method"></select></label><button id="reset">開発で選んだ回転に戻る</button><span id="point"></span></div>
+<div class="metrics" id="cards"></div><div class="bar" id="bar"></div><div class="legend" id="bytes"></div>
+<p id="note"></p><p id="ablate" class="muted"></p>
+</section>
+<section>
+<h2>同じ条件の方式を比較</h2>
+<p class="muted">表の方式名を押すと上の図で選択できる。◆は表示中の2軸で他方式に支配されない点。差の統計的な有意性は表さない。</p>
+<div class="scroll"><table><thead><tr><th>方式</th><th>保存量 B</th><th>全体 AUC</th><th>既知 AUC</th><th>損失 BCE</th><th>件 / 秒</th><th>p95 ミリ秒</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section>
+<h2>なぜ回転を小行列に変換できるのか</h2>
+<p>2次元ずつ回転し、同じ位置の成分を掛けて重み付きで足すと、1組あたり4つの係数で同じ相互作用を表せる。</p>
+<p id="math">B = Rᵤᵀ diag(h) Rᵢ</p>
+<p>「block」は小行列を直接学習した結果。「folded」は学習済み回転を変換して再計算したもの。両者の学習過程は異なる。共有QRの「alias」は両フィールドで同じ順位を同じ行に割り当てる。「offset」は全順位を分離し、「partial」は商の表だけを分離する。</p>
+<details><summary>対象・測定方法・再現情報</summary>
+<p>E群は46,719件、F群は38,713件。学習期間と利用者群はそれぞれ異なる。同じ映画は両群に現れうる。既知はユーザーと映画の両方が学習期間に出現した評価。精度はAM-01、保存量と実行時間は同じ予測を再現するAM-02の値。CPU 1スレッドで512件をまとめて48回計測。p95は各シード内の値の平均。</p>
+<p>各形式とも、辞書・平均表現・再構成情報を含む実ファイルを測った。使用メモリ欄は常駐する数値配列のみで、一時領域や実行コードは除く。ビット列と相対位置はC++検索で、元形式の検索はPyTorchを使う。利用者を12群に分けた抽出が辞書の圧縮に有利な点に注意。</p>
+<p>MovieLens 32M, GroupLens. Harper and Konstan (2015), doi 10.1145/2827872. 集計結果のみを収録。独立した記憶容量や実運用の性能を示す試験ではない。</p>
+<div>AM-01 SHA-256 <code id="s1"></code></div><div>AM-02 SHA-256 <code id="s2"></code></div></details>
+</section>
+</main>
+<script id="data" type="application/json">__AGGREGATES__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("data").textContent);
+const fmt=n=>Math.round(n).toLocaleString("en"),fixed=n=>n.toFixed(5),sign=n=>(n>=0?"+":"")+fixed(n);
+const colors=["#a64220","#09736d","#4b6785","#916c1e"], labels=["回転","共有QRの対照","独立表・TT・DHE","映画単体"];
+const group=k=>k.endsWith(".rotate")?0:(k.includes(".")||k==="folded")?1:k==="prior"?3:2;
+function html(t,s,c){let e=document.createElement(t);e.textContent=s;if(c)e.className=c;return e}
+function dot(host,s,c){let el=html("span",""),d=html("i","","bubble");d.style.background=c;el.append(d,s);host.append(el)}
+labels.forEach((s,i)=>dot($("legend"),s,colors[i]));
+$("result").textContent=data.decision;$("s1").textContent=data.sha;$("s2").textContent=data.deploy;
+let selected=data.selected;
+function draw(){
+ let panel=$("panel").value,mode=$("mode").value,y=$("metric").value,subset=$("subset").value;
+ const all=data.rows.filter(r=>r.panel===panel&&r.mode===mode),ref=all.find(r=>r.method==="qr_add");
+ let rows=all.filter(r=>subset==="all"||(subset==="compact"&&r.method!=="full")||(subset==="pairs"&&r.method!=="prior")||(subset==="shared"&&r.method.includes("."))||(subset==="matched"&&(r.method.startsWith("alias.matched.")||r.method==="folded"||r.method==="qr_add")));
+ if(!rows.some(r=>r.method===selected))selected=data.selected;
+ const v=rows.find(r=>r.method===selected), key=r=>y==="loss"?-r[y]:r[y];
+ rows.sort((a,b)=>key(b)-key(a)||a.bytes-b.bytes);
+ const front=rows.filter(r=>!rows.some(q=>q.bytes<=r.bytes&&key(q)>=key(r)&&(q.bytes<r.bytes||key(q)>key(r)))).sort((a,b)=>a.bytes-b.bytes);
+ $("method").replaceChildren(...rows.map(r=>new Option(r.method,r.method)));$("method").value=selected;
+ const host=$("chart"),ns="http://www.w3.org/2000/svg",w=Math.floor(host.getBoundingClientRect().width),h=w<600?315:350;
+ host.setAttribute("viewBox","0 0 "+w+" "+h);host.replaceChildren();
+ function add(tag,attrs,str){let e=document.createElementNS(ns,tag);for(const [k,t] of Object.entries(attrs))e.setAttribute(k,t);if(str)e.textContent=str;host.append(e);return e}
+ const a=Math.min(...rows.map(r=>r.bytes)),b=Math.max(...rows.map(r=>r.bytes)),lo=Math.min(...rows.map(r=>r[y])),hi=Math.max(...rows.map(r=>r[y]));
+ const left=62,right=w-27,top=27,bottom=h-40,log=b/a>3,scale=t=>log?Math.log(t):t;
+ const x=t=>left+(right-left)*(scale(t)-scale(a))/(scale(b)-scale(a)),py=t=>bottom-(bottom-top)*(t-lo)/(hi-lo);
+ for(let j=0;j<=4;j++){
+  let t=lo+(hi-lo)*j/4,s=py(t);
+  add("line",{x1:left-6,x2:right+6,y1:s,y2:s,stroke:"#dce4e3"});
+  add("text",{x:left-11,y:s+4,fill:"#486268","text-anchor":"end"},y==="qps"?(t/1e6).toFixed(2)+"M":t.toFixed(3))
+ }
+ let ticks=w<640?3:6;for(let j=0;j<ticks;j++){
+  let t=log?a*Math.pow(b/a,j/(ticks-1)):a+(b-a)*j/(ticks-1);
+  add("text",{x:x(t),y:bottom+24,fill:"#486268","text-anchor":"middle"},(t/1000).toFixed(1)+"k")
+ }
+ add("polyline",{points:front.map(r=>x(r.bytes)+","+py(r[y])).join(" "),stroke:"#1e6059","stroke-dasharray":"4 3",fill:"none"});
+ for(const r of [...rows.filter(r=>r!==v),v]){
+  let c=colors[group(r.method)],e=add("circle",{cx:x(r.bytes),cy:py(r[y]),r:r===v?7:5,fill:c,"fill-opacity":r===v?1:.78,stroke:r===v?"#132f3d":"white","stroke-width":r===v?2:1,role:"button","aria-label":r.method,tabindex:"0",cursor:"pointer"});
+  let z=document.createElementNS(ns,"title");z.textContent=r.method+"　"+fmt(r.bytes)+" B ｜ "+(y==="qps"?fmt(r[y]):fixed(r[y]));e.append(z);
+  e.onclick=()=>{selected=r.method;draw()};e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();e.onclick();host.querySelector("circle:last-of-type")?.focus()}}
+ }
+ const tag=add("text",{x:x(v.bytes)>(left+right)/2?x(v.bytes)-10:x(v.bytes)+10,y:py(v[y])<top+16?py(v[y])+22:py(v[y])-11,"text-anchor":x(v.bytes)>(left+right)/2?"end":"start",fill:"#1e3644","font-weight":650,"font-size":w<540?"10px":"12px","pointer-events":"none",stroke:"white","stroke-width":"4","paint-order":"stroke"},v.method);
+ if(tag.getBBox().x+tag.getBBox().width>w-2||tag.getBBox().x<0){tag.setAttribute("text-anchor","middle");tag.setAttribute("x",w/2)}
+ $("direction").textContent="横軸は実測バイト（k ＝ 千バイト"+(log?"、対数目盛":"")+"）。左"+(y==="loss"?"下":"上")+"ほど良い。破線は表示中の2軸でのパレート境界。";
+ $("point").textContent=front.includes(v)?"◆ 2軸の境界上":"2軸で上回る方式あり";
+ const metrics=[["保存量",fmt(v.bytes)+" B"],["全体 AUC",fixed(v.auc)],["既知 AUC",fixed(v.warm)],["1秒あたり",fmt(v.qps)+" 件"]];
+ $("cards").replaceChildren(...metrics.map(([name,z])=>{let e=html("div",name,"metric");e.append(html("strong",z));return e}));
+ $("bar").replaceChildren();$("bytes").replaceChildren();
+ for(let [k,z,c] of [["辞書",v.index_bytes,"#4b6785"],["重み・その他配列",v.bytes-v.index_bytes-v.header_bytes,"#09736d"],["メタデータ",v.header_bytes,"#bb7623"]]){
+  let e=html("span","");e.style.width=100*z/v.bytes+"%";e.style.background=c;$("bar").append(e);dot($("bytes"),k+" "+fmt(z)+" B",c)
+ }
+ $("note").textContent="同じ辞書形式の独立QR加算と比べ、保存量は "+(v.bytes/ref.bytes*100).toFixed(1)+"%、速度は "+(v.qps/ref.qps).toFixed(2)+" 倍。全体AUC差は "+sign(v.auc-ref.auc)+"。常駐する数値配列は "+fmt(v.tensor_bytes)+" B。";
+ $("ablate").textContent="平均表現に置換したときの全体損失の変化　ユーザー "+sign(v.fallback_user_bce_delta)+" ／ 映画 "+sign(v.fallback_movie_bce_delta)+"。正なら元の情報が役立った。映画単体では映画を全体の平均評価確率に置換。";
+ $("rows").replaceChildren(...rows.map(r=>{let tr=html("tr","",r===v?"selected":""),a=html("td",""),b=html("button",(front.includes(r)?"◆ ":"")+r.method);b.onclick=()=>{selected=r.method;draw();$("pick").scrollIntoView({block:"center"})};a.append(b);tr.append(a);for(let s of [fmt(r.bytes),fixed(r.auc),fixed(r.warm),fixed(r.loss),fmt(r.qps),r.p95_ms.toFixed(3)])tr.append(html("td",s));return tr}))
+}
+for(let id of ["panel","mode","metric","subset"])$(id).onchange=draw;
+$("method").onchange=()=>{selected=$("method").value;draw()};$("reset").onclick=()=>{selected=data.selected;draw()};
+window.addEventListener("resize",draw);draw();
+</script>
+</html>

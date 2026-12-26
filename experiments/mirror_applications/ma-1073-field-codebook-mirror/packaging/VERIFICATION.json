@@ -1,0 +1,28 @@
+{
+  "amendment": "AM-02",
+  "benchmark_sha256": "773c54cbcb6f8244be0a98e2da43f2b1a303d9ee6ec5722f18cc51026bc59aef",
+  "decision": "DESCRIPTIVE",
+  "experiment_id": "MA-1073",
+  "fresh_split_integrity_checked": false,
+  "metric_replay": {
+    "checked": true,
+    "identical_logit_sha256": 912,
+    "max_relative_timing_reduction_difference": 3.3306690738754696e-16,
+    "paired_checks": 144
+  },
+  "notes": [
+    "Re-encoding reuses AM-01 predictions. No new labels, quality test or fit.",
+    "Ranking and logits replayed. Timings reduced from recorded samples."
+  ],
+  "serialization": {
+    "byte_exact": true,
+    "direct_rank_probes": 115381482,
+    "files": 912,
+    "roundtrip_checked": true
+  },
+  "tests": {
+    "command": "python -B -m unittest discover -s packaging/tests -v",
+    "failed": 0,
+    "passed": 4
+  }
+}

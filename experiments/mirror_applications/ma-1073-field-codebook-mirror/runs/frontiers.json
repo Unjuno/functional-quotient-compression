@@ -1,0 +1,426 @@
+{
+  "dimensions": {
+    "storage_auc": [
+      "serialized_bytes",
+      "+overall_auc"
+    ],
+    "storage_loss": [
+      "serialized_bytes",
+      "overall_loss"
+    ],
+    "storage_speed_auc": [
+      "serialized_bytes",
+      "+cpu_qps",
+      "+overall_auc"
+    ],
+    "storage_speed_both_auc": [
+      "serialized_bytes",
+      "+cpu_qps",
+      "+overall_auc",
+      "+warm_auc"
+    ],
+    "storage_speed_loss": [
+      "serialized_bytes",
+      "+cpu_qps",
+      "overall_loss"
+    ],
+    "storage_speed_warm": [
+      "serialized_bytes",
+      "+cpu_qps",
+      "+warm_auc"
+    ],
+    "storage_warm": [
+      "serialized_bytes",
+      "+warm_auc"
+    ]
+  },
+  "notes": [
+    "Mean over seeds per panel. Minimize unless prefixed by +. Exact ties retained.",
+    "Measured bytes and warm CPU throughput. QPS is sensitive to the runtime.",
+    "Folded is a second deployment of the selected fit. Descriptive, with no uncertainty threshold.",
+    "all includes the one-field movie prior, pairs requires serving both input roles."
+  ],
+  "panels": {
+    "E": {
+      "all": {
+        "storage_auc": [
+          "prior",
+          "qr_mul",
+          "tt4"
+        ],
+        "storage_loss": [
+          "prior",
+          "qr_mul",
+          "tt4"
+        ],
+        "storage_speed_auc": [
+          "alias.compact.block",
+          "alias.compact.film",
+          "alias.compact.gain",
+          "alias.compact.plain",
+          "alias.compact.rotate",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "offset.matched.plain",
+          "partial.matched.plain",
+          "prior",
+          "qr_mul",
+          "tt4"
+        ],
+        "storage_speed_both_auc": [
+          "alias.compact.block",
+          "alias.compact.film",
+          "alias.compact.gain",
+          "alias.compact.plain",
+          "alias.compact.rotate",
+          "dhe",
+          "offset.compact.film",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "offset.matched.plain",
+          "partial.compact.block",
+          "partial.compact.film",
+          "partial.compact.gain",
+          "partial.compact.plain",
+          "partial.compact.rotate",
+          "partial.matched.plain",
+          "prior",
+          "qr_mul",
+          "tt4"
+        ],
+        "storage_speed_loss": [
+          "alias.compact.block",
+          "alias.compact.film",
+          "alias.compact.gain",
+          "alias.compact.plain",
+          "alias.compact.rotate",
+          "offset.compact.block",
+          "offset.compact.film",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "offset.matched.plain",
+          "partial.matched.plain",
+          "prior",
+          "qr_mul",
+          "tt4"
+        ],
+        "storage_speed_warm": [
+          "alias.compact.block",
+          "alias.compact.film",
+          "alias.compact.gain",
+          "alias.compact.plain",
+          "dhe",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "offset.matched.plain",
+          "partial.compact.film",
+          "partial.compact.gain",
+          "partial.compact.plain",
+          "partial.compact.rotate",
+          "prior",
+          "qr_mul",
+          "tt4"
+        ],
+        "storage_warm": [
+          "dhe",
+          "prior",
+          "qr_mul",
+          "tt4"
+        ]
+      },
+      "pairs": {
+        "storage_auc": [
+          "dhe",
+          "full",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_loss": [
+          "dhe",
+          "full",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_speed_auc": [
+          "alias.compact.block",
+          "alias.compact.film",
+          "alias.compact.gain",
+          "alias.compact.plain",
+          "alias.compact.rotate",
+          "dhe",
+          "full",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "offset.matched.plain",
+          "partial.matched.plain",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_speed_both_auc": [
+          "alias.compact.block",
+          "alias.compact.film",
+          "alias.compact.gain",
+          "alias.compact.plain",
+          "alias.compact.rotate",
+          "dhe",
+          "full",
+          "offset.compact.film",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "offset.matched.plain",
+          "partial.compact.block",
+          "partial.compact.film",
+          "partial.compact.gain",
+          "partial.compact.plain",
+          "partial.compact.rotate",
+          "partial.matched.plain",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_speed_loss": [
+          "alias.compact.block",
+          "alias.compact.film",
+          "alias.compact.gain",
+          "alias.compact.plain",
+          "alias.compact.rotate",
+          "dhe",
+          "full",
+          "offset.compact.block",
+          "offset.compact.film",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "offset.matched.plain",
+          "partial.matched.plain",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_speed_warm": [
+          "alias.compact.block",
+          "alias.compact.film",
+          "alias.compact.gain",
+          "alias.compact.plain",
+          "dhe",
+          "full",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "offset.matched.plain",
+          "partial.compact.film",
+          "partial.compact.gain",
+          "partial.compact.plain",
+          "partial.compact.rotate",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_warm": [
+          "dhe",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ]
+      }
+    },
+    "F": {
+      "all": {
+        "storage_auc": [
+          "prior",
+          "tt4",
+          "tt8"
+        ],
+        "storage_loss": [
+          "prior",
+          "tt4",
+          "tt8"
+        ],
+        "storage_speed_auc": [
+          "alias.compact.block",
+          "alias.compact.gain",
+          "alias.compact.plain",
+          "alias.matched.plain",
+          "offset.compact.block",
+          "offset.compact.film",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "partial.compact.gain",
+          "partial.compact.plain",
+          "partial.matched.plain",
+          "prior",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_speed_both_auc": [
+          "alias.compact.block",
+          "alias.compact.gain",
+          "alias.compact.plain",
+          "alias.matched.block",
+          "alias.matched.film",
+          "alias.matched.plain",
+          "dhe",
+          "folded",
+          "offset.compact.block",
+          "offset.compact.film",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "offset.matched.block",
+          "offset.matched.plain",
+          "partial.compact.gain",
+          "partial.compact.plain",
+          "partial.matched.plain",
+          "prior",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_speed_loss": [
+          "alias.compact.block",
+          "alias.compact.film",
+          "alias.compact.plain",
+          "alias.matched.plain",
+          "offset.compact.block",
+          "offset.compact.film",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "partial.compact.gain",
+          "partial.compact.plain",
+          "partial.matched.plain",
+          "prior",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_speed_warm": [
+          "alias.compact.block",
+          "alias.compact.plain",
+          "alias.matched.block",
+          "alias.matched.film",
+          "alias.matched.plain",
+          "dhe",
+          "folded",
+          "offset.compact.block",
+          "offset.compact.film",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "offset.matched.block",
+          "offset.matched.plain",
+          "partial.compact.gain",
+          "partial.compact.plain",
+          "partial.matched.plain",
+          "prior",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_warm": [
+          "dhe",
+          "prior",
+          "tt4",
+          "tt8"
+        ]
+      },
+      "pairs": {
+        "storage_auc": [
+          "dhe",
+          "tt4",
+          "tt8"
+        ],
+        "storage_loss": [
+          "dhe",
+          "tt4",
+          "tt8"
+        ],
+        "storage_speed_auc": [
+          "alias.compact.block",
+          "alias.compact.gain",
+          "alias.compact.plain",
+          "alias.matched.plain",
+          "dhe",
+          "full",
+          "offset.compact.block",
+          "offset.compact.film",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "partial.compact.gain",
+          "partial.compact.plain",
+          "partial.matched.plain",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_speed_both_auc": [
+          "alias.compact.block",
+          "alias.compact.gain",
+          "alias.compact.plain",
+          "alias.matched.block",
+          "alias.matched.film",
+          "alias.matched.plain",
+          "dhe",
+          "folded",
+          "full",
+          "offset.compact.block",
+          "offset.compact.film",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "offset.matched.block",
+          "offset.matched.plain",
+          "partial.compact.gain",
+          "partial.compact.plain",
+          "partial.matched.plain",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_speed_loss": [
+          "alias.compact.block",
+          "alias.compact.film",
+          "alias.compact.plain",
+          "alias.matched.plain",
+          "dhe",
+          "full",
+          "offset.compact.block",
+          "offset.compact.film",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "partial.compact.gain",
+          "partial.compact.plain",
+          "partial.matched.plain",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_speed_warm": [
+          "alias.compact.block",
+          "alias.compact.plain",
+          "alias.matched.block",
+          "alias.matched.film",
+          "alias.matched.plain",
+          "dhe",
+          "folded",
+          "full",
+          "offset.compact.block",
+          "offset.compact.film",
+          "offset.compact.gain",
+          "offset.compact.plain",
+          "offset.matched.block",
+          "offset.matched.plain",
+          "partial.compact.gain",
+          "partial.compact.plain",
+          "partial.matched.plain",
+          "qr_mul",
+          "tt4",
+          "tt8"
+        ],
+        "storage_warm": [
+          "dhe",
+          "tt4",
+          "tt8"
+        ]
+      }
+    }
+  }
+}

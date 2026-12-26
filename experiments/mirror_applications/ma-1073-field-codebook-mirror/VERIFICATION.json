@@ -1,19 +1,44 @@
 {
-  "experiment_id": "MA-XXX",
-  "commit": "<sha>",
-  "tests": {
-    "command": "<command>",
-    "passed": null,
-    "failed": null
+  "artifacts": {
+    "RESULTS_CORE.csv": "d9b729cc55ff08cab6df6903c30e825d19e1024e350fa8d97abd334ff10fa62d",
+    "runs/frontiers.json": "92c97bb7d1f70309b859d7fa810cce33dac0c9af4947f73d97a7b2c52b1c80ba",
+    "runs/summary.csv": "8435a20e9c9b4179b7b86a0386a5266ee6ed92f72b6560c1acd1c4034371f897"
   },
-  "serialization": {
-    "roundtrip_checked": false,
-    "byte_exact": false
-  },
+  "audit_sha256": "75b8bd390097a94967a548035e96cfb8ebd7d3090a9ebb8b59b6b856d7e0c9c1",
+  "commit": "162c97e408adfe9e7178b08277cb3596560d0998",
+  "decision": "FAIL",
+  "experiment_id": "MA-1073",
+  "freeze_sha256": "067565c8842ad4c0f626b354c3ddc9237ebcc784ee2924e11f71e70eb23516dc",
+  "fresh_split_integrity_checked": true,
   "metric_replay": {
-    "checked": false,
-    "max_difference": null
+    "bootstrap_max_difference": 1.6306400674181987e-16,
+    "checked": true,
+    "independent_gate_reduction": true,
+    "max_difference": 3.677613769070831e-16,
+    "replacement_deltas": 912,
+    "subsets": 1824,
+    "user_cluster_intervals": 8
   },
-  "fresh_split_integrity_checked": false,
-  "notes": []
+  "notes": [
+    "Commit is the pre-audit freeze. Timings are measurements from the original CPU run.",
+    "Subset scoring uses an independent tie counter, log-expit and replacement deltas.",
+    "Reconstruction includes all learned fits, empirical priors and deterministic folds."
+  ],
+  "selected": "alias.matched.rotate",
+  "selection_replayed": true,
+  "serialization": {
+    "byte_exact": true,
+    "files": 228,
+    "folded_files": 6,
+    "folding_max_logit_difference": 4.76837158203125e-07,
+    "logit_sha256_matches": 228,
+    "retrained_and_matched": 222,
+    "roundtrip_checked": true
+  },
+  "tables_rebuilt": true,
+  "tests": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "failed": 0,
+    "passed": 12
+  }
 }

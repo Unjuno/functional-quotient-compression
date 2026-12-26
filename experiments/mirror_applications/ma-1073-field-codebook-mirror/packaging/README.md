@@ -22,3 +22,5 @@ python -B packaging/source/validate_pack.py
 ```
 
 The original deployment command was `python -B packaging/source/bench.py`, which refuses to replace a recorded benchmark. A file in the private cache holds each complete serialization. The persisted evidence is its exact length and SHA-256, all per-call timing observations and the original logit hash. The ID distribution is peculiar to these training slices. The evidence does not establish memory bandwidth, production or accelerator performance.
+
+A [separate sensitivity test](TIMING_CHECK.json) compares the dominant paths again under pinned CPU affinity. Run `python -B packaging/source/stability.py` from the parent directory to verify the original paired sample order and recompute the reported quantiles. The fresh timing command used `--measure` on the original exports before the timing file existed. Its per-block scores are kept separate from the first run.
