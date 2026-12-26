@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-26, MA-1073
+## Current handoff — 2026-12-26, MA-1076
+
+MA-1076 is NOT ESTABLISHED on GPU. On CPU, conversion of 1,024 hot rotations to vectors passes 6/6 on speed, fidelity and storage (76,457 to 109,399 B), but the joint view test fails 6/6 against TT8 or replacement. In a separate CPU repeat, suppressing redundant decoder rows yields ≥5% paired gains at batches 128–512 for DHE and rotation against full generation plus lookup. 204 primary and 42 additional files reproduced exactly. Static MovieLens 32M observations, no hardware counter or native TT-Rec evidence. A GPU inventory plan was prepared only.
+
+Correct the MA-1066 native TT offset guard in its own research branch. Then move to the next P0 experiment, MA-1079 (PA345), retaining unresolved GPU controls separately.
+
+## Previous handoff — 2026-12-26, MA-1073
 
 MA-1073 FAIL on ML-32M. Rotation AUC .618494/.607414 vs block .618901/.607583. TT4 outperforms both at fewer bytes. Folded deployment saves 21 B and reaches 1.26–1.56x the throughput of explicit rotations in a technical repeat. With gap-coded dictionaries, plain disjoint-rank sharing uses 13.8–15.4% fewer bytes than independent QR sum and meets the paired controls in all six blocks. Two fields and two panels, one service. No capacity claim. Gap coding expands at load. Timing is implementation dependent. The rotation can be absorbed into a 2×2 bilinear readout in this architecture. Verified 228 original and 912 re-encoded files.
 
