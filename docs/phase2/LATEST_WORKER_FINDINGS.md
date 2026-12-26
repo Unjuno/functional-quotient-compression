@@ -1,5 +1,15 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1070 · FAIL · 2026-12-26
+
+MA-1070 is a scoped FAIL on KuaiRand-1K. Task rotations yield click/like AUC .759297/.866662 vs .759355/.867641 for paired gain and .759535/.869450 for rank one. At 190,104 B vs native 189,318 B, eager throughput is 27.8–36.3% of native. All 21 paid models replay exactly.
+
+Three training seeds on one later period. Post hoc folding recovers 88.1–94.8% of native QPS with expanded weights. The private-state decomposition uses development dates only. No capacity or production claim. [Report](../../experiments/mirror_applications/ma-1070-mmoe-task-view/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1070-mmoe-task-view/VERIFICATION.json)
+
+## Operational history
+
+Counts and next-candidate decisions below are dated snapshots. Use the live branch ledger and board for routing.
+
 Date: 2026-10-07 JST
 Purpose: concise operational context for every new MA worker. Dedicated experiment branches are the source of truth for measurements.
 

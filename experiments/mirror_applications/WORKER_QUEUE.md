@@ -1,3 +1,13 @@
+## Current handoff — 2026-12-26, MA-1070
+
+MA-1070 is a scoped FAIL on KuaiRand-1K. Task rotations yield click/like AUC .759297/.866662 vs .759355/.867641 for paired gain and .759535/.869450 for rank one. At 190,104 B vs native 189,318 B, eager throughput is 27.8–36.3% of native. All 21 paid models replay exactly. Three training seeds on one later period. Post hoc folding recovers 88.1–94.8% of native QPS with expanded weights. The private-state decomposition uses development dates only. No capacity or production claim.
+
+Next actionable P0 is MA-1071. Test held-out objective × geography addresses against native MMoE and simple domain controls. MA-1066, MA-1068 and MA-1069 retain their documented execution constraints. MA-1072 and MA-1073 have earlier development pilots only. Use an independent audit source for MA-1072 through MA-1074.
+
+## Queue history
+
+The following dated handoffs retain their original routing decisions.
+
 ## Current handoff — 2026-11-26, MA-1065 complete
 
 MA-1064 is a scoped FAIL on the fresh MovieLens 1M partition, excluding all 99,718 MA-1063 audit pairs. At cutoff 5, 364 rare item IDs receive per-ID state and no users do. Mirror+residual rare-item AUC is .773529/.708333 vs ordinary residual .769118/.701716; its +.005 gate is missed on one seed. CPU throughput is 79.8%/81.5% of no-view DHE, missing 80% once. Payload is 179,623 B vs 1,282,473 B full tables; overall logloss stays within 0.002. All 12 payloads replay within 4.77e-7 logits and 2.54e-10 metric differences. No user-frequency<=5 rows are available; per-ID error-ranked allocation remains untested. See `ma-1064-dhe-rare-id-fallback/RESULTS.md`.
