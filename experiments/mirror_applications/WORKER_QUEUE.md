@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-26, MA-1072
+## Current handoff — 2026-12-26, MA-1073
+
+MA-1073 FAIL on ML-32M. Rotation AUC .618494/.607414 vs block .618901/.607583. TT4 outperforms both at fewer bytes. Folded deployment saves 21 B and reaches 1.26–1.56x the throughput of explicit rotations in a technical repeat. With gap-coded dictionaries, plain disjoint-rank sharing uses 13.8–15.4% fewer bytes than independent QR sum and meets the paired controls in all six blocks. Two fields and two panels, one service. No capacity claim. Gap coding expands at load. Timing is implementation dependent. The rotation can be absorbed into a 2×2 bilinear readout in this architecture. Verified 228 original and 912 re-encoded files.
+
+Check P0 MA-1076, the GPU cache and memory-bandwidth test. If unavailable, preserve the blocker and move to the next runnable candidate, starting with MA-1079 (PA345). Keep the confirmed exclusion of MovieLens 1M for MA-1074.
+
+## Previous handoff — 2026-12-26, MA-1072
 
 MA-1072 is a scoped FAIL on MovieLens 32M. The selected rotation costs 113,321 B and gets .586176/.583447 tail AUC vs .587937/.584695 for a 55,975 B bias. All 798 audit exports verified. Separate AM-03 confirms a simple known/unknown user fallback with .039404/.038622 lower BCE vs raw DHE at 6.37% extra bytes. No incremental rotation win in either follow-up panel. Two user and time panels per evaluation, three initializations. The item prior has lower mean logloss than the fallback in both confirmation panels. No capacity, optimized TT-Rec or production claim.
 

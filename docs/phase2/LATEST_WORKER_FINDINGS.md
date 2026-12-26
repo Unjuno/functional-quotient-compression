@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1073 · FAIL · 2026-12-26
+
+MA-1073 FAIL on ML-32M. Rotation AUC .618494/.607414 vs block .618901/.607583. TT4 outperforms both at fewer bytes. Folded deployment saves 21 B and reaches 1.26–1.56x the throughput of explicit rotations in a technical repeat. With gap-coded dictionaries, plain disjoint-rank sharing uses 13.8–15.4% fewer bytes than independent QR sum and meets the paired controls in all six blocks.
+
+Two fields and two panels, one service. No capacity claim. Gap coding expands at load. Timing is implementation dependent. The rotation can be absorbed into a 2×2 bilinear readout in this architecture. Verified 228 original and 912 re-encoded files. [Report](../../experiments/mirror_applications/ma-1073-field-codebook-mirror/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1073-field-codebook-mirror/VERIFICATION.json)
+
 ### Historical branch audit · 2026-12-26
 
 [Evidence map](../../experiments/mirror_applications/evidence_map/README.md) · [Search offline](../../experiments/mirror_applications/evidence_map/MAP.html) · [Pinned files](../../experiments/mirror_applications/evidence_map/PINS.csv) · [Rechecks](../../experiments/mirror_applications/evidence_map/HISTORICAL_CHECKS.json)
