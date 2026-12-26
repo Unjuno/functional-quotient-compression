@@ -1,0 +1,4906 @@
+{
+  "audit_opened": false,
+  "environment": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "numpy": "2.2.6",
+    "python": "3.12.14",
+    "scipy": "1.18.1",
+    "threads": 1,
+    "torch": "2.6.0+cpu"
+  },
+  "experiment_id": "MA-1076",
+  "files": {
+    "experiments/mirror_applications/ma-1072-zipf-private-frontier/PROTOCOL.json": "9856af109bac98a3272719b8110eec1cb39f1e014a405435d821bddb40a39d62",
+    "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/data.py": "b8ee8c97f4b7270c77accea3327c54c0cca5eb22a6b646213e33c58114d61627",
+    "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/fit.py": "1faf04eb746307f7b7536087056989ea963e1fd016e47c83c1b483fd13e13253",
+    "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/metrics.py": "ebc067b2d40a08b6d41a4216560654dfd5c2919445df1a1f1dff2a32b1c320e3",
+    "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/model.py": "202dcc3c26e4574fea2565e1d910b12eaaf49a34fe6f3f17741a119f91cb27e5",
+    "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/run.py": "a9a8abd7f79fe2d0dc37c6d6440e43ab11cf961314577f28d0526063bd66d665",
+    "experiments/mirror_applications/ma-1076-gpu-cache-materialization/PROTOCOL.json": "9fb0a2b5889770fe583958941afecc686e1d6568915bba06be178e5c610e6ed5",
+    "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/cohorts.py": "5ace45eb1fa52aa77885ea37f99688446b87df358f94c1417271fb627ca399b1",
+    "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/gates.py": "e2f6417c65266bb23b9fc29881b9be07b85c4589e5c9d32f8965669aedcc5465",
+    "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/serving.py": "8a090bd6f11b6583c41a3e806f3f3e004bbf7253fe0d83ac83e009f98ea5c313",
+    "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/speed.py": "c31ba98ceea1b732544e192006974638ec2ca2ce5bf2be96852c6bb54f7109c3",
+    "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/trial.py": "b83ef61b591ac96ef66a80353270778d797fe41a04f7734db9fea741c7b0bb73"
+  },
+  "records": [
+    {
+      "files": {
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/PROTOCOL.json": "9856af109bac98a3272719b8110eec1cb39f1e014a405435d821bddb40a39d62",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/data.py": "b8ee8c97f4b7270c77accea3327c54c0cca5eb22a6b646213e33c58114d61627",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/fit.py": "1faf04eb746307f7b7536087056989ea963e1fd016e47c83c1b483fd13e13253",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/metrics.py": "ebc067b2d40a08b6d41a4216560654dfd5c2919445df1a1f1dff2a32b1c320e3",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/model.py": "202dcc3c26e4574fea2565e1d910b12eaaf49a34fe6f3f17741a119f91cb27e5",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/run.py": "a9a8abd7f79fe2d0dc37c6d6440e43ab11cf961314577f28d0526063bd66d665",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/PROTOCOL.json": "9fb0a2b5889770fe583958941afecc686e1d6568915bba06be178e5c610e6ed5",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/cohorts.py": "5ace45eb1fa52aa77885ea37f99688446b87df358f94c1417271fb627ca399b1",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/gates.py": "e2f6417c65266bb23b9fc29881b9be07b85c4589e5c9d32f8965669aedcc5465",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/serving.py": "8a090bd6f11b6583c41a3e806f3f3e004bbf7253fe0d83ac83e009f98ea5c313",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/speed.py": "c31ba98ceea1b732544e192006974638ec2ca2ce5bf2be96852c6bb54f7109c3",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/trial.py": "b83ef61b591ac96ef66a80353270778d797fe41a04f7734db9fea741c7b0bb73"
+      },
+      "methods": {
+        "dhe": {
+          "epochs": 10,
+          "examples": 500470,
+          "hist": {
+            "1": {
+              "auc": 0.5197722882568081,
+              "bytes": 39409,
+              "examples": 50047,
+              "loss": 0.6733899387059077,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.897149594999064,
+              "sha256": "f5719912a5d3a2bb6147445b0d2ac255e2130c917f349d50a39bbddbac74f348",
+              "updates": 25
+            },
+            "10": {
+              "auc": 0.669028798111385,
+              "bytes": 39409,
+              "examples": 500470,
+              "loss": 0.6601083362569188,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 8.01887340200119,
+              "sha256": "b70cae33c83e8cdb3bebde9b043557214fe64e98d6040ad2594993e1cb695b89",
+              "updates": 250
+            },
+            "3": {
+              "auc": 0.6248075059178868,
+              "bytes": 39409,
+              "examples": 150141,
+              "loss": 0.6705595254600314,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 2.476314449995698,
+              "sha256": "00d628252f19eb3042c2203f58bd0f484dd9160f0ccd3aa262e12f62637b93f9",
+              "updates": 75
+            },
+            "6": {
+              "auc": 0.6536110981632831,
+              "bytes": 39409,
+              "examples": 300282,
+              "loss": 0.6845877939761943,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 4.656629747001716,
+              "sha256": "1fedbeaf4130325f5ac5867256c484f598d2c0b6deb6ab4bffcba29bd733b0c7",
+              "updates": 150
+            }
+          },
+          "train_s": 8.018877279002481,
+          "updates": 250
+        },
+        "full": {
+          "epochs": 10,
+          "examples": 500470,
+          "hist": {
+            "1": {
+              "auc": 0.537946025402425,
+              "bytes": 397916,
+              "examples": 50047,
+              "loss": 0.6716640012783834,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 3.969155631999456,
+              "sha256": "2ed9e8fc562c4ec17b21dcd997a265ceea37e0cb79c6d8b80930cdeb3af97c79",
+              "updates": 25
+            },
+            "10": {
+              "auc": 0.6987801315768558,
+              "bytes": 397916,
+              "examples": 500470,
+              "loss": 0.6746394667656785,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 5.505702264003048,
+              "sha256": "a48d879f111a628e5993992356a9ce876cb6194fb5007a620455fe6c792485ca",
+              "updates": 250
+            },
+            "3": {
+              "auc": 0.6208890787063681,
+              "bytes": 397916,
+              "examples": 150141,
+              "loss": 0.6657547904619456,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 4.312225016001321,
+              "sha256": "718abde030f6077225e8f996662406189801ac594586ad0f479265e470448972",
+              "updates": 75
+            },
+            "6": {
+              "auc": 0.6932571849851642,
+              "bytes": 397916,
+              "examples": 300282,
+              "loss": 0.6353285003969559,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 4.802293886004918,
+              "sha256": "9bf9688720b2619726d75bd89b65ce0f96a29af58dc32e352e11417f7889f9c1",
+              "updates": 150
+            }
+          },
+          "train_s": 5.506124714003818,
+          "updates": 250
+        },
+        "prior": {
+          "epochs": 0,
+          "examples": 50047,
+          "hist": {
+            "0": {
+              "auc": 0.7332941735311209,
+              "bytes": 42989,
+              "examples": 50047,
+              "loss": 0.6039309966084077,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.06704166299823555,
+              "sha256": "a07000a5b956f457dc9689a0e288b339d93fdfee0735f1e48a613731eda04285",
+              "updates": 0
+            }
+          },
+          "train_s": 0.06704166299823555,
+          "updates": 0
+        },
+        "qr_add": {
+          "epochs": 10,
+          "examples": 500470,
+          "hist": {
+            "1": {
+              "auc": 0.5975949845532247,
+              "bytes": 36777,
+              "examples": 50047,
+              "loss": 0.6631121483933217,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.2289329449995421,
+              "sha256": "9850b4f65f60818af0b5d4e994f6d2afd3a34bfe61ab194c4fe1f644eedd4e4d",
+              "updates": 25
+            },
+            "10": {
+              "auc": 0.6205518118262086,
+              "bytes": 36777,
+              "examples": 500470,
+              "loss": 0.6539936381689371,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 1.8855047389988613,
+              "sha256": "16aee86ab406af4daa9f4a3ac32e682d8becb5e1bc14a378e7edcadace8a2ba7",
+              "updates": 250
+            },
+            "3": {
+              "auc": 0.6274640719657056,
+              "bytes": 36777,
+              "examples": 150141,
+              "loss": 0.648613323542647,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.6026158950007812,
+              "sha256": "dae3b1661b44d7f81e4b52080f43ab57e7e84688f1cd5b887c91c324ccf1278d",
+              "updates": 75
+            },
+            "6": {
+              "auc": 0.6229127794584755,
+              "bytes": 36777,
+              "examples": 300282,
+              "loss": 0.6482041078798552,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 1.1514831530002994,
+              "sha256": "859b382a51917dc218a3c6d99290edd023559b701d134b431ce1000a0a0faa0b",
+              "updates": 150
+            }
+          },
+          "train_s": 1.8868456709969905,
+          "updates": 250
+        },
+        "qr_mul": {
+          "epochs": 10,
+          "examples": 500470,
+          "hist": {
+            "1": {
+              "auc": 0.5027191930836675,
+              "bytes": 36777,
+              "examples": 50047,
+              "loss": 0.671854706694022,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.20310601800156292,
+              "sha256": "3b0b63233319c2c448241cf5e5f370622b9ffb6cfb6b0c257ead952ccb9b97a4",
+              "updates": 25
+            },
+            "10": {
+              "auc": 0.5752636517637597,
+              "bytes": 36777,
+              "examples": 500470,
+              "loss": 0.6685536139517624,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 2.058291649002058,
+              "sha256": "5b8f3f856db8547373b8a65836b331319217c2256e03fe8870415f8b25377f95",
+              "updates": 250
+            },
+            "3": {
+              "auc": 0.5089103570176727,
+              "bytes": 36777,
+              "examples": 150141,
+              "loss": 0.6722688193650876,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.616938356000901,
+              "sha256": "51467f681dcf7f13a3cc0ea78171ceeee1aca9c69b2ecb1e810256ae56c9f9b8",
+              "updates": 75
+            },
+            "6": {
+              "auc": 0.539370521895878,
+              "bytes": 36777,
+              "examples": 300282,
+              "loss": 0.6740052980230625,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 1.3086115930054802,
+              "sha256": "5433fa52b1d1525433aa85ae1f18f71e436c461ca0eafededfdcc90b58d02fa4",
+              "updates": 150
+            }
+          },
+          "train_s": 2.0619441760027257,
+          "updates": 250
+        },
+        "tt4": {
+          "epochs": 10,
+          "examples": 500470,
+          "hist": {
+            "1": {
+              "auc": 0.49564632682587106,
+              "bytes": 30523,
+              "examples": 50047,
+              "loss": 0.6718606592547005,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.41668217800179264,
+              "sha256": "ade1f9730bc0ca075570e877ace676e133eb9944f956bc7769b7e09e4227d1d1",
+              "updates": 25
+            },
+            "10": {
+              "auc": 0.633588082926551,
+              "bytes": 30523,
+              "examples": 500470,
+              "loss": 0.6566496775571817,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 4.035842965004122,
+              "sha256": "e237f3c43da84841d3b17661136773a1463a7c790ca05f097c5b85445dabb3cd",
+              "updates": 250
+            },
+            "3": {
+              "auc": 0.5010203153708928,
+              "bytes": 30523,
+              "examples": 150141,
+              "loss": 0.672581553174708,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 1.2441449630023271,
+              "sha256": "aace2a2ab73cc7c68768559a912564960b1188241ad10d96b618b92e6bbab09c",
+              "updates": 75
+            },
+            "6": {
+              "auc": 0.539547560648107,
+              "bytes": 30523,
+              "examples": 300282,
+              "loss": 0.6736044122277632,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 2.460930517001543,
+              "sha256": "52735bc90f65afbf13af75688a12743c78652fa23bd53fa5b46c051bd7b909d0",
+              "updates": 150
+            }
+          },
+          "train_s": 4.042223130003549,
+          "updates": 250
+        },
+        "tt8": {
+          "epochs": 10,
+          "examples": 500470,
+          "hist": {
+            "1": {
+              "auc": 0.5091429901954669,
+              "bytes": 43485,
+              "examples": 50047,
+              "loss": 0.6717394666276987,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.8511103830023785,
+              "sha256": "6931bfc335106ac7c0ed84df496beb96d5239480cbd6cb1de6815dd9ee3c3829",
+              "updates": 25
+            },
+            "10": {
+              "auc": 0.6763867785255555,
+              "bytes": 43485,
+              "examples": 500470,
+              "loss": 0.6353406752615669,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 5.179681452005752,
+              "sha256": "60f0bdf5e06e346c51d0b36989bfd3ae65342cdd27cc5944b9d49c227b989010",
+              "updates": 250
+            },
+            "3": {
+              "auc": 0.5441349313413321,
+              "bytes": 43485,
+              "examples": 150141,
+              "loss": 0.6720258558942612,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 1.8936455540024326,
+              "sha256": "97e906bdef579b644ceeb3dd1133a4f6a7faacbf12ee928c7d35a079e0a5a792",
+              "updates": 75
+            },
+            "6": {
+              "auc": 0.6250635048687447,
+              "bytes": 43485,
+              "examples": 300282,
+              "loss": 0.6491605065032129,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 3.3056175070050813,
+              "sha256": "7652c9d1125a2da33538276680671fb81432735a343dade10ccdd5dd463d0cbd",
+              "updates": 150
+            }
+          },
+          "train_s": 5.189283041003364,
+          "updates": 250
+        }
+      },
+      "panel": "G",
+      "parts": {
+        "dev": {
+          "first": 1183253472,
+          "last": 1188601633,
+          "movies": 3848,
+          "positives": 5511,
+          "rows": 14632,
+          "sha256": "09a6b1d7bbe6578fde3c3280655961006dff39daa4f82db34f17af765187c9a0",
+          "users": 255
+        },
+        "train": {
+          "first": 1167609706,
+          "last": 1183246646,
+          "movies": 5294,
+          "positives": 22290,
+          "rows": 50047,
+          "sha256": "207810375bca2cc3497097bfd1292e38d26274f16cfd0249ee31fc76b1d2ab51",
+          "users": 543
+        }
+      },
+      "private": {
+        "bias.1024": {
+          "bytes": 47783,
+          "logit_sha256": "48dd12be0df42a25b963b8ea3c1c70c297a18b49992bd1d980e7f806bd300065",
+          "metrics": {
+            "cold": {
+              "auc": 0.4838598451971893,
+              "loss": 0.7839807814147275,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7122582659361796,
+              "loss": 0.6362833774811189,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6973711088575852,
+              "loss": 0.6385040770190841,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6861003757019162,
+              "loss": 0.6383862373556385,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.5687856045595431,
+              "loss": 0.6854242989791652,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.6315944339259937,
+              "loss": 0.6634907977261993,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.6605279213898076,
+              "loss": 0.6584590545132726,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.6795261277984244,
+              "loss": 0.6562997725144947,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.6900795128863393,
+              "loss": 0.6483365120305551,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "2eeb7e7c2f039deb0cf10f48347be19a4e1c948e33b90289b0d0f24bd89cf82c",
+          "train": {
+            "epochs": 3,
+            "examples": 109044,
+            "shared_embedding_s": 0.30940375300269807,
+            "shared_index_s": 0.006792616000893759,
+            "train_s": 0.04213876500216429,
+            "unique_rows": 36348,
+            "updates": 54
+          }
+        },
+        "bias.256": {
+          "bytes": 41637,
+          "logit_sha256": "93094d086ac95feb9a50366001d57a6819a87a9eae66f53cd6fee0a22b43e90b",
+          "metrics": {
+            "cold": {
+              "auc": 0.4838598451971893,
+              "loss": 0.7839807814147275,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7028904594103115,
+              "loss": 0.6417846500929302,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6970499131725262,
+              "loss": 0.63827374680609,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6862788004470718,
+              "loss": 0.6379307014419707,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.5687856045595431,
+              "loss": 0.6854242989791652,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.6191385328332838,
+              "loss": 0.6681618424068009,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.6514978445621541,
+              "loss": 0.6621674363188891,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.6720755596381168,
+              "loss": 0.6595602315146061,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.6824100452554497,
+              "loss": 0.6518003206481132,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "2b5969b3b27859e5f34eaa540d96b7d78fc948ece97b64828e7fd7b4d8124716",
+          "train": {
+            "epochs": 3,
+            "examples": 58767,
+            "shared_embedding_s": 0.30940375300269807,
+            "shared_index_s": 0.005379966998589225,
+            "train_s": 0.02464370199959376,
+            "unique_rows": 19589,
+            "updates": 30
+          }
+        },
+        "bias.64": {
+          "bytes": 40099,
+          "logit_sha256": "fe15b58d131906ea92d79fc415dea89ccb54ee61989a46462032203c33e64b0f",
+          "metrics": {
+            "cold": {
+              "auc": 0.4838598451971893,
+              "loss": 0.7839807814147275,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7003615070210027,
+              "loss": 0.6424823824976332,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6945529124395995,
+              "loss": 0.6397106348169149,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6860751269172244,
+              "loss": 0.637312215604796,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.5687856045595431,
+              "loss": 0.6854242989791652,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.6191385328332838,
+              "loss": 0.6681618424068009,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.6485279869034598,
+              "loss": 0.6627053618910517,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.6695883830111155,
+              "loss": 0.6599737590852446,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.6798181752399401,
+              "loss": 0.6522396392724933,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "ce1a9def80eb236d84fa8dc3ddc5ca18a109ff310036afbd68a5f0f3f828f0df",
+          "train": {
+            "epochs": 3,
+            "examples": 22779,
+            "shared_embedding_s": 0.30940375300269807,
+            "shared_index_s": 0.0057003149995580316,
+            "train_s": 1.2663401280005928,
+            "unique_rows": 7593,
+            "updates": 12
+          }
+        },
+        "gain.1024": {
+          "bytes": 76455,
+          "logit_sha256": "d7ce7518df70eb6e8cae2021ec806e6aa478b31338c0ba569c30d3fbbcff9e79",
+          "metrics": {
+            "cold": {
+              "auc": 0.4838598451971893,
+              "loss": 0.7839807814147275,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7137672826172977,
+              "loss": 0.6412858131821798,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6997055782045525,
+              "loss": 0.6408052991548184,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.686452175435289,
+              "loss": 0.6422436766530909,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.5687856045595431,
+              "loss": 0.6854242989791652,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.6340679754452033,
+              "loss": 0.6667237577095045,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.6624828332952245,
+              "loss": 0.6613162694730986,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.6810573269941563,
+              "loss": 0.6592645840508261,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.6915292142932654,
+              "loss": 0.6514862341244781,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "c387d02684dff7b0cc406c19788e7fd52611bc251ca3b2e925a5c6793d85cc5d",
+          "train": {
+            "epochs": 3,
+            "examples": 109044,
+            "shared_embedding_s": 0.30940375300269807,
+            "shared_index_s": 0.006792616000893759,
+            "train_s": 0.07700305099933757,
+            "unique_rows": 36348,
+            "updates": 54
+          }
+        },
+        "gain.256": {
+          "bytes": 48805,
+          "logit_sha256": "c3cd89690a8249a2145fdec47243b4a2ff8249d802c0f23b12dad0c089327861",
+          "metrics": {
+            "cold": {
+              "auc": 0.4838598451971893,
+              "loss": 0.7839807814147275,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7041121941106845,
+              "loss": 0.6429623003157781,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6993946189258871,
+              "loss": 0.6406989623683165,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.686277117194759,
+              "loss": 0.6422432081583831,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.5687856045595431,
+              "loss": 0.6854242989791652,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.6191385328332838,
+              "loss": 0.6681618424068009,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.6522694870551858,
+              "loss": 0.6624297044427137,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.6728413382840522,
+              "loss": 0.6602581937024502,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.6831909373610453,
+              "loss": 0.652541813622232,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "93b4afb9c5fcba4dfa6ef00b3417d8879028d7171d660f674724f55a07f34d00",
+          "train": {
+            "epochs": 3,
+            "examples": 58767,
+            "shared_embedding_s": 0.30940375300269807,
+            "shared_index_s": 0.005379966998589225,
+            "train_s": 0.04126482599895098,
+            "unique_rows": 19589,
+            "updates": 30
+          }
+        },
+        "gain.64": {
+          "bytes": 41891,
+          "logit_sha256": "fc5517e3631168c2eb0f6079aa2fa0df3209b63482da3617761363b0bd28dae8",
+          "metrics": {
+            "cold": {
+              "auc": 0.4838598451971893,
+              "loss": 0.7839807814147275,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7008016637677719,
+              "loss": 0.6428912181244363,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6953754645622435,
+              "loss": 0.6405525779552755,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.687536189924725,
+              "loss": 0.6395647076985925,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.5687856045595431,
+              "loss": 0.6854242989791652,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.6191385328332838,
+              "loss": 0.6681618424068009,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.6485279869034598,
+              "loss": 0.6627053618910517,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.6698577309902626,
+              "loss": 0.6602160651647715,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.6800947731843057,
+              "loss": 0.6524970575949819,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "a6f33257cc805888a3a62c6afe331b0601462bd9f988fcb4aca6d53494c8e2b9",
+          "train": {
+            "epochs": 3,
+            "examples": 22779,
+            "shared_embedding_s": 0.30940375300269807,
+            "shared_index_s": 0.0057003149995580316,
+            "train_s": 0.01757428500059177,
+            "unique_rows": 7593,
+            "updates": 12
+          }
+        },
+        "replace.1024": {
+          "bytes": 109227,
+          "logit_sha256": "d25b83f4e0002b92062bcf4f877304a5f5d1ffd854ab3556a3db8e11155f6782",
+          "metrics": {
+            "cold": {
+              "auc": 0.4838598451971893,
+              "loss": 0.7839807814147275,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7133288194014341,
+              "loss": 0.6412978518268329,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6989852764079949,
+              "loss": 0.6408526674130601,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6862468186531289,
+              "loss": 0.6414128287655727,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.5687856045595431,
+              "loss": 0.6854242989791652,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.6340425213123848,
+              "loss": 0.6667146349181193,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.6624196925784768,
+              "loss": 0.6614244141890877,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.6810006881215194,
+              "loss": 0.659271719037597,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.6914538498156776,
+              "loss": 0.6514938141089718,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "b81c5ec00b454fc8cb6609cff345a9d4353b6bde6ee6043b5fa65d180b80b3a9",
+          "train": {
+            "epochs": 3,
+            "examples": 109044,
+            "shared_embedding_s": 0.30940375300269807,
+            "shared_index_s": 0.006792616000893759,
+            "train_s": 0.057918529000744456,
+            "unique_rows": 36348,
+            "updates": 54
+          }
+        },
+        "replace.256": {
+          "bytes": 57001,
+          "logit_sha256": "6b474dbcdec3b501ce86e20e7f130e5c03005baf41b743a0ff184562670ec032",
+          "metrics": {
+            "cold": {
+              "auc": 0.4838598451971893,
+              "loss": 0.7839807814147275,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7043709279990228,
+              "loss": 0.6431334023412897,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6990360034885673,
+              "loss": 0.641051324459325,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6855112373924401,
+              "loss": 0.6428248541713824,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.5687856045595431,
+              "loss": 0.6854242989791652,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.6191385328332838,
+              "loss": 0.6681618424068009,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.6526221774803527,
+              "loss": 0.6624732245790882,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.6733042869618528,
+              "loss": 0.6603596013545304,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.6836614049319483,
+              "loss": 0.6526495459075176,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "5f94c283f5985fbe7a563c40fa5e848e6e1f9ae05d686415ea9e5634c727be4f",
+          "train": {
+            "epochs": 3,
+            "examples": 58767,
+            "shared_embedding_s": 0.30940375300269807,
+            "shared_index_s": 0.005379966998589225,
+            "train_s": 0.02776419099973282,
+            "unique_rows": 19589,
+            "updates": 30
+          }
+        },
+        "replace.64": {
+          "bytes": 43943,
+          "logit_sha256": "01427c0037f772a88775772af9313299e1c92fc43830fc3a8a59f699f31ded70",
+          "metrics": {
+            "cold": {
+              "auc": 0.4838598451971893,
+              "loss": 0.7839807814147275,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7010216077339416,
+              "loss": 0.6427840513616797,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6954721417337378,
+              "loss": 0.6403318821189836,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6880849301786941,
+              "loss": 0.6389742692191613,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.5687856045595431,
+              "loss": 0.6854242989791652,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.6191385328332838,
+              "loss": 0.6681618424068009,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.6485279869034598,
+              "loss": 0.6627053618910517,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.670118106671707,
+              "loss": 0.6601525502545318,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.6803643547451241,
+              "loss": 0.6524295813612909,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "dafb71b17746e52600a164d1e50d7f2e59fc5b6dc1cea18f5d1f0406e5e50df2",
+          "train": {
+            "epochs": 3,
+            "examples": 22779,
+            "shared_embedding_s": 0.30940375300269807,
+            "shared_index_s": 0.0057003149995580316,
+            "train_s": 0.011569104997761315,
+            "unique_rows": 7593,
+            "updates": 12
+          }
+        },
+        "rotate.1024": {
+          "bytes": 76457,
+          "logit_sha256": "c58d5cb4bfd38737e17e89154a8f1aae001f37903fd412078b21b0dd51d19fa3",
+          "metrics": {
+            "cold": {
+              "auc": 0.4838598451971893,
+              "loss": 0.7839807814147275,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7092004749198287,
+              "loss": 0.6365842276506718,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6981795574869759,
+              "loss": 0.6364566537328075,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6875328234200994,
+              "loss": 0.6359521340170833,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.5687856045595431,
+              "loss": 0.6854242989791652,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.6273611892654459,
+              "loss": 0.6645684939289511,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.6570278932111994,
+              "loss": 0.6589522580149764,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.6766574793123384,
+              "loss": 0.6564780784651757,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.6871962387880208,
+              "loss": 0.6485259386384375,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "9abab56a059a107e54deb0cc555744078fb0aed0e8fb8f76d22f8cb3c5ce68bc",
+          "train": {
+            "epochs": 3,
+            "examples": 109044,
+            "shared_embedding_s": 0.30940375300269807,
+            "shared_index_s": 0.006792616000893759,
+            "train_s": 0.1007089509985235,
+            "unique_rows": 36348,
+            "updates": 54
+          }
+        },
+        "rotate.256": {
+          "bytes": 48807,
+          "logit_sha256": "569261d5df310e0c4f3b680d7553e0daefa02708773654d19034911604260b35",
+          "metrics": {
+            "cold": {
+              "auc": 0.4838598451971893,
+              "loss": 0.7839807814147275,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7028378524264696,
+              "loss": 0.6412145856106262,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6977201703156043,
+              "loss": 0.6370997740702693,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6874520273090855,
+              "loss": 0.636448216350461,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.5687856045595431,
+              "loss": 0.6854242989791652,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.6191385328332838,
+              "loss": 0.6681618424068009,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.6510124374057678,
+              "loss": 0.6619675460097679,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.6717578985215623,
+              "loss": 0.6592223693501349,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.6820914050512044,
+              "loss": 0.6514413865603661,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "c7bd280c7b6d3771fab25e72e59da034a6c7a08934fc0be70f8be19866f4c112",
+          "train": {
+            "epochs": 3,
+            "examples": 58767,
+            "shared_embedding_s": 0.30940375300269807,
+            "shared_index_s": 0.005379966998589225,
+            "train_s": 0.04422177199739963,
+            "unique_rows": 19589,
+            "updates": 30
+          }
+        },
+        "rotate.64": {
+          "bytes": 41893,
+          "logit_sha256": "a53c1d23076fda07265a31579a79daaa12e82ae95498815d5a53f1f4b81e35ee",
+          "metrics": {
+            "cold": {
+              "auc": 0.4838598451971893,
+              "loss": 0.7839807814147275,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7007650512424818,
+              "loss": 0.6421229526093228,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6955604023044198,
+              "loss": 0.638970436291285,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.688419897388939,
+              "loss": 0.6353319259024909,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.5687856045595431,
+              "loss": 0.6854242989791652,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.6191385328332838,
+              "loss": 0.6681618424068009,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.6485279869034598,
+              "loss": 0.6627053618910517,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.6697850772625246,
+              "loss": 0.659760734482222,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.6800245420991531,
+              "loss": 0.652013328665405,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "07ea508a0b9345abea30c272c271b060f0fb6a647a4f56856f17f1df65dcdc75",
+          "train": {
+            "epochs": 3,
+            "examples": 22779,
+            "shared_embedding_s": 0.30940375300269807,
+            "shared_index_s": 0.0057003149995580316,
+            "train_s": 0.020688601001893403,
+            "unique_rows": 7593,
+            "updates": 12
+          }
+        }
+      },
+      "seed": 107620
+    },
+    {
+      "files": {
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/PROTOCOL.json": "9856af109bac98a3272719b8110eec1cb39f1e014a405435d821bddb40a39d62",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/data.py": "b8ee8c97f4b7270c77accea3327c54c0cca5eb22a6b646213e33c58114d61627",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/fit.py": "1faf04eb746307f7b7536087056989ea963e1fd016e47c83c1b483fd13e13253",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/metrics.py": "ebc067b2d40a08b6d41a4216560654dfd5c2919445df1a1f1dff2a32b1c320e3",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/model.py": "202dcc3c26e4574fea2565e1d910b12eaaf49a34fe6f3f17741a119f91cb27e5",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/run.py": "a9a8abd7f79fe2d0dc37c6d6440e43ab11cf961314577f28d0526063bd66d665",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/PROTOCOL.json": "9fb0a2b5889770fe583958941afecc686e1d6568915bba06be178e5c610e6ed5",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/cohorts.py": "5ace45eb1fa52aa77885ea37f99688446b87df358f94c1417271fb627ca399b1",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/gates.py": "e2f6417c65266bb23b9fc29881b9be07b85c4589e5c9d32f8965669aedcc5465",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/serving.py": "8a090bd6f11b6583c41a3e806f3f3e004bbf7253fe0d83ac83e009f98ea5c313",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/speed.py": "c31ba98ceea1b732544e192006974638ec2ca2ce5bf2be96852c6bb54f7109c3",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/trial.py": "b83ef61b591ac96ef66a80353270778d797fe41a04f7734db9fea741c7b0bb73"
+      },
+      "methods": {
+        "dhe": {
+          "epochs": 10,
+          "examples": 500470,
+          "hist": {
+            "1": {
+              "auc": 0.6139581279378431,
+              "bytes": 39409,
+              "examples": 50047,
+              "loss": 0.6695360657984368,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 1.0435774990000937,
+              "sha256": "27785183e23948423ae9397e1de597b3757c66c1c286e808e8d5303a84321f8d",
+              "updates": 25
+            },
+            "10": {
+              "auc": 0.7296469345150187,
+              "bytes": 39409,
+              "examples": 500470,
+              "loss": 0.6043806756161119,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 4.998214738996467,
+              "sha256": "3cdfe6e8b1ca97eb02a3927db5d419a2716a0426e2b9452eecfe11a1adc253f1",
+              "updates": 250
+            },
+            "3": {
+              "auc": 0.6837884367215574,
+              "bytes": 39409,
+              "examples": 150141,
+              "loss": 0.6342774724554086,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 2.1481215319981857,
+              "sha256": "9be02786671006c525df00c2c1d7b54c25823cd9d47dae0944fa2240357399da",
+              "updates": 75
+            },
+            "6": {
+              "auc": 0.7302349880577922,
+              "bytes": 39409,
+              "examples": 300282,
+              "loss": 0.5950314598697428,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 3.393526835996454,
+              "sha256": "cbc059dede4ab23424bd182ca2136c6b5d288d87bd4367055d811298d18a4c01",
+              "updates": 150
+            }
+          },
+          "train_s": 4.998217501994077,
+          "updates": 250
+        },
+        "full": {
+          "epochs": 10,
+          "examples": 500470,
+          "hist": {
+            "1": {
+              "auc": 0.5338940084368644,
+              "bytes": 397916,
+              "examples": 50047,
+              "loss": 0.6770216638909206,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 3.3806742940032564,
+              "sha256": "b06e538885488fd11b75d1184fe71bae2a0379da887bf60c03ad3f18bc85528b",
+              "updates": 25
+            },
+            "10": {
+              "auc": 0.6955999891854966,
+              "bytes": 397916,
+              "examples": 500470,
+              "loss": 0.6910035503256883,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 4.8763722280018555,
+              "sha256": "a5a4afc210b6a62a899c76f32ab9937d098f15c8d2021fa89179adbbf6f872cf",
+              "updates": 250
+            },
+            "3": {
+              "auc": 0.6236183681117298,
+              "bytes": 397916,
+              "examples": 150141,
+              "loss": 0.6667125582697068,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 3.697394939001242,
+              "sha256": "c342e9c780000454324fa15636ef65e5a1623c8e1d1feb5ea2bac559e072fd41",
+              "updates": 75
+            },
+            "6": {
+              "auc": 0.6905733141067537,
+              "bytes": 397916,
+              "examples": 300282,
+              "loss": 0.6447268873097304,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 4.1874701010019635,
+              "sha256": "2cc963ab3037992d20aa42af983b116d9c4c27fb9c9276150d7de795b917bf75",
+              "updates": 150
+            }
+          },
+          "train_s": 4.87670027400236,
+          "updates": 250
+        },
+        "prior": {
+          "epochs": 0,
+          "examples": 50047,
+          "hist": {
+            "0": {
+              "auc": 0.7332941735311209,
+              "bytes": 42989,
+              "examples": 50047,
+              "loss": 0.6039309966084077,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.0337699679985235,
+              "sha256": "a07000a5b956f457dc9689a0e288b339d93fdfee0735f1e48a613731eda04285",
+              "updates": 0
+            }
+          },
+          "train_s": 0.0337699679985235,
+          "updates": 0
+        },
+        "qr_add": {
+          "epochs": 10,
+          "examples": 500470,
+          "hist": {
+            "1": {
+              "auc": 0.5863686705985225,
+              "bytes": 36777,
+              "examples": 50047,
+              "loss": 0.6699720490653522,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.2095959420003055,
+              "sha256": "ca40d80eb590396271149e615ced08b720794966720379a2ec7cc6aa38b2b7f6",
+              "updates": 25
+            },
+            "10": {
+              "auc": 0.620028613473037,
+              "bytes": 36777,
+              "examples": 500470,
+              "loss": 0.6539538889064616,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 1.726695920995553,
+              "sha256": "0319fbe5c43e0edfa0f2abf96eed5b4daa7bf93db2460e930f5f18da3a2f4075",
+              "updates": 250
+            },
+            "3": {
+              "auc": 0.6293332641809901,
+              "bytes": 36777,
+              "examples": 150141,
+              "loss": 0.6456394540003904,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.5749528369997279,
+              "sha256": "28f1478760fcecde81bdad34fe806041fdd9eed8d141a09928f90324e873d0c0",
+              "updates": 75
+            },
+            "6": {
+              "auc": 0.624310269534786,
+              "bytes": 36777,
+              "examples": 300282,
+              "loss": 0.6508229333579257,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 1.154933985999378,
+              "sha256": "cb402e5cd3bcdf861988fb9adf18263d58fa92dfd1dfdc41b2229331a024165a",
+              "updates": 150
+            }
+          },
+          "train_s": 1.7270461789958063,
+          "updates": 250
+        },
+        "qr_mul": {
+          "epochs": 10,
+          "examples": 500470,
+          "hist": {
+            "1": {
+              "auc": 0.5068312906236445,
+              "bytes": 36777,
+              "examples": 50047,
+              "loss": 0.6770581606736729,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.13131569199686055,
+              "sha256": "93fa902d43cbc854467c12930a25e093bf1fa3a74ad6e90da98f4ddd1feb1fb7",
+              "updates": 25
+            },
+            "10": {
+              "auc": 0.57417684987641,
+              "bytes": 36777,
+              "examples": 500470,
+              "loss": 0.6750528508100924,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 1.6996355379960733,
+              "sha256": "616228ee3a144bc8d2cdb63456e8839d3f638ce040986d7b6c3988852c99dae3",
+              "updates": 250
+            },
+            "3": {
+              "auc": 0.5138342883458944,
+              "bytes": 36777,
+              "examples": 150141,
+              "loss": 0.6718403724761419,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.3788148299936438,
+              "sha256": "8eba0ac716c3d81671681b563006bdf74e25bea406eaafa2af32b14e87695d74",
+              "updates": 75
+            },
+            "6": {
+              "auc": 0.533463726084624,
+              "bytes": 36777,
+              "examples": 300282,
+              "loss": 0.675519364464199,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.7871715429937467,
+              "sha256": "52ceeae6e849e66dac4c2762421325f850aa790608c046625e99fbbe96def1ad",
+              "updates": 150
+            }
+          },
+          "train_s": 1.7002126859952114,
+          "updates": 250
+        },
+        "tt4": {
+          "epochs": 10,
+          "examples": 500470,
+          "hist": {
+            "1": {
+              "auc": 0.5017550192296631,
+              "bytes": 30523,
+              "examples": 50047,
+              "loss": 0.6770997642746345,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.40983640600097715,
+              "sha256": "915fa2b5ce6dd8559d4edfd0c8084f5faf6611c1ab6b79cb3fad730a9127e67c",
+              "updates": 25
+            },
+            "10": {
+              "auc": 0.6100710938211685,
+              "bytes": 30523,
+              "examples": 500470,
+              "loss": 0.6540353272503632,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 4.071395063001546,
+              "sha256": "ea5010d57334b4f836873bebeb258d1b2a2c03b91f17b3c7b988a7a076fc2925",
+              "updates": 250
+            },
+            "3": {
+              "auc": 0.5149999310664932,
+              "bytes": 30523,
+              "examples": 150141,
+              "loss": 0.6725087111833934,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 1.2003178599989042,
+              "sha256": "4f8fa7ec165a188ece92174419e51306f159f2cc4bdebb306358474f93f34be7",
+              "updates": 75
+            },
+            "6": {
+              "auc": 0.5444133113008716,
+              "bytes": 30523,
+              "examples": 300282,
+              "loss": 0.6730100106544739,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 2.4490835399992648,
+              "sha256": "6c340670b8666693005b0f75c2849084d15c41ebf82f160962a35f6b159fb625",
+              "updates": 150
+            }
+          },
+          "train_s": 4.077444466001907,
+          "updates": 250
+        },
+        "tt8": {
+          "epochs": 10,
+          "examples": 500470,
+          "hist": {
+            "1": {
+              "auc": 0.5181173469508541,
+              "bytes": 43485,
+              "examples": 50047,
+              "loss": 0.6769363926618148,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 0.8004102960003365,
+              "sha256": "8c2cf093dff06eb7fe9b4ce781cba4ab35deea093cf4a5bb128d3c9ae80da12c",
+              "updates": 25
+            },
+            "10": {
+              "auc": 0.6982968708902872,
+              "bytes": 43485,
+              "examples": 500470,
+              "loss": 0.6181253433453248,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 8.05544986699897,
+              "sha256": "58a6ffd0961c4e6850088413e438d3f9a5a8c54e718b18f5ca4a6fcc9dfb6a1c",
+              "updates": 250
+            },
+            "3": {
+              "auc": 0.5573364538626647,
+              "bytes": 43485,
+              "examples": 150141,
+              "loss": 0.6721678410345134,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 2.5972837650006113,
+              "sha256": "f8f849257ec7ebc1e161251537c686289aa29399f684c7419f29109b98218ed6",
+              "updates": 75
+            },
+            "6": {
+              "auc": 0.6664728869199437,
+              "bytes": 43485,
+              "examples": 300282,
+              "loss": 0.6324884687154938,
+              "n": 14632,
+              "positive": 5511,
+              "seconds": 4.9097805750025145,
+              "sha256": "a261dd7356ded2d8d0c7982cc88e2ad4820060fffe3878700f3f72a9b0218aa4",
+              "updates": 150
+            }
+          },
+          "train_s": 8.06648437200056,
+          "updates": 250
+        }
+      },
+      "panel": "G",
+      "parts": {
+        "dev": {
+          "first": 1183253472,
+          "last": 1188601633,
+          "movies": 3848,
+          "positives": 5511,
+          "rows": 14632,
+          "sha256": "09a6b1d7bbe6578fde3c3280655961006dff39daa4f82db34f17af765187c9a0",
+          "users": 255
+        },
+        "train": {
+          "first": 1167609706,
+          "last": 1183246646,
+          "movies": 5294,
+          "positives": 22290,
+          "rows": 50047,
+          "sha256": "207810375bca2cc3497097bfd1292e38d26274f16cfd0249ee31fc76b1d2ab51",
+          "users": 543
+        }
+      },
+      "private": {
+        "bias.1024": {
+          "bytes": 47783,
+          "logit_sha256": "6ce0fe5164164f3b5611dbdffeff1e6dea8f0623ec17597fdfedf172367e0e9d",
+          "metrics": {
+            "cold": {
+              "auc": 0.5617071111798067,
+              "loss": 0.7667626384823996,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7360543375036128,
+              "loss": 0.6199150187096322,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.7017604799191278,
+              "loss": 0.6491791910821574,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6749101143264971,
+              "loss": 0.6551944061493559,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.6866794498214294,
+              "loss": 0.5779203979097908,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.7141329463096128,
+              "loss": 0.5840720698728834,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.7259616546530362,
+              "loss": 0.596495069575218,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.7350989183885173,
+              "loss": 0.6028095006692374,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.744639012222316,
+              "loss": 0.5925840054698251,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "415537d99f49376d538113c8e2c9688f9c07239f03798baa142642cb474799f4",
+          "train": {
+            "epochs": 3,
+            "examples": 109044,
+            "shared_embedding_s": 0.262012972998491,
+            "shared_index_s": 0.009570641999744112,
+            "train_s": 0.05984096599786426,
+            "unique_rows": 36348,
+            "updates": 54
+          }
+        },
+        "bias.256": {
+          "bytes": 41637,
+          "logit_sha256": "285c5e9b435b15ada5ba4a2ca9749f68098476e5e09c463cf21aba15a601e2c5",
+          "metrics": {
+            "cold": {
+              "auc": 0.5617071111798067,
+              "loss": 0.7667626384823996,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7315884158615137,
+              "loss": 0.6216378676505359,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.7013812779311722,
+              "loss": 0.6490431297360246,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6752804298353106,
+              "loss": 0.653925040734703,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.6866794498214294,
+              "loss": 0.5779203979097908,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.7077479098681031,
+              "loss": 0.5855607466163901,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.7213986545714021,
+              "loss": 0.5977922458026788,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.7314198784458572,
+              "loss": 0.603830587739735,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.7409239604252654,
+              "loss": 0.593668776109157,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "eb5046da162505f3d63633d76b5eab6f2909285e2bdf721d4597edddc1bbc8d4",
+          "train": {
+            "epochs": 3,
+            "examples": 58767,
+            "shared_embedding_s": 0.262012972998491,
+            "shared_index_s": 0.005727793999540154,
+            "train_s": 0.034806650000973605,
+            "unique_rows": 19589,
+            "updates": 30
+          }
+        },
+        "bias.64": {
+          "bytes": 40099,
+          "logit_sha256": "0458ec2b5b5eddaf0b55a4d04dd447086b69d97cccd99b2ee6325a28821ace3e",
+          "metrics": {
+            "cold": {
+              "auc": 0.5617071111798067,
+              "loss": 0.7667626384823996,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7299926258825715,
+              "loss": 0.622859921976939,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6991526985214535,
+              "loss": 0.651559789702438,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6752922126015001,
+              "loss": 0.6517740124156918,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.6866794498214294,
+              "loss": 0.5779203979097908,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.7077479098681031,
+              "loss": 0.5855607466163901,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.7198459423255463,
+              "loss": 0.5988631122211724,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.7299884786546152,
+              "loss": 0.6045548670671383,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.739438695144546,
+              "loss": 0.594438227580773,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "b2ac2732882a313b0aaeb040a50eb6c3f725c2f6386b33ab3201760df9e314f0",
+          "train": {
+            "epochs": 3,
+            "examples": 22779,
+            "shared_embedding_s": 0.262012972998491,
+            "shared_index_s": 0.004223355997964973,
+            "train_s": 0.017319085000053747,
+            "unique_rows": 7593,
+            "updates": 12
+          }
+        },
+        "gain.1024": {
+          "bytes": 76455,
+          "logit_sha256": "ee5faaf5911dbde9303eb9ca014b6e5d28ffddbaf460097a85cd35c4ae310b9c",
+          "metrics": {
+            "cold": {
+              "auc": 0.5617071111798067,
+              "loss": 0.7667626384823996,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7360358161894243,
+              "loss": 0.6280746800016942,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.7041858258072998,
+              "loss": 0.6517910868152424,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6770815098099945,
+              "loss": 0.655428120964819,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.6866794498214294,
+              "loss": 0.5779203979097908,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.7134729092031435,
+              "loss": 0.5898068256345895,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.725595216678022,
+              "loss": 0.6018858427108607,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.7349478316592438,
+              "loss": 0.6076455164377422,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.7443029095171662,
+              "loss": 0.5977216358135964,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "b52e30f4f961efc2f2aa73ce25550b3ae1be252978bb746885bd56657cb94cfc",
+          "train": {
+            "epochs": 3,
+            "examples": 109044,
+            "shared_embedding_s": 0.262012972998491,
+            "shared_index_s": 0.009570641999744112,
+            "train_s": 0.09181848099979106,
+            "unique_rows": 36348,
+            "updates": 54
+          }
+        },
+        "gain.256": {
+          "bytes": 48805,
+          "logit_sha256": "afcb8abdaceba2b9a7893f7180656b2d8d7c4d5b3b2ad6045243316631fac5d6",
+          "metrics": {
+            "cold": {
+              "auc": 0.5617071111798067,
+              "loss": 0.7667626384823996,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7326710390946503,
+              "loss": 0.6223320025757855,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.7041744520224182,
+              "loss": 0.6504726092116278,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.677547770700637,
+              "loss": 0.6538287511359445,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.6866794498214294,
+              "loss": 0.5779203979097908,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.7077479098681031,
+              "loss": 0.5855607466163901,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.7216700461652009,
+              "loss": 0.598264837156654,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.731904382521797,
+              "loss": 0.6042419831793032,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.7414252395590609,
+              "loss": 0.594105829624859,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "4a035e5abf95c304e5d85985df9f821a4cd9c5f1b33d06a703cfa49c59dd830c",
+          "train": {
+            "epochs": 3,
+            "examples": 58767,
+            "shared_embedding_s": 0.262012972998491,
+            "shared_index_s": 0.005727793999540154,
+            "train_s": 0.04495319899797323,
+            "unique_rows": 19589,
+            "updates": 30
+          }
+        },
+        "gain.64": {
+          "bytes": 41891,
+          "logit_sha256": "45e2b0dd05d5cbf1aa308aa4ecdff36e0002e84e0a6cb67a3da667406db81b7f",
+          "metrics": {
+            "cold": {
+              "auc": 0.5617071111798067,
+              "loss": 0.7667626384823996,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7303325148471586,
+              "loss": 0.6227918317907407,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6999418117165452,
+              "loss": 0.6514195669300059,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6767818908983181,
+              "loss": 0.6513988675016436,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.6866794498214294,
+              "loss": 0.5779203979097908,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.7077479098681031,
+              "loss": 0.5855607466163901,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.7198459423255463,
+              "loss": 0.5988631122211724,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.7301559880707036,
+              "loss": 0.6045145118118956,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.7396195295409473,
+              "loss": 0.5943953554327507,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "390953f27be63da1d08e40e5cc807077173d7f102b064488b6e8b45c90cf94b0",
+          "train": {
+            "epochs": 3,
+            "examples": 22779,
+            "shared_embedding_s": 0.262012972998491,
+            "shared_index_s": 0.004223355997964973,
+            "train_s": 0.022395356998458738,
+            "unique_rows": 7593,
+            "updates": 12
+          }
+        },
+        "replace.1024": {
+          "bytes": 109227,
+          "logit_sha256": "cecb250d06f2016c6146a3450faf1de331dadd0908f180b51c1e3dfbed9ca883",
+          "metrics": {
+            "cold": {
+              "auc": 0.5617071111798067,
+              "loss": 0.7667626384823996,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7375303437727955,
+              "loss": 0.627322538700867,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.705517696016946,
+              "loss": 0.6503497296518937,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6782177051211269,
+              "loss": 0.6560309853061737,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.6866794498214294,
+              "loss": 0.5779203979097908,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.7152029698301814,
+              "loss": 0.58976335434144,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.7273183289014895,
+              "loss": 0.6013136664331715,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.7365174167716435,
+              "loss": 0.607199742151194,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.7458889596554807,
+              "loss": 0.5972480592971676,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "1a3539b00e900c1b57bdb59d65814692f591451e2a7054a3d9114f5a12205777",
+          "train": {
+            "epochs": 3,
+            "examples": 109044,
+            "shared_embedding_s": 0.262012972998491,
+            "shared_index_s": 0.009570641999744112,
+            "train_s": 0.08271039199826191,
+            "unique_rows": 36348,
+            "updates": 54
+          }
+        },
+        "replace.256": {
+          "bytes": 57001,
+          "logit_sha256": "9cb2313f95a2dc8dde196ac342f22b34271a14acb7aa417048f4f23f260cd682",
+          "metrics": {
+            "cold": {
+              "auc": 0.5617071111798067,
+              "loss": 0.7667626384823996,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7334774286200917,
+              "loss": 0.621984278545945,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.7049526463840236,
+              "loss": 0.6497565173601012,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6772027039765153,
+              "loss": 0.6561554284509203,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.6866794498214294,
+              "loss": 0.5779203979097908,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.7077479098681031,
+              "loss": 0.5855607466163901,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.7224090478996362,
+              "loss": 0.5977534531100503,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.7327042598778483,
+              "loss": 0.6040358963294687,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.7422434104053551,
+              "loss": 0.5938868894675383,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "670a906083ab47e2d3a16cef662a6c2f8765ccc27278f9553251eacd54e1d5c3",
+          "train": {
+            "epochs": 3,
+            "examples": 58767,
+            "shared_embedding_s": 0.262012972998491,
+            "shared_index_s": 0.005727793999540154,
+            "train_s": 0.038033257998904446,
+            "unique_rows": 19589,
+            "updates": 30
+          }
+        },
+        "replace.64": {
+          "bytes": 43943,
+          "logit_sha256": "02dd6e1d86b9b24a8b482c0278e08fa01d3d0be784d5a572f973f97aa786a2b3",
+          "metrics": {
+            "cold": {
+              "auc": 0.5617071111798067,
+              "loss": 0.7667626384823996,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7304659543299338,
+              "loss": 0.6233819967220443,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.699714563494609,
+              "loss": 0.6526349338937358,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6762281008874106,
+              "loss": 0.6546503988131217,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.6866794498214294,
+              "loss": 0.5779203979097908,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.7077479098681031,
+              "loss": 0.5855607466163901,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.7198459423255463,
+              "loss": 0.5988631122211724,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.7304011645604744,
+              "loss": 0.6048642869816787,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.7398592970758314,
+              "loss": 0.5947669455209135,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "f205ad059b9d64d63e481a454b8219b2b2cbaf6de7dfa1f8a052d292cf2539a3",
+          "train": {
+            "epochs": 3,
+            "examples": 22779,
+            "shared_embedding_s": 0.262012972998491,
+            "shared_index_s": 0.004223355997964973,
+            "train_s": 0.01726100100131589,
+            "unique_rows": 7593,
+            "updates": 12
+          }
+        },
+        "rotate.1024": {
+          "bytes": 76457,
+          "logit_sha256": "062512e4b516e5d08be45afadc1fa53b52ab36f75329593af12e9a9b716c7c5c",
+          "metrics": {
+            "cold": {
+              "auc": 0.5617071111798067,
+              "loss": 0.7667626384823996,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7368483615653,
+              "loss": 0.6175149344241626,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.7030802939167994,
+              "loss": 0.6466547150351073,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6748259517108577,
+              "loss": 0.6527908440947168,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.6866794498214294,
+              "loss": 0.5779203979097908,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.7147484656706437,
+              "loss": 0.5830949119907738,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.7267568717437426,
+              "loss": 0.595190863398959,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.7358274450888915,
+              "loss": 0.601387034094361,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.7454373107874139,
+              "loss": 0.5910728219278523,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "5c19e7c641d3f9860fb32c050997edd2d4154a6fee9b936413679916f3179814",
+          "train": {
+            "epochs": 3,
+            "examples": 109044,
+            "shared_embedding_s": 0.262012972998491,
+            "shared_index_s": 0.009570641999744112,
+            "train_s": 0.10087232299702009,
+            "unique_rows": 36348,
+            "updates": 54
+          }
+        },
+        "rotate.256": {
+          "bytes": 48807,
+          "logit_sha256": "912838fffaddd55104bd7f03768c88ee470a09a63cf50ce98353104a990966db",
+          "metrics": {
+            "cold": {
+              "auc": 0.5617071111798067,
+              "loss": 0.7667626384823996,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7324806109528331,
+              "loss": 0.6206799999255366,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.7028589600630016,
+              "loss": 0.6470705272873912,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6751003218378422,
+              "loss": 0.6527044798008256,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.6866794498214294,
+              "loss": 0.5779203979097908,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.7077479098681031,
+              "loss": 0.5855607466163901,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.7219450229549262,
+              "loss": 0.597303237838115,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.7319825270569982,
+              "loss": 0.6032628848343771,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.7415141660559649,
+              "loss": 0.593065666480812,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "e926165a206389209a61baf52b139fc2a337c042709b07cef45c66232020910f",
+          "train": {
+            "epochs": 3,
+            "examples": 58767,
+            "shared_embedding_s": 0.262012972998491,
+            "shared_index_s": 0.005727793999540154,
+            "train_s": 0.05746818600164261,
+            "unique_rows": 19589,
+            "updates": 30
+          }
+        },
+        "rotate.64": {
+          "bytes": 41893,
+          "logit_sha256": "f091595d7b0e524a4f2cd2e413ff92ff7e1f0d4e79a707c2f95d26c54f439bc1",
+          "metrics": {
+            "cold": {
+              "auc": 0.5617071111798067,
+              "loss": 0.7667626384823996,
+              "n": 859,
+              "positive": 302
+            },
+            "hit1024": {
+              "auc": 0.7302218170651141,
+              "loss": 0.6229272638179076,
+              "n": 8672,
+              "positive": 3888
+            },
+            "hit256": {
+              "auc": 0.6995218915787131,
+              "loss": 0.6516984713564112,
+              "n": 4211,
+              "positive": 2298
+            },
+            "hit64": {
+              "auc": 0.6756137137932428,
+              "loss": 0.6521450342993518,
+              "n": 1574,
+              "positive": 946
+            },
+            "miss1024": {
+              "auc": 0.6866794498214294,
+              "loss": 0.5779203979097908,
+              "n": 5960,
+              "positive": 1623
+            },
+            "miss256": {
+              "auc": 0.7077479098681031,
+              "loss": 0.5855607466163901,
+              "n": 10421,
+              "positive": 3213
+            },
+            "miss64": {
+              "auc": 0.7198459423255463,
+              "loss": 0.5988631122211724,
+              "n": 13058,
+              "positive": 4565
+            },
+            "overall": {
+              "auc": 0.730148308897947,
+              "loss": 0.6045947787979257,
+              "n": 14632,
+              "positive": 5511
+            },
+            "seen": {
+              "auc": 0.7396018428744343,
+              "loss": 0.5944806285424284,
+              "n": 13773,
+              "positive": 5209
+            }
+          },
+          "sha256": "4a042f6b148e7833bccd5989a11e1393957e40513f54b2afac1dda526032ccee",
+          "train": {
+            "epochs": 3,
+            "examples": 22779,
+            "shared_embedding_s": 0.262012972998491,
+            "shared_index_s": 0.004223355997964973,
+            "train_s": 0.019497509001666913,
+            "unique_rows": 7593,
+            "updates": 12
+          }
+        }
+      },
+      "seed": 107621
+    },
+    {
+      "files": {
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/PROTOCOL.json": "9856af109bac98a3272719b8110eec1cb39f1e014a405435d821bddb40a39d62",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/data.py": "b8ee8c97f4b7270c77accea3327c54c0cca5eb22a6b646213e33c58114d61627",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/fit.py": "1faf04eb746307f7b7536087056989ea963e1fd016e47c83c1b483fd13e13253",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/metrics.py": "ebc067b2d40a08b6d41a4216560654dfd5c2919445df1a1f1dff2a32b1c320e3",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/model.py": "202dcc3c26e4574fea2565e1d910b12eaaf49a34fe6f3f17741a119f91cb27e5",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/run.py": "a9a8abd7f79fe2d0dc37c6d6440e43ab11cf961314577f28d0526063bd66d665",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/PROTOCOL.json": "9fb0a2b5889770fe583958941afecc686e1d6568915bba06be178e5c610e6ed5",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/cohorts.py": "5ace45eb1fa52aa77885ea37f99688446b87df358f94c1417271fb627ca399b1",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/gates.py": "e2f6417c65266bb23b9fc29881b9be07b85c4589e5c9d32f8965669aedcc5465",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/serving.py": "8a090bd6f11b6583c41a3e806f3f3e004bbf7253fe0d83ac83e009f98ea5c313",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/speed.py": "c31ba98ceea1b732544e192006974638ec2ca2ce5bf2be96852c6bb54f7109c3",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/trial.py": "b83ef61b591ac96ef66a80353270778d797fe41a04f7734db9fea741c7b0bb73"
+      },
+      "methods": {
+        "dhe": {
+          "epochs": 10,
+          "examples": 838450,
+          "hist": {
+            "1": {
+              "auc": 0.6362485527800296,
+              "bytes": 39409,
+              "examples": 83845,
+              "loss": 0.6684669276371714,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.6604120759984653,
+              "sha256": "178ced37713c14e45365a3f78d0d4c44dcb81b4e51c645ce641b3a2709bd8c08",
+              "updates": 41
+            },
+            "10": {
+              "auc": 0.6608815990094742,
+              "bytes": 39409,
+              "examples": 838450,
+              "loss": 0.6879398099020285,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 6.792054681998707,
+              "sha256": "784942e89f284751b17ba54e0e2e0880a7e2cee917ffd26e98f231620219d1d2",
+              "updates": 410
+            },
+            "3": {
+              "auc": 0.6435480320052671,
+              "bytes": 39409,
+              "examples": 251535,
+              "loss": 0.6764381276743728,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 2.080758689000504,
+              "sha256": "33331bfadde0d443fe1ca12b97a72d602ddd675fb0e3fe16a576f118391c6e95",
+              "updates": 123
+            },
+            "6": {
+              "auc": 0.6391245593862843,
+              "bytes": 39409,
+              "examples": 503070,
+              "loss": 0.6954752029031492,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 4.056597250997584,
+              "sha256": "1ceec5b7b6eb7788d76d160a88dd79399d96b2c8483f4239b9289074e83bc6cd",
+              "updates": 246
+            }
+          },
+          "train_s": 6.792057145998115,
+          "updates": 410
+        },
+        "full": {
+          "epochs": 10,
+          "examples": 838450,
+          "hist": {
+            "1": {
+              "auc": 0.5215954552798323,
+              "bytes": 712756,
+              "examples": 83845,
+              "loss": 0.6927262264935857,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 1.3893074609950418,
+              "sha256": "d26bfa8876a3cae5f367b5d0c8bef4b79a2a29c716f7537775846206907e0cd5",
+              "updates": 41
+            },
+            "10": {
+              "auc": 0.6571078847579214,
+              "bytes": 712756,
+              "examples": 838450,
+              "loss": 0.7692962880128745,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 2.3741948409915494,
+              "sha256": "7fe5badece05a85e04d7a56ccd4b177452a814fbdf5eb02a0b4160bc4c3936fd",
+              "updates": 410
+            },
+            "3": {
+              "auc": 0.6334626535786715,
+              "bytes": 712756,
+              "examples": 251535,
+              "loss": 0.6812824609653706,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 1.6068733389911358,
+              "sha256": "426c6540219f892d7f5ad9212d8159a36b719e281d59bf215f4cdccf650d5c58",
+              "updates": 123
+            },
+            "6": {
+              "auc": 0.657662558902056,
+              "bytes": 712756,
+              "examples": 503070,
+              "loss": 0.7018748322147339,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 1.9509262009923987,
+              "sha256": "c8efcfdd6357c61d3d22ffe7ffd9dc1231fbee23b565ecbba9caafcf76cc2065",
+              "updates": 246
+            }
+          },
+          "train_s": 2.3750676149938954,
+          "updates": 410
+        },
+        "prior": {
+          "epochs": 0,
+          "examples": 83845,
+          "hist": {
+            "0": {
+              "auc": 0.6755073370495033,
+              "bytes": 78037,
+              "examples": 83845,
+              "loss": 0.6485736733900352,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.04723667899816064,
+              "sha256": "7ade8659ab096e04ece182d351bafc437d4c63a50237a0fc7d46eefb63de1c48",
+              "updates": 0
+            }
+          },
+          "train_s": 0.04723667899816064,
+          "updates": 0
+        },
+        "qr_add": {
+          "epochs": 10,
+          "examples": 838450,
+          "hist": {
+            "1": {
+              "auc": 0.5863922145115605,
+              "bytes": 59201,
+              "examples": 83845,
+              "loss": 0.6849851964099246,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.11220177699942724,
+              "sha256": "618a270e837bb99a077baa4b793d535ebc9bb36be7dd619efed7a0003cccff9b",
+              "updates": 41
+            },
+            "10": {
+              "auc": 0.5933121817641561,
+              "bytes": 59201,
+              "examples": 838450,
+              "loss": 0.6837779898519524,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 2.784714598004939,
+              "sha256": "408af2fcd6068c35efd423be87c871d953c3af9201b0307ec2af19506f08dde3",
+              "updates": 410
+            },
+            "3": {
+              "auc": 0.5966956509776727,
+              "bytes": 59201,
+              "examples": 251535,
+              "loss": 0.6812668536222317,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.5578700240002945,
+              "sha256": "1c29c4369f8476acd7c85e27c20113d504330d2bb2d3012e88cb50308cc876d9",
+              "updates": 123
+            },
+            "6": {
+              "auc": 0.5950975251389076,
+              "bytes": 59201,
+              "examples": 503070,
+              "loss": 0.6817340941636415,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 1.5057426620041952,
+              "sha256": "5bf8032a2aef03e1add30740917eeefac7d26b17452662ff7a81901f6f201405",
+              "updates": 246
+            }
+          },
+          "train_s": 2.7857385010029247,
+          "updates": 410
+        },
+        "qr_mul": {
+          "epochs": 10,
+          "examples": 838450,
+          "hist": {
+            "1": {
+              "auc": 0.5032065389218983,
+              "bytes": 59201,
+              "examples": 83845,
+              "loss": 0.6927012789853286,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.3573846319995937,
+              "sha256": "515bf08ece9994bb1775f36cb8cba49a0b0f7ed60ea87afbc3554bd0cbef4ebb",
+              "updates": 41
+            },
+            "10": {
+              "auc": 0.5714790917459882,
+              "bytes": 59201,
+              "examples": 838450,
+              "loss": 0.6944182049633028,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 2.6590721600005054,
+              "sha256": "6c06147813875eb0590d206caba283683a8cd09749b8c502a36d7217c7e743a3",
+              "updates": 410
+            },
+            "3": {
+              "auc": 0.5235785521242177,
+              "bytes": 59201,
+              "examples": 251535,
+              "loss": 0.6930339298528521,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 1.0734810379981354,
+              "sha256": "4506074accab3c7fd93e0ba768abe085cd99b6e6c4c117423ef8ac74c2443367",
+              "updates": 123
+            },
+            "6": {
+              "auc": 0.5362859647461473,
+              "bytes": 59201,
+              "examples": 503070,
+              "loss": 0.6965268985429603,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 2.07982238600016,
+              "sha256": "f2e1ecf3edf603e04f6e461c9c8da01ff92808e0ef254a84bb7b3e8120c8d01e",
+              "updates": 246
+            }
+          },
+          "train_s": 2.6600223400018876,
+          "updates": 410
+        },
+        "tt4": {
+          "epochs": 10,
+          "examples": 838450,
+          "hist": {
+            "1": {
+              "auc": 0.49921730204836745,
+              "bytes": 50166,
+              "examples": 83845,
+              "loss": 0.6927376194554195,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.21956021400546888,
+              "sha256": "09d1c29e9ca5eb34d0625a0d21cde4fe7ca8d46ac9248f900381484c4803d278",
+              "updates": 41
+            },
+            "10": {
+              "auc": 0.5775842225066904,
+              "bytes": 50166,
+              "examples": 838450,
+              "loss": 0.6929485365715174,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 2.213829109005019,
+              "sha256": "2936c4fd1d252171ffb373613b5caec03912a1c465c9be94e52f8f6ecf6f5e6b",
+              "updates": 410
+            },
+            "3": {
+              "auc": 0.4974051608872855,
+              "bytes": 50166,
+              "examples": 251535,
+              "loss": 0.6934557337443911,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.6551513990052626,
+              "sha256": "fb2ed2ce2ea2365e278dcfedf93cbe66007faaa2a7f9a88098103841b2018837",
+              "updates": 123
+            },
+            "6": {
+              "auc": 0.5110974588783783,
+              "bytes": 50166,
+              "examples": 503070,
+              "loss": 0.6937213044200464,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 1.3938173260030453,
+              "sha256": "f77065041e678d3b325808fe20310ffc75c0407f2f01823c18fc25b840154861",
+              "updates": 246
+            }
+          },
+          "train_s": 2.217078402005427,
+          "updates": 410
+        },
+        "tt8": {
+          "epochs": 10,
+          "examples": 838450,
+          "hist": {
+            "1": {
+              "auc": 0.5356128902423085,
+              "bytes": 65528,
+              "examples": 83845,
+              "loss": 0.6926925297448362,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.4159988190003787,
+              "sha256": "45c470809a455f01cd9c2e170577fb2d3d84c8a66cc1206d3269ad5a961be538",
+              "updates": 41
+            },
+            "10": {
+              "auc": 0.6596037303731691,
+              "bytes": 65528,
+              "examples": 838450,
+              "loss": 0.6656524948243806,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 3.978971360003925,
+              "sha256": "72da445de29a4232262b4f84b2741e60bc984c17c58170aec97ba6135c270330",
+              "updates": 410
+            },
+            "3": {
+              "auc": 0.5934239493987918,
+              "bytes": 65528,
+              "examples": 251535,
+              "loss": 0.6887682514682874,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 1.2028262820022064,
+              "sha256": "08bd60f54b59bcb852c29f1c2d67a9e53fd973d70aa24640a396850244751303",
+              "updates": 123
+            },
+            "6": {
+              "auc": 0.6454205713006602,
+              "bytes": 65528,
+              "examples": 503070,
+              "loss": 0.6731035007847889,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 2.4006515290020616,
+              "sha256": "6b04d4b5adb39ace3663dee2667134b021ecd885be35083f1a9213de54c54667",
+              "updates": 246
+            }
+          },
+          "train_s": 3.9861270150031487,
+          "updates": 410
+        }
+      },
+      "panel": "H",
+      "parts": {
+        "dev": {
+          "first": 1498869483,
+          "last": 1504223290,
+          "movies": 6213,
+          "positives": 12468,
+          "rows": 25691,
+          "sha256": "3b144dd8fb69c602b809f030c02a9df8029a9c9661b6d56590d1b1312b905790",
+          "users": 389
+        },
+        "train": {
+          "first": 1483228800,
+          "last": 1498866496,
+          "movies": 9675,
+          "positives": 40923,
+          "rows": 83845,
+          "sha256": "b292947145283df2f8782a5d2f73fb9ed840f4c21f173769527247b1954cd002",
+          "users": 792
+        }
+      },
+      "private": {
+        "bias.1024": {
+          "bytes": 47783,
+          "logit_sha256": "7ae4aab7e383ba1c1024f96f953f7dfbd894d6a351c753346be31a691864f6e9",
+          "metrics": {
+            "cold": {
+              "auc": 0.6117627866834168,
+              "loss": 0.6968536079352317,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6407971353284935,
+              "loss": 0.683473317400554,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.58268572737216,
+              "loss": 0.6741967924518206,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5465480412912317,
+              "loss": 0.6370131958649067,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.6309006176197021,
+              "loss": 0.6896524778681444,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.645524437274627,
+              "loss": 0.6916336533484385,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.651803776855145,
+              "loss": 0.6931565357860096,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6642856457445224,
+              "loss": 0.6858116381380073,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6625442335212628,
+              "loss": 0.6849697636865412,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "897426a5715243f749dc2bd89d36b893712757a93ffe27650632685e91e39bb0",
+          "train": {
+            "epochs": 3,
+            "examples": 165072,
+            "shared_embedding_s": 0.6179995460006467,
+            "shared_index_s": 0.010396380002930528,
+            "train_s": 0.09209603599811089,
+            "unique_rows": 55024,
+            "updates": 81
+          }
+        },
+        "bias.256": {
+          "bytes": 41637,
+          "logit_sha256": "5b518f6e25ff2b564cf3e52e704753db1c21937651db96362c1c5cdbed894224",
+          "metrics": {
+            "cold": {
+              "auc": 0.6117627866834168,
+              "loss": 0.6968536079352317,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6368751444550974,
+              "loss": 0.6842441252009389,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5823438264268783,
+              "loss": 0.6743264598890187,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5467945419318743,
+              "loss": 0.6368170438575592,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.6309006176197021,
+              "loss": 0.6896524778681444,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.6409116453574338,
+              "loss": 0.6922879362028802,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6484457106179379,
+              "loss": 0.6937372924658591,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6617585865918241,
+              "loss": 0.6862907564971348,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.659855762042223,
+              "loss": 0.6854854115339019,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "523ee18527f5903938dc214e0a1b9b8ca82b2d5d4b961ccb750c6a8abfbc4000",
+          "train": {
+            "epochs": 3,
+            "examples": 85986,
+            "shared_embedding_s": 0.6179995460006467,
+            "shared_index_s": 0.013743392999458592,
+            "train_s": 0.05453408799803583,
+            "unique_rows": 28662,
+            "updates": 42
+          }
+        },
+        "bias.64": {
+          "bytes": 40099,
+          "logit_sha256": "5d48ff21f8d204b4cfca066343387f51be186312be1c19bbd36c4e28cfd16ab3",
+          "metrics": {
+            "cold": {
+              "auc": 0.6117627866834168,
+              "loss": 0.6968536079352317,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6352351563482672,
+              "loss": 0.6861329002396642,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5789575716180441,
+              "loss": 0.6778426464818615,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5470328402744921,
+              "loss": 0.6369247579852491,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.6309006176197021,
+              "loss": 0.6896524778681444,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.6409116453574338,
+              "loss": 0.6922879362028802,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6471948553940104,
+              "loss": 0.6950718120095332,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6607822051829224,
+              "loss": 0.6874647804196528,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6588070072777086,
+              "loss": 0.6867489467269564,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "559485872531cff58c659873ee566a5d1b5da8935dc7a0e5030f37aca3a242a7",
+          "train": {
+            "epochs": 3,
+            "examples": 33141,
+            "shared_embedding_s": 0.6179995460006467,
+            "shared_index_s": 0.005287004998535849,
+            "train_s": 0.025923094002791913,
+            "unique_rows": 11047,
+            "updates": 18
+          }
+        },
+        "gain.1024": {
+          "bytes": 76455,
+          "logit_sha256": "3f74faaa5d3fa6401943c74c17ae329880c492998eef58d21724f1101450c6ac",
+          "metrics": {
+            "cold": {
+              "auc": 0.6117627866834168,
+              "loss": 0.6968536079352317,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6413105295841002,
+              "loss": 0.6919154683306081,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5830020659100155,
+              "loss": 0.6778178104646836,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5425211446609084,
+              "loss": 0.6417928750804917,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.6309006176197021,
+              "loss": 0.6896524778681444,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.6450350435200928,
+              "loss": 0.6976963901968986,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6515824988635823,
+              "loss": 0.6984744133658776,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.664172843926417,
+              "loss": 0.6910591064421618,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6624740846495343,
+              "loss": 0.6906173154523672,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "239465aa91e08e14413ccc27d5511c52101cfcc9118d41ab6fc6f72947d5e720",
+          "train": {
+            "epochs": 3,
+            "examples": 165072,
+            "shared_embedding_s": 0.6179995460006467,
+            "shared_index_s": 0.010396380002930528,
+            "train_s": 0.14641075400140835,
+            "unique_rows": 55024,
+            "updates": 81
+          }
+        },
+        "gain.256": {
+          "bytes": 48805,
+          "logit_sha256": "bf6f80e0eefacff54058a507538cf0dd8f1b9055e56b799a4bc598e859d721d7",
+          "metrics": {
+            "cold": {
+              "auc": 0.6117627866834168,
+              "loss": 0.6968536079352317,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6373241205720784,
+              "loss": 0.6856668225080629,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5834739065957424,
+              "loss": 0.6769749855707003,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5441892330592327,
+              "loss": 0.6402854244869997,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.6309006176197021,
+              "loss": 0.6896524778681444,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.6409116453574338,
+              "loss": 0.6922879362028802,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6483160830693503,
+              "loss": 0.6942326720449866,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6618624598582141,
+              "loss": 0.6871750760369528,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6599891523014628,
+              "loss": 0.6864371543723864,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "0c71403c30d106e212800b33c74ed5fa05457136dd5a2f42ee9a81743ae98300",
+          "train": {
+            "epochs": 3,
+            "examples": 85986,
+            "shared_embedding_s": 0.6179995460006467,
+            "shared_index_s": 0.013743392999458592,
+            "train_s": 0.07365584400031366,
+            "unique_rows": 28662,
+            "updates": 42
+          }
+        },
+        "gain.64": {
+          "bytes": 41891,
+          "logit_sha256": "13054abc64aa0240b5e4f470287154c8efbe0fefbabafc77bbc746c86829988e",
+          "metrics": {
+            "cold": {
+              "auc": 0.6117627866834168,
+              "loss": 0.6968536079352317,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6353976368513264,
+              "loss": 0.6865750166514408,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5790053400558369,
+              "loss": 0.6786657004547759,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.545875884553087,
+              "loss": 0.6390253699994294,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.6309006176197021,
+              "loss": 0.6896524778681444,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.6409116453574338,
+              "loss": 0.6922879362028802,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6471948553940104,
+              "loss": 0.6950718120095332,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6609545711164118,
+              "loss": 0.6877395909361629,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6589778411556614,
+              "loss": 0.6870447096602085,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "0368a2824fbfd49cc87d77b13d43ec40ffca9ea751cfaf0b7132b8dd95f4bc74",
+          "train": {
+            "epochs": 3,
+            "examples": 33141,
+            "shared_embedding_s": 0.6179995460006467,
+            "shared_index_s": 0.005287004998535849,
+            "train_s": 0.03968857299696538,
+            "unique_rows": 11047,
+            "updates": 18
+          }
+        },
+        "replace.1024": {
+          "bytes": 109227,
+          "logit_sha256": "57759c6ba1dddd1a2a1945bbb3bdd31b825aab66e6956c93ead63cd9aae453e0",
+          "metrics": {
+            "cold": {
+              "auc": 0.6117627866834168,
+              "loss": 0.6968536079352317,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6419804878201666,
+              "loss": 0.6913699718946313,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5828920546583607,
+              "loss": 0.6791959320054347,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5416262307764036,
+              "loss": 0.6437602834346324,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.6309006176197021,
+              "loss": 0.6896524778681444,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.6456498408717166,
+              "loss": 0.6964965678885553,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6519932614732631,
+              "loss": 0.6977881844333035,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6644606623418023,
+              "loss": 0.6907200370176118,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6627850407759183,
+              "loss": 0.6902523943101396,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "6d6c606e32a57e678de2b1bdbdcb477eb8c123819e90101f6937863dc2acbbaf",
+          "train": {
+            "epochs": 3,
+            "examples": 165072,
+            "shared_embedding_s": 0.6179995460006467,
+            "shared_index_s": 0.010396380002930528,
+            "train_s": 0.10957877400142024,
+            "unique_rows": 55024,
+            "updates": 81
+          }
+        },
+        "replace.256": {
+          "bytes": 57001,
+          "logit_sha256": "8aae47da2cec6049b8e8b79ebaad0ffd9923c9a63c1527f2a29b4b5072f2ded3",
+          "metrics": {
+            "cold": {
+              "auc": 0.6117627866834168,
+              "loss": 0.6968536079352317,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6373944872145066,
+              "loss": 0.6861519026731725,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5836562597600897,
+              "loss": 0.677878021844498,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5436828490811699,
+              "loss": 0.6419629295548402,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.6309006176197021,
+              "loss": 0.6896524778681444,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.6409116453574338,
+              "loss": 0.6922879362028802,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6483053394927679,
+              "loss": 0.6943270809399094,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6618919113411313,
+              "loss": 0.6874765919435596,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6600180949411242,
+              "loss": 0.6867616587985367,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "0024daa25050dacf3a6cbc48d0062f2e80e737404a8c25a29cc7dc2334ffc1f4",
+          "train": {
+            "epochs": 3,
+            "examples": 85986,
+            "shared_embedding_s": 0.6179995460006467,
+            "shared_index_s": 0.013743392999458592,
+            "train_s": 0.05522740600281395,
+            "unique_rows": 28662,
+            "updates": 42
+          }
+        },
+        "replace.64": {
+          "bytes": 43943,
+          "logit_sha256": "ecb26d070aa16cff5010886f96354a91b0e06f82b0633e25a6d61194b48b4b38",
+          "metrics": {
+            "cold": {
+              "auc": 0.6117627866834168,
+              "loss": 0.6968536079352317,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6355043981030414,
+              "loss": 0.6867046271731191,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5791190073610744,
+              "loss": 0.6789069863513346,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5454169875635894,
+              "loss": 0.6396411838705035,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.6309006176197021,
+              "loss": 0.6896524778681444,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.6409116453574338,
+              "loss": 0.6922879362028802,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6471948553940104,
+              "loss": 0.6950718120095332,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6610367083331604,
+              "loss": 0.6878201541847978,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6590635564361818,
+              "loss": 0.687131415303905,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "eb4ac7cb95e0ac63b837f32f9f1fe7b5a5210165e653fa9ab13b4512cba4b7e6",
+          "train": {
+            "epochs": 3,
+            "examples": 33141,
+            "shared_embedding_s": 0.6179995460006467,
+            "shared_index_s": 0.005287004998535849,
+            "train_s": 0.024640144998556934,
+            "unique_rows": 11047,
+            "updates": 18
+          }
+        },
+        "rotate.1024": {
+          "bytes": 76457,
+          "logit_sha256": "68e0f7f24c2b45d30ed23491308b60d7b20edec5ab6ed78aa842ef4e01edd09b",
+          "metrics": {
+            "cold": {
+              "auc": 0.6117627866834168,
+              "loss": 0.6968536079352317,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6413597326652843,
+              "loss": 0.6799884836241268,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5831929298876207,
+              "loss": 0.6721602148129383,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5446511519480026,
+              "loss": 0.6360975069243707,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.6309006176197021,
+              "loss": 0.6896524778681444,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.6440789636538741,
+              "loss": 0.6894026273688071,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6502267631685249,
+              "loss": 0.6908022285738902,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6636297065386428,
+              "loss": 0.6836455367571438,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.662015621444032,
+              "loss": 0.6826385119343831,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "5cc7055f37e62a71e7e82de381bfcf5704c445eccf71c1538702c1621ee14c3b",
+          "train": {
+            "epochs": 3,
+            "examples": 165072,
+            "shared_embedding_s": 0.6179995460006467,
+            "shared_index_s": 0.010396380002930528,
+            "train_s": 0.16385502699995413,
+            "unique_rows": 55024,
+            "updates": 81
+          }
+        },
+        "rotate.256": {
+          "bytes": 48807,
+          "logit_sha256": "d6f7c457ad7311a2f86932071c27763df56c5e7e22620407603b522b60493e48",
+          "metrics": {
+            "cold": {
+              "auc": 0.6117627866834168,
+              "loss": 0.6968536079352317,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.63656292795847,
+              "loss": 0.6836339771098764,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5826692751310381,
+              "loss": 0.6731905943182358,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5460567668095305,
+              "loss": 0.6364635751149241,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.6309006176197021,
+              "loss": 0.6896524778681444,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.6409116453574338,
+              "loss": 0.6922879362028802,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6475538074802102,
+              "loss": 0.6933541555907056,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.661251269558775,
+              "loss": 0.6859115009264611,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6593670048853604,
+              "loss": 0.6850772403275771,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "0f5ad3c468e633d139f819f52aeb082242ef903a36d386290e9dd8f7de442b61",
+          "train": {
+            "epochs": 3,
+            "examples": 85986,
+            "shared_embedding_s": 0.6179995460006467,
+            "shared_index_s": 0.013743392999458592,
+            "train_s": 0.08487274700019043,
+            "unique_rows": 28662,
+            "updates": 42
+          }
+        },
+        "rotate.64": {
+          "bytes": 41893,
+          "logit_sha256": "8ef78359b8edb7a74bf6ce7c403707cd2cbfed8eb543c2be7043701b5825d063",
+          "metrics": {
+            "cold": {
+              "auc": 0.6117627866834168,
+              "loss": 0.6968536079352317,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6353242639757938,
+              "loss": 0.6861140414843903,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5789319792429656,
+              "loss": 0.6778075385938956,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5460507230109859,
+              "loss": 0.6368351550507141,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.6309006176197021,
+              "loss": 0.6896524778681444,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.6409116453574338,
+              "loss": 0.6922879362028802,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6471948553940104,
+              "loss": 0.6950718120095332,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.660881286631476,
+              "loss": 0.6874530582031968,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6589036558983387,
+              "loss": 0.6867363307719074,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "1b008791e97a4092b9091a1707aa4bd8d55abf3b1167f75ac04d00e17e114136",
+          "train": {
+            "epochs": 3,
+            "examples": 33141,
+            "shared_embedding_s": 0.6179995460006467,
+            "shared_index_s": 0.005287004998535849,
+            "train_s": 0.042724990998976864,
+            "unique_rows": 11047,
+            "updates": 18
+          }
+        }
+      },
+      "seed": 107620
+    },
+    {
+      "files": {
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/PROTOCOL.json": "9856af109bac98a3272719b8110eec1cb39f1e014a405435d821bddb40a39d62",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/data.py": "b8ee8c97f4b7270c77accea3327c54c0cca5eb22a6b646213e33c58114d61627",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/fit.py": "1faf04eb746307f7b7536087056989ea963e1fd016e47c83c1b483fd13e13253",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/metrics.py": "ebc067b2d40a08b6d41a4216560654dfd5c2919445df1a1f1dff2a32b1c320e3",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/model.py": "202dcc3c26e4574fea2565e1d910b12eaaf49a34fe6f3f17741a119f91cb27e5",
+        "experiments/mirror_applications/ma-1072-zipf-private-frontier/source/run.py": "a9a8abd7f79fe2d0dc37c6d6440e43ab11cf961314577f28d0526063bd66d665",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/PROTOCOL.json": "9fb0a2b5889770fe583958941afecc686e1d6568915bba06be178e5c610e6ed5",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/cohorts.py": "5ace45eb1fa52aa77885ea37f99688446b87df358f94c1417271fb627ca399b1",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/gates.py": "e2f6417c65266bb23b9fc29881b9be07b85c4589e5c9d32f8965669aedcc5465",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/serving.py": "8a090bd6f11b6583c41a3e806f3f3e004bbf7253fe0d83ac83e009f98ea5c313",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/speed.py": "c31ba98ceea1b732544e192006974638ec2ca2ce5bf2be96852c6bb54f7109c3",
+        "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/trial.py": "b83ef61b591ac96ef66a80353270778d797fe41a04f7734db9fea741c7b0bb73"
+      },
+      "methods": {
+        "dhe": {
+          "epochs": 10,
+          "examples": 838450,
+          "hist": {
+            "1": {
+              "auc": 0.5825564371206382,
+              "bytes": 39409,
+              "examples": 83845,
+              "loss": 0.6929887719913725,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.9871893559975433,
+              "sha256": "f0e1c29d9b9176ca56df4ecc47f0cd5bd161dcf567b06523272488b8961ea78a",
+              "updates": 41
+            },
+            "10": {
+              "auc": 0.60804782226922,
+              "bytes": 39409,
+              "examples": 838450,
+              "loss": 0.7190584448422108,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 8.995628448996285,
+              "sha256": "4379a8f00c738e0fcc803186e9a790387871f855dccb9668368251a46df4ab71",
+              "updates": 410
+            },
+            "3": {
+              "auc": 0.6016594950743873,
+              "bytes": 39409,
+              "examples": 251535,
+              "loss": 0.6978856562029012,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 3.0292036199971335,
+              "sha256": "821525f6538b34f2783e134e6dea8a7ae439df850c07d2fc797e4b3b372635a7",
+              "updates": 123
+            },
+            "6": {
+              "auc": 0.6092614987432942,
+              "bytes": 39409,
+              "examples": 503070,
+              "loss": 0.7179425067681643,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 5.605286623995198,
+              "sha256": "464285f21bc766c84b6b7291f01700641e897b3176773b092e97869b2a8aee7b",
+              "updates": 246
+            }
+          },
+          "train_s": 8.995631567995588,
+          "updates": 410
+        },
+        "full": {
+          "epochs": 10,
+          "examples": 838450,
+          "hist": {
+            "1": {
+              "auc": 0.5248739563875672,
+              "bytes": 712756,
+              "examples": 83845,
+              "loss": 0.6927445245206437,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 4.209560871000576,
+              "sha256": "bcfe4b0ba71fd71c9cb66ae53f4cadc681dcab5a7a7e03e841e8c5d68b775307",
+              "updates": 41
+            },
+            "10": {
+              "auc": 0.6594724709580052,
+              "bytes": 712756,
+              "examples": 838450,
+              "loss": 0.7718224917449418,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 6.131802110001445,
+              "sha256": "ee790cc27d04ad1ae77f0375f3510f285f5ac430c1e1e34db047d6bbef3eb538",
+              "updates": 410
+            },
+            "3": {
+              "auc": 0.6391470748645232,
+              "bytes": 712756,
+              "examples": 251535,
+              "loss": 0.6746012059636546,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 4.643638297999132,
+              "sha256": "47af378f7d36709e8df2cedcb1c43c4d9fac91f3bcea7c3940ed58dfee0f2fcc",
+              "updates": 123
+            },
+            "6": {
+              "auc": 0.6600450204023472,
+              "bytes": 712756,
+              "examples": 503070,
+              "loss": 0.6996132327086425,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 5.28628575699986,
+              "sha256": "ac592908a70c2e46e2227568866bcc2af153cac966d6433a8e9c0f16fd74be04",
+              "updates": 246
+            }
+          },
+          "train_s": 6.132112572999176,
+          "updates": 410
+        },
+        "prior": {
+          "epochs": 0,
+          "examples": 83845,
+          "hist": {
+            "0": {
+              "auc": 0.6755073370495033,
+              "bytes": 78037,
+              "examples": 83845,
+              "loss": 0.6485736733900352,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.023665150998567697,
+              "sha256": "7ade8659ab096e04ece182d351bafc437d4c63a50237a0fc7d46eefb63de1c48",
+              "updates": 0
+            }
+          },
+          "train_s": 0.023665150998567697,
+          "updates": 0
+        },
+        "qr_add": {
+          "epochs": 10,
+          "examples": 838450,
+          "hist": {
+            "1": {
+              "auc": 0.5795535170960293,
+              "bytes": 59201,
+              "examples": 83845,
+              "loss": 0.6870160895386921,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.21416191200114554,
+              "sha256": "9e4a33401b2edbf7d27ff08ec9cdd29d58dc4cdb5dde9f95f7207066524b75da",
+              "updates": 41
+            },
+            "10": {
+              "auc": 0.5918201128049723,
+              "bytes": 59201,
+              "examples": 838450,
+              "loss": 0.6830358491976409,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 2.097883942002227,
+              "sha256": "6bb55f913eff565878cac53f531fc22244ed4091b2361ea46c7d1339ece6cbb6",
+              "updates": 410
+            },
+            "3": {
+              "auc": 0.5943529403358508,
+              "bytes": 59201,
+              "examples": 251535,
+              "loss": 0.681957847497025,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.6264663370020571,
+              "sha256": "d2577a6ec53ff2e4f05824d94d61fa3bc9e9dd8078b67c40de0d99527d98ffba",
+              "updates": 123
+            },
+            "6": {
+              "auc": 0.5934257994044122,
+              "bytes": 59201,
+              "examples": 503070,
+              "loss": 0.6818742026562172,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 1.2583976480018464,
+              "sha256": "0873ebab15bf52a16cf1f5e922b2126af4b7565ed7ca9293e96f950e35c7efb0",
+              "updates": 246
+            }
+          },
+          "train_s": 2.101471397003479,
+          "updates": 410
+        },
+        "qr_mul": {
+          "epochs": 10,
+          "examples": 838450,
+          "hist": {
+            "1": {
+              "auc": 0.5095887853605525,
+              "bytes": 59201,
+              "examples": 83845,
+              "loss": 0.6927317538142429,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.2290061279963993,
+              "sha256": "9e1a9cad0cd3126908254bb41d8d17262a0b9d099446782641a0fb9a3d3729c1",
+              "updates": 41
+            },
+            "10": {
+              "auc": 0.5935993420627881,
+              "bytes": 59201,
+              "examples": 838450,
+              "loss": 0.684869878208457,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 2.441735307995259,
+              "sha256": "246ecad53d4ad20286231ae5862f1547b87a7aa8cddd1b4b851b4b355b08d44c",
+              "updates": 410
+            },
+            "3": {
+              "auc": 0.5251308554467234,
+              "bytes": 59201,
+              "examples": 251535,
+              "loss": 0.6933227407249899,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.6644432119974226,
+              "sha256": "ccd1bece956a6a896dd0df9cf8f354b41120ddd663ece84ca810d9e9eeac1045",
+              "updates": 123
+            },
+            "6": {
+              "auc": 0.5567989332127591,
+              "bytes": 59201,
+              "examples": 503070,
+              "loss": 0.6938906811306521,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 1.3285619669986772,
+              "sha256": "c1d97e0d2e101a1e9561751b84eb3058179bf22c0ae83701011ebe2422b411ef",
+              "updates": 246
+            }
+          },
+          "train_s": 2.4471680789938546,
+          "updates": 410
+        },
+        "tt4": {
+          "epochs": 10,
+          "examples": 838450,
+          "hist": {
+            "1": {
+              "auc": 0.5109146176671631,
+              "bytes": 50166,
+              "examples": 83845,
+              "loss": 0.6926623287777898,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 0.6953990070032887,
+              "sha256": "3e8395dd08c479884c4c91a78552df2dab06516f6ab080ecff1de849289d4c5f",
+              "updates": 41
+            },
+            "10": {
+              "auc": 0.6262084267040269,
+              "bytes": 50166,
+              "examples": 838450,
+              "loss": 0.6717765926465322,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 6.7001201860075525,
+              "sha256": "05b0817c5275683bd3568de33c0305150814e642a419f82335ded66144e1e011",
+              "updates": 410
+            },
+            "3": {
+              "auc": 0.533427775816974,
+              "bytes": 50166,
+              "examples": 251535,
+              "loss": 0.6919473504201656,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 2.012865202003013,
+              "sha256": "80357b35f5d61a2cae514b64a8218dbbb2e12f9611cc2910c50562d3e4444dc2",
+              "updates": 123
+            },
+            "6": {
+              "auc": 0.5971846620534684,
+              "bytes": 50166,
+              "examples": 503070,
+              "loss": 0.6808843993462408,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 4.02600427800644,
+              "sha256": "1108a0bce64ed6a6331b4de77c71a38b4e4b178e8c3f7d73f8387c0baeec373f",
+              "updates": 246
+            }
+          },
+          "train_s": 6.712439233007899,
+          "updates": 410
+        },
+        "tt8": {
+          "epochs": 10,
+          "examples": 838450,
+          "hist": {
+            "1": {
+              "auc": 0.5040689053942549,
+              "bytes": 65528,
+              "examples": 83845,
+              "loss": 0.6927784528951079,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 1.2169817600006354,
+              "sha256": "c8a455c8a21c1d4a4c15cc460ba1af7cf126cc018d8c909aaddc51d0c9a05af6",
+              "updates": 41
+            },
+            "10": {
+              "auc": 0.6337127288466051,
+              "bytes": 65528,
+              "examples": 838450,
+              "loss": 0.6800996910566927,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 7.926002162999794,
+              "sha256": "2c7e0fd39d48d12ca0abab57a4806c227116aca26624d5fa5395714a75a0da0c",
+              "updates": 410
+            },
+            "3": {
+              "auc": 0.5534163950676448,
+              "bytes": 65528,
+              "examples": 251535,
+              "loss": 0.6929270053074038,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 2.6137730880000163,
+              "sha256": "a43e0486f5e930856c9089ef1150dbe40a79da360922ac000ceb9647bb74de0c",
+              "updates": 123
+            },
+            "6": {
+              "auc": 0.6112934933591835,
+              "bytes": 65528,
+              "examples": 503070,
+              "loss": 0.686441235367479,
+              "n": 25691,
+              "positive": 12468,
+              "seconds": 5.474394696000672,
+              "sha256": "8272755ae2ce3e3597f7239a91d4a4f38018fea03ee4fcc44699d0f669f28934",
+              "updates": 246
+            }
+          },
+          "train_s": 7.934580512999673,
+          "updates": 410
+        }
+      },
+      "panel": "H",
+      "parts": {
+        "dev": {
+          "first": 1498869483,
+          "last": 1504223290,
+          "movies": 6213,
+          "positives": 12468,
+          "rows": 25691,
+          "sha256": "3b144dd8fb69c602b809f030c02a9df8029a9c9661b6d56590d1b1312b905790",
+          "users": 389
+        },
+        "train": {
+          "first": 1483228800,
+          "last": 1498866496,
+          "movies": 9675,
+          "positives": 40923,
+          "rows": 83845,
+          "sha256": "b292947145283df2f8782a5d2f73fb9ed840f4c21f173769527247b1954cd002",
+          "users": 792
+        }
+      },
+      "private": {
+        "bias.1024": {
+          "bytes": 47783,
+          "logit_sha256": "d80914a39f37c0780a67f16697330fed3573395b07fdb5efce21de1f80b257af",
+          "metrics": {
+            "cold": {
+              "auc": 0.560776396346403,
+              "loss": 0.7409870756367024,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6059265023338123,
+              "loss": 0.7102567038548706,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5462355923768766,
+              "loss": 0.7015545713744092,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5144386347231767,
+              "loss": 0.6586295791059559,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.5718447770762344,
+              "loss": 0.7254299194597887,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.593489909209501,
+              "loss": 0.7232386996784207,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6013914976719889,
+              "loss": 0.724633451207854,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6170304426734694,
+              "loss": 0.7159985590614025,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6172584686528679,
+              "loss": 0.7140933560884628,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "76ea0f68db43b9c0fb02847fa75f1b82cf4fb809498faac437a51b2d0cea02e2",
+          "train": {
+            "epochs": 3,
+            "examples": 165072,
+            "shared_embedding_s": 0.4425047099975927,
+            "shared_index_s": 0.0162745259985968,
+            "train_s": 0.09363863699763897,
+            "unique_rows": 55024,
+            "updates": 81
+          }
+        },
+        "bias.256": {
+          "bytes": 41637,
+          "logit_sha256": "bea53efe1d3e083d7892db398eb7192d8d5c55ee61393cf219a1ec4eb3fb0920",
+          "metrics": {
+            "cold": {
+              "auc": 0.560776396346403,
+              "loss": 0.7409870756367024,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.5995918654786161,
+              "loss": 0.7120808451295128,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.546110837040282,
+              "loss": 0.7023593820035582,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5138998732529105,
+              "loss": 0.6594266275435556,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.5718447770762344,
+              "loss": 0.7254299194597887,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.5834688900035244,
+              "loss": 0.7245374810982723,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.5944953890294435,
+              "loss": 0.7258179936268413,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.611811855835625,
+              "loss": 0.7171324079584779,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6118516669710921,
+              "loss": 0.7153136531859768,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "564c5aacf470c3fc7c64ef00f82ad47c58038bdb068ea6736e31b967029f3abe",
+          "train": {
+            "epochs": 3,
+            "examples": 85986,
+            "shared_embedding_s": 0.4425047099975927,
+            "shared_index_s": 0.010181691999605391,
+            "train_s": 0.05379004700080259,
+            "unique_rows": 28662,
+            "updates": 42
+          }
+        },
+        "bias.64": {
+          "bytes": 40099,
+          "logit_sha256": "f054c97cbf82a13af5a32ea7dbb58c22ba4ac0b5ed11bb3d7007b4664ac53881",
+          "metrics": {
+            "cold": {
+              "auc": 0.560776396346403,
+              "loss": 0.7409870756367024,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.5978966618243927,
+              "loss": 0.7143680721205872,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5459206922863323,
+              "loss": 0.7066173358180217,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5149851667915718,
+              "loss": 0.6592754622825463,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.5718447770762344,
+              "loss": 0.7254299194597887,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.5834688900035244,
+              "loss": 0.7245374810982723,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.5916713388873535,
+              "loss": 0.7274764259717907,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.609804044735829,
+              "loss": 0.718554101462836,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6098350220400693,
+              "loss": 0.7168437410675265,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "a6f52f737d2a5e9cf9b42be01af7159c31cf381e56bed675f5f6adef7f8753ab",
+          "train": {
+            "epochs": 3,
+            "examples": 33141,
+            "shared_embedding_s": 0.4425047099975927,
+            "shared_index_s": 0.007449279000866227,
+            "train_s": 0.014354068000102416,
+            "unique_rows": 11047,
+            "updates": 18
+          }
+        },
+        "gain.1024": {
+          "bytes": 76455,
+          "logit_sha256": "cd0f32350dfd42a1ca992205e88945c9113da047294a1b3d3afca46c75c5ab42",
+          "metrics": {
+            "cold": {
+              "auc": 0.560776396346403,
+              "loss": 0.7409870756367024,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6056720678761383,
+              "loss": 0.7232829687374436,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5466666770554528,
+              "loss": 0.7099259209310106,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.512961357678905,
+              "loss": 0.6637280401257354,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.5718447770762344,
+              "loss": 0.7254299194597887,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.5931003409812617,
+              "loss": 0.7311979696727687,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6012659521155592,
+              "loss": 0.7331816149526963,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6173888251556898,
+              "loss": 0.7240954188142267,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6175169307071228,
+              "loss": 0.7228075458546984,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "44ad637c93c8dc533abcf5aa620388c6c05a03373f67f42dc4a1efe561944809",
+          "train": {
+            "epochs": 3,
+            "examples": 165072,
+            "shared_embedding_s": 0.4425047099975927,
+            "shared_index_s": 0.0162745259985968,
+            "train_s": 0.14485384300132864,
+            "unique_rows": 55024,
+            "updates": 81
+          }
+        },
+        "gain.256": {
+          "bytes": 48805,
+          "logit_sha256": "86889624d4df41553ce7bdfbee62f0888b019d63d82692726dd38dad7208438b",
+          "metrics": {
+            "cold": {
+              "auc": 0.560776396346403,
+              "loss": 0.7409870756367024,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.5999131166651588,
+              "loss": 0.7155818957045309,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5459928843607633,
+              "loss": 0.7088770174235238,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5117051109814093,
+              "loss": 0.663951843019602,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.5718447770762344,
+              "loss": 0.7254299194597887,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.5834688900035244,
+              "loss": 0.7245374810982723,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.594496972421243,
+              "loss": 0.7276406101703914,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6123442904859658,
+              "loss": 0.7193085893695739,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6123498306613396,
+              "loss": 0.7176557535015258,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "9cd6bcd60f00a72207b1d408ad935175318b00a429cb139bca5e0ecc45af2461",
+          "train": {
+            "epochs": 3,
+            "examples": 85986,
+            "shared_embedding_s": 0.4425047099975927,
+            "shared_index_s": 0.010181691999605391,
+            "train_s": 0.10399536199838622,
+            "unique_rows": 28662,
+            "updates": 42
+          }
+        },
+        "gain.64": {
+          "bytes": 41891,
+          "logit_sha256": "2d562008e9ba6b16071d1ae318a74f73bfd6fcbfa6750f03a33efd103148b94d",
+          "metrics": {
+            "cold": {
+              "auc": 0.560776396346403,
+              "loss": 0.7409870756367024,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.5980483326807569,
+              "loss": 0.7149331725595591,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5455931458465103,
+              "loss": 0.7076693396545739,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5115747376128031,
+              "loss": 0.6619604039397748,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.5718447770762344,
+              "loss": 0.7254299194597887,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.5834688900035244,
+              "loss": 0.7245374810982723,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.5916713388873535,
+              "loss": 0.7274764259717907,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6100931308599837,
+              "loss": 0.7189053563345789,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6101139678737402,
+              "loss": 0.7172217767137057,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "55ea546b2b51ffb122302eafdfd20c606eadfa44037669fa7c259d19c37b379c",
+          "train": {
+            "epochs": 3,
+            "examples": 33141,
+            "shared_embedding_s": 0.4425047099975927,
+            "shared_index_s": 0.007449279000866227,
+            "train_s": 0.028015849999064812,
+            "unique_rows": 11047,
+            "updates": 18
+          }
+        },
+        "replace.1024": {
+          "bytes": 109227,
+          "logit_sha256": "24466f1777185a5742a8e7b49fd69d921632ab7a3a4a16a323044b9850f5513b",
+          "metrics": {
+            "cold": {
+              "auc": 0.560776396346403,
+              "loss": 0.7409870756367024,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6063731118417537,
+              "loss": 0.7229148537237043,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5470733980326955,
+              "loss": 0.7103081461461409,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5152320991321105,
+              "loss": 0.6632899847648709,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.5718447770762344,
+              "loss": 0.7254299194597887,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.5945880610489436,
+              "loss": 0.7306628702425236,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.6023131531870822,
+              "loss": 0.7329842963415661,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6183590408901223,
+              "loss": 0.7238666060527773,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6184724765535136,
+              "loss": 0.7225612876897952,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "95aaa592717b3d7fcda3551e53669a3eb5d0d59434a0ae6d279355cd5e825314",
+          "train": {
+            "epochs": 3,
+            "examples": 165072,
+            "shared_embedding_s": 0.4425047099975927,
+            "shared_index_s": 0.0162745259985968,
+            "train_s": 0.11249783399762237,
+            "unique_rows": 55024,
+            "updates": 81
+          }
+        },
+        "replace.256": {
+          "bytes": 57001,
+          "logit_sha256": "6cb54151538df3cbdbe572c3540906e587bf945f1982dddd8e2e1b21ec9a4e7d",
+          "metrics": {
+            "cold": {
+              "auc": 0.560776396346403,
+              "loss": 0.7409870756367024,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6011041366503086,
+              "loss": 0.715301480804459,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.547542811338585,
+              "loss": 0.7083549906644602,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5155073078158403,
+              "loss": 0.6627027399938648,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.5718447770762344,
+              "loss": 0.7254299194597887,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.5834688900035244,
+              "loss": 0.7245374810982723,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.5949812189889577,
+              "loss": 0.7276280839603713,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.613411749794516,
+              "loss": 0.7191342892045648,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6134312099511576,
+              "loss": 0.7174681641445969,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "8fd8d4b913f333b95d1ba9aa635c2ca08d421fd0c10ea3762ef705b16180a655",
+          "train": {
+            "epochs": 3,
+            "examples": 85986,
+            "shared_embedding_s": 0.4425047099975927,
+            "shared_index_s": 0.010181691999605391,
+            "train_s": 0.06171354199977941,
+            "unique_rows": 28662,
+            "updates": 42
+          }
+        },
+        "replace.64": {
+          "bytes": 43943,
+          "logit_sha256": "a4730e608c3433b4fb4eb01a92ce67e95d2a0b99a379b1d84891ff4853352292",
+          "metrics": {
+            "cold": {
+              "auc": 0.560776396346403,
+              "loss": 0.7409870756367024,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.5994431049117468,
+              "loss": 0.7145651607537786,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5478662821776917,
+              "loss": 0.7069842405024976,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5157281223126682,
+              "loss": 0.6602118825096915,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.5718447770762344,
+              "loss": 0.7254299194597887,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.5834688900035244,
+              "loss": 0.7245374810982723,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.5916713388873535,
+              "loss": 0.7274764259717907,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6112030705434923,
+              "loss": 0.718676607725085,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6112547943486109,
+              "loss": 0.7169755875919048,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "4aa3ea3c23b2eb63d9155359c1e7baae9a0fbb78859b56ceb2c1fb2164d7d9bb",
+          "train": {
+            "epochs": 3,
+            "examples": 33141,
+            "shared_embedding_s": 0.4425047099975927,
+            "shared_index_s": 0.007449279000866227,
+            "train_s": 0.02128983999864431,
+            "unique_rows": 11047,
+            "updates": 18
+          }
+        },
+        "rotate.1024": {
+          "bytes": 76457,
+          "logit_sha256": "a73f2ca3e1c9f9b28462c84c26c834a28dbaf27a0968453265f2da308ab5516b",
+          "metrics": {
+            "cold": {
+              "auc": 0.560776396346403,
+              "loss": 0.7409870756367024,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.606718732705165,
+              "loss": 0.7055255824863637,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5489494929383325,
+              "loss": 0.6974693686929968,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5190362386160737,
+              "loss": 0.652536359974876,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.5718447770762344,
+              "loss": 0.7254299194597887,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.5909620142628438,
+              "loss": 0.7208715864584984,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.5993815052953522,
+              "loss": 0.7221671741082512,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.616480675593423,
+              "loss": 0.7130577908105099,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6168588559493305,
+              "loss": 0.7109283744314863,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "bfc3a31f4796841460945e1dc391f3167362037c6a5b358a515f882542d75a3f",
+          "train": {
+            "epochs": 3,
+            "examples": 165072,
+            "shared_embedding_s": 0.4425047099975927,
+            "shared_index_s": 0.0162745259985968,
+            "train_s": 0.17339324400018086,
+            "unique_rows": 55024,
+            "updates": 81
+          }
+        },
+        "rotate.256": {
+          "bytes": 48807,
+          "logit_sha256": "fad7e63b8b16571d722ca867f196199c722802d1a3f58fd809ffba05e10227c5",
+          "metrics": {
+            "cold": {
+              "auc": 0.560776396346403,
+              "loss": 0.7409870756367024,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.6001186598583802,
+              "loss": 0.7105502873300769,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5476941479827844,
+              "loss": 0.6995100607749278,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5166657744868816,
+              "loss": 0.6548412219893792,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.5718447770762344,
+              "loss": 0.7254299194597887,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.5834688900035244,
+              "loss": 0.7245374810982723,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.5938968021357566,
+              "loss": 0.7254136080723582,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6119157533643839,
+              "loss": 0.7161810445433056,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6120066711977142,
+              "loss": 0.7142897548365491,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "2393c6c28a40ddb2e3f04707549f981c546e781777e0fd5c60c454060601c485",
+          "train": {
+            "epochs": 3,
+            "examples": 85986,
+            "shared_embedding_s": 0.4425047099975927,
+            "shared_index_s": 0.010181691999605391,
+            "train_s": 0.09760743900187663,
+            "unique_rows": 28662,
+            "updates": 42
+          }
+        },
+        "rotate.64": {
+          "bytes": 41893,
+          "logit_sha256": "a42638b2cbca5af4e3dfa2a6f35d49fcca49d163854421ded6255989fd6746f1",
+          "metrics": {
+            "cold": {
+              "auc": 0.560776396346403,
+              "loss": 0.7409870756367024,
+              "n": 1820,
+              "positive": 577
+            },
+            "hit1024": {
+              "auc": 0.5982753272660514,
+              "loss": 0.7137804028411013,
+              "n": 15969,
+              "positive": 9087
+            },
+            "hit256": {
+              "auc": 0.5464304720198923,
+              "loss": 0.705523317314395,
+              "n": 8578,
+              "positive": 5597
+            },
+            "hit64": {
+              "auc": 0.5164106398483179,
+              "loss": 0.6564832900944744,
+              "n": 3361,
+              "positive": 2393
+            },
+            "miss1024": {
+              "auc": 0.5718447770762344,
+              "loss": 0.7254299194597887,
+              "n": 9722,
+              "positive": 3381
+            },
+            "miss256": {
+              "auc": 0.5834688900035244,
+              "loss": 0.7245374810982723,
+              "n": 17113,
+              "positive": 6871
+            },
+            "miss64": {
+              "auc": 0.5916713388873535,
+              "loss": 0.7274764259717907,
+              "n": 22330,
+              "positive": 10075
+            },
+            "overall": {
+              "auc": 0.6100934978283118,
+              "loss": 0.7181888182615551,
+              "n": 25691,
+              "positive": 12468
+            },
+            "seen": {
+              "auc": 0.6101436581222116,
+              "loss": 0.7164506075279132,
+              "n": 23871,
+              "positive": 11891
+            }
+          },
+          "sha256": "07138057569ef010da85d969f1ccc02bedbb432706529c9d725ad88ac3c29098",
+          "train": {
+            "epochs": 3,
+            "examples": 33141,
+            "shared_embedding_s": 0.4425047099975927,
+            "shared_index_s": 0.007449279000866227,
+            "train_s": 0.03488335099973483,
+            "unique_rows": 11047,
+            "updates": 18
+          }
+        }
+      },
+      "seed": 107621
+    }
+  ],
+  "selection": {
+    "development_by_k": {
+      "1024": {
+        "auc": 0.673148826633324,
+        "loss": 0.6636421100317976
+      },
+      "256": {
+        "auc": 0.6692268621254298,
+        "loss": 0.6661444499135697
+      },
+      "64": {
+        "auc": 0.6677270426550649,
+        "loss": 0.667499347436225
+      }
+    },
+    "epochs": {
+      "dhe": 10,
+      "full": 6,
+      "prior": 0,
+      "qr_add": 3,
+      "qr_mul": 10,
+      "tt4": 10,
+      "tt8": 10
+    },
+    "k": 1024
+  }
+}
