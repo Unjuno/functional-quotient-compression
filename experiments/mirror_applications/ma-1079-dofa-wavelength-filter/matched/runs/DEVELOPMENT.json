@@ -1,0 +1,330 @@
+{
+  "experiment_id": "MA-1079",
+  "amendment": "AM-02",
+  "audit_opened": false,
+  "features": {
+    "train-C": {
+      "file": "train-C.st",
+      "bytes": 6776256,
+      "sha256": "bc0a3fee0f1bb3692cc38b657e5a4a51dedbcc1f0f171026723fedd861ff5712",
+      "feature_wall_s": 55.717562336998526,
+      "locations": {
+        "n": 2200,
+        "digest": "71bf63af85b5bb235122298540791af7fa879bd0399e4d51b93ea62041eb592c",
+        "spatial_cells": 347,
+        "nearest_prior_km": null,
+        "per_class": {
+          "AnnualCrop": 220,
+          "Forest": 220,
+          "HerbaceousVegetation": 220,
+          "Highway": 220,
+          "Industrial": 220,
+          "Pasture": 220,
+          "PermanentCrop": 220,
+          "Residential": 220,
+          "River": 220,
+          "SeaLake": 220
+        }
+      }
+    },
+    "train-D": {
+      "file": "train-D.st",
+      "bytes": 6776256,
+      "sha256": "8c577728b5cfdf6fd1d8c10ccbe7f72809b058c090fb4119dac498f02c5bc68d",
+      "feature_wall_s": 63.823440570002276,
+      "locations": {
+        "n": 2200,
+        "digest": "71bf63af85b5bb235122298540791af7fa879bd0399e4d51b93ea62041eb592c",
+        "spatial_cells": 347,
+        "nearest_prior_km": null,
+        "per_class": {
+          "AnnualCrop": 220,
+          "Forest": 220,
+          "HerbaceousVegetation": 220,
+          "Highway": 220,
+          "Industrial": 220,
+          "Pasture": 220,
+          "PermanentCrop": 220,
+          "Residential": 220,
+          "River": 220,
+          "SeaLake": 220
+        }
+      }
+    },
+    "val-C": {
+      "file": "val-C.st",
+      "bytes": 1232248,
+      "sha256": "605ef42daf5e10dc56b2f4d755e1fdf7081e210710951f628c4b2b280332fea1",
+      "feature_wall_s": 10.227045579998958,
+      "locations": {
+        "n": 400,
+        "digest": "a5cf6e90c7a715a329b21d7cf5cec2c3d8372b40bf06c25b1d11d12776fe6bdc",
+        "spatial_cells": 129,
+        "nearest_prior_km": 9.800009408352429,
+        "per_class": {
+          "AnnualCrop": 40,
+          "Forest": 40,
+          "HerbaceousVegetation": 40,
+          "Highway": 40,
+          "Industrial": 40,
+          "Pasture": 40,
+          "PermanentCrop": 40,
+          "Residential": 40,
+          "River": 40,
+          "SeaLake": 40
+        }
+      }
+    },
+    "val-D": {
+      "file": "val-D.st",
+      "bytes": 1232248,
+      "sha256": "6d3143da3ea45104255ecdc8ee4e126ff1d17ff563b5f4c7c4867c1150783e4b",
+      "feature_wall_s": 10.29578683300133,
+      "locations": {
+        "n": 400,
+        "digest": "a5cf6e90c7a715a329b21d7cf5cec2c3d8372b40bf06c25b1d11d12776fe6bdc",
+        "spatial_cells": 129,
+        "nearest_prior_km": 9.800009408352429,
+        "per_class": {
+          "AnnualCrop": 40,
+          "Forest": 40,
+          "HerbaceousVegetation": 40,
+          "Highway": 40,
+          "Industrial": 40,
+          "Pasture": 40,
+          "PermanentCrop": 40,
+          "Residential": 40,
+          "River": 40,
+          "SeaLake": 40
+        }
+      }
+    }
+  },
+  "grid": {
+    "C": [
+      {
+        "alpha": 0.001,
+        "rows": [
+          {
+            "examples": 1760,
+            "seed": 107951,
+            "regularization": 0.001,
+            "fit_s": 0.07829563799896277,
+            "subset_sha256": "765f7c5245a72a053d5dc176985203e55baa34f48ece24fbeeaf8140f9542606",
+            "accuracy": 0.8225,
+            "mse": 0.34998941227704633,
+            "macro_f1": 0.8166064493211291
+          },
+          {
+            "examples": 1760,
+            "seed": 107952,
+            "regularization": 0.001,
+            "fit_s": 0.07588982000015676,
+            "subset_sha256": "6f5068014cc2f594cfd04c25240f7675bac706732fd0edf1354f4af25c616807",
+            "accuracy": 0.82,
+            "mse": 0.35252341908571094,
+            "macro_f1": 0.81486009873363
+          }
+        ],
+        "accuracy": 0.82125,
+        "mse": 0.35125641568137866
+      },
+      {
+        "alpha": 0.01,
+        "rows": [
+          {
+            "examples": 1760,
+            "seed": 107951,
+            "regularization": 0.01,
+            "fit_s": 0.05925938300060807,
+            "subset_sha256": "765f7c5245a72a053d5dc176985203e55baa34f48ece24fbeeaf8140f9542606",
+            "accuracy": 0.775,
+            "mse": 0.40747504035979093,
+            "macro_f1": 0.7592829485516146
+          },
+          {
+            "examples": 1760,
+            "seed": 107952,
+            "regularization": 0.01,
+            "fit_s": 0.08953582599860965,
+            "subset_sha256": "6f5068014cc2f594cfd04c25240f7675bac706732fd0edf1354f4af25c616807",
+            "accuracy": 0.77,
+            "mse": 0.411110233568672,
+            "macro_f1": 0.7522023372539209
+          }
+        ],
+        "accuracy": 0.7725,
+        "mse": 0.40929263696423146
+      },
+      {
+        "alpha": 0.1,
+        "rows": [
+          {
+            "examples": 1760,
+            "seed": 107951,
+            "regularization": 0.1,
+            "fit_s": 0.10053527200216195,
+            "subset_sha256": "765f7c5245a72a053d5dc176985203e55baa34f48ece24fbeeaf8140f9542606",
+            "accuracy": 0.7625,
+            "mse": 0.5007235111310662,
+            "macro_f1": 0.7310614933660198
+          },
+          {
+            "examples": 1760,
+            "seed": 107952,
+            "regularization": 0.1,
+            "fit_s": 0.10012557300069602,
+            "subset_sha256": "6f5068014cc2f594cfd04c25240f7675bac706732fd0edf1354f4af25c616807",
+            "accuracy": 0.7675,
+            "mse": 0.5033675126608074,
+            "macro_f1": 0.7370580743467696
+          }
+        ],
+        "accuracy": 0.7649999999999999,
+        "mse": 0.5020455118959368
+      },
+      {
+        "alpha": 1.0,
+        "rows": [
+          {
+            "examples": 1760,
+            "seed": 107951,
+            "regularization": 1.0,
+            "fit_s": 0.07977436800138094,
+            "subset_sha256": "765f7c5245a72a053d5dc176985203e55baa34f48ece24fbeeaf8140f9542606",
+            "accuracy": 0.6925,
+            "mse": 0.6404087272364886,
+            "macro_f1": 0.648762757274262
+          },
+          {
+            "examples": 1760,
+            "seed": 107952,
+            "regularization": 1.0,
+            "fit_s": 0.07845035900027142,
+            "subset_sha256": "6f5068014cc2f594cfd04c25240f7675bac706732fd0edf1354f4af25c616807",
+            "accuracy": 0.7,
+            "mse": 0.6404962594746683,
+            "macro_f1": 0.6554202840134875
+          }
+        ],
+        "accuracy": 0.69625,
+        "mse": 0.6404524933555784
+      }
+    ],
+    "D": [
+      {
+        "alpha": 0.001,
+        "rows": [
+          {
+            "examples": 1760,
+            "seed": 107951,
+            "regularization": 0.001,
+            "fit_s": 0.07949215100234142,
+            "subset_sha256": "765f7c5245a72a053d5dc176985203e55baa34f48ece24fbeeaf8140f9542606",
+            "accuracy": 0.8475,
+            "mse": 0.3278567481033052,
+            "macro_f1": 0.8440443837730782
+          },
+          {
+            "examples": 1760,
+            "seed": 107952,
+            "regularization": 0.001,
+            "fit_s": 0.12135981399842422,
+            "subset_sha256": "6f5068014cc2f594cfd04c25240f7675bac706732fd0edf1354f4af25c616807",
+            "accuracy": 0.83,
+            "mse": 0.33461245299257103,
+            "macro_f1": 0.8251011315408334
+          }
+        ],
+        "accuracy": 0.83875,
+        "mse": 0.3312346005479381
+      },
+      {
+        "alpha": 0.01,
+        "rows": [
+          {
+            "examples": 1760,
+            "seed": 107951,
+            "regularization": 0.01,
+            "fit_s": 0.15673988799971994,
+            "subset_sha256": "765f7c5245a72a053d5dc176985203e55baa34f48ece24fbeeaf8140f9542606",
+            "accuracy": 0.805,
+            "mse": 0.3786868604291871,
+            "macro_f1": 0.7955519793437021
+          },
+          {
+            "examples": 1760,
+            "seed": 107952,
+            "regularization": 0.01,
+            "fit_s": 0.13859997399777058,
+            "subset_sha256": "6f5068014cc2f594cfd04c25240f7675bac706732fd0edf1354f4af25c616807",
+            "accuracy": 0.81,
+            "mse": 0.38288072224083564,
+            "macro_f1": 0.8015734162123895
+          }
+        ],
+        "accuracy": 0.8075000000000001,
+        "mse": 0.3807837913350114
+      },
+      {
+        "alpha": 0.1,
+        "rows": [
+          {
+            "examples": 1760,
+            "seed": 107951,
+            "regularization": 0.1,
+            "fit_s": 0.09940607300086413,
+            "subset_sha256": "765f7c5245a72a053d5dc176985203e55baa34f48ece24fbeeaf8140f9542606",
+            "accuracy": 0.76,
+            "mse": 0.4792711533690919,
+            "macro_f1": 0.737927366903172
+          },
+          {
+            "examples": 1760,
+            "seed": 107952,
+            "regularization": 0.1,
+            "fit_s": 0.08459517599840183,
+            "subset_sha256": "6f5068014cc2f594cfd04c25240f7675bac706732fd0edf1354f4af25c616807",
+            "accuracy": 0.765,
+            "mse": 0.481663552247794,
+            "macro_f1": 0.745805061231866
+          }
+        ],
+        "accuracy": 0.7625,
+        "mse": 0.48046735280844294
+      },
+      {
+        "alpha": 1.0,
+        "rows": [
+          {
+            "examples": 1760,
+            "seed": 107951,
+            "regularization": 1.0,
+            "fit_s": 0.06521606100068311,
+            "subset_sha256": "765f7c5245a72a053d5dc176985203e55baa34f48ece24fbeeaf8140f9542606",
+            "accuracy": 0.6375,
+            "mse": 0.6237795273926111,
+            "macro_f1": 0.5918129933330463
+          },
+          {
+            "examples": 1760,
+            "seed": 107952,
+            "regularization": 1.0,
+            "fit_s": 0.07169229999999516,
+            "subset_sha256": "6f5068014cc2f594cfd04c25240f7675bac706732fd0edf1354f4af25c616807",
+            "accuracy": 0.6425,
+            "mse": 0.6247985802045927,
+            "macro_f1": 0.5958810471920133
+          }
+        ],
+        "accuracy": 0.6399999999999999,
+        "mse": 0.6242890537986019
+      }
+    ]
+  },
+  "selected": {
+    "C": 0.001,
+    "D": 0.001
+  },
+  "wall_s": 167.08206075099952
+}
