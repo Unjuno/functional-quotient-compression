@@ -1,0 +1,15 @@
+{
+  "experiment_id": "MA-1080",
+  "amendment": "AM-01",
+  "kind": "Post-outcome explanation only",
+  "decision_effect": "None. Do not select a method or change an estimate.",
+  "motivation": "For the shared decoder, the known to crossed Landsat tree IoU changed from .6523 to effectively zero and the corresponding Sentinel-2 drop was much smaller. The green vs red middle band changes the radiance input, normalization and the entire DOFA filter generator at once.",
+  "hypothesis": "If the main loss already occurs when switching the physical measurement alone, the standardized measurement is implicated. If switching only the DOFA wavelength specification causes the loss, the generator is implicated. If effects depend on a second switch, report interactions. The middle-band photometric statistics came from one sensor per color in the urban training split.",
+  "scope": "Only the eight already opened Chesapeake groups. No other label, image, train split, calibration or fitted model. No training or deployment claims. Same native shared deployment files and all 5 seeds, no new parameters. Reuse exact cached diagonal endpoints. Separately check their normalized arrays, kernels, sample features, mIoUs and masks. Recompute all six off-diagonals per sensor.",
+  "axes": [
+    "raw choice of middle-band raster page",
+    "normalization statistics for the middle-band role",
+    "list of nominal wavelengths supplied to native DOFA, affecting all filters and the bias"
+  ],
+  "design": "All eight combinations. 0 is familiar and 1 crossed at each factor, separately for L and S. The two endpoint bands stay identical. Nonphysical off-diagonals intentionally mismatch one or more inputs. Score valid-pixel mIoU, class IoUs, fraction predicted tree and fraction of tree pixels assigned low vegetation. Record empirical radiometry. For mIoU and canopy IoU, decompose the difference 111 minus 000 by average marginal changes over the six switch permutations. Report ranges across orderings and individual seeds. This path decomposition on the observed sample is descriptive, not a general causal or robustness result."
+}
