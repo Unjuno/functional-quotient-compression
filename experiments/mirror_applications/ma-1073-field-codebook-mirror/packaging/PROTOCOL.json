@@ -1,0 +1,25 @@
+{
+  "experiment_id": "MA-1073",
+  "amendment": "AM-02",
+  "title": "Storage sensitivity to the paid field index",
+  "date": "2026-12-26",
+  "kind": "Deployment-only paired re-encoding. Descriptive follow-up. No new quality evidence, model fitting, selection, thresholds or change to AM-01.",
+  "parent_freeze": "162c97e408adfe9e7178b08277cb3596560d0998",
+  "rationale": "On development, sorted raw int32 dictionaries occupy 33,804 and 40,920 bytes. A 3,840 to 5,000 byte QR table saving may be masked by key costs. A field view increases a different part of the payload. Check the storage conclusion when the same paid mapping is more compact.",
+  "hypothesis": "Lossless index compression makes at least one compact QR-sharing variant at least 10% smaller than independent QR-add on both panels. Does that advantage survive an actual direct-serving implementation with equal predictions and >=80% throughput relative to the corresponding independent QR-add representation?",
+  "data": "All AM-01 E/F audit deployments, including the fold, once available. Do not reinterpret observations as additional fresh trials. Only training keys can determine the code. The calendar counts, development scores and training key spans are known. AM-01 final data preparation has started, no audit metrics used in this proposal.",
+  "controls": [
+    "native AM-01 binary and raw int32 sorted search",
+    "normalized sorted offsets, uint16 when possible else uint32, fieldwise train minimum and gcd paid, direct search",
+    "little-endian uint64 membership bitset over the normalized address space plus a paid rank prefix per 64 bits. Per-field prefix stored as uint16 for <=65535 entries, uint32 otherwise. Direct popcount query without expansion",
+    "unsigned base-128 delta gaps of normalized offset ranks with reconstruction at load. Include all expansion bytes explicitly as resident state."
+  ],
+  "accounting": "Persist a single self-describing file per method. Charge every weight and fallback, per-field index kind and metadata, shapes, alignment if any, header and file framing. Verify reconstruction of the entire original inference file. For direct serving, no raw dictionaries or other lookup cache. Report on-disk file size and numeric resident array bytes excluding fixed executable, object overhead and transient minibatch tensors. For the gap mode report both on-disk and expanded. Distinguish transport from direct serving.",
+  "run": "All 38 AM-01 deployments in all 6 blocks. Require bit-identical scores on every event and correct support and ranks for every training ID plus systematic unknowns. For each deployment time the four formats, after 8 warmups, 48 interleaved 512-query calls on the AM-01 batch per seed. Single CPU thread. Decode once. Include raw lookup and inference. Report mean latency QPS, p50 and p95. CPU and implementation dependent. No CUDA or fused-kernel claim.",
+  "decision": "Descriptive paired comparisons, no promotion or change to primary verdict. For each mode and each compact plain or rotation compare all six to same-mode independent QR-add on bytes <=.90x, QPS >=.80x. Separately overlay AM-01 AUC, warm AUC and BCE gates (>=-.005, >=-.005 and <=+.002). Summarize every test and equivalent outputs. Report dependence on sampling stride with gcd=1 as an additional encoding-length sensitivity on E/F training keys only. No cohort tuning.",
+  "limitations": [
+    "User residues in this sampling protocol are favorable to GCD normalization. Absolute sizes and generated key distributions are dataset-specific.",
+    "Dictionaries only. No change in the codebooks or original forward computation beyond the integer index.",
+    "Secondary measurement on reused labels. No independent evidence of generalization, optimized systems advantage, capacity or a Mirror effect."
+  ]
+}
