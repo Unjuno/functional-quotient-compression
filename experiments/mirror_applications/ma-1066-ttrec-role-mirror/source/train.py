@@ -9,6 +9,7 @@ from torch import nn
 from torch.nn import functional as F
 from sklearn.metrics import roc_auc_score, log_loss
 from views import apply_givens
+from bootstrap_tt import ensure_tt_extension
 
 ROOT=Path(__file__).resolve().parents[1]
 P=json.loads((ROOT/'PROTOCOL.json').read_text())
@@ -45,6 +46,7 @@ def read_rows(include_audit=False):
     return tr,dv,au,prior
 
 def make_tt(n,p_shapes,device):
+    ensure_tt_extension()
     from tt_embeddings_ops import TTEmbeddingBag
     m=TTEmbeddingBag(num_embeddings=n,embedding_dim=D,tt_ranks=[16,16],tt_p_shapes=p_shapes,tt_q_shapes=[4,4,2],sparse=False,use_cache=False,weight_dist='approx-normal')
     return m.to(device)
@@ -159,6 +161,6 @@ def run_audit():
     (RUNS/'audit').joinpath('results.json').write_text(json.dumps(results,indent=2)+'\n'); write_results_core(results)
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(); ap.add_argument('--phase',choices=['dev','audit'],required=True); ap.add_argument('--output-dir'); args=ap.parse_args()
+    ap=argparse.ArgumentParser(); ap.add_argument('--phase',choices=['dev','audit'],default='dev'); ap.add_argument('--output-dir',default=os.environ.get('OUTPUT_DIR')); args=ap.parse_args()
     if args.phase=='dev': run_dev(args.output_dir)
     else: run_audit()
