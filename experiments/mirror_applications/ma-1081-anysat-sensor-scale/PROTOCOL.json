@@ -1,0 +1,174 @@
+{
+  "experiment_id": "MA-1081",
+  "title": "AnySat sensor and ground sampling views of a shared dense encoder",
+  "date_utc": "2026-12-26",
+  "base_commit": "ace1550bdfb7b5445cbc2567683449421bd1e46b",
+  "status": "SCREENING",
+  "evidence_lane": "NATIVE ENCODER / DENSE ADAPTER / TRANSFER / STORAGE / CPU",
+  "prior_art_refs": [
+    "PA347",
+    "https://arxiv.org/abs/2412.14123",
+    "https://github.com/gastruc/AnySat/tree/5f6f475e1a22ce5e3a56a5b18f4ed6d24eca2a4a",
+    "https://doi.org/10.1016/j.isprsjprs.2022.03.012",
+    "https://arxiv.org/abs/2404.08351"
+  ],
+  "hypothesis": "An optical/radar and sampling-ratio coordinate that acts on local contrast before the common classifier will increase semantic mIoU on held sensor and resolution assignments compared with native AnySat and simple equal-budget adaptations. It will use less incremental inference storage than four private heads and retain known conditions.",
+  "physical_object": "Official base AnySat release with native projectors for SPOT, Sentinel-1 and Sentinel-2, its shared spatial and cross-patch networks, 40 m transformer patches, 10 m dense output, and a five-class pointwise linear probe. No changes to the official checkpoint, projectors or release forward. Strip unused modalities in a checked three-sensor deployment. One instrument per prediction. One new adapter at the last dense interface.",
+  "mirror_coordinate": "For 1536-channel dense output x and Lx=x-mean3x3(x) with replicated boundary, return x + lambda * a[type] * Lx before the same affine readout. Scalar lambda=(GSD / nominal grid GSD - 1)/2 is 0 or 1 on fit and .5 or 1.5 on held scales. Each paid a is a free real channel vector for radar or optical. SPOT uses optical. At nominal lambda=0 all updates use the shared decoder. No fitted state for the withheld equipment or ratios. GSD denotes delivered sampling grid, not effective sensor resolution.",
+  "logical_multiplicity": "One paid encoder plus one linear dense readout realizes a family of spatial responses dispatched by measurement type and relative ground-sampling distance. Compare four independently fitted training cells. No independent-function or capacity count.",
+  "upstream": {
+    "code": "https://github.com/gastruc/AnySat.git",
+    "commit": "5f6f475e1a22ce5e3a56a5b18f4ed6d24eca2a4a",
+    "paper_sha256": "2e5679a623b4eda7e7a5e2441b7be325918ac6fc679c3ea20c31e72bb3641425",
+    "weights": {
+      "repo": "g-astruc/AnySat",
+      "rev": "63f252119babfe896d200f88631496f86eddacd3",
+      "size": 503756453,
+      "sha256": "ce1246527a28bade624048c448a1fa473ca85791b998f562ce2bcc3dcac93d4f",
+      "file": "models/AnySat.pth"
+    },
+    "license": "MIT",
+    "pretraining_boundary": "PA347 section 4.1 reports self-supervision including all unlabeled PASTIS-HD. Config files also contain narrower folds. Assume exposure to all locations and all instruments in the teacher. Only the downstream fits and held labels are fresh. A different external task must be reported separately."
+  },
+  "data": {
+    "repo": "IGNF/PASTIS-HD",
+    "revision": "094ef818db3e826ac5ed611cd2ca11106fac7ed3",
+    "license": "Etalab Open Licence 2.0. Modified Copernicus data from THEIA, annotations from French LPIS / IGN, SPOT open data from DINAMIS. Aggregate reporting only.",
+    "metadata_sha256": "be94205b3bfbdb439b26fb2fd68705691fbfc308901807bf474018eda0e0c748",
+    "label_names_sha256": "9ccf48d4ad40cf95abf18bef0abec0a8a74f23140e697dc3c58ee440e93467c2",
+    "inspection": "Inspected card, documentation, filenames and sizes, label dictionary, spatial/date metadata, teacher and random-shape smoke only. No images, labels or empirical scores before registration.",
+    "split": "Centres are means of min and max polygon coordinates per axis in EPSG:2154. Hash order SHA256('MA1081:'+decimal ID_PATCH), greedy at least 4500 m within each partition. Train folds 1-3 first 36 each t30uxv, t31tfm. Dev fold 4 first 10 each same tiles at least 12000 m from every train centre. Test fold 5 first 32 each t31tfj, t32ulu. Require minimum 120 km from train/dev. Do not look at any test images, labels or SPOT until freeze. No reselection for quality, class support or availability.",
+    "target": "Central 24x24 grid at 10 m. Read plane 0 of ANNOTATIONS/TARGET. Non-agricultural background 0, meadow 1, selected cereals 2/4/6/10/11/17, corn 3, other crops remaining 1..18. Ignore 19. Score all five classes by nonempty union and aggregate counts before averaging. Macro F1 and per-class IoU also reported.",
+    "names": [
+      "background",
+      "meadow",
+      "wheat, barley, triticale and mixed cereal",
+      "corn",
+      "other crops"
+    ],
+    "cereal": [
+      2,
+      4,
+      6,
+      10,
+      11,
+      17
+    ],
+    "side": 24,
+    "patch_m": 40,
+    "sensors": {
+      "s1": {
+        "family": "radar",
+        "nominal_m": 10,
+        "source": "S1A",
+        "channels": 3
+      },
+      "s2": {
+        "family": "optical",
+        "nominal_m": 10,
+        "source": "S2",
+        "channels": 10
+      },
+      "spot": {
+        "family": "optical",
+        "nominal_m": 1,
+        "source": "SPOT",
+        "channels": 3
+      }
+    },
+    "sampling": "Central 240 m square. Use stored ascending Sentinel-1 and Sentinel-2 arrays as in the PA347 PASTIS implementation, dates in days since 2018-09-01, one closest acquisition to the 15th of February, April, June and August 2019 with ties by earliest index. SPOT6/7 RGB single 240x240 crop, nominal 1 m product resampled by source from native 1.5 m. All SPOT files kept outside downstream training. Normalize by per-image-stack channel mean and population deviation over time and space after resampling, floor 1e-6. No estimates from other sites. Invalid numeric input fails verification. For ratio r average contiguous nonoverlapping r x r pixels then repeat back to the required native grid with nearest neighbor. Same ground extent, labels, context, patch size and number of evaluated pixels. This simulates area sampling on released grids, not a new sensor acquisition. No cloud-based exclusion.",
+    "dates": [
+      20190215,
+      20190415,
+      20190615,
+      20190815
+    ],
+    "seen": [
+      "s1",
+      "s2"
+    ],
+    "held": [
+      "spot"
+    ],
+    "known": [
+      1,
+      3
+    ],
+    "unseen": [
+      2,
+      4
+    ],
+    "dates_convention": "Relative to 2018-09-01 per official Pastis.py, not calendar year. Each crop is from the same growing season. Published reference label 18 sorghum remains in other crops."
+  },
+  "controls": [
+    "native",
+    "private",
+    "gate",
+    "rank1",
+    "scalar",
+    "common",
+    "spatial",
+    "view",
+    "free"
+  ],
+  "methods": {
+    "native": "One native affine probe trained on all four training cells. The official backbone is identical in all conditions.",
+    "private": "Four independent affine classifiers on the training cells. Use known family or optical for SPOT and nearest observed ratio, tie to 1. Separate readout per anchor, independent objectives.",
+    "gate": "Shared probe plus two same-size channel gain vectors, lambda * a[type] * x added to x.",
+    "rank1": "Shared probe plus type-specific direct rank-one residual lambda * (u dot x) * v with 1536-vector u and 5-vector v.",
+    "scalar": "Same local contrast as view but just one amplitude per measurement type.",
+    "common": "One contrast vector for both sensors, times lambda. Isolates sensor dispatch.",
+    "spatial": "Two channelwise vectors on local contrast, same formula and bytes as view, use multiplier 1 for every ratio. Isolates scale.",
+    "view": "Two channelwise local contrast vectors times lambda. Primary proposal.",
+    "free": "Two independent full affine residuals on local contrast, times lambda, added in logit space to the shared pointwise classifier. Strong unconstrained spatial baseline."
+  },
+  "development": {
+    "worlds_or_seeds": [
+      1081011
+    ],
+    "selection_metric": "Choose one shared epoch (6, 12, 24) maximizing mean native dev mIoU over known sensors and known ratios. Earliest tie. No per-method hyperparameters. Report all other dev scores at the chosen count. No early stopping based on fresh results. The dev seed and fresh seeds are different shuffles/initializations on the same 72 training sites. Fit and hash all final heads before opening the fresh images.",
+    "execution": "Frozen encoder dense features, no backbone updates. All fits at a given seed start with identical 5x1536 linear weights sampled iid normal sd .01 and zero biases. Extra arrays start at zero except v in rank1, iid N(0,.01). Identical site order in each epoch, use all training locations including all-void crops, 6 locations per batch and all 4 cells per step. AdamW lr .002 for classifier, rank1 and free logit factors, .02 for dimensionless gains, weight decay .01, betas .9/.999, eps 1e-8, no schedule. Unweighted mean valid-pixel cross-entropy, no data augmentation or label-based sampling. Private loss is mean over the same examples. Empty batch implies zero-weight gradients. Seed PyTorch and numpy per fit. Use AdamW defaults except explicitly named parameters. Random permutations from an independent PCG64 seeded by the same training seed. Evaluate dev after a complete epoch."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      1081021,
+      1081022,
+      1081023
+    ],
+    "locked_before_access": true,
+    "panels": "Frozen file hashes and chosen epoch before reading test. Test 64 centres x three sensors x four ratios paired by place and seed. GSD = average s1,s2 over r=2,4. SENSOR = spot r=1,3. BOTH = spot r=2,4. KNOWN = s1,s2 over r=1,3 on the same held regions. Arithmetic cell means within panel. Also report each sensor, scale, region and seed. Never pool labels across sensors to increase apparent sample size.",
+    "uncertainty": "Stratified paired site bootstrap within each of two test tiles, 2000 PCG64 draws seed 1081030. Fixed sample sizes, same indices across all methods and cells. Sum valid-pixel confusion across the 64 sites, then average mIoU across cells and seeds. Compare view with each control, best simple by full panel fixed within resamples, and neutralized or wrong coordinates without a refit. Intervals conditional on these regions.",
+    "interventions": [
+      "zero: use view with both gains zero",
+      "swap: exchange radar/optical gains for view at inference",
+      "fixed: use view at lambda=1 for all scales",
+      "interpolate: linear private-logit extrapolation with lambda instead of nearest cell. Strong quality control for the private family."
+    ]
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "Full reduced three-projector encoder and input contract incl. date rules, dimensions, preprocessor, class map and dispatch metadata",
+      "All classifier, adapter and policy files including slopes, scale factors, tags and biases"
+    ],
+    "comparison": "Same serializer for all methods. Check strict reload and byte-level reserialization on CPU. Report released eleven-modality archive, per-projector and reduced common deployment costs separately. Input observations, instrument name and dates per request are not learned state. No feature caches or expensive precomputed products treated as persistent-free."
+  },
+  "compute": {
+    "threads": 3,
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true,
+    "batch": 4,
+    "clock": "Single resident process CPU batch of first four test sites per sensor. Shared encoder followed by actual adapter and prediction. Measure encoder and full runs for all nine fitted methods plus interpolated private. Three warmups, nine measured calls per policy and sensor on r4, interleaved. All head-only paths on fixed stored features at r2 and r4, five warmups, 61 measured calls. Median, p95 and example/s. Exclude disk, TIFF/NumPy and initial date picking. Include preprocessing in full timings. Dense linear, convolution and attention MAC proxies and local pooling operations, exclude nonlinearities and norms. Record wall, updates, and observations."
+  },
+  "support": "All 64 paired locations, both test tiles, at least 4 nonempty true classes and 10000 valid pixels overall. Native KNOWN >=.28 and GSD >=.22 mIoU. If not met, decision NOT ESTABLISHED. If native SENSOR or BOTH below .15, withhold transfer conclusions for that panel. A failure on eligible GSD still refutes the joint goal.",
+  "success_gate": "PASS when all panels eligible and view minus strongest of native, gate, rank1, scalar, common and spatial is >=.005 in each GSD and BOTH, with paired 95% lower bounds >0 against each of those controls. Require view within .01 of native on KNOWN and SENSOR and within .01 of best private, interpolate, free on GSD and BOTH. Each eligible GSD and BOTH view score must improve by >=.002 over zero, swap and fixed. Paid head <=.55x private, <=1.05x gate and total strictly smaller than private. Median batch <=1.15x native on each r4 sensor and head median <=1.5x common at r4.",
+  "failure_gate": "FAIL if any eligible point or storage requirement fails. PROMISING if all points and storage gates pass with full support but time or intervals fail. Otherwise if support missing without refutation, NOT ESTABLISHED. All tests are within-panel fixed-training-budget comparisons. No independent-capacity evidence.",
+  "boundaries": [
+    "Fresh downstream labels only. Published AnySat may have seen all PASTIS inputs in self-supervision. Nominal scales and modalities already supported by the model.",
+    "2019 crop data and shared growing season. Days can vary across instruments and regions. No claim about temporal transfer, native optical transfer functions or simultaneous captures.",
+    "Absolute grid support differs between high-resolution SPOT and Sentinel. Relative coarsening of the delivered product is a controlled degradation. A single shared optical address for S2 and SPOT, no tuning on SPOT.",
+    "Five grouped labels on central crops. Native adapter screen only. No official 19-category benchmark equivalence or claim that paid projectors are replaced."
+  ]
+}
