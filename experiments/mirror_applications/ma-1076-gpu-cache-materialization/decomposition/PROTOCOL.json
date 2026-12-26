@@ -1,0 +1,20 @@
+{
+  "experiment_id": "MA-1076",
+  "amendment": "AM-01",
+  "type": "CPU-only deployment analysis after the primary experiment. No new fresh data. No new fitting or change to the primary decision.",
+  "rationale": "The preregistered CPU conversion gate passed on 6/6 blocks at K=1024. DHE also benefits at batch 512 while unmodified DHE wins at batch one. Identify which operations matter.",
+  "hypothesis": "At small batches, the cost of collecting and scattering misses can outweigh decoder savings. At larger batches decoding fewer rows should beat a cached-vector path that still computes the unneeded rows. Precomputing trigonometric values is a separate control.",
+  "basis": "Use original G/H paid DHE and K=1024 rotation from freeze 93556a70. Same test inputs as primary. No tuning on fresh labels. All timing and functional checks over both panels and three seeds.",
+  "methods": {
+    "dhe.direct": "Native DHE. All rows.",
+    "dhe.gather": "Always decode all users/items, then exact lookup and torch.where selecting the stored values. Same terminal vectors as packed path.",
+    "dhe.stored": "Original packed DHE. Miss compaction and gather/scatter.",
+    "rotate.lazy": "Original DHE plus 8 angles per key, dense masked operation.",
+    "rotate.precomputed": "Keep 16 sines/cosines per hot item instead of angles. Decode all, apply masked rotations. Full serialized file.",
+    "rotate.gather": "Always decode all users/items and then select the terminal vectors via torch.where. Same vectors as packed path.",
+    "rotate.stored": "Original materialized rotation with compacted misses. No angular parameters."
+  },
+  "timing": "Pin first available CPU core, one thread, no training in parallel. Batches 1,8,32,64,128,256,512. For each K=1024, panel, seed and batch, take the same 192 equally spaced chronological windows and 16 warmups. Measure each method in PCG64(107698+seed+batch) shuffled order, then reverse the order in each window. Keep both timings. Report QPS from total, P50/95/99 over 384 calls and QPS ratios across seeds. For batch 1 also distinguish hits and misses. No exclusions.",
+  "validation": "Round-trip all encodings, charge metadata, recover scores and compare all observations to corresponding direct form within 2e-5 absolute logit tolerance. No added trained state. Store separate hashes for code and binary. No measurement of GPU or causal kernel decomposition.",
+  "decision": "Descriptive only. Report the throughput ratio of stored to gather for paired DHE and rotation. Identify the smallest scheduled batch at which >=1.05 ratio holds on 6/6 blocks for that size and all higher sizes, or none. Report precomputed vs lazy and gather vs lazy as well. Do not choose a new model."
+}
