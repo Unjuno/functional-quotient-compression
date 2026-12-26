@@ -113,7 +113,7 @@ def write_results_core(results):
             rows.append({'condition':'fresh_gpu','world_or_seed':seed,'method':method,'serialized_bytes':v['payload_bytes'],'train_tokens_or_examples':v['compute']['training_examples'],'optimizer_updates':v['compute']['updates'],'wall_time_s':v['compute']['wall_seconds'],'primary_metric':'AUC','primary_value':v['metrics']['auc'],'secondary_metric':'logloss','secondary_value':v['metrics']['logloss'],'status_note':f"GPU={results['device']}; cache=disabled; QPS={v['throughput']['qps']}; p95_ms={v['throughput']['p95_ms']}; replay_max={v['max_replay_logit_diff']}"})
     with (ROOT/'RESULTS_CORE.csv').open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n'); w.writeheader(); w.writerows(rows)
-def run_dev():
+def run_dev(output_dir=None):
     if not torch.cuda.is_available(): raise RuntimeError('MA-1066 requires a reviewed CUDA GPU profile; CPU is not an admissible QPS substitute')
     device=torch.device('cuda'); tr,dv,_,prior=read_rows(False); details={}; selected={}
     for method in METHODS:
@@ -122,7 +122,13 @@ def run_dev():
             _,hist,comp=train_one(method,tr,dv,seed,max(EPOCHS),device); details[method][str(seed)]={'metrics':hist,'compute':comp}
         selected[method]=min(EPOCHS,key=lambda ep:np.mean([details[method][str(s)]['metrics'][ep]['logloss'] for s in DEV]))
     out={'experiment_id':'MA-1066','train_rows':len(tr),'dev_rows':len(dv),'excluded_previous_audit_rows':prior,'audit_metrics_opened':False,'device':torch.cuda.get_device_name(0),'seeds':DEV,'methods':details,'selected_epochs':selected,'collisions':collisions()}
-    RUNS.mkdir(exist_ok=True); (RUNS/'development.json').write_text(json.dumps(out,indent=2)+'\n'); (RUNS/'DEVELOPMENT_SELECTION.json').write_text(json.dumps({'selected_epochs':selected,'audit_opened':False},indent=2)+'\n')
+    outdir=Path(output_dir) if output_dir else RUNS; outdir.mkdir(parents=True,exist_ok=True)
+    (outdir/'metrics.json').write_text(json.dumps(out,indent=2)+'\n'); (outdir/'development.json').write_text(json.dumps(out,indent=2)+'\n'); (outdir/'DEVELOPMENT_SELECTION.json').write_text(json.dumps({'selected_epochs':selected,'audit_opened':False},indent=2)+'\n')
+    ckdir=outdir/'checkpoints'; ckdir.mkdir(exist_ok=True)
+    for method in METHODS:
+        for seed in DEV:
+            model,_,_=train_one(method,tr,None,seed,int(selected[method]),device)
+            torch.save({'method':method,'seed':seed,'selected_epoch':int(selected[method]),'state_dict':model.state_dict()},ckdir/f'{method}_{seed}.pt')
 def load_freeze():
     f=json.loads((ROOT/'FRESH_FREEZE.json').read_text())
     for key,path in [('protocol_sha256',ROOT/'PROTOCOL.json'),('runner_sha256',ROOT/'source/train.py'),('selection_sha256',RUNS/'DEVELOPMENT_SELECTION.json'),('tt_ops_sha256',VENDOR/'tt_embeddings_ops.py'),('tt_cuda_sha256',VENDOR/'tt_embeddings_cuda.cu')]:
@@ -153,6 +159,6 @@ def run_audit():
     (RUNS/'audit').joinpath('results.json').write_text(json.dumps(results,indent=2)+'\n'); write_results_core(results)
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(); ap.add_argument('--phase',choices=['dev','audit'],required=True); args=ap.parse_args()
-    if args.phase=='dev': run_dev()
+    ap=argparse.ArgumentParser(); ap.add_argument('--phase',choices=['dev','audit'],required=True); ap.add_argument('--output-dir'); args=ap.parse_args()
+    if args.phase=='dev': run_dev(args.output_dir)
     else: run_audit()
