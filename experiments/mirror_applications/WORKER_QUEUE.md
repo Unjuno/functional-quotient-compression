@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-26, MA-1076
+## Current handoff — 2026-12-26, MA-1066 AM-01
+
+MA-1066 AM-01 corrected the terminal bag offset and device placement. All 17 CPU tests passed, including upstream Python forward with stubbed kernels. No native CUDA measurement or new scientific claim. A fresh dataset and reviewed GPU runtime are needed. [Amendment](ma-1066-ttrec-role-mirror/AMENDMENT.md)
+
+Proceed to P0 MA-1079 (PA345). Test DOFA wavelength filters against the native generator and cheaper controls on held-out band configurations. Keep GPU-only questions separate.
+
+## Previous handoff — 2026-12-26, MA-1076
 
 MA-1076 is NOT ESTABLISHED on GPU. On CPU, conversion of 1,024 hot rotations to vectors passes 6/6 on speed, fidelity and storage (76,457 to 109,399 B), but the joint view test fails 6/6 against TT8 or replacement. In a separate CPU repeat, suppressing redundant decoder rows yields ≥5% paired gains at batches 128–512 for DHE and rotation against full generation plus lookup. 204 primary and 42 additional files reproduced exactly. Static MovieLens 32M observations, no hardware counter or native TT-Rec evidence. A GPU inventory plan was prepared only.
 

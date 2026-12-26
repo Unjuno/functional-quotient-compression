@@ -24,9 +24,13 @@ Canonical branch: `research/mirror-application-worker-ready-20261007`
 
 ## Next candidate
 
-Correct the MA-1066 native TT offset guard in its own research branch. Then move to the next P0 experiment, MA-1079 (PA345), retaining unresolved GPU controls separately.
+Proceed to P0 MA-1079 (PA345). Test DOFA wavelength filters against the native generator and cheaper controls on held-out band configurations. Keep GPU-only questions separate.
 
 ## Verified handoffs
+
+### MA-1066 · UNTESTED · 2026-12-26
+
+MA-1066 AM-01 corrected the terminal bag offset and device placement. All 17 CPU tests passed, including upstream Python forward with stubbed kernels. No native CUDA measurement or new scientific claim. A fresh dataset and reviewed GPU runtime are needed. [Amendment](ma-1066-ttrec-role-mirror/AMENDMENT.md)
 
 ### MA-1076 · NOT ESTABLISHED · 2026-12-26
 
