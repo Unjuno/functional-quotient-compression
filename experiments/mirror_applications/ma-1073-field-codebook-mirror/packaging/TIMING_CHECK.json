@@ -1,0 +1,26 @@
+{
+  "experiment_id": "MA-1073",
+  "amendment": "AM-02-T",
+  "type": "Post hoc technical repeat, no changes to registered outcomes",
+  "reason": "Native and expanded-gap serve via identical code and have identical weights, but AM-02 showed broad gaps/native QPS ratios (E .426–1.720, F .567–1.416). Estimates near the .8 threshold may be fragile. Repeat selected paths with more calls, pin CPU and report the dispersion of repeated measurements.",
+  "input": "Same paid exports. 2 panels x 3 seeds. AM-01 timing batches. No labels. Reuse no optimization or timing samples from the main runs.",
+  "methods": [
+    "qr_add",
+    "qr_mul",
+    "tt4",
+    "offset.compact.plain",
+    "offset.compact.rotate",
+    "partial.compact.plain",
+    "alias.matched.rotate",
+    "alias.matched.block",
+    "folded"
+  ],
+  "modes": [
+    "native",
+    "bitset",
+    "gaps"
+  ],
+  "cpu": "One process. Use lowest CPU in process affinity. Single-thread torch, no concurrent model fitting. 32 untimed warmups per model. Preallocate the batch.",
+  "test": "Twelve rounds. PCG64(107396) permutes model order by round. Time 32 successive forward calls with a single timer, twice in each round reversing order in the second half. Total 768 measured invocations per path per seed. Use per-round mean time from both halves. Report median round QPS, empirical p10/p90 of per-round QPS. Also report the 12 paired ratios to qr_add and all expanded/native ratios. CPU wall-clock QPS. No exclusion. No hyperparameter updates.",
+  "decision": "For sensitivity only, compare the .80 threshold using median paired round QPS ratios under the same mode for each method and seed. A slowdown relative to expanded/native jitter is descriptive. This exercise cannot upgrade or rescue the original gates. No new fresh evidence."
+}
