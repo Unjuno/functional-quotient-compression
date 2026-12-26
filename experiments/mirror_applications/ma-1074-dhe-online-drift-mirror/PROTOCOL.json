@@ -1,0 +1,80 @@
+{
+  "experiment_id": "MA-1074",
+  "title": "Online recommender Mirror code update without full table rebuild",
+  "status": "SCREENING",
+  "base_commit": "c935a903daca5c7d1d48aa50d05b5bd50f239cba",
+  "prior_art_refs": [
+    "PA338",
+    "PA340",
+    "PA342"
+  ],
+  "hypothesis": "After a frozen shared DHE substrate is trained on earlier MovieLens interactions, updating only a bounded item Mirror code state from prior time windows tracks later rating behavior with lower writable bytes/update compute than full DHE or independent table adaptation, and beats byte-near sparse residual/gate controls.",
+  "dataset": {
+    "name": "MovieLens 1M",
+    "source": "https://files.grouplens.org/datasets/movielens/ml-1m.zip",
+    "archive_sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "label": "rating >=4",
+    "split": "After prior-audit exclusions, sort by timestamp; first 50% is base training. Remaining 50% is split into four chronological 10% development adaptation/evaluation windows (windows 1-3 may train later windows; window 4 is final development evaluation). Final 10% is reserved fresh audit and is not read by development runner."
+  },
+  "physical_object": "Frozen DHE decoder and GMF head, optionally update states.",
+  "mirror_coordinate": "Per-item 16-angle Givens state updated only from past observed windows.",
+  "logical_multiplicity": "Time-adapted item representations across sequential temporal windows.",
+  "controls": [
+    "Frozen DHE no update",
+    "DHE decoder/head online update",
+    "Sparse per-item residual online update",
+    "Sparse per-item replacement online update",
+    "Per-item Mirror code online update",
+    "Full independent item table update where feasible"
+  ],
+  "development": {
+    "seeds": [
+      107400,
+      107401
+    ],
+    "epochs": [
+      1,
+      2,
+      3
+    ],
+    "selection": "Development chronological windows only; choose update steps and sparse budget from dev windows, then lock before fresh seeds.",
+    "sequence": "Fit frozen base on first 50%; each online method sees labels only from prior development windows and evaluates on the immediately following window; never shuffle across windows. Final dev window can evaluate adaptation but not select tuning after accessing its metrics.",
+    "amendment": "DEV-01: data-only window summary confirms nonconstant positive rates on windows 1-4; no audit summary retained. Freeze candidate adaptation budget on windows 1-3 before final audit. User requested ongoing work; no run yet."
+  },
+  "fresh": {
+    "seeds": [
+      107410,
+      107411
+    ],
+    "locked_before_access": true,
+    "audit_opened": false
+  },
+  "success_gate": "Both fresh seeds: Mirror reaches within 0.002 overall logloss of full online adaptation, reduces writable bytes by >=50% and update compute by >=20% versus full-table update, while improving drift-window AUC by >=0.005 over sparse residual/gate controls at equal update budget.",
+  "failure_gate": "Mirror misses quality/bytes/compute gate or sparse residual/simple gate matches within 0.005 AUC.",
+  "storage": {
+    "authority": "actual serialized inference payload plus actual writable online state bytes",
+    "paid_objects": [
+      "frozen DHE tensors",
+      "Mirror codes",
+      "residual/table state",
+      "index maps",
+      "optimizer state if retained",
+      "metadata"
+    ]
+  },
+  "compute": {
+    "report": [
+      "window examples",
+      "updates",
+      "active FLOPs",
+      "optimizer state bytes",
+      "wall time",
+      "window inference throughput"
+    ]
+  },
+  "boundaries": [
+    "No lookahead; updates at window t use only labels observed before t+1 evaluation.",
+    "MovieLens temporal change is not production drift evidence.",
+    "A frozen-base warmup and all controls use identical split and update budget."
+  ]
+}

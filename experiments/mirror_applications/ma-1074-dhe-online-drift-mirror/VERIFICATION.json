@@ -1,0 +1,24 @@
+{
+  "experiment_id": "MA-1074",
+  "commit": null,
+  "tests": {
+    "command": "python experiments/mirror_applications/ma-1074-dhe-online-drift-mirror/source/windows.py",
+    "passed": 1,
+    "failed": 0
+  },
+  "serialization": {
+    "roundtrip_checked": false,
+    "byte_exact": false
+  },
+  "metric_replay": {
+    "checked": false,
+    "max_difference": null
+  },
+  "fresh_split_integrity_checked": true,
+  "notes": [
+    "Verified archive SHA/size; previous audit pairs excluded.",
+    "Data-only source returns warmup plus four dev windows only; final audit rows are not returned.",
+    "First execution bug: rating string was compared to integer; fixed before valid summary.",
+    "No model training or audit metric access."
+  ]
+}
