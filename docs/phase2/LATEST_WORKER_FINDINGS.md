@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### Historical branch audit · 2026-12-26
+
+[Evidence map](../../experiments/mirror_applications/evidence_map/README.md) · [Search offline](../../experiments/mirror_applications/evidence_map/MAP.html) · [Pinned files](../../experiments/mirror_applications/evidence_map/PINS.csv) · [Rechecks](../../experiments/mirror_applications/evidence_map/HISTORICAL_CHECKS.json)
+
+The cumulative ledger now includes 29 previously separate branch decisions across 27 IDs. MA-350 is PROMISING only for an oracle rotation grid. MA-1141 is NOT ESTABLISHED because its teacher failed. The remaining 25 IDs have scoped FAILs. The interrupted GPT-2 experiment for MA-526 remains inconclusive, alongside a distinct failed Pythia screen. Both MA-533 and MA-534 have two separate protocols. Eighty-six tests passed. Numeric replay limits for MA-352, MA-1018 and MA-1120 are retained. No new fresh worlds were used in reconciliation.
+
 ### MA-1072 · FAIL · 2026-12-26
 
 MA-1072 is a scoped FAIL on MovieLens 32M. The selected rotation costs 113,321 B and gets .586176/.583447 tail AUC vs .587937/.584695 for a 55,975 B bias. All 798 audit exports verified. Separate AM-03 confirms a simple known/unknown user fallback with .039404/.038622 lower BCE vs raw DHE at 6.37% extra bytes. No incremental rotation win in either follow-up panel.

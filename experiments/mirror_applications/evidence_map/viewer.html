@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Mirror / View　実験地図</title>
+<style>
+*{box-sizing:border-box}
+:root{--fg:#122e39;--muted:#526972;--paper:#fbfcf9;--line:#d5dfde;--sea:#006c68;--FAIL:#b3523b;--PROMISING:#007869;--UNTESTED:#536a75;--NE:#916012;--other:#5667ab}
+body{margin:0;background:#f0f4f2;color:var(--fg);font:15px/1.56 system-ui,"Noto Sans JP",sans-serif}
+header{background:#103642;color:#fff}
+main,.container{max-width:1440px;margin:auto;padding:22px 4.4vw}
+.container{padding-top:28px;padding-bottom:26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kicker{letter-spacing:.12em;text-transform:uppercase;font:600 12px/1.5 ui-monospace,monospace;color:#a5dbd1}
+h1{font-size:clamp(25px,3.5vw,39px);letter-spacing:-.04em;font-weight:660;line-height:1.22;margin:13px 0 8px}
+header p{max-width:78ch;color:#dcecea;margin:0}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:white;cursor:pointer;border-radius:7px;padding:7px 13px}
+button:hover,button[aria-pressed=true]{border-color:var(--sea);color:var(--sea);background:#effaf8}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3b88b8;outline-offset:2px}
+small,.small{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:15px}
+.stats button{position:relative;text-align:left;background:var(--paper);padding:12px 16px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stats b{display:block;font:600 29px/1.25 system-ui;font-variant-numeric:tabular-nums}
+.stats button::before{position:absolute;content:"";inset:0 auto 0 0;background:var(--accent);width:4px}
+.stats button[aria-pressed=true]{border:1px solid var(--sea);box-shadow:0 0 0 1px var(--sea)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+h2,h3,p{margin:0} h2{font-size:18px;letter-spacing:-.015em} h3{font-size:15px} p+p{margin-top:8px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.dot{height:9px;width:9px;border-radius:50%;margin-right:5px;display:inline-block;background:var(--accent)}
+.lane{display:grid;grid-template-columns:96px minmax(120px,1fr) 100px;align-items:center;margin:11px 0;gap:14px}
+.lane>button{padding:2px 8px;font-size:13px}
+.bar{display:flex;overflow:hidden;height:18px;border-radius:6px;background:#e1e9e8}
+.bar button{padding:0;border:0;border-radius:0;background:var(--accent);color:#fff;font:600 11px/18px system-ui;overflow:hidden;white-space:nowrap}
+.bar button:hover{box-shadow:inset 0 0 0 2px #142835}
+.bar button[data-status="UNTESTED"]{background:#cfdbdf;color:#2d424a}
+.end{text-align:right;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
+.quick{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0 3px}
+.quick button{font-size:13px;padding:4px 9px}
+.filters{display:grid;grid-template-columns:1.5fr 1fr .52fr 1.35fr auto;gap:10px;align-items:end;margin:14px 0 12px}
+label{font-size:12px;font-weight:620;color:var(--muted);min-width:0}
+input,select{display:block;margin-top:4px;width:100%;background:white;font-size:14px;font-weight:430;color:var(--fg);height:40px;border:1px solid #bbcaca;border-radius:7px;padding:7px 9px;min-width:0}
+#reset{height:40px}
+#summary{font-size:13px;color:var(--muted);margin-top:5px}
+.browse{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.28fr);gap:15px;align-items:start}
+.list{max-height:740px;overflow:auto;overscroll-behavior:contain;padding:0}
+.item{padding:12px 15px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;display:block}
+.item[aria-pressed=true]{box-shadow:inset 4px 0 var(--sea);background:#e1f2ee}
+.item strong{display:block;font-size:14px;line-height:1.36;font-weight:580;margin:5px 0 3px}
+.item small,.item .family{display:block}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+code,.id{font:600 13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.badge{color:var(--accent);font-size:11px;font-weight:770;letter-spacing:.025em;display:inline-flex;align-items:center}
+.push{margin-left:auto}
+.detail{min-width:0;overflow-wrap:anywhere}
+.detail h2{font-size:21px;margin:6px 0 5px;line-height:1.36}
+.detail h3{margin:15px 0 5px}
+.detail .highlight{background:#e8f4f1;border-left:3px solid #34877e;padding:12px 14px;margin:13px 0;font-size:14px;border-radius:0 7px 7px 0}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:15px 0;font-size:14px}
+dt{font-size:12px;color:var(--muted);font-weight:550;padding-top:2px}dd{margin:0}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+details p{margin-top:8px;font-size:14px}
+.ver{background:white;padding:13px;border:1px solid var(--line);border-radius:9px;margin:9px 0}
+.ver p{font-size:13px;color:var(--muted);margin-top:6px}
+.ver .warning{color:#854621}
+.ver a{font-size:13px;margin-right:14px;display:inline-block}
+.empty{padding:21px;color:var(--muted)}
+footer{font-size:12px;color:var(--muted);padding-bottom:22px}
+#paging{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 15px}
+#paging button:disabled{opacity:.45;cursor:default}
+@media(max-width:840px){.filters{grid-template-columns:2fr 1fr 1fr}.filters label:nth-child(4){grid-column:1/3}.browse{grid-template-columns:1fr}.list{max-height:350px}.top{flex-wrap:wrap}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}.list{padding:0}}
+@media(max-width:540px){.kicker{font-size:10px}.container,main{padding:16px 13px}.stats{gap:7px}.stats button{padding:9px 10px}.stats button:first-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.stats b{font-size:22px}.stats small{font-size:11px}.panel{padding:13px}.list{padding:0}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/3}.filters label:nth-child(4){grid-column:1/2}.lane{grid-template-columns:46px 1fr 79px;gap:7px}.lane>button{padding:3px}.end{font-size:10px;white-space:nowrap}h2{font-size:17px}header p{font-size:13px}dl{grid-template-columns:1fr;gap:3px}dt{margin-top:6px}.detail h2{font-size:18px}.quick{gap:5px}.quick button{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="container">
+<div class="top kicker"><span>Functional Quotient Compression</span><span id="date"></span></div>
+<h1>Mirror / View　実験地図</h1>
+<p>どの重みを共有でき、どこで専用のパラメータが必要になるか。各候補の仮説、対照、測定結果と限界を、元の記録までたどれます。</p>
+</div></header>
+<main>
+<nav class="stats" id="stats" aria-label="判定で絞り込む"></nav>
+<section class="panel">
+<div class="top"><h2>優先度別の検証状況</h2><div class="legend" id="legend"></div></div>
+<div id="distribution"></div>
+<p class="small" id="scope"></p>
+<details><summary>判定と検証記録の読み方</summary>
+<p>FAIL はその実験条件で基準に届かなかったことを示します。PROMISING は条件付きの有望な結果です。実運用への採用や独立した容量の増加を意味しません。NOT ESTABLISHED は仮説を判定する根拠が不足しています。UNTESTED には準備や中断の記録がある候補も含みます。</p>
+<p>候補は ID ごとに一度だけ数えます。同じ ID の別手順、開発試験、追加検証は個別の記録として表示します。異なる課題の AUC、誤差、速度や保存量は直接順位付けできません。</p>
+<p>「再計算」「保存復元」は各検証ファイルの標準項目をそのまま示します。欄がない場合は元の報告をご確認ください。ファイルの取得とハッシュ照合だけで、科学的な再現が確認できるわけではありません。</p>
+</details>
+</section>
+<section class="panel" id="find">
+<div class="top"><h2>候補を探す</h2><span class="small">原文の英語でも検索できます</span></div>
+<div class="quick" id="quick"></div>
+<div class="filters">
+<label>番号・キーワード<input id="q" type="search" placeholder="例　241、MoE、private、量子化"></label>
+<label>判定<select id="status"></select></label>
+<label>優先度<select id="priority"></select></label>
+<label>分野<select id="family"></select></label>
+<button id="reset">すべて表示</button>
+</div>
+<div class="row"><label>記録の種類<select id="kind"><option value="">すべての記録</option><option value="reconciled">別ブランチから再照合</option><option value="multiple">複数の記録あり</option><option value="feasibility">実行可否の確認</option><option value="empty">参照先の登録なし</option></select></label>
+<span class="push" id="summary" role="status"></span></div>
+</section>
+<div class="browse">
+<section class="panel list" id="list" aria-label="検索結果"></section>
+<section class="panel detail" id="detail" aria-label="選択した候補" tabindex="-1"></section>
+</div>
+<footer>オフライン版　検索・集計はこのファイル内で完結します。元の報告を開くときだけ GitHub に接続します。</footer>
+</main>
+<script id="data" type="application/json">__MAP_JSON__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("data").textContent);
+const names={"PROMISING":"有望","FAIL":"基準未達","NOT ESTABLISHED":"判定保留","UNTESTED":"未検証","SCREENING":"試験中","REPLICATED":"再現済み","ADOPTED":"採用"};
+const scopes={ledger:"台帳の記録",reconciled:"別ブランチの記録",feasibility:"実行可否の確認",follow_up:"追加検証",pilot:"予備試験",disposition:"実験保留"};
+const stages={dev:"開発段階",fresh:"追加データあり","weight holdout":"未見タスクの重み","controller blocked":"教師の性能不足"};
+const labels={report:"報告",protocol:"手順",verification:"検証",table:"結果表"};
+const tones={"NOT ESTABLISHED":"NE",UNTESTED:"UNTESTED",PROMISING:"PROMISING",FAIL:"FAIL"};
+const filters=["q","status","priority","family","kind"];
+const wordmap={"量子化":"quant","専門家":"expert","推論":"inference","推薦":"recommendation","共有":"shared","注意":"attention","圧縮":"compress","深さ":"depth","速度":"runtime","学習":"learn","未見":"held-out","予測":"forecast","保存":"storage","専用":"private","継続":"continual","蒸留":"distill","位置":"position","言語":"language","衛星":"earth observation"};
+const entries=db.entries.map(r=>({...r,text:[r.id,r.family,r.proposal,r.shared_object,r.mirror_coordinate,r.logical_multiplicity,r.cheapest_control,r.first_metric,r.prior_art_refs,r.claim,r.limits,r.lane,r.mirror_delta,r.worker_note].join(" ").toLowerCase()}));
+const colors=s=>"var(--"+(tones[s]||"other")+")";
+let shown=[],offset=0,chosen="MA-241";
+const limit=40;
+const el=(tag,cls="",txt="")=>{let e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;return e};
+const button=(txt,click)=>{let e=el("button","",txt);e.type="button";e.onclick=click;return e};
+function tag(s){let e=el("span","badge",s);e.style.setProperty("--accent",colors(s));e.prepend(el("span","dot"));return e}
+function opts(id,all,values){$(id).add(new Option(all,""));for(const k of values)$(id).add(new Option(id==="status"?names[k]+" · "+k:k,k))}
+function set(values){filters.forEach(k=>$(k).value=values[k]||"");apply()}
+function overview(){
+ $("date").textContent=db.date+"  /  UTC";
+ opts("priority","すべて",["P0","P1","P2"]);
+ opts("status","すべて",Object.keys(names).filter(s=>db.registry[s]));
+ opts("family","すべての分野",[...new Set(entries.map(x=>x.family))].sort());
+ let all=["",...Object.keys(names).filter(s=>db.registry[s])];
+ for(const s of all){
+  const b=button("",()=>{ $("status").value=$("status").value===s?"":s;apply() });
+  b.dataset.s=s;b.style.setProperty("--accent",s?colors(s):"#143e4b");b.append(el("small","",s?names[s]:"全候補"),el("b","",(s?db.registry[s]:entries.length).toLocaleString("en")));$("stats").append(b);
+  if(s){let l=el("span","",names[s]);l.style.setProperty("--accent",colors(s));l.prepend(el("span","dot"));$("legend").append(l)}
+ }
+ for(const p of ["P0","P1","P2"]){
+  const rows=entries.filter(x=>x.priority===p),bar=el("div","bar"),lane=el("div","lane");
+  for(const s of all.filter(Boolean)){
+   const n=rows.filter(x=>x.status===s).length;if(!n)continue;
+   const piece=button(n/rows.length>(window.innerWidth<541 ? .13 : .075)?n:"",()=>set({priority:p,status:s}));
+   piece.style.width=(100*n/rows.length)+"%";piece.dataset.status=s;piece.style.setProperty("--accent",colors(s));
+   piece.title=p+" "+names[s]+" "+n+"件";piece.setAttribute("aria-label",piece.title);bar.append(piece)
+  }
+  lane.append(button(p,()=>set({priority:p})),bar,el("div","end","未検証 "+rows.filter(x=>x.status==="UNTESTED").length+"/"+rows.length));$("distribution").append(lane)
+ }
+ $("scope").textContent="候補 "+entries.length.toLocaleString("en")+" 件　台帳 "+db.ledger+" 件　参照記録 "+db.pins+" 件。棒を選ぶと判定と優先度で絞り込めます。";
+ for(const [s,v] of [["P0 未検証",{priority:"P0",status:"UNTESTED"}],["専門家の共有",{q:"expert tying"}],["KV キャッシュ",{q:"KV cache"}],["LoRA",{q:"LoRA"}],["専用パラメータ",{q:"private"}],["推薦モデル",{q:"recommendation"}],["複数の記録",{kind:"multiple"}]])$("quick").append(button(s,()=>set(v)))
+}
+function match(r,t){
+ if(/^\d+$/.test(t))return parseInt(r.id.slice(3),10)===Number(t);
+ if(/^ma-\d+$/.test(t))return parseInt(r.id.slice(3),10)===Number(t.slice(3));
+ return r.text.includes(wordmap[t]||t)
+}
+function apply(){
+ const s=$("status").value,p=$("priority").value,f=$("family").value,k=$("kind").value,q=$("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ shown=entries.filter(r=>(!s||s===r.status)&&(!p||p===r.priority)&&(!f||f===r.family)&&q.every(t=>match(r,t))&&
+ (!k||(k==="empty"?!r.variants.length:k==="multiple"?r.variants.length>1:r.variants.some(v=>v.scope===k))));
+ document.querySelectorAll("#stats button").forEach(e=>e.setAttribute("aria-pressed",String(e.dataset.s===s)));
+ offset=0;
+ if(!shown.some(r=>r.id===chosen))chosen=shown[0]?.id;
+ const n=shown.findIndex(r=>r.id===chosen);if(n>=limit)offset=Math.floor(n/limit)*limit;
+ $("summary").textContent=shown.length.toLocaleString("en")+" 件が該当　うち未検証 "+shown.filter(r=>r.status==="UNTESTED").length+" 件";
+ renderList();detail();$("list").scrollTop=0
+}
+function renderList(){
+ let host=$("list");host.replaceChildren();
+ if(!shown.length){host.append(el("p","empty","一致する候補がありません。検索語や絞り込みを減らしてください。"));return}
+ const nav=el("div","","");nav.id="paging";
+ for(const [txt,d] of [["前へ",-limit],["次へ",limit]]){
+  const b=button(txt,()=>{offset+=d;chosen=shown[offset].id;renderList();detail();host.scrollTop=0});
+  b.disabled=offset+d<0||offset+d>=shown.length;
+  if(d>0)nav.append(el("small","",(offset+1)+"–"+Math.min(offset+limit,shown.length)+" / "+shown.length));nav.append(b)
+ }
+ host.append(nav);
+ for(const r of shown.slice(offset,offset+limit)){
+  let b=button("",()=>{chosen=r.id;document.querySelectorAll(".item").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.id===chosen)));detail();if(window.innerWidth<=840)$("detail").scrollIntoView({block:"start"})});
+  b.dataset.id=r.id;b.className="item";b.setAttribute("aria-pressed",String(chosen===r.id));
+  let head=el("div","row");head.append(el("span","id",r.id),tag(r.status),el("small","push",r.priority));
+  b.append(head,el("strong","",r.proposal),el("small","family",r.family+(r.variants.length>1?"　記録 "+r.variants.length:"")));host.append(b)
+ }
+}
+function detail(){
+ const r=shown.find(x=>x.id===chosen),host=$("detail");host.replaceChildren();
+ if(!r){host.append(el("p","empty","候補を選ぶと詳細が表示されます。"));return}
+ let line=el("div","row");line.append(el("span","id",r.id),tag(r.status),el("small","push",r.priority+" · "+r.prior_art_refs));
+ host.append(line,el("h2","",r.proposal),el("p","small",r.family));
+ let msg=el("div","highlight");msg.append(el("h3","",r.claim?"台帳の結論と適用範囲":"検証する仮説"),el("p","",r.claim||r.mirror_delta));host.append(msg);
+ let dl=el("dl");for(const [title,v] of [["共有する対象",r.shared_object],["追加する自由度",r.mirror_coordinate],["期待する機能",r.logical_multiplicity],["最小の対照",r.cheapest_control],["主要な指標",r.first_metric]])dl.append(el("dt","",title),el("dd","",v));host.append(dl);
+ if(r.claim)host.append(el("h3","","検証した仮説"),el("p","",r.mirror_delta));
+ if(r.limits)host.append(el("h3","","制約と補足"),el("p","",r.limits));
+ if(r.worker_note){let d=el("details");d.open=!r.claim;d.append(el("summary","","作業記録"),el("p","",r.worker_note));host.append(d)}
+ host.append(el("h3","","参照記録　"+r.variants.length+" 件"));
+ if(!r.variants.length)host.append(el("p","small","この版で照合した参照先はありません。未検証の候補には手順の検討や保留中のものも含まれます。"));
+ for(const v of r.variants){
+  let box=el("div","ver");let h=el("div","row");h.append(el("b","",scopes[v.scope]),tag(v.status),el("code","push",v.revision.slice(0,9)));box.append(h);
+  if(v.note)box.append(el("p","warning",v.note));
+  if(v.tests)box.append(el("p","",(stages[v.stage]||v.stage)+"　今回再実行したテスト "+v.tests+" 件合格"));
+  const flag=s=>s==="yes"?"確認済み":s==="no"?"未確認":"標準項目なし";
+  if(v.scope!=="feasibility")box.append(el("p","","元記録の申告　再計算 "+flag(v.replay)+" ／ 保存復元 "+flag(v.roundtrip)));
+  let link=el("div");for(const [key,label] of Object.entries(labels)){
+   const path=v.files[key];if(!path)continue;
+   const a=el("a","",label+(key==="table"&&v.rows!==""?" "+v.rows+"行":""));a.href=db.references+path[0]+"/"+path[1];a.target="_blank";a.rel="noopener noreferrer";link.append(a)
+  }
+  box.append(link);host.append(box)
+ }
+}
+overview();
+filters.forEach(k=>$(k).addEventListener(k==="q"?"input":"change",apply));
+$("reset").onclick=()=>{chosen="MA-001";set({})};
+if(/^#MA-\d{3,}$/.test(location.hash))$("q").value=location.hash.slice(1);
+apply();
+</script>
+</body>
+</html>

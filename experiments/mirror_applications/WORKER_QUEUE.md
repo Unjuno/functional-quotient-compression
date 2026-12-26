@@ -4,6 +4,12 @@ MA-1072 is a scoped FAIL on MovieLens 32M. The selected rotation costs 113,321 B
 
 Next actionable P0 is MA-1073, cross-field sharing with actual codebook bytes and canonical QR and TT controls. Retain the earlier feasibility results, use new cohorts and keep MovieLens 1M retired. GPU-specific blockers on MA-1066, MA-1068 and MA-1069 remain.
 
+### Historical branch audit · 2026-12-26
+
+[Evidence map](evidence_map/README.md) · [Search offline](evidence_map/MAP.html) · [Pinned files](evidence_map/PINS.csv) · [Rechecks](evidence_map/HISTORICAL_CHECKS.json)
+
+The cumulative ledger now includes 29 previously separate branch decisions across 27 IDs. MA-350 is PROMISING only for an oracle rotation grid. MA-1141 is NOT ESTABLISHED because its teacher failed. The remaining 25 IDs have scoped FAILs. The interrupted GPT-2 experiment for MA-526 remains inconclusive, alongside a distinct failed Pythia screen. Both MA-533 and MA-534 have two separate protocols. Eighty-six tests passed. Numeric replay limits for MA-352, MA-1018 and MA-1120 are retained. No new fresh worlds were used in reconciliation.
+
 ## Previous handoff — 2026-12-26, MA-1071
 
 MA-1071 is a scoped FAIL on held-out restaurant region × facet cells. Mirror mean loss .649798 vs .650865 native, .669537 six pair gates and .646514 uniform. Payload 11,255 B vs 13,355 B for six pair gates and 9,896 B uniform. All 45 fits reproduce exactly. Five initializations on one 292-interaction audit. Native task gates can absorb the first rotation. Geographic specialization remains uncertain, especially in the two small regions.

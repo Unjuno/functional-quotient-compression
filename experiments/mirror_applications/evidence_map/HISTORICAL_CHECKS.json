@@ -1,0 +1,684 @@
+{
+  "date": "2026-12-26",
+  "evidence": "One isolated folder per historical head. Only the listed checks were repeated. No new fresh splits.",
+  "external": [
+    {
+      "data": "Two development Y4M clips checked against source/dataset_manifest.json. No fresh clips.",
+      "id": "MA-945",
+      "metric_max_difference": 7.781735273937329e-07,
+      "payloads": 22,
+      "rows": 44,
+      "script": "source/verify_results.py",
+      "tolerance": 1e-05
+    },
+    {
+      "all_sizes_match": true,
+      "data": "Three original adapter files and three configs matched source/artifact_manifest.json.",
+      "id": "MA-1097",
+      "independent_bytes": 482216,
+      "metric_max_difference": 0.0,
+      "rows": 18,
+      "script": "source/analyze_bank.py"
+    }
+  ],
+  "focused": [
+    {
+      "all_hashes_match": true,
+      "id": "MA-350",
+      "metric_max_difference": 0.0,
+      "numpy": "2.3.5",
+      "original_tolerance": 1e-12,
+      "rows": 24,
+      "within_tolerance": true
+    },
+    {
+      "id": "MA-583",
+      "limit": "Compares the recorded scorer, which can use higher precision than serialized tensors.",
+      "metric_max_difference": 0.0,
+      "numpy": "2.3.5",
+      "rows": 8,
+      "sizes_all_match": true
+    },
+    {
+      "id": "MA-585",
+      "limit": "Compares the recorded scorer, which can use higher precision than serialized tensors.",
+      "metric_max_difference": 0.0,
+      "numpy": "2.3.5",
+      "rows": 80,
+      "sizes_all_match": true
+    },
+    {
+      "id": "MA-586",
+      "limit": "Compares the recorded scorer, which can use higher precision than serialized tensors.",
+      "metric_max_difference": 0.0,
+      "numpy": "2.3.5",
+      "rows": 8,
+      "sizes_all_match": true
+    },
+    {
+      "external_base_replayed": false,
+      "id": "MA-760",
+      "metric_max_difference": 0.0,
+      "numpy": "2.3.5",
+      "original_tolerance": 1e-08,
+      "rows": 180,
+      "verified_artifacts": 270,
+      "violations": 0
+    },
+    {
+      "id": "MA-1018",
+      "max_target_error": 0.0,
+      "metric_max_difference": 9.439425907586951e-10,
+      "numpy": "2.3.5",
+      "original_tolerance": 1e-10,
+      "rows": 204,
+      "verified_artifacts": 306,
+      "violations": 12
+    },
+    {
+      "hash_matches": 0,
+      "id": "MA-1120",
+      "metric_max_difference": 0.0,
+      "numpy": "2.3.5",
+      "rows": 30,
+      "sizes_all_match": true
+    },
+    {
+      "hash_matches": 0,
+      "id": "MA-352",
+      "max_abs_difference": 0.00030232908193283947,
+      "numpy": "2.3.5",
+      "records": [
+        {
+          "bytes": 6500,
+          "disagreement": 0.03209812194108963,
+          "hash_match": false,
+          "max_abs_difference": 0.00030232908193283947,
+          "method": "mimo",
+          "nll": 0.5725006461143494,
+          "sha256": "447fe0dbff83003f3ddda1b0770ec43661bd35e339297b484adaa800b089de0a",
+          "world": "35231"
+        },
+        {
+          "bytes": 4744,
+          "disagreement": 5.7601551816333085e-05,
+          "hash_match": false,
+          "max_abs_difference": 7.485141395591199e-10,
+          "method": "mirror",
+          "nll": 0.5177233219146729,
+          "sha256": "ba49b440ff99c76c0c7bb945dc478cf8533e91e4240f3eaf009e5300d18285ed",
+          "world": "35231"
+        },
+        {
+          "bytes": 5301,
+          "disagreement": 0.0065011922270059586,
+          "hash_match": false,
+          "max_abs_difference": 4.929461283609271e-10,
+          "method": "generic",
+          "nll": 0.5160682797431946,
+          "sha256": "f5ce5574573644584581f03e964c9c4c7516dd8878540dbe3024be22eb7ae069",
+          "world": "35231"
+        },
+        {
+          "bytes": 4708,
+          "disagreement": 0.0,
+          "hash_match": false,
+          "max_abs_difference": 5.960464477539063e-08,
+          "method": "shared",
+          "nll": 0.5177386999130249,
+          "sha256": "71cf832661930f993c6360a68dfebfb87065520c8391adb8a08ce0495863fb50",
+          "world": "35231"
+        },
+        {
+          "bytes": 6500,
+          "disagreement": 0.024403564631938934,
+          "hash_match": false,
+          "max_abs_difference": 0.0001379610557705746,
+          "method": "mimo",
+          "nll": 0.598210871219635,
+          "sha256": "c227c43c2706767de787c9acccd2662273dc38652606d4dcbdd36f03b9578c25",
+          "world": "35232"
+        },
+        {
+          "bytes": 4744,
+          "disagreement": 1.452598735340871e-05,
+          "hash_match": false,
+          "max_abs_difference": 1.038006303133443e-08,
+          "method": "mirror",
+          "nll": 0.5575499534606934,
+          "sha256": "ef4baa0d7cd209f7c79338394d2830533e6bf0600b4ac673aeb3729415b5f8f4",
+          "world": "35232"
+        },
+        {
+          "bytes": 5301,
+          "disagreement": 8.276401786133647e-11,
+          "hash_match": false,
+          "max_abs_difference": 3.4378899727016687e-10,
+          "method": "generic",
+          "nll": 0.5575546622276306,
+          "sha256": "898ecd1c99aa87c3a96985969736bfcd652fdfa051da1c92cc239d5a3c524076",
+          "world": "35232"
+        },
+        {
+          "bytes": 4708,
+          "disagreement": 0.0,
+          "hash_match": false,
+          "max_abs_difference": 5.960464477539063e-08,
+          "method": "shared",
+          "nll": 0.5575547218322754,
+          "sha256": "e6e6abf0c54e5a9b7c2eedd720005683d0be5239a522dd881787c2b5b6bb1717",
+          "world": "35232"
+        },
+        {
+          "bytes": 6500,
+          "disagreement": 0.024009663611650467,
+          "hash_match": false,
+          "max_abs_difference": 5.960464477539063e-08,
+          "method": "mimo",
+          "nll": 0.5399153828620911,
+          "sha256": "ffa490a4741a2a1ab656c4775c7b8d534ef9da05863aecc8986994cc88245e5f",
+          "world": "35233"
+        },
+        {
+          "bytes": 4744,
+          "disagreement": 6.67710537527455e-06,
+          "hash_match": false,
+          "max_abs_difference": 3.2368916436098516e-09,
+          "method": "mirror",
+          "nll": 0.5018710494041443,
+          "sha256": "889ffd3f0c1c65c910f921b69945ad1d2cf66944f45a1ea6ae83961c5aef04cd",
+          "world": "35233"
+        },
+        {
+          "bytes": 5301,
+          "disagreement": 0.0,
+          "hash_match": false,
+          "max_abs_difference": 2.9802322387695312e-08,
+          "method": "generic",
+          "nll": 0.5018738508224487,
+          "sha256": "1b87360cab2b1e28ab722bef44e8fa38dd023e0b5d33979947d34ccb003dbe9f",
+          "world": "35233"
+        },
+        {
+          "bytes": 4708,
+          "disagreement": 0.0,
+          "hash_match": false,
+          "max_abs_difference": 1.4901161193847656e-08,
+          "method": "shared",
+          "nll": 0.5018738508224487,
+          "sha256": "4c8b11f84269334d9071120d3465c9df5c508d9100b4fb046b63e839a3dbd228",
+          "world": "35233"
+        }
+      ],
+      "rows": 12
+    }
+  ],
+  "parent": "8dd30553ea1b28562a076233c0c8b2c7b988e29f",
+  "tests": [
+    {
+      "branch": "research/ma-350-multimodal-mirror-posterior-codebook-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-350-multimodal-mirror-posterior-codebook/tests",
+      "commit": "e5c24dd9295a100784e4200199cd1c36dddb7693",
+      "id": "MA-350",
+      "note": "Decoded all modes from serialized state. Exactly reproduced 24 rows with NumPy 2.3.5. Oracle rotation orbit only.",
+      "original_ledger_status": "PROMISING",
+      "scoped_decision": "PROMISING",
+      "stage": "fresh",
+      "test_files": {
+        "tests/test_protocol.py": "68af62ea5ed6ac5b5304783ba7bd660416d92130"
+      },
+      "tests_failed": 0,
+      "tests_passed": 2,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-352-mimo-mirror-boundary-head-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-352-mimo-mirror-boundary-head/tests",
+      "commit": "d632573c24fda3a63ab51632356163ff9bfbe7bc",
+      "id": "MA-352",
+      "note": "All 12 sizes agree. Original payload hash replay failed on retraining here. The paired diversity FAIL recurred.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "fresh",
+      "test_files": {
+        "tests/test_protocol.py": "c066b2ef2707e4e74dee0916e5086de5d4f74eee"
+      },
+      "tests_failed": 0,
+      "tests_passed": 3,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-445-leo-latent-composition-20261008",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-445-leo-latent-composition/tests",
+      "commit": "e5995c5d7dda0b582446ed491b519b0e57dfa57f",
+      "id": "MA-445",
+      "note": "A2 was committed with the evidence. Pre-execution timing of that edit is not independently certified.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "fresh",
+      "test_files": {
+        "tests/test_artifacts.py": "ccde285551d89484ca97930ecb05894d0be03958"
+      },
+      "tests_failed": 0,
+      "tests_passed": 2,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-447-conditioned-learned-optimizer-20261008",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-447-conditioned-optimizer/tests",
+      "commit": "cd0245266351ab6348491f7f26b2c36ca15619d9",
+      "id": "MA-447",
+      "note": "",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "fresh",
+      "test_files": {
+        "tests/test_artifacts.py": "0e45e2093230d7195600b0118b70dbc6add53bc0"
+      },
+      "tests_failed": 0,
+      "tests_passed": 2,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-448-optimizer-state-superposition-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-448-optimizer-state-superposition/tests",
+      "commit": "f05260a5c9ba2c2da717ca277e83209cdb297dbb",
+      "id": "MA-448",
+      "note": "Two invalid attempts excluded from the source analysis. Recheck uses the third set.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "fresh",
+      "test_files": {
+        "tests/test_artifacts.py": "cfaaeafb63235be68554285c0db0e4f700a4fa3f"
+      },
+      "tests_failed": 0,
+      "tests_passed": 2,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-449-concept-coordinate-meta-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-449-concept-coordinate-meta-learning/tests",
+      "commit": "59cb9098bcf8c79fba25b7f65585deda13c137c6",
+      "id": "MA-449",
+      "note": "",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "fresh",
+      "test_files": {
+        "tests/test_artifacts.py": "9a0eed566d87d897e72b59bcdcff72d37caeb6a4"
+      },
+      "tests_failed": 0,
+      "tests_passed": 2,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-450-view-private-allocation-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-450-view-private-allocation/tests",
+      "commit": "2a6f28c04c2f9f61b6460a0b1a5045b4036ed81e",
+      "id": "MA-450",
+      "note": "",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "fresh",
+      "test_files": {
+        "tests/test_artifacts.py": "b7e4abef01e9f4671919a5444506188f7d196b8f"
+      },
+      "tests_failed": 0,
+      "tests_passed": 2,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-454-continuous-mirror-router-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-454-continuous-mirror-router/tests",
+      "commit": "130db6b02b1ff553369e48212407a10814a60c80",
+      "id": "MA-454",
+      "note": "",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "fresh",
+      "test_files": {
+        "tests/test_artifacts.py": "baa4cf867b28ce4ee4714d7f96e0ceaec5030f7d"
+      },
+      "tests_failed": 0,
+      "tests_passed": 2,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-483-adaptive-rvq-depth-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-483-adaptive-rvq-depth/tests",
+      "commit": "a11fb0ea3d7b75b704790ff84765bfaf85576436",
+      "id": "MA-483",
+      "note": "",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "fresh",
+      "test_files": {
+        "tests/test_artifacts.py": "0eac3e5846ca405102aec2c3a7570fe8e9485143"
+      },
+      "tests_failed": 0,
+      "tests_passed": 1,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-519-function-vector-context-routing-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-519-function-vector-context-routing/tests",
+      "commit": "8f200fd4034e10856ce623dcb815c2009d1bc7c8",
+      "id": "MA-519",
+      "note": "Symbolic control omitted. Both oracle and routed executions failed.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "fresh",
+      "test_files": {
+        "tests/test_artifacts.py": "fe9259b65dbd93cdff2228d0fc94b4a4354fa924"
+      },
+      "tests_failed": 0,
+      "tests_passed": 2,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-522-persistent-function-code-session-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-522-persistent-function-code-session/tests",
+      "commit": "1b4f0f47f1614a35b3041be6e4de126d3e85a1b0",
+      "id": "MA-522",
+      "note": "",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "fresh",
+      "test_files": {
+        "tests/test_artifacts.py": "06060a786d8c6521a3db13ec5c38b071cf618e92"
+      },
+      "tests_failed": 0,
+      "tests_passed": 2,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-526-sae-feature-mirror-atoms-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-526-sae-feature-atoms/tests",
+      "commit": "e0b32adac87226fe41f16544f2aae1f33e9ee18f",
+      "id": "MA-526",
+      "note": "Separate Pythia relation protocol. No reuse of the interrupted GPT-2 evidence.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_atoms.py": "fc3aa644d82d82d3324451f128a2a5eedbccfa44"
+      },
+      "tests_failed": 0,
+      "tests_passed": 3,
+      "variant": 2
+    },
+    {
+      "branch": "research/ma-528-sae-behavior-codes-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-528-sae-behavior-codes/tests",
+      "commit": "69332e305ad8e35bc6dc7aadd6ef51d22b366f42",
+      "id": "MA-528",
+      "note": "",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_behavior_codes.py": "3f53785e07847f2f0cd5f385c57306fe944f9469",
+        "tests/test_payload.py": "fc30273d4a77ac6068294ac78f11026f1644d9d2"
+      },
+      "tests_failed": 0,
+      "tests_passed": 4,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-530-sae-feature-experts-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-530-sae-feature-experts/tests",
+      "commit": "8f645224f0c1ba96d2661d42387da9504b3bbc2e",
+      "id": "MA-530",
+      "note": "",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_expert_codes.py": "f6da82cf9d7a24647f94cbaa9c9074581525da38"
+      },
+      "tests_failed": 0,
+      "tests_passed": 4,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-533-transcoder-feature-bank-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-533-transcoder-feature-bank/tests",
+      "commit": "2386e1e03d8590d95590c2bce90a5373dece5bd3",
+      "id": "MA-533",
+      "note": "Independent protocols. Keep both development failures separate.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_transcoder_dictionary.py": "01fc4af0b7b3441082a8fa717b1afc0a14252d72"
+      },
+      "tests_failed": 0,
+      "tests_passed": 4,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-533-transcoder-feature-experts-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-533-transcoder-feature-experts/tests",
+      "commit": "5105a2292e5fd8dbd8e08f771df6484d5b679c1b",
+      "id": "MA-533",
+      "note": "Independent protocols. Keep both development failures separate.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_transcoder_ops.py": "8ce4a505282cdbd6f12a11b37967cbe02fed1434"
+      },
+      "tests_failed": 0,
+      "tests_passed": 2,
+      "variant": 2
+    },
+    {
+      "branch": "research/ma-534-transcoder-logical-mlp-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-534-transcoder-logical-mlp/tests",
+      "commit": "c2bac092df578e5b2c7bbaafc530a5a3c29e19e9",
+      "id": "MA-534",
+      "note": "Independent protocols. Variant 1 lacks metric replay.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_role_ops.py": "63e72c280bb81c3714d5f63a0cbf7d6c2ee0c13f"
+      },
+      "tests_failed": 0,
+      "tests_passed": 5,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-534-transcoder-mirror-mlps-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-534-transcoder-mirror-mlps/tests",
+      "commit": "c734cb35bd63897fb3b08192423178bb1c35bd0f",
+      "id": "MA-534",
+      "note": "Independent protocols. Variant 1 lacks metric replay.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_views.py": "494cf5e0ef2c74a04bf2159d679f695757fb94f7"
+      },
+      "tests_failed": 0,
+      "tests_passed": 3,
+      "variant": 2
+    },
+    {
+      "branch": "research/ma-583-factorized-mla-mirror-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-583-factorized-mla-mirror/tests",
+      "commit": "b115cb3a789f3e697e8f5d1992754be9894e9fa0",
+      "id": "MA-583",
+      "note": "Direct and Mirror share the same serialized object. Oracle factors only.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_run.py": "0fa4f4ca059353d26c2b88f887886c518225ac4c"
+      },
+      "tests_failed": 0,
+      "tests_passed": 2,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-585-mla-private-kv-residual-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-585-mla-private-kv-residual/tests",
+      "commit": "99351d0bb793d1a0a9e15b9c50df36f7311779d9",
+      "id": "MA-585",
+      "note": "Size and original metric replayed. Scorer uses pre-serialization precision.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_run.py": "e3d60ecb5dc4ccde0e8c696ada7727176d5b7009"
+      },
+      "tests_failed": 0,
+      "tests_passed": 2,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-586-quantized-mla-mirror-gauge-20261009",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-586-quantized-mla-mirror-gauge/tests",
+      "commit": "10f2ad2f7168b3cde61d3a431054a2ae5a43e62d",
+      "id": "MA-586",
+      "note": "Scale precision differs between scoring and storage. Direct uses the selected Mirror angle.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_run.py": "fdd758c9aa6c5f3aabb2de8a5f5c409c7f12fdc8"
+      },
+      "tests_failed": 0,
+      "tests_passed": 2,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-760-diffusion-control-view-20261008",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-760-diffusion-control-view/tests",
+      "commit": "fbd258411c4977685b8b7e4594c916d8e9db91e4",
+      "id": "MA-760",
+      "note": "270 payloads and 180 residual errors checked. Did not rerun external UNet.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_protocol.py": "49095ead5e5ca841bc36218cfcb3fba5fb7dd1da"
+      },
+      "tests_failed": 0,
+      "tests_passed": 3,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-945-coanerv-mirror-20261008",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-945-coanerv-mirror-decoder/tests",
+      "commit": "72ce14d452431e37f43fbfa33cb4daa31dfc4bf0",
+      "id": "MA-945",
+      "note": "CPU-scaled token screen only. Original registry wrote FAIL into prior_art_level. Later full-model attempt blocked.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_protocol.py": "fad4c7287cd9789bf4cf3af8366446be610eb332"
+      },
+      "tests_failed": 0,
+      "tests_passed": 4,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-990-ranf-mirror-hrtf-20261008",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-990-ranf-mirror-hrtf/tests",
+      "commit": "6573b2bd3d5d69868ea403ae06412a4872322abb",
+      "id": "MA-990",
+      "note": "Measured signal screen only. Separate native-model attempt deferred.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "fresh",
+      "test_files": {
+        "tests/test_engine.py": "f94bcc0ec3b86c48c3220a7e546087f78e12793c"
+      },
+      "tests_failed": 0,
+      "tests_passed": 3,
+      "variant": 2
+    },
+    {
+      "branch": "research/ma-1018-quantum-gate-mirror-20261008",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-1018-quantum-gate-mirror/tests",
+      "commit": "33bdd4014fb2efbe352e12ec671610a6cd739882",
+      "id": "MA-1018",
+      "note": "All 306 payloads match. 12 of 204 fidelity comparisons missed original 1e-10 tolerance on this CPU.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_protocol.py": "fa7f646513ff5272eae6da4fce30567ceda7e594"
+      },
+      "tests_failed": 0,
+      "tests_passed": 3,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-1075-retrieval-mirror-20261008",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-1075-retrieval-mirror/tests",
+      "commit": "220ce73e35a1628d768324362902c09227b854fd",
+      "id": "MA-1075",
+      "note": "Macro dev score and temporal ordering checked. Native VQ-Rec and a new HSTU fit were not run.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "dev",
+      "test_files": {
+        "tests/test_cpu_screen.py": "12b0a68419aaa9d677f3a5442e907d683483993e"
+      },
+      "tests_failed": 0,
+      "tests_passed": 5,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-1097-asymmetric-natural-adapter-20261008",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-1097-asymmetric-natural-adapter/tests",
+      "commit": "56616e01cf5763f55e80f10a9c80f0056fa332a7",
+      "id": "MA-1097",
+      "note": "Three pinned public adapters. Weight-space error only. Recomputed all 18 projections and bytes.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "weight holdout",
+      "test_files": {
+        "tests/test_analyze_bank.py": "2503ab4fb84c18e0f221fb294510239569f4800e"
+      },
+      "tests_failed": 0,
+      "tests_passed": 4,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-1120-tntcomplex-mirror-20261008",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-1120-tntcomplex-mirror/tests",
+      "commit": "48b2fdc4c0aa61737138ca5009f4a000502a6165",
+      "id": "MA-1120",
+      "note": "All 30 filtered rankings and sizes match. Retrained payload hashes differ.",
+      "original_ledger_status": "FAIL",
+      "scoped_decision": "FAIL",
+      "stage": "fresh",
+      "test_files": {
+        "tests/test_ma1120.py": "94463a61ed9c57c27e38714078171697e47c896e"
+      },
+      "tests_failed": 0,
+      "tests_passed": 6,
+      "variant": 1
+    },
+    {
+      "branch": "research/ma-1141-quadruped-skill-view-20261008",
+      "command": "python -B -m pytest -q -p no:cacheprovider experiments/mirror_applications/ma-1141-quadruped-skill-view/tests",
+      "commit": "17e953d19086c202993c8c4ef5452eda53466f21",
+      "id": "MA-1141",
+      "note": "Source ledger kept SCREENING. Report and verification say NOT ESTABLISHED because the teacher failed.",
+      "original_ledger_status": "SCREENING",
+      "scoped_decision": "NOT ESTABLISHED",
+      "stage": "controller blocked",
+      "test_files": {
+        "tests/test_ma1141.py": "358ae0cdb3cecfc52187314f3716f5d24bc1a0d7"
+      },
+      "tests_failed": 0,
+      "tests_passed": 5,
+      "variant": 1
+    }
+  ]
+}
