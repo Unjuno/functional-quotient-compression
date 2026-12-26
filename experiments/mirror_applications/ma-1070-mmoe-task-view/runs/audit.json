@@ -1,0 +1,2080 @@
+{
+  "assessment": {
+    "decision": "FAIL",
+    "seeds": [
+      {
+        "by_task": {
+          "is_click": {
+            "auc_gain": -0.0005034651979686222,
+            "best": "rank1",
+            "loss_delta": -0.00015817752188407308,
+            "private_auc_gap": -0.0008877006357893569,
+            "zero_auc_gain": 0.0003515720801446909
+          },
+          "is_like": {
+            "auc_gain": -0.003056118382293138,
+            "best": "rank1",
+            "loss_delta": 0.00014856677182490535,
+            "private_auc_gap": -0.020400961452955668,
+            "zero_auc_gain": -0.00011967133262391627
+          }
+        },
+        "gates": {
+          "is_click_gain": false,
+          "is_click_loss": true,
+          "is_click_private": true,
+          "is_click_zero": true,
+          "is_like_gain": false,
+          "is_like_loss": true,
+          "is_like_private": false,
+          "is_like_zero": false,
+          "native_bytes": true,
+          "private_bytes": true,
+          "throughput": false
+        },
+        "qps_ratio": 0.36260326831881196,
+        "seed": 107010
+      },
+      {
+        "by_task": {
+          "is_click": {
+            "auc_gain": -0.000915957612980689,
+            "best": "uniform",
+            "loss_delta": -0.00026761611098069515,
+            "private_auc_gap": -0.0011921233630748373,
+            "zero_auc_gain": 0.000669142418042612
+          },
+          "is_like": {
+            "auc_gain": -0.0019480817988745125,
+            "best": "rank1",
+            "loss_delta": 9.33776139110179e-05,
+            "private_auc_gap": -0.022811703635560066,
+            "zero_auc_gain": -1.3025960660884017e-05
+          }
+        },
+        "gates": {
+          "is_click_gain": false,
+          "is_click_loss": true,
+          "is_click_private": true,
+          "is_click_zero": true,
+          "is_like_gain": false,
+          "is_like_loss": true,
+          "is_like_private": false,
+          "is_like_zero": false,
+          "native_bytes": true,
+          "private_bytes": true,
+          "throughput": false
+        },
+        "qps_ratio": 0.27754566885083104,
+        "seed": 107011
+      },
+      {
+        "by_task": {
+          "is_click": {
+            "auc_gain": 4.239925341953388e-05,
+            "best": "gain",
+            "loss_delta": -0.00015173485673458664,
+            "private_auc_gap": -0.001324766414111167,
+            "zero_auc_gain": 0.0008697508507415908
+          },
+          "is_like": {
+            "auc_gain": -0.003360194127393634,
+            "best": "rank1",
+            "loss_delta": -0.0001748854132834904,
+            "private_auc_gap": -0.023907120286094652,
+            "zero_auc_gain": -0.0002871567541875564
+          }
+        },
+        "gates": {
+          "is_click_gain": false,
+          "is_click_loss": true,
+          "is_click_private": true,
+          "is_click_zero": true,
+          "is_like_gain": false,
+          "is_like_loss": true,
+          "is_like_private": false,
+          "is_like_zero": false,
+          "native_bytes": true,
+          "private_bytes": true,
+          "throughput": false
+        },
+        "qps_ratio": 0.3613452939185527,
+        "seed": 107012
+      }
+    ]
+  },
+  "audit": {
+    "end_ms": 1652025129022,
+    "positives": [
+      314048,
+      13263
+    ],
+    "rows": 831718,
+    "start_ms": 1650556806828
+  },
+  "audit_file_sha256": "548daf771e54e2b73086cc8e7c6f56787d44421f5026c2100421810e47ae9dd4",
+  "audit_opened": true,
+  "dev": {
+    "end_ms": 1650556325975,
+    "positives": [
+      63523,
+      2287
+    ],
+    "rows": 169272,
+    "start_ms": 1650211200570
+  },
+  "env": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "python": "3.12.14",
+    "sklearn": "1.7.2",
+    "threads": 1,
+    "torch": "2.6.0+cpu"
+  },
+  "experiment_id": "MA-1070",
+  "freeze_sha256": "c1ad4be78ea0071fd3a93020f2e54811c652970e937271ff187b43dd30fe7f34",
+  "records": [
+    {
+      "bytes": 188025,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.03846446564421058,
+        "negatives": 11
+      },
+      "cost": {
+        "dense_macs": 6048,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 0,
+        "view_ops_per_row": 0
+      },
+      "epochs": 3,
+      "eval_s": 1.009879771998385,
+      "examples": 1388841,
+      "fit_s": 6.595372659001441,
+      "gate_entropy": [
+        1.791856380611791,
+        1.791856380611791
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 0.9720789994389634,
+        "p95_ms": 2.9602715492728744,
+        "qps": 797064.34984247,
+        "repeats": 50
+      },
+      "logit_sha256": "124055a8888f4e6c51a6b7c0e3b0ac17595c6f6c58dc5a05a91078a5dabf4511",
+      "max_replay_error": 0.0,
+      "method": "uniform",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6302932523871827,
+          "auc": 0.7598572164164867,
+          "logloss": 0.5596105884903666,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.23651895967585784,
+          "auc": 0.863484313350372,
+          "logloss": 0.060294969028884045,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107010,
+      "sha256": "270b5b6db595de997acd6be4f14813c57a27bbeff58f4c0ad142586227e86080",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6302866613716801,
+            "auc": 0.7598577256155558,
+            "logloss": 0.5596096917770605,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.2365459058297802,
+            "auc": 0.8634789063868596,
+            "logloss": 0.0602976139711248,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.7071549061347936,
+            "auc": 0.7619321449108684,
+            "logloss": 0.5657734322525875,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.09090909090909091,
+            "auc": 0.9166666666666666,
+            "logloss": 0.042117067933112436,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 189318,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.010446833359310403,
+        "negatives": 10
+      },
+      "cost": {
+        "dense_macs": 6336,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 0,
+        "view_ops_per_row": 0
+      },
+      "epochs": 3,
+      "eval_s": 1.359432351999203,
+      "examples": 1388841,
+      "fit_s": 8.288795739001216,
+      "gate_entropy": [
+        1.2126116565987253,
+        1.2148369005535995
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.278805500078306,
+        "p95_ms": 4.138643200349179,
+        "qps": 628432.698495794,
+        "repeats": 50
+      },
+      "logit_sha256": "303073a0c38690afa3cdd9aeb380d2c7e2710db087d36933540c229399fbcc33",
+      "max_replay_error": 0.0,
+      "method": "native",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6313315347564186,
+          "auc": 0.7596647070294603,
+          "logloss": 0.5602474876564641,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.24131775066738181,
+          "auc": 0.8686738260828304,
+          "logloss": 0.05969839234440443,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107010,
+      "sha256": "915ad967f744b539f62887a24baf6ac8dd1a0919483cd8694db43ad58951d952",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6313294864799903,
+            "auc": 0.7596654841676931,
+            "logloss": 0.5602456330369955,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.241366898525488,
+            "auc": 0.8686710872133391,
+            "logloss": 0.059700410933033965,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6681946494754268,
+            "auc": 0.7573317998849913,
+            "logloss": 0.5729937354746321,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.06666666666666667,
+            "auc": 0.8833333333333333,
+            "logloss": 0.045825233265509246,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 190102,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.012083340421668254,
+        "negatives": 9
+      },
+      "cost": {
+        "dense_macs": 6336,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 192,
+        "view_ops_per_row": 384
+      },
+      "epochs": 3,
+      "eval_s": 1.579022038000403,
+      "examples": 1388841,
+      "fit_s": 9.93666015800045,
+      "gate_entropy": [
+        1.2318643833657845,
+        1.2267244148322733
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.7704965002849349,
+        "p95_ms": 3.763400900061239,
+        "qps": 499197.22360995266,
+        "repeats": 50
+      },
+      "logit_sha256": "bf6936d88744e560e3f48427f6ee9019145574e3d89a1d20e6c47fe7bb137201",
+      "max_replay_error": 0.0,
+      "method": "gain",
+      "metrics": {
+        "is_click": {
+          "ap": 0.630931000789041,
+          "auc": 0.759571943619576,
+          "logloss": 0.5603220488817063,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.2426972401447693,
+          "auc": 0.8688980467352323,
+          "logloss": 0.059685504531556105,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107010,
+      "sha256": "bd909aff9c4c1d05fdb2d66c92b92b65daeadd9ed16bb9ce7172363c57e64040",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6309304597711481,
+            "auc": 0.7595736219328104,
+            "logloss": 0.5603194557743407,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.24275304133648148,
+            "auc": 0.868895022348313,
+            "logloss": 0.0596875323763049,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6535406302628001,
+            "auc": 0.7498562392179413,
+            "logloss": 0.5781437043021025,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.06666666666666667,
+            "auc": 0.8833333333333333,
+            "logloss": 0.04574873089884719,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 192406,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.008690619171829894,
+        "negatives": 11
+      },
+      "cost": {
+        "dense_macs": 6336,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 384,
+        "view_ops_per_row": 768
+      },
+      "epochs": 3,
+      "eval_s": 1.85771374900105,
+      "examples": 1388841,
+      "fit_s": 10.386026492997189,
+      "gate_entropy": [
+        1.237296664177817,
+        1.231180092966327
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.772766499016143,
+        "p95_ms": 4.691424699922209,
+        "qps": 456400.2003161375,
+        "repeats": 50
+      },
+      "logit_sha256": "28c965d85eaeb41839f93218402075b3be0856dbf3913d5ff801333b7d9875d7",
+      "max_replay_error": 0.0,
+      "method": "film",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6309382132461077,
+          "auc": 0.7594956092523468,
+          "logloss": 0.5603196582162944,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.24369365199761106,
+          "auc": 0.8680103467558604,
+          "logloss": 0.059735935777850885,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107010,
+      "sha256": "6da5eba7a2b2aa032915bd95b7d5b3644288417266460f9b52f12e9c8bfa9d2e",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6309387192423901,
+            "auc": 0.7594971002446177,
+            "logloss": 0.5603172461317021,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.24374671223218788,
+            "auc": 0.8680074257284907,
+            "logloss": 0.0597379227794535,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6216344414810628,
+            "auc": 0.7489936745255895,
+            "logloss": 0.5768971979765084,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.06666666666666667,
+            "auc": 0.8833333333333333,
+            "logloss": 0.04607986493748228,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 192023,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.017651861169724725,
+        "negatives": 9
+      },
+      "cost": {
+        "dense_macs": 10944,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 18816,
+        "view_ops_per_row": 0
+      },
+      "epochs": 3,
+      "eval_s": 1.5862903260003804,
+      "examples": 1388841,
+      "fit_s": 9.378821631000392,
+      "gate_entropy": [
+        1.225029344586625,
+        1.2558454245086605
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.6987344997687615,
+        "p95_ms": 4.019730199343028,
+        "qps": 477053.63181465096,
+        "repeats": 50
+      },
+      "logit_sha256": "282f965ef928d8179f7e3899ffe0d83b6f3697ef770a07a6e934e29fd1ea6d87",
+      "max_replay_error": 0.0,
+      "method": "rank1",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6326388724856632,
+          "auc": 0.7600835487155772,
+          "logloss": 0.5597775836043757,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.2486672224365454,
+          "auc": 0.8707382274009098,
+          "logloss": 0.05947291904919672,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107010,
+      "sha256": "2fc3c2239c9e8774e38ee467ce25b3af44907cae11cebca6b0d3a445d848deca",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6326387007760126,
+            "auc": 0.7600850556823104,
+            "logloss": 0.5597751627150944,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.24871038009408253,
+            "auc": 0.8707343526903067,
+            "logloss": 0.059475143640245524,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6403945102055953,
+            "auc": 0.749568717653824,
+            "logloss": 0.576415635372403,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.08333333333333333,
+            "auc": 0.9083333333333333,
+            "logloss": 0.04418396663271035,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 190104,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.013013110583415255,
+        "negatives": 11
+      },
+      "cost": {
+        "dense_macs": 6336,
+        "sin_cos_per_batch": 384,
+        "view_ops_per_batch": 0,
+        "view_ops_per_row": 1152
+      },
+      "epochs": 3,
+      "eval_s": 3.7074262040005124,
+      "examples": 1388841,
+      "fit_s": 17.234298352999758,
+      "gate_entropy": [
+        1.2292025027695521,
+        1.2063059511118852
+      ],
+      "history": [],
+      "interventions": {
+        "swap": {
+          "mean_abs_probability_change": [
+            0.017696013674139977,
+            0.0014471968170255423
+          ],
+          "metrics": {
+            "is_click": {
+              "ap": 0.6294781520688549,
+              "auc": 0.758280696408237,
+              "logloss": 0.5612180207477432,
+              "n": 831718,
+              "positives": 314048
+            },
+            "is_like": {
+              "ap": 0.2373976846299315,
+              "auc": 0.8675257056910961,
+              "logloss": 0.05982087206090253,
+              "n": 831718,
+              "positives": 13263
+            }
+          }
+        },
+        "zero": {
+          "mean_abs_probability_change": [
+            0.011514146812260151,
+            0.000811711244750768
+          ],
+          "metrics": {
+            "is_click": {
+              "ap": 0.6305446713006558,
+              "auc": 0.7592285114374638,
+              "logloss": 0.5603367075670168,
+              "n": 831718,
+              "positives": 314048
+            },
+            "is_like": {
+              "ap": 0.2396020650725347,
+              "auc": 0.8678017803512406,
+              "logloss": 0.05976860865871842,
+              "n": 831718,
+              "positives": 13263
+            }
+          }
+        }
+      },
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 4.041019499709364,
+        "p95_ms": 6.238902399854851,
+        "qps": 227871.75039298544,
+        "repeats": 50
+      },
+      "logit_sha256": "16bec7b254310e123ab4db23a1c2be47b0fd0df70b86bd3c52c5e5a47bf7d33d",
+      "max_replay_error": 0.0,
+      "method": "mirror",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6312749041996226,
+          "auc": 0.7595800835176085,
+          "logloss": 0.5600893101345801,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.23877281855850635,
+          "auc": 0.8676821090186166,
+          "logloss": 0.05984695911622934,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107010,
+      "sha256": "e10e2caf851bfcb726ee755065f39f179eaa809a19334e0fc16d843971ef9786",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6312765270322656,
+            "auc": 0.7595812472424868,
+            "logloss": 0.5600872318707809,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.23881904528700798,
+            "auc": 0.867677670587347,
+            "logloss": 0.05984920643095617,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6306337095797572,
+            "auc": 0.7553191489361702,
+            "logloss": 0.574372598900657,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.07692307692307693,
+            "auc": 0.9,
+            "logloss": 0.04440183362116685,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 372452,
+      "conflict": null,
+      "cost": {
+        "dense_macs": 10944,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 0,
+        "view_ops_per_row": 0
+      },
+      "epochs": 3,
+      "eval_s": 1.7839420389991574,
+      "examples": 1388841,
+      "fit_s": 10.957851277000373,
+      "gate_entropy": [
+        1.2720670356978072,
+        1.2906221411405157
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.5257264994943398,
+        "p95_ms": 1.969554549941676,
+        "qps": 648155.2924397379,
+        "repeats": 50
+      },
+      "logit_sha256": "e4628cf3d9f0ea04a4d2a3eb9cca652a3d1d767fd669c80860f81b575c16608e",
+      "max_replay_error": 0.0,
+      "method": "private",
+      "metrics": {
+        "is_click": {
+          "ap": 0.633564316388113,
+          "auc": 0.7604677841533979,
+          "logloss": 0.5596851831094566,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.2495405705371222,
+          "auc": 0.8880830704715723,
+          "logloss": 0.05852899944881938,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107010,
+      "sha256": "a2018400888a2129b20bb584d9167b8705d0d3ce32c2a911e0a17b161269a330",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6335646178526849,
+            "auc": 0.760467474359396,
+            "logloss": 0.5596844989814731,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.2495676802648953,
+            "auc": 0.8880788165256529,
+            "logloss": 0.05853156420127528,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6476844104330486,
+            "auc": 0.7627947096032203,
+            "logloss": 0.5643869911990681,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.1,
+            "auc": 0.925,
+            "logloss": 0.040902218886258196,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 189318,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.0034869766095653176,
+        "negatives": 11
+      },
+      "cost": {
+        "dense_macs": 6336,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 0,
+        "view_ops_per_row": 0
+      },
+      "epochs": 3,
+      "eval_s": 1.1318601799994212,
+      "examples": 1388841,
+      "fit_s": 6.312852365002982,
+      "gate_entropy": [
+        1.3510197884131334,
+        1.0480003937312752
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.2040640003760927,
+        "p95_ms": 1.5616710497852178,
+        "qps": 820999.6969611946,
+        "repeats": 50
+      },
+      "logit_sha256": "3a93d938e55fd30137ea677837a2e82ffe9c18e52ef41aaa3449894fadf072b6",
+      "max_replay_error": 0.0,
+      "method": "native",
+      "metrics": {
+        "is_click": {
+          "ap": 0.631493032572688,
+          "auc": 0.7587283736077596,
+          "logloss": 0.5613552780981496,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.2376045271279185,
+          "auc": 0.866603073366433,
+          "logloss": 0.06026033994343251,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107011,
+      "sha256": "8f94ea54579684ed1a4f762510926d29c8054f707ec6c4001506ef11a6a29921",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6315073236479287,
+            "auc": 0.7587309395578854,
+            "logloss": 0.5613514195735343,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.23763669912052188,
+            "auc": 0.8665994053049426,
+            "logloss": 0.060262247802766844,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.5924930120275809,
+            "auc": 0.7386428982173663,
+            "logloss": 0.5878737697876398,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.1111111111111111,
+            "auc": 0.9333333333333333,
+            "logloss": 0.04714819036604157,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 190102,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.0048758641933090985,
+        "negatives": 11
+      },
+      "cost": {
+        "dense_macs": 6336,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 192,
+        "view_ops_per_row": 384
+      },
+      "epochs": 3,
+      "eval_s": 1.4436890500001027,
+      "examples": 1388841,
+      "fit_s": 7.256554310002684,
+      "gate_entropy": [
+        1.3644422235879412,
+        1.0547070106465857
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.474241499636264,
+        "p95_ms": 3.388812499997584,
+        "qps": 584341.941382024,
+        "repeats": 50
+      },
+      "logit_sha256": "76bf9c27a9ebc7fa14fbf6b0b9a8fd587bbdda851a1ee7670f508f3f4753b3f4",
+      "max_replay_error": 0.0,
+      "method": "gain",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6321388237817559,
+          "auc": 0.7589881306414232,
+          "logloss": 0.5611598038170631,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.22893375316287715,
+          "auc": 0.8669190720031984,
+          "logloss": 0.060665067727252844,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107011,
+      "sha256": "108dd8e6d20967aa4f0a600bef981820e1c54777a4b96d0bce9613d88244a10f",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6321552855850617,
+            "auc": 0.7589910506817834,
+            "logloss": 0.5611554811501875,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.22895729982637625,
+            "auc": 0.8669146052990175,
+            "logloss": 0.06066754050548562,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.5811066345855461,
+            "auc": 0.7354801610120759,
+            "logloss": 0.5908682071718414,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.125,
+            "auc": 0.9416666666666667,
+            "logloss": 0.04367039863581583,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 192406,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.006161518453154713,
+        "negatives": 12
+      },
+      "cost": {
+        "dense_macs": 6336,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 384,
+        "view_ops_per_row": 768
+      },
+      "epochs": 3,
+      "eval_s": 1.920019384000625,
+      "examples": 1388841,
+      "fit_s": 10.047988907999752,
+      "gate_entropy": [
+        1.3643717842896161,
+        1.09245033122253
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.7704165002214722,
+        "p95_ms": 3.7296884501301975,
+        "qps": 483047.68218373327,
+        "repeats": 50
+      },
+      "logit_sha256": "c8ae4d94998c16b2e5e530fe7bf80365a675323fbbd99330b745909e4c86fa48",
+      "max_replay_error": 0.0,
+      "method": "film",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6328108350395247,
+          "auc": 0.7591016473391531,
+          "logloss": 0.561019936735566,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.22871644089555443,
+          "auc": 0.8671012922487832,
+          "logloss": 0.06087962236333632,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107011,
+      "sha256": "c765405212fa6d819dcfc13c03b04faa3b92a5fbf4842ded9a9c9b530991ee5a",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6328282341378215,
+            "auc": 0.7591044332751476,
+            "logloss": 0.5610155138190064,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.2287412949329948,
+            "auc": 0.8670977487321408,
+            "logloss": 0.060882123017976034,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.5717056021281071,
+            "auc": 0.7351926394479587,
+            "logloss": 0.5914173263414766,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.08333333333333333,
+            "auc": 0.9083333333333333,
+            "logloss": 0.04369336702117599,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 192023,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.0020737829618155956,
+        "negatives": 10
+      },
+      "cost": {
+        "dense_macs": 10944,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 18816,
+        "view_ops_per_row": 0
+      },
+      "epochs": 3,
+      "eval_s": 1.6931601550004416,
+      "examples": 1388841,
+      "fit_s": 9.494182753000132,
+      "gate_entropy": [
+        1.35077962507779,
+        1.1052578346186561
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.5733839991298737,
+        "p95_ms": 3.8698383493283472,
+        "qps": 510082.7672266359,
+        "repeats": 50
+      },
+      "logit_sha256": "eec8c1d2794a14d1fb7baa4e83ba88096e8fc2a302c2aa95e34139aac95ac0f9",
+      "max_replay_error": 0.0,
+      "method": "rank1",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6322746842029862,
+          "auc": 0.7591235384527166,
+          "logloss": 0.5607318060866419,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.2342023079824033,
+          "auc": 0.8680029247154954,
+          "logloss": 0.06063089536501514,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107011,
+      "sha256": "538d7fbbe8219593dad01c6b414f0a909f46cde6f5e26ad1cf0cc6637e1a2b43",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6322920696621142,
+            "auc": 0.7591260255761144,
+            "logloss": 0.560727711445061,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.234230063072971,
+            "auc": 0.8679993661648484,
+            "logloss": 0.06063340439089704,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.5781266390218067,
+            "auc": 0.7406555491661874,
+            "logloss": 0.5888730594299467,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.1,
+            "auc": 0.925,
+            "logloss": 0.043387106965775746,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 190104,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.0033762290913728066,
+        "negatives": 10
+      },
+      "cost": {
+        "dense_macs": 6336,
+        "sin_cos_per_batch": 384,
+        "view_ops_per_batch": 0,
+        "view_ops_per_row": 1152
+      },
+      "epochs": 3,
+      "eval_s": 3.80826986700049,
+      "examples": 1388841,
+      "fit_s": 17.294411393999326,
+      "gate_entropy": [
+        1.3471308731378107,
+        1.031760213216048
+      ],
+      "history": [],
+      "interventions": {
+        "swap": {
+          "mean_abs_probability_change": [
+            0.01706613227725029,
+            0.00229637511074543
+          ],
+          "metrics": {
+            "is_click": {
+              "ap": 0.6298456344097081,
+              "auc": 0.7575101062107126,
+              "logloss": 0.5624537508185344,
+              "n": 831718,
+              "positives": 314048
+            },
+            "is_like": {
+              "ap": 0.23107402266679355,
+              "auc": 0.8663132117717308,
+              "logloss": 0.06065415318132717,
+              "n": 831718,
+              "positives": 13263
+            }
+          }
+        },
+        "zero": {
+          "mean_abs_probability_change": [
+            0.010600392706692219,
+            0.0015855595702305436
+          ],
+          "metrics": {
+            "is_click": {
+              "ap": 0.6307435451005445,
+              "auc": 0.7580937329158834,
+              "logloss": 0.5620823056421279,
+              "n": 831718,
+              "positives": 314048
+            },
+            "is_like": {
+              "ap": 0.23288126973737733,
+              "auc": 0.8660678688772818,
+              "logloss": 0.060436329803309256,
+              "n": 831718,
+              "positives": 13263
+            }
+          }
+        }
+      },
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 4.207409499940695,
+        "p95_ms": 6.375270349690254,
+        "qps": 227864.91001942437,
+        "repeats": 50
+      },
+      "logit_sha256": "2c40e72a1ac6c59f58ab4096ce21b451ab30a8e3195595551228dc43e09d894e",
+      "max_replay_error": 0.0,
+      "method": "mirror",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6318411559668252,
+          "auc": 0.7587628753339261,
+          "logloss": 0.5610876619871689,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.23342337879781622,
+          "auc": 0.8660548429166209,
+          "logloss": 0.06035371755734353,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107011,
+      "sha256": "1fa80b10bc61da4eb2508b8b9eea95f68ddafc28846bc887898eb9450f75ab42",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6318583440365279,
+            "auc": 0.7587654233369082,
+            "logloss": 0.5610836248351738,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.23345105658504406,
+            "auc": 0.8660511706923344,
+            "logloss": 0.06035575482071223,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.5833591633476695,
+            "auc": 0.7397929844738356,
+            "logloss": 0.5888338065125485,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.1,
+            "auc": 0.925,
+            "logloss": 0.04635221255214114,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 372452,
+      "conflict": null,
+      "cost": {
+        "dense_macs": 10944,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 0,
+        "view_ops_per_row": 0
+      },
+      "epochs": 3,
+      "eval_s": 1.6240558690005855,
+      "examples": 1388841,
+      "fit_s": 10.455320060000304,
+      "gate_entropy": [
+        1.3608118268199123,
+        1.1058676463285535
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.6043460000219056,
+        "p95_ms": 4.435256199303694,
+        "qps": 481760.554831473,
+        "repeats": 50
+      },
+      "logit_sha256": "1a9dc531567cb9683654aa9a9b206a8f60c7f2755bc59d36d4f71bc84ae285cf",
+      "max_replay_error": 0.0,
+      "method": "private",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6347954975953405,
+          "auc": 0.7599549986970009,
+          "logloss": 0.5600715978912005,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.25384222669944584,
+          "auc": 0.888866546552181,
+          "logloss": 0.058171164541346146,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107011,
+      "sha256": "84cc4ca30e85e743f7b526c505c71472ca4e0d16cd6977d061b2a221c889de09",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6348053624166037,
+            "auc": 0.7599545677686372,
+            "logloss": 0.5600709206033254,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.2538704711581183,
+            "auc": 0.8888629550272404,
+            "logloss": 0.05817301253481326,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6017459802404181,
+            "auc": 0.757906843013226,
+            "logloss": 0.5647263959494224,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.1,
+            "auc": 0.925,
+            "logloss": 0.04547045525796267,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 188025,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.04221067012986168,
+        "negatives": 9
+      },
+      "cost": {
+        "dense_macs": 6048,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 0,
+        "view_ops_per_row": 0
+      },
+      "epochs": 3,
+      "eval_s": 1.1219657210003788,
+      "examples": 1388841,
+      "fit_s": 6.217010312999264,
+      "gate_entropy": [
+        1.791856380611791,
+        1.791856380611791
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 0.8857179991537123,
+        "p95_ms": 1.2022950001664863,
+        "qps": 1100282.0246623603,
+        "repeats": 50
+      },
+      "logit_sha256": "5ab6d1a8fe1eea2aa027c4b9aab1e81a869f31968b5d9a497b3ecfd172310d0b",
+      "max_replay_error": 0.0,
+      "method": "uniform",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6345663503329343,
+          "auc": 0.7596788329469067,
+          "logloss": 0.5597292632572085,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.2112887279061993,
+          "auc": 0.8509195468129559,
+          "logloss": 0.062132848641277626,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107011,
+      "sha256": "84aeb3c8df9678db724e9112d47345d93826691960491ca380daf0c75fe08cb0",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6345717914750593,
+            "auc": 0.7596802670209142,
+            "logloss": 0.5597267104682438,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.2113156937706903,
+            "auc": 0.8509194624805985,
+            "logloss": 0.062134800164386335,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6021682695952677,
+            "auc": 0.7464059804485337,
+            "logloss": 0.5772738223019035,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.058823529411764705,
+            "auc": 0.8666666666666667,
+            "logloss": 0.04872061093384956,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 190102,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.01658246826264076,
+        "negatives": 4
+      },
+      "cost": {
+        "dense_macs": 6336,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 192,
+        "view_ops_per_row": 384
+      },
+      "epochs": 3,
+      "eval_s": 1.547709690999909,
+      "examples": 1388841,
+      "fit_s": 9.477194486998997,
+      "gate_entropy": [
+        1.4332039691925351,
+        1.2741341990654529
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.8559294994702213,
+        "p95_ms": 3.589693750836886,
+        "qps": 483235.8498758419,
+        "repeats": 50
+      },
+      "logit_sha256": "0b2be105b437a25b009eeb6eeea6c7ea8ee9c2f55906c5d5c67454c4ff0a0627",
+      "max_replay_error": 0.0,
+      "method": "gain",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6317412152209926,
+          "auc": 0.7595056204886275,
+          "logloss": 0.560899250055241,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.24349604983895393,
+          "auc": 0.8671063917089307,
+          "logloss": 0.06005548330577921,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107012,
+      "sha256": "d591ad8699cba9d5db0bf76cdede5586c93a5edfd93ea699ebf0829e038aa592",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6317444816519113,
+            "auc": 0.7595062589183027,
+            "logloss": 0.5608969666220649,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.24353199539282455,
+            "auc": 0.8671021530961386,
+            "logloss": 0.060057278977950705,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6294713561235504,
+            "auc": 0.755031627372053,
+            "logloss": 0.5765926069059324,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.1,
+            "auc": 0.925,
+            "logloss": 0.0477143627207592,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 192406,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.016327303397702053,
+        "negatives": 5
+      },
+      "cost": {
+        "dense_macs": 6336,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 384,
+        "view_ops_per_row": 768
+      },
+      "epochs": 3,
+      "eval_s": 1.4583689360006247,
+      "examples": 1388841,
+      "fit_s": 7.923142681000172,
+      "gate_entropy": [
+        1.4210435423063128,
+        1.2924331029860077
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.7404915006409283,
+        "p95_ms": 4.116400000748397,
+        "qps": 493252.88812179206,
+        "repeats": 50
+      },
+      "logit_sha256": "edac7617a0855cd8f9576e40ab72a17ea3fc60df7de92d563bcf512346a3fd09",
+      "max_replay_error": 0.0,
+      "method": "film",
+      "metrics": {
+        "is_click": {
+          "ap": 0.631612791729414,
+          "auc": 0.7594112341577802,
+          "logloss": 0.5609972836083607,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.2488491971218307,
+          "auc": 0.8666599954667771,
+          "logloss": 0.05988163910576465,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107012,
+      "sha256": "89f6c1c8e58eb7b01f3466761eeb03b5cc0091d7de93e17e9ca81354925441ee",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6316156259086101,
+            "auc": 0.7594117290154606,
+            "logloss": 0.5609951040177639,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.24889092891507567,
+            "auc": 0.8666553721805428,
+            "logloss": 0.05988340023846411,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6419125279949439,
+            "auc": 0.7596319723979298,
+            "logloss": 0.5759769613082406,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.1,
+            "auc": 0.925,
+            "logloss": 0.04777789803578596,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 192023,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.02572765978402458,
+        "negatives": 10
+      },
+      "cost": {
+        "dense_macs": 10944,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 18816,
+        "view_ops_per_row": 0
+      },
+      "epochs": 3,
+      "eval_s": 1.5483399250006187,
+      "examples": 1388841,
+      "fit_s": 9.066556547997607,
+      "gate_entropy": [
+        1.445577090041982,
+        1.299815265903126
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.69735249983205,
+        "p95_ms": 4.002636950917803,
+        "qps": 490276.18576648086,
+        "repeats": 50
+      },
+      "logit_sha256": "9d76c886603f85771e55cd747c86fa2eb916003565ae7e7742e3eb657fb629a1",
+      "max_replay_error": 0.0,
+      "method": "rank1",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6316130327619806,
+          "auc": 0.7593986478296182,
+          "logloss": 0.5608439609251734,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.25150236872231446,
+          "auc": 0.8696085091184532,
+          "logloss": 0.05952078210841079,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107012,
+      "sha256": "d11e71aad772863bfe01efde8931325cd79769a35bbd980cf1a84ee99b970045",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6316170246003251,
+            "auc": 0.7593996420811221,
+            "logloss": 0.5608413983083125,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.2515325001813702,
+            "auc": 0.8696039789521646,
+            "logloss": 0.05952275991179843,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6363158934778866,
+            "auc": 0.7576193214491087,
+            "logloss": 0.5784560641808534,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.1,
+            "auc": 0.925,
+            "logloss": 0.045927927862507184,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 190104,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.013837730308296159,
+        "negatives": 5
+      },
+      "cost": {
+        "dense_macs": 6336,
+        "sin_cos_per_batch": 384,
+        "view_ops_per_batch": 0,
+        "view_ops_per_row": 1152
+      },
+      "epochs": 3,
+      "eval_s": 3.641754115000367,
+      "examples": 1388841,
+      "fit_s": 17.330581059000906,
+      "gate_entropy": [
+        1.4399527511535588,
+        1.2828276204740778
+      ],
+      "history": [],
+      "interventions": {
+        "swap": {
+          "mean_abs_probability_change": [
+            0.014566429890692234,
+            0.0015437596011906862
+          ],
+          "metrics": {
+            "is_click": {
+              "ap": 0.6291446910437437,
+              "auc": 0.7584469597426491,
+              "logloss": 0.5622597789913808,
+              "n": 831718,
+              "positives": 314048
+            },
+            "is_like": {
+              "ap": 0.24565918470039802,
+              "auc": 0.866546728456568,
+              "logloss": 0.05990549792966667,
+              "n": 831718,
+              "positives": 13263
+            }
+          }
+        },
+        "zero": {
+          "mean_abs_probability_change": [
+            0.011463959701359272,
+            0.001089965458959341
+          ],
+          "metrics": {
+            "is_click": {
+              "ap": 0.6296502785170479,
+              "auc": 0.7586782688913054,
+              "logloss": 0.5617050224085569,
+              "n": 831718,
+              "positives": 314048
+            },
+            "is_like": {
+              "ap": 0.24747232360657762,
+              "auc": 0.8665354717452471,
+              "logloss": 0.05987390835614729,
+              "n": 831718,
+              "positives": 13263
+            }
+          }
+        }
+      },
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 4.228560999763431,
+        "p95_ms": 6.140541449076408,
+        "qps": 229777.98662444897,
+        "repeats": 50
+      },
+      "logit_sha256": "680a9c4c8df2ca0c7344483aada5c13ff2a89c360e4e1ac5de432bb403f16fb7",
+      "max_replay_error": 0.0,
+      "method": "mirror",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6316191038751939,
+          "auc": 0.759548019742047,
+          "logloss": 0.5607416469701278,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.24883735795611442,
+          "auc": 0.8662483149910596,
+          "logloss": 0.059908738764539594,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107012,
+      "sha256": "3c5bd2d6260e82c25d33d11117fe3128b8c33c2d7ce9cb23fa58af739d1df8e9",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6316213381744005,
+            "auc": 0.7595483849458651,
+            "logloss": 0.560739730884848,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.24887452439639052,
+            "auc": 0.866243255953251,
+            "logloss": 0.059910589263279315,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6452949954627495,
+            "auc": 0.7593444508338125,
+            "logloss": 0.5739103310237232,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.1111111111111111,
+            "auc": 0.9333333333333333,
+            "logloss": 0.04719081148829189,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 372452,
+      "conflict": null,
+      "cost": {
+        "dense_macs": 10944,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 0,
+        "view_ops_per_row": 0
+      },
+      "epochs": 3,
+      "eval_s": 1.6968223129988473,
+      "examples": 1388841,
+      "fit_s": 10.43751166900256,
+      "gate_entropy": [
+        1.4365149066694043,
+        1.2059972954406855
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.756081000166887,
+        "p95_ms": 3.7573446496026004,
+        "qps": 482196.16850636277,
+        "repeats": 50
+      },
+      "logit_sha256": "69f7a9c787be51f0d54246517a21b7b935723bfcc942a6f0fdc4be80f928fa11",
+      "max_replay_error": 0.0,
+      "method": "private",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6353738149299388,
+          "auc": 0.7608727861561582,
+          "logloss": 0.5594539768312571,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.2480358657820007,
+          "auc": 0.8901554352771542,
+          "logloss": 0.058177036142627515,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107012,
+      "sha256": "6c04e0307b98603efba9906383ce8d003170d24bf48ab21478ec8fff4318e376",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6353754520007259,
+            "auc": 0.7608722035040373,
+            "logloss": 0.5594527425208875,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.2480694451513256,
+            "auc": 0.8901518231202702,
+            "logloss": 0.05817954200784508,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6467578279628613,
+            "auc": 0.7642323174238068,
+            "logloss": 0.5679370247685537,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.1111111111111111,
+            "auc": 0.9333333333333333,
+            "logloss": 0.040954970049042,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 188025,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": 0.010629760232404806,
+        "negatives": 7
+      },
+      "cost": {
+        "dense_macs": 6048,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 0,
+        "view_ops_per_row": 0
+      },
+      "epochs": 3,
+      "eval_s": 0.9963603270007297,
+      "examples": 1388841,
+      "fit_s": 6.114612969997324,
+      "gate_entropy": [
+        1.791856380611791,
+        1.791856380611791
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 0.9320495009887964,
+        "p95_ms": 2.8594209499715353,
+        "qps": 833938.2913908582,
+        "repeats": 50
+      },
+      "logit_sha256": "1cae18a230d9345b83f7444f9817b44148ab3730812779e2d122d60d90eeb7c8",
+      "max_replay_error": 0.0,
+      "method": "uniform",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6326882152688585,
+          "auc": 0.7594076058943405,
+          "logloss": 0.5614942732630726,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.23094305989812813,
+          "auc": 0.8635289155131705,
+          "logloss": 0.06078840773010221,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107012,
+      "sha256": "46b38c7f68c9243caf204e4fc70feeef28a4e0250d52404f1164004982082f79",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.632688269780279,
+            "auc": 0.7594082866729128,
+            "logloss": 0.5614920286813622,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.23097339296665814,
+            "auc": 0.8635285094427655,
+            "logloss": 0.06079012291366253,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6540540317532884,
+            "auc": 0.7607820586543991,
+            "logloss": 0.5769206155509706,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.05,
+            "auc": 0.8416666666666667,
+            "logloss": 0.04900046142260522,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    },
+    {
+      "bytes": 189318,
+      "conflict": {
+        "batches": 16,
+        "mean_cosine": -0.014621695881942287,
+        "negatives": 5
+      },
+      "cost": {
+        "dense_macs": 6336,
+        "sin_cos_per_batch": 0,
+        "view_ops_per_batch": 0,
+        "view_ops_per_row": 0
+      },
+      "epochs": 3,
+      "eval_s": 1.3526707310011261,
+      "examples": 1388841,
+      "fit_s": 7.949022882001373,
+      "gate_entropy": [
+        1.430730752037112,
+        1.2684449276834662
+      ],
+      "history": [],
+      "latency": {
+        "batch": 1024,
+        "p50_ms": 1.2562774991238257,
+        "p95_ms": 3.168854500290762,
+        "qps": 635895.8882033787,
+        "repeats": 50
+      },
+      "logit_sha256": "6bce1a3390b792410a9d884c4e998fb7523d8ae38020b20f79293c2983e71011",
+      "max_replay_error": 0.0,
+      "method": "native",
+      "metrics": {
+        "is_click": {
+          "ap": 0.6316838144610603,
+          "auc": 0.7594361893028919,
+          "logloss": 0.5608933818268624,
+          "n": 831718,
+          "positives": 314048
+        },
+        "is_like": {
+          "ap": 0.2439331153158626,
+          "auc": 0.8662710912838681,
+          "logloss": 0.060083624177823085,
+          "n": 831718,
+          "positives": 13263
+        }
+      },
+      "seed": 107012,
+      "sha256": "80faa2a035a92eb1edc6cff48bb1d5ce1149958d19dbdf4868a1e7f959bcc0bd",
+      "slices": {
+        "new_pair": {
+          "is_click": {
+            "ap": 0.6316868066442869,
+            "auc": 0.7594367754694176,
+            "logloss": 0.5608912231538744,
+            "n": 831597,
+            "positives": 314001
+          },
+          "is_like": {
+            "ap": 0.24396941862155339,
+            "auc": 0.8662672817798198,
+            "logloss": 0.06008533415432899,
+            "n": 831597,
+            "positives": 13262
+          }
+        },
+        "repeated": {
+          "is_click": {
+            "ap": 0.6384908885078134,
+            "auc": 0.7593444508338124,
+            "logloss": 0.5757292990234192,
+            "n": 121,
+            "positives": 47
+          },
+          "is_like": {
+            "ap": 0.1,
+            "auc": 0.925,
+            "logloss": 0.04833146440639186,
+            "n": 121,
+            "positives": 1
+          }
+        }
+      },
+      "updates": 681
+    }
+  ],
+  "train": {
+    "end_ms": 1650211198769,
+    "positives": [
+      176286,
+      7139
+    ],
+    "rows": 462947,
+    "start_ms": 1649340003236
+  }
+}

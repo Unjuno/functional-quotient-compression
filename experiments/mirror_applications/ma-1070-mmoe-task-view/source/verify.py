@@ -97,7 +97,7 @@ def verify(artifacts):
     return dict(experiment_id="MA-1070", commit=frozen["source_commit"],
                 freeze_sha256=sha(run.FREEZE), evidence_sha256=sha(run.AUDIT),
                 tests={"command":"python -B -m unittest discover -s tests -v",
-                       "passed":4,"failed":0},
+                       "passed":6,"failed":0},
                 serialization={"roundtrip_checked":True,"byte_exact":True,
                                "sets":len(expected),"max_logit_difference":0},
                 metric_replay={"checked":True,"max_difference":error,

@@ -1,0 +1,281 @@
+{
+  "development_only": true,
+  "endpoint_hashes_match": true,
+  "post_hoc": true,
+  "results": [
+    {
+      "auc_interaction": {
+        "is_click": -0.00017845159946794364,
+        "is_like": -0.0034441182797789738
+      },
+      "methods": {
+        "encoder_only": {
+          "bytes": 353204,
+          "dense_macs": 10944,
+          "examples": 1388841,
+          "metrics": {
+            "is_click": {
+              "ap": 0.6488162518273063,
+              "auc": 0.7708590970746729,
+              "logloss": 0.5491996782054579,
+              "n": 169272,
+              "positives": 63523
+            },
+            "is_like": {
+              "ap": 0.2650914677120024,
+              "auc": 0.9014362794434734,
+              "logloss": 0.04862461385929016,
+              "n": 169272,
+              "positives": 2287
+            }
+          },
+          "payload_sha256": "ad19ad75fa0da9fa8e34b3197dd85a33e3204a280c9bff3407afa998dad32877",
+          "roundtrip_exact": true,
+          "runtime": {
+            "batch": 1024,
+            "p50_ms": 1.5968715006238199,
+            "p95_ms": 4.4614040503802235,
+            "qps": 496142.5545817079,
+            "repeats": 50
+          },
+          "train_s": 10.178079028999491,
+          "updates": 681
+        },
+        "expert_only": {
+          "bytes": 208576,
+          "dense_macs": 10944,
+          "examples": 1388841,
+          "metrics": {
+            "is_click": {
+              "ap": 0.637468937386051,
+              "auc": 0.7688674593383806,
+              "logloss": 0.5506323672877923,
+              "n": 169272,
+              "positives": 63523
+            },
+            "is_like": {
+              "ap": 0.2684924199673768,
+              "auc": 0.8850663819773669,
+              "logloss": 0.049999468000378855,
+              "n": 169272,
+              "positives": 2287
+            }
+          },
+          "payload_sha256": "2fc11eb9a13d0a35da929a6ef1d88ace512e25412d725860d1dec5b0bd1d5915",
+          "roundtrip_exact": true,
+          "runtime": {
+            "batch": 1024,
+            "p50_ms": 1.5398929999719257,
+            "p95_ms": 4.3470116998832955,
+            "qps": 510390.3157073766,
+            "repeats": 50
+          },
+          "train_s": 8.654503553001632,
+          "updates": 681
+        },
+        "native": {
+          "bytes": 189318,
+          "dense_macs": 6336,
+          "examples": 1388841,
+          "metrics": {
+            "is_click": {
+              "ap": 0.6473605818116063,
+              "auc": 0.7704981898526453,
+              "logloss": 0.5498612495959204,
+              "n": 169272,
+              "positives": 63523
+            },
+            "is_like": {
+              "ap": 0.2635833212741708,
+              "auc": 0.8803853507313055,
+              "logloss": 0.05057619141013848,
+              "n": 169272,
+              "positives": 2287
+            }
+          },
+          "payload_sha256": "b73d957af6d37fecdb785d9b5f39825d1a0279db3876623f6fc834c4ba30f1bf",
+          "roundtrip_exact": true,
+          "runtime": {
+            "batch": 1024,
+            "p50_ms": 1.4937724999981583,
+            "p95_ms": 3.6161092993097523,
+            "qps": 555808.3168879488,
+            "repeats": 50
+          },
+          "train_s": 8.71289870199871,
+          "updates": 681
+        },
+        "private": {
+          "bytes": 372452,
+          "dense_macs": 10944,
+          "examples": 1388841,
+          "metrics": {
+            "is_click": {
+              "ap": 0.6372439182923346,
+              "auc": 0.7690499149609403,
+              "logloss": 0.5505976150701544,
+              "n": 169272,
+              "positives": 63523
+            },
+            "is_like": {
+              "ap": 0.27361423150675646,
+              "auc": 0.9026731924097557,
+              "logloss": 0.04840708060807809,
+              "n": 169272,
+              "positives": 2287
+            }
+          },
+          "payload_sha256": "feaaab18029bbe5000f8c7941984de67eb4abd3ffc23cf2cec5331a9db598958",
+          "roundtrip_exact": true,
+          "runtime": {
+            "batch": 1024,
+            "p50_ms": 1.7192690002048039,
+            "p95_ms": 3.4491985991735397,
+            "qps": 499414.3976039789,
+            "repeats": 50
+          },
+          "train_s": 10.637338061000264,
+          "updates": 681
+        }
+      },
+      "seed": 107000
+    },
+    {
+      "auc_interaction": {
+        "is_click": 0.00013861523923075492,
+        "is_like": -0.0031567916909659433
+      },
+      "methods": {
+        "encoder_only": {
+          "bytes": 353204,
+          "dense_macs": 10944,
+          "examples": 1388841,
+          "metrics": {
+            "is_click": {
+              "ap": 0.6480450986304742,
+              "auc": 0.7698096105717436,
+              "logloss": 0.5493269602883303,
+              "n": 169272,
+              "positives": 63523
+            },
+            "is_like": {
+              "ap": 0.28416715909534895,
+              "auc": 0.8994364480501621,
+              "logloss": 0.04878210780627246,
+              "n": 169272,
+              "positives": 2287
+            }
+          },
+          "payload_sha256": "a686ea7e65a1ff68143253ce644782865d0fe2332b3bc923a754cce73dcf1ce0",
+          "roundtrip_exact": true,
+          "runtime": {
+            "batch": 1024,
+            "p50_ms": 1.6123784998853807,
+            "p95_ms": 3.733146150352695,
+            "qps": 503672.2874428006,
+            "repeats": 50
+          },
+          "train_s": 9.909548565001387,
+          "updates": 681
+        },
+        "expert_only": {
+          "bytes": 208576,
+          "dense_macs": 10944,
+          "examples": 1388841,
+          "metrics": {
+            "is_click": {
+              "ap": 0.6470974824544918,
+              "auc": 0.7699229525458402,
+              "logloss": 0.5491904420211908,
+              "n": 169272,
+              "positives": 63523
+            },
+            "is_like": {
+              "ap": 0.2839298038792584,
+              "auc": 0.8854615655239726,
+              "logloss": 0.04957007874100701,
+              "n": 169272,
+              "positives": 2287
+            }
+          },
+          "payload_sha256": "199943e4be46ee5e825a9d51bd51e11750a6acfde32f02bbe781867ff8cf3a7a",
+          "roundtrip_exact": true,
+          "runtime": {
+            "batch": 1024,
+            "p50_ms": 1.7171579993373598,
+            "p95_ms": 3.6820356511270798,
+            "qps": 515879.491168829,
+            "repeats": 50
+          },
+          "train_s": 9.536464548998993,
+          "updates": 681
+        },
+        "native": {
+          "bytes": 189318,
+          "dense_macs": 6336,
+          "examples": 1388841,
+          "metrics": {
+            "is_click": {
+              "ap": 0.6471488477613475,
+              "auc": 0.7698904199512623,
+              "logloss": 0.5493705996320202,
+              "n": 169272,
+              "positives": 63523
+            },
+            "is_like": {
+              "ap": 0.2764248814279819,
+              "auc": 0.8804468676895343,
+              "logloss": 0.050043332385567914,
+              "n": 169272,
+              "positives": 2287
+            }
+          },
+          "payload_sha256": "a652c1ae6151a552927a88b386bae593b0d4eba0471832037d3b15f76d3d4333",
+          "roundtrip_exact": true,
+          "runtime": {
+            "batch": 1024,
+            "p50_ms": 1.373361499645398,
+            "p95_ms": 3.8815908995275077,
+            "qps": 595759.696709955,
+            "repeats": 50
+          },
+          "train_s": 8.131703446999381,
+          "updates": 681
+        },
+        "private": {
+          "bytes": 372452,
+          "dense_macs": 10944,
+          "examples": 1388841,
+          "metrics": {
+            "is_click": {
+              "ap": 0.6488084255177488,
+              "auc": 0.7699807584055522,
+              "logloss": 0.5491065319098051,
+              "n": 169272,
+              "positives": 63523
+            },
+            "is_like": {
+              "ap": 0.27973248520731275,
+              "auc": 0.9012943541936345,
+              "logloss": 0.04857793673549948,
+              "n": 169272,
+              "positives": 2287
+            }
+          },
+          "payload_sha256": "66a0a6cca10913534f230576a6bf577edff6c4481d8348948ec89b0a727efc40",
+          "roundtrip_exact": true,
+          "runtime": {
+            "batch": 1024,
+            "p50_ms": 1.5644019995306735,
+            "p95_ms": 4.564316699816117,
+            "qps": 491682.6643482823,
+            "repeats": 50
+          },
+          "train_s": 9.992388028000278,
+          "updates": 681
+        }
+      },
+      "seed": 107001
+    }
+  ]
+}

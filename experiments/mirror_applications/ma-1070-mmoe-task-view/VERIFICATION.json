@@ -1,0 +1,30 @@
+{
+  "commit": "55fb0afdbcf32785134207f328cf0bf22f260b4c",
+  "decision": "FAIL",
+  "evidence_sha256": "f63dd76bcad8187e3d6c522f273e5b4d363a0ecd27c2611d887161905d5ce766",
+  "experiment_id": "MA-1070",
+  "freeze_sha256": "c1ad4be78ea0071fd3a93020f2e54811c652970e937271ff187b43dd30fe7f34",
+  "fresh_split_integrity_checked": true,
+  "metric_replay": {
+    "checked": true,
+    "max_difference": 3.3306690738754696e-16,
+    "paired_target_sets": 69,
+    "reducer": "ROC rank sum, AP grouped thresholds, signed softplus"
+  },
+  "notes": [
+    "Frozen date separation and file hashes verified. One holdout, three training seeds.",
+    "All paid models and raw logits remain outside the repo. Replay uses local artifacts or a deterministic rerun.",
+    "The hashes validate this run. Wall times will vary on replay."
+  ],
+  "serialization": {
+    "byte_exact": true,
+    "max_logit_difference": 0,
+    "roundtrip_checked": true,
+    "sets": 21
+  },
+  "tests": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "failed": 0,
+    "passed": 6
+  }
+}
