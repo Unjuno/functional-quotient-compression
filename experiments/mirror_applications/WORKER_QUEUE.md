@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-26, MA-1071
+## Current handoff — 2026-12-26, MA-1072
+
+MA-1072 is a scoped FAIL on MovieLens 32M. The selected rotation costs 113,321 B and gets .586176/.583447 tail AUC vs .587937/.584695 for a 55,975 B bias. All 798 audit exports verified. Separate AM-03 confirms a simple known/unknown user fallback with .039404/.038622 lower BCE vs raw DHE at 6.37% extra bytes. No incremental rotation win in either follow-up panel. Two user and time panels per evaluation, three initializations. The item prior has lower mean logloss than the fallback in both confirmation panels. No capacity, optimized TT-Rec or production claim.
+
+Next actionable P0 is MA-1073, cross-field sharing with actual codebook bytes and canonical QR and TT controls. Retain the earlier feasibility results, use new cohorts and keep MovieLens 1M retired. GPU-specific blockers on MA-1066, MA-1068 and MA-1069 remain.
+
+## Previous handoff — 2026-12-26, MA-1071
 
 MA-1071 is a scoped FAIL on held-out restaurant region × facet cells. Mirror mean loss .649798 vs .650865 native, .669537 six pair gates and .646514 uniform. Payload 11,255 B vs 13,355 B for six pair gates and 9,896 B uniform. All 45 fits reproduce exactly. Five initializations on one 292-interaction audit. Native task gates can absorb the first rotation. Geographic specialization remains uncertain, especially in the two small regions.
 

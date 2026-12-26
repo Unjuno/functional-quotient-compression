@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1072 · FAIL · 2026-12-26
+
+MA-1072 is a scoped FAIL on MovieLens 32M. The selected rotation costs 113,321 B and gets .586176/.583447 tail AUC vs .587937/.584695 for a 55,975 B bias. All 798 audit exports verified. Separate AM-03 confirms a simple known/unknown user fallback with .039404/.038622 lower BCE vs raw DHE at 6.37% extra bytes. No incremental rotation win in either follow-up panel.
+
+Two user and time panels per evaluation, three initializations. The item prior has lower mean logloss than the fallback in both confirmation panels. No capacity, optimized TT-Rec or production claim. [Report](../../experiments/mirror_applications/ma-1072-zipf-private-frontier/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1072-zipf-private-frontier/VERIFICATION.json)
+
 ### MA-1071 · FAIL · 2026-12-26
 
 MA-1071 is a scoped FAIL on held-out restaurant region × facet cells. Mirror mean loss .649798 vs .650865 native, .669537 six pair gates and .646514 uniform. Payload 11,255 B vs 13,355 B for six pair gates and 9,896 B uniform. All 45 fits reproduce exactly.
