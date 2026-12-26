@@ -1,0 +1,856 @@
+{
+  "experiment_id": "MA-1072",
+  "audit_opened": false,
+  "train_rows": 567359,
+  "dev_rows": 121577,
+  "excluded_previous_audit_rows": 0,
+  "methods": {
+    "shared_dhe": {
+      "107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6982391230437878,
+            "logloss": 0.6272096349274366,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.6003086419753088,
+              "logloss": 0.704381141637126
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5512270761756082,
+              "logloss": 0.7196574550478232
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 8.786805005000133,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "payload_bytes": 105340
+      },
+      "107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6853418622991945,
+            "logloss": 0.6366719768445599,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.5929962013295347,
+              "logloss": 0.7200999380499968
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5612793972515839,
+              "logloss": 0.7197917123722436
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 9.718235609999283,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "payload_bytes": 105340
+      }
+    },
+    "residual": {
+      "5:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6982507431930711,
+            "logloss": 0.6272005122221778,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.603513770180437,
+              "logloss": 0.7018999086679133
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5517787737731681,
+              "logloss": 0.7191953254073074
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 4.440248928000074,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 431,
+        "selected_frequency_sum": 1062,
+        "payload_bytes": 163107
+      },
+      "5:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6853550437660455,
+            "logloss": 0.6366628184438868,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.5952754036087369,
+              "logloss": 0.717608996487015
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5617439055830444,
+              "logloss": 0.7193277745061382
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 4.408971232000113,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 431,
+        "selected_frequency_sum": 1062,
+        "payload_bytes": 163107
+      },
+      "20:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6983483197695897,
+            "logloss": 0.6271254392658103,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.603513770180437,
+              "logloss": 0.7018999086679133
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5565448697760664,
+              "logloss": 0.7153923484005253
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.9422287869992942,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 959,
+        "selected_frequency_sum": 7673,
+        "payload_bytes": 233189
+      },
+      "20:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6854552087053263,
+            "logloss": 0.6365959357108553,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.5952754036087369,
+              "logloss": 0.717608996487015
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5663243485796793,
+              "logloss": 0.7159396903254098
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.6874393240004792,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 959,
+        "selected_frequency_sum": 7673,
+        "payload_bytes": 233189
+      },
+      "budget256:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6993556607846768,
+            "logloss": 0.6264652339939905,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.6003086419753088,
+              "logloss": 0.704381141637126
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5512270761756082,
+              "logloss": 0.7196574550478232
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.518544846999248,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "train-frequency head",
+        "selected_frequency_sum": 206252,
+        "payload_bytes": 139880
+      },
+      "budget256:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6868559502165663,
+            "logloss": 0.6357599309816437,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.5929962013295347,
+              "logloss": 0.7200999380499968
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5612793972515839,
+              "logloss": 0.7197917123722436
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.336505700000089,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "train-frequency head",
+        "selected_frequency_sum": 206252,
+        "payload_bytes": 139880
+      },
+      "utility256:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6922959535407436,
+            "logloss": 0.629010368935409,
+            "item_freq_le5": {
+              "n": 182,
+              "auc": 0.6247120986316217,
+              "logloss": 0.7006325970129688
+            },
+            "item_freq_le20": {
+              "n": 970,
+              "auc": 0.527969807969808,
+              "logloss": 0.7510471031752786
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 2.9945014679997257,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "dev-selection-half item entropy x sqrt(count)",
+        "payload_bytes": 139966
+      },
+      "utility256:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6783947638790264,
+            "logloss": 0.639945129994203,
+            "item_freq_le5": {
+              "n": 182,
+              "auc": 0.5741769407939303,
+              "logloss": 0.7384868770316376
+            },
+            "item_freq_le20": {
+              "n": 970,
+              "auc": 0.5487490287490288,
+              "logloss": 0.7261003915437998
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.0482249960004992,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "dev-selection-half item entropy x sqrt(count)",
+        "payload_bytes": 139966
+      }
+    },
+    "replace": {
+      "5:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6982794850679571,
+            "logloss": 0.6271790534345281,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.601471984805318,
+              "logloss": 0.6960634544708706
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5514382846564179,
+              "logloss": 0.7181082858131081
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 4.459811767999781,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 431,
+        "selected_frequency_sum": 1062,
+        "payload_bytes": 163106
+      },
+      "5:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6854060747477886,
+            "logloss": 0.6366266968831213,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.5949667616334283,
+              "logloss": 0.7077844976208747
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5618453758496256,
+              "logloss": 0.7174979615923195
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 4.360953774000336,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 431,
+        "selected_frequency_sum": 1062,
+        "payload_bytes": 163106
+      },
+      "20:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.698451131748151,
+            "logloss": 0.6270344068716336,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.601471984805318,
+              "logloss": 0.6960634544708706
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5561803284479784,
+              "logloss": 0.7107809128226774
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.4192468719993485,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 959,
+        "selected_frequency_sum": 7673,
+        "payload_bytes": 233188
+      },
+      "20:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6856186303667725,
+            "logloss": 0.636468444581947,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.5949667616334283,
+              "logloss": 0.7077844976208747
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5663649366863119,
+              "logloss": 0.7094813615840356
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.4662792870003614,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 959,
+        "selected_frequency_sum": 7673,
+        "payload_bytes": 233188
+      },
+      "budget256:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.699328868701638,
+            "logloss": 0.6264030562329433,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.6003086419753088,
+              "logloss": 0.704381141637126
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5512270761756082,
+              "logloss": 0.7196574550478232
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.3981197619996237,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "train-frequency head",
+        "selected_frequency_sum": 206252,
+        "payload_bytes": 139879
+      },
+      "budget256:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6867902083308548,
+            "logloss": 0.6356935518736055,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.5929962013295347,
+              "logloss": 0.7200999380499968
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5612793972515839,
+              "logloss": 0.7197917123722436
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.3900594249998903,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "train-frequency head",
+        "selected_frequency_sum": 206252,
+        "payload_bytes": 139879
+      }
+    },
+    "mirror": {
+      "5:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6982431589438901,
+            "logloss": 0.6272064987070076,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.6016856600189934,
+              "logloss": 0.703528138793573
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5514480558672739,
+              "logloss": 0.7194985832682114
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 4.688592989999961,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 431,
+        "selected_frequency_sum": 1062,
+        "payload_bytes": 135522
+      },
+      "5:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6853467716137011,
+            "logloss": 0.636668606695002,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.5935185185185184,
+              "logloss": 0.719183310146617
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5614357366252793,
+              "logloss": 0.7196209904252391
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 4.699739460999808,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 431,
+        "selected_frequency_sum": 1062,
+        "payload_bytes": 135522
+      },
+      "20:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6982761519119174,
+            "logloss": 0.6271812726682713,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.6016856600189934,
+              "logloss": 0.703528138793573
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5529866457612863,
+              "logloss": 0.7182207057217748
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.701129762000164,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 959,
+        "selected_frequency_sum": 7673,
+        "payload_bytes": 171812
+      },
+      "20:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6853818565988601,
+            "logloss": 0.6366454814169624,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.5935185185185184,
+              "logloss": 0.719183310146617
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5629968754674208,
+              "logloss": 0.7184495312884863
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 4.113587006000671,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 959,
+        "selected_frequency_sum": 7673,
+        "payload_bytes": 171812
+      },
+      "budget256:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6987476236456673,
+            "logloss": 0.62687481049063,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.6003086419753088,
+              "logloss": 0.704381141637126
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5512270761756082,
+              "logloss": 0.7196574550478232
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.833614793000379,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "train-frequency head",
+        "selected_frequency_sum": 206252,
+        "payload_bytes": 123495
+      },
+      "budget256:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6861776870416191,
+            "logloss": 0.6361498825458214,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.5929962013295347,
+              "logloss": 0.7200999380499968
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5612793972515839,
+              "logloss": 0.7197917123722436
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.7657060569999885,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "train-frequency head",
+        "selected_frequency_sum": 206252,
+        "payload_bytes": 123495
+      },
+      "utility256:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6918332352029548,
+            "logloss": 0.6293957732860891,
+            "item_freq_le5": {
+              "n": 182,
+              "auc": 0.6247120986316217,
+              "logloss": 0.7006325970129688
+            },
+            "item_freq_le20": {
+              "n": 970,
+              "auc": 0.527969807969808,
+              "logloss": 0.7510471031752786
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.3379364950005765,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "dev-selection-half item entropy x sqrt(count)",
+        "payload_bytes": 123581
+      },
+      "utility256:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6778463608095481,
+            "logloss": 0.6403361747186427,
+            "item_freq_le5": {
+              "n": 182,
+              "auc": 0.5741769407939303,
+              "logloss": 0.7384868770316376
+            },
+            "item_freq_le20": {
+              "n": 970,
+              "auc": 0.5487490287490288,
+              "logloss": 0.7261003915437998
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.308520013000816,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "dev-selection-half item entropy x sqrt(count)",
+        "payload_bytes": 123581
+      }
+    },
+    "mirror_residual": {
+      "5:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6982547112098009,
+            "logloss": 0.6271974660094782,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.6047008547008547,
+              "logloss": 0.7010713865172602
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5519817143063305,
+              "logloss": 0.7190410131567482
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 4.838020739000058,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 431,
+        "selected_frequency_sum": 1062,
+        "payload_bytes": 190699
+      },
+      "5:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6853598703562802,
+            "logloss": 0.6366595347241552,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.5959876543209877,
+              "logloss": 0.7167158761429683
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5618874672194667,
+              "logloss": 0.7191614308420595
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 4.808917219999785,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 431,
+        "selected_frequency_sum": 1062,
+        "payload_bytes": 190699
+      },
+      "20:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6983840617393722,
+            "logloss": 0.6270985405677652,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.6047008547008547,
+              "logloss": 0.7010713865172602
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.558113524934251,
+              "logloss": 0.7140297388120949
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.917726625000796,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 959,
+        "selected_frequency_sum": 7673,
+        "payload_bytes": 294573
+      },
+      "20:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6854931597704457,
+            "logloss": 0.6365709444697666,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.5959876543209877,
+              "logloss": 0.7167158761429683
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.567996728899258,
+              "logloss": 0.7146737069429772
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.958807400999831,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 959,
+        "selected_frequency_sum": 7673,
+        "payload_bytes": 294573
+      },
+      "budget256:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6997129041781153,
+            "logloss": 0.6262421953312084,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.6003086419753088,
+              "logloss": 0.704381141637126
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5512270761756082,
+              "logloss": 0.7196574550478232
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.7269598540005973,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "train-frequency head",
+        "selected_frequency_sum": 206252,
+        "payload_bytes": 156272
+      },
+      "budget256:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6874620048587841,
+            "logloss": 0.6353983060243231,
+            "item_freq_le5": {
+              "n": 447,
+              "auc": 0.5929962013295347,
+              "logloss": 0.7200999380499968
+            },
+            "item_freq_le20": {
+              "n": 2400,
+              "auc": 0.5612793972515839,
+              "logloss": 0.7197917123722436
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.6697650589994737,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "train-frequency head",
+        "selected_frequency_sum": 206252,
+        "payload_bytes": 156272
+      },
+      "utility256:107200": {
+        "metrics": {
+          "1": {
+            "auc": 0.6925291909727364,
+            "logloss": 0.6288378438261707,
+            "item_freq_le5": {
+              "n": 182,
+              "auc": 0.6247120986316217,
+              "logloss": 0.7006325970129688
+            },
+            "item_freq_le20": {
+              "n": 970,
+              "auc": 0.527969807969808,
+              "logloss": 0.7510471031752786
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.3925173450006696,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "dev-selection-half item entropy x sqrt(count)",
+        "payload_bytes": 156358
+      },
+      "utility256:107201": {
+        "metrics": {
+          "1": {
+            "auc": 0.6787980224053928,
+            "logloss": 0.6396673802181212,
+            "item_freq_le5": {
+              "n": 182,
+              "auc": 0.5741769407939303,
+              "logloss": 0.7384868770316376
+            },
+            "item_freq_le20": {
+              "n": 970,
+              "auc": 0.5487490287490288,
+              "logloss": 0.7261003915437998
+            }
+          }
+        },
+        "compute": {
+          "wall_seconds": 3.376196944000185,
+          "updates": 139,
+          "train_examples": 567359
+        },
+        "selected_items": 256,
+        "allocation": "dev-selection-half item entropy x sqrt(count)",
+        "payload_bytes": 156358
+      }
+    }
+  },
+  "selection": null
+}

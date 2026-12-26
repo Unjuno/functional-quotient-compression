@@ -1,0 +1,88 @@
+{
+  "experiment_id": "MA-1072",
+  "title": "Zipf-aware Mirror item code versus private embedding",
+  "status": "SCREENING",
+  "evidence_lane": "RECOMMENDATION/FREQUENCY/QUALITY/STORAGE/COMPUTE",
+  "base_commit": "c935a903daca5c7d1d48aa50d05b5bd50f239cba",
+  "prior_art_refs": [
+    "PA338",
+    "PA339",
+    "PA340"
+  ],
+  "hypothesis": "Under a frozen chronological MovieLens split, a train-only frequency-aware allocation of compact item Mirror codes/private residuals improves future rare-item AUC/logloss over the best same-budget unconditional shared/private control while retaining at least 80% shared-DHE CPU throughput and using no more than 25% of full-table bytes.",
+  "scope": "One MovieLens 1M explicit-rating binary GMF CPU screen; not CTR, production, official DHE/TT-Rec reproduction, or broad cold-start claim.",
+  "physical_object": "One shared DHE categorical decoder and common GMF head, plus optional selected-item state.",
+  "mirror_coordinate": "Sixteen Givens angles per selected item, optionally with a 32-value residual; IDs and code maps are charged.",
+  "logical_multiplicity": "Item-specific logical embeddings for frequency-selected catalog items.",
+  "dataset": {
+    "name": "GroupLens MovieLens 1M",
+    "archive_sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "archive_bytes": 5917549,
+    "label": "rating >=4",
+    "prior_audit_exclusion": "Exclude MA-1063 audit pairs SHA256(user:item)%10=9 and MA-1064 audit pairs SHA256(MA-1064:user:item)%10=9 among the remainder.",
+    "split": "Sort eligible rows by timestamp then user/item; earliest 70% train, next 15% dev, latest 15% audit. No pair IDs or audit labels may be persisted."
+  },
+  "methods": [
+    "full user/item tables",
+    "shared DHE/no view",
+    "selected-item ordinary residual",
+    "selected-item private replacement",
+    "selected-item Givens Mirror",
+    "selected-item Mirror+ordinary residual"
+  ],
+  "frequency_cutoffs": [
+    1,
+    5,
+    20,
+    50
+  ],
+  "development": {
+    "seeds": [
+      107200,
+      107201
+    ],
+    "epochs": [
+      1
+    ],
+    "selection": "Development-only frequency slices (item train frequency <=5 and <=20), overall logloss, same selected IDs and actual serialized payload bytes; choose among residual/replacement/Mirror/Mirror+residual. This is a screen, not capacity evidence.",
+    "amendment": "DEV-01: initial dev script was interrupted and its partial run did not compute item-frequency slices or charge bytes. Rerun screening uses one frozen shared DHE per seed, cutoff 5 and 20 plus frequency-head budget 256, and residual/replacement/Mirror/Mirror+residual controls at one epoch. This reduces compute for CPU feasibility; it cannot establish capacity or unlock the fresh audit unless all controls and payload/quality gates are resolved."
+  },
+  "fresh": {
+    "seeds": [
+      107210,
+      107211
+    ],
+    "locked_before_access": true,
+    "audit_opened": false
+  },
+  "success_gate": "Both fresh seeds: Mirror+residual improves future item-frequency<=5 AUC by >=0.005 over strongest same-cutoff residual/replacement/shared control; overall logloss <= shared DHE +0.002; complete payload <=25% full tables; CPU throughput >=80% no-fallback DHE. Report all frequency slices and sizes.",
+  "failure_gate": "Miss a fresh quality, payload or CPU throughput gate, or ordinary residual/replacement matches Mirror within 0.005 rare-item AUC on both seeds.",
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "DHE decoder and BatchNorm state",
+      "GMF head",
+      "selected item IDs and maps",
+      "Mirror angles",
+      "private residuals/replacements",
+      "hash metadata",
+      "model/runtime metadata"
+    ]
+  },
+  "compute": {
+    "report": [
+      "examples",
+      "optimizer updates",
+      "active compute proxy",
+      "wall time",
+      "CPU batch throughput",
+      "p95 latency"
+    ]
+  },
+  "boundaries": [
+    "Previous MA-1063/1064 audit pairs are excluded.",
+    "Audit split is chronological but only 746 rows have item train frequency <=5; just 49 item IDs are fully unseen in that partition. Rare/cold-start slices are low-power.",
+    "Fresh data is not used for hyperparameter, cutoff or allocator selection.",
+    "No official CTR or production claim."
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "experiment_id": "MA-1072",
+  "title": "Where to spend private item bytes under a long-tailed rating distribution",
+  "status": "SCREENING",
+  "amendment": "AM-02 replaces development-only ML-1M screening at 3dd8f071a0f623301745f383bba3b2c8f36043fa. The earlier preparation inspected aggregate tail information. No old model or observation is used for the new experiment. Its documents and rows are preserved. AM-02 fixes all comparisons and the two new time splits before ratings are used.",
+  "base_commit": "c935a903daca5c7d1d48aa50d05b5bd50f239cba",
+  "cumulative_parent": "c21d05351b1e6c75fc219d0b4def34fb0a219279",
+  "prior_art_refs": [
+    "PA338",
+    "PA339",
+    "PA340"
+  ],
+  "evidence_lane": "RECOMMENDATION/FREQUENCY/QUALITY/STORAGE/CPU",
+  "hypothesis": "Spending private state on item IDs judged useful during training, then applying small ID-specific rotations of a frozen shared DHE decoder, improves future tail AUC beyond ordinary item controls and top-frequency allocation at comparable bytes. Test marginal allocation and operator effects separately.",
+  "physical_object": "One DHE decoder and GMF head shared across all queries. Optional private state indexed by selected movie IDs. Full and compressed tables are independent training controls.",
+  "mirror_coordinate": "Eight zero-initialized adjacent angles on a 16-vector item embedding, optionally followed by a paid 16-vector item translation. m depends only on the item. No user-conditioned angles.",
+  "logical_multiplicity": "Empirical quality by frequency bin. Each selected item gets a distinct address. No independent-function count inferred from address count.",
+  "source": {
+    "name": "MovieLens 32M (GroupLens, 2023), research use terms in upstream README. Harper & Konstan (2015), DOI 10.1145/2827872.",
+    "url": "https://files.grouplens.org/datasets/movielens/ml-32m.zip",
+    "bytes": 238950008,
+    "sha256": "e4a68655d7386b8f95f2f2424b2ff975dfdd15ffd59e0d864a14dca43e99d6ee",
+    "prior_exposure": "Header, documentation and training timestamp/ID counts only. ML-1M ends in 2003. The two panels start in 2014 and 2018. No claim of independent populations.",
+    "label": "rating >=4 for an observed interaction. No non-interactions. Inputs userId and movieId only.",
+    "worlds": [
+      {
+        "name": "A",
+        "start": "2014-01-01",
+        "utility": "2015-07-01",
+        "dev": "2016-01-01",
+        "audit": "2016-07-01",
+        "end": "2017-01-01",
+        "remainder": 0
+      },
+      {
+        "name": "B",
+        "start": "2018-01-01",
+        "utility": "2019-07-01",
+        "dev": "2020-01-01",
+        "audit": "2020-07-01",
+        "end": "2021-01-01",
+        "remainder": 1
+      }
+    ],
+    "partition": "UTC half-open calendar intervals, retain userId % 12 == remainder. Temporal and user-disjoint panels with possible movie overlap. Train from start to dev, dev until audit, later audit until end. Utility boundary within training only. All initial parsing for a phase skips converting labels outside authorized dates. Ascending timestamp then userId then movieId.",
+    "privacy": "No raw identifiers, individual predictions or model artifacts in version control. Only hashes, counts, aggregate statistics and code.",
+    "slices": "Primary future item training count 0..5. Also cold=0, warm tail=1..5, 6..20, 21..50, head>50, overall, known user, future events receiving an allocated code. Counted only on original train."
+  },
+  "architecture": {
+    "dimension": 16,
+    "head": "GMF linear(embedding_user * embedding_item) with bias. Common initial head draw. Separate fits for base controls.",
+    "dhe": "64 hash features with independent affine integer coefficients modulo 1000033 for each feature from PCG64(107272), role offset 400000 for items. Scale to [-1,1]. Paid int64 coefficients. One shared decoder, three 48-wide affine BatchNorm Mish layers plus 16 output. Evaluate directly with no persistent lookup tables.",
+    "tables": "Training IDs sorted and charged as int32 per field. Full independent 16-dimensional tables. Also QR additive and multiplicative on zero-based compact ID quotient and remainder with base ceil(sqrt(n)), independent partitions per field. TT matrix embedding lookup on three base-ceil(cuberoot(n)) digits with output modes 2,2,4 and uniform TT ranks 4 or 8. Core slice contraction in PyTorch on CPU, no cache. Unknown table rows use the stored mean of realized training embeddings per field. Controls measure the compression operators, not GPU kernel speed.",
+    "prior": "Additional non-neural comparator predicts using (item positives + 12 * global fraction) / (training count + 12), falls back to global for cold. Paid sorted int32 keys, FP32 logits and global fallback."
+  },
+  "baselines": [
+    "full",
+    "qr_add",
+    "qr_mul",
+    "tt4",
+    "tt8",
+    "prior",
+    "dhe"
+  ],
+  "allocators": {
+    "frequency": "Highest training count, then smallest numeric ID.",
+    "utility": "Train-only prospective utility. On rows before the utility boundary fit the fixed smoothed popularity prior with strength 12. On the remaining training rows sum per-item loss reductions over the earlier global predictor. Rank descending by this aggregate, ties by training frequency then smaller ID. No aliases between training and study development. Zero estimate for cold or unobserved within the utility sample.",
+    "tail1": "Restrict to training count 1, order by the same utility score and ties.",
+    "tail5": "Restrict to counts 1..5, order by utility and ties.",
+    "tail20": "Restrict to counts 1..20, order by utility and ties.",
+    "random": "Uniform without replacement using PCG64(107288) and sorted eligible IDs. Same nested selections in each world across methods and seeds."
+  },
+  "budgets": [
+    128,
+    512,
+    2048
+  ],
+  "private_methods": {
+    "bias": "One additive logit per selected item.",
+    "gain": "Eight matched pair gains on the fixed item embedding.",
+    "rotate": "Eight pair rotation angles only.",
+    "residual": "16 coordinates added to item embedding.",
+    "replace": "16 independent coordinates, initialized from original DHE item output.",
+    "gain_res": "Eight matched pair gains plus 16 additive components.",
+    "rotate_res": "Eight angles followed by 16 additive components."
+  },
+  "training": {
+    "threads": 1,
+    "batch": 2048,
+    "optimizer": "Adam with default betas, no weight decay, shuffled by randperm(seed+313*epoch), epochs start at 1, unweighted BCE with logits. Batch size 2048 (merge final singleton with preceding batch). DHE lr .003, all learned table methods lr .01, private methods lr .03. No fine-tuning of frozen DHE or GMF during private fit.",
+    "base_epochs": [
+      1,
+      3,
+      6,
+      10
+    ],
+    "private_epochs": 3,
+    "allocation_fit": "Fit optional state on the selected subset of original training events for three epochs. Freeze base embeddings and GMF, reuse temporary training-only embeddings from that frozen decoder. No permanent cache at inference. Paired order for all operators on same IDs. Training epochs and total updates may differ by method, report them separately and include amortized base costs and utility ranking time."
+  },
+  "development": {
+    "seeds": [
+      107220,
+      107221
+    ],
+    "selection": "Select base epochs per learned baseline by lowest mean overall dev loss over both panels and both development seeds, earliest tie. Run full private sweep from this selected DHE. Choose candidate from allocations utility, tail1, tail5, tail20 and operators rotate, rotate_res over all three budgets by largest mean dev tail AUC subject to bytes <=25% full and mean overall loss <= DHE + .002. Break ties by lower overall loss then smaller mean bytes then lexicographic name. Fallback if none meet constraints: maximize tail AUC and report infeasibility. Timing never used for selection."
+  },
+  "fresh": {
+    "seeds": [
+      107230,
+      107231,
+      107232
+    ],
+    "locked_before_access": true,
+    "rule": "Commit the entire implementation, dev records and a hash-locked common selection before converting audit ratings. Refit all base controls and repeat all 126 private configurations per panel and seed at locked epochs regardless of dev sign. Verdict applies only to the one frozen primary choice. Other configurations describe the finite frontier and cannot rescue it. No updates from evaluation."
+  },
+  "metrics": "ROC AUC (average rank ties) and binary logloss per slice. Exposure on those slices and selected counts. Compare paired tail and head deltas. If cold labels lack both classes retain loss and mark AUC undefined. Tail <=5 must have both classes in each audit. 2000 descriptive paired bootstrap replicates by user at fixed seeds for mean tail AUC deltas versus DHE, same-allocation residual, paired gain version, and same-operator frequency allocation. PCG64(107279), omit single-class draws.",
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "format": "Little-endian arrays with canonical length-prefixed JSON. Include all weights, BatchNorm state, coefficients, transforms, priors, cold fallbacks, selected sorted int32 IDs, private parameters, field maps, dtype, dimensions, method metadata. Recompute deterministic operations from this state only. Full training-only frequency tables and rank statistics never used for inference."
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true,
+    "definition": "Dense per-query GMF, DHE and TT MACs plus view arithmetic descriptions, two hash transforms per DHE query. Timings single-thread FP32 CPU, 512-row cyclic batch with deterministic seed-based offset, 8 warmup and 32 timed direct calls per model. Per-run p50,p95 batch ms and queries/s. No cache. Include ID mapping and direct hash computation. Rotate order by seed. No production, official TT-Rec runtime or GPU bandwidth claim."
+  },
+  "success_gate": "PROMISING only if all six paired fresh runs meet all criteria. Tail<=5 AUC >= best relevant comparator + .005. Comparators are every simpler baseline or private control with <=101% of candidate payload, plus same-budget frequency and random allocation with candidate operator. Also beat the best control at the same selected IDs by >=.005 AUC, at <=101% candidate bytes. Overall loss <= shared DHE + .002 and <= full + .01. Head AUC >= DHE minus .005. Complete bytes <=25% of full. Direct CPU QPS >=80% of DHE.",
+  "failure_gate": "A missed gate is a scoped FAIL. Invalid eligibility, absent required control, unresolved overlap, nonfinite output or failed replay yields NOT ESTABLISHED until resolved. A pre-specified allocation signal requires its operator to beat frequency and random at the same budget on tail loss in all six, without average overall loss worse by more than .002. This descriptive allocation signal alone cannot promote the candidate.",
+  "boundaries": [
+    "ML-32M panels are separated in users and time but share the service and may share movies. No iid world or click-through claim. No capacity inference from development-selected budgets.",
+    "CPU DHE, QR and TT are reduced implementations of their components. Strong optimized FBTT GPU latency remains unavailable.",
+    "Under a fixed decoder an unrestricted additive residual can represent any rotated output on a selected ID, with a different byte cost than a pure rotation. A rotation with full translation adds no representable vectors beyond pure translation. Test any training advantage with this limitation explicit."
+  ]
+}
