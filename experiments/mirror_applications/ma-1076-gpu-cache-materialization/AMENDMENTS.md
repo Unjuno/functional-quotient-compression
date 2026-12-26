@@ -1,0 +1,3 @@
+# Engineering notes
+
+During development at `3b872be3`, the inherited MA-1072 fitter invoked its checkpoint callback and ignored the callback's return value. The MA-1076 driver assumed that value was copied into the epoch history. The SHA-256 check therefore stopped with a missing field before the first private fit. The four development base blocks are retained outside Git. Store the hashes explicitly, rerun all four from scratch and compare the per-epoch scores and DHE binary identities to the original files. No change to the protocol, candidates, epochs, selection rule or held-out split. The G/H late outcomes were still unopened at the time of the repair.

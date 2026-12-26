@@ -37,13 +37,17 @@ def train_bases(w, seed):
     root.mkdir(mode=0o700, exist_ok=False)
     results = {}
     for name in BASES:
+        payloads = {}
         def checkpoint(epoch, m):
             raw = dump(m)
             assert np.array_equal(predictions(m, dev), predictions(restore(raw), dev))
             if name == "dhe":
                 (root / f"{epoch}.bin").write_bytes(raw)
-            return dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
+            payloads[str(epoch)] = dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
         _, info = base_fit(name, seed, train, 0 if name == "prior" else max(TRAIN["base_epochs"]), dev, checkpoint)
+        assert set(payloads) == set(info["hist"])
+        for ep in payloads:
+            info["hist"][ep].update(payloads[ep])
         results[name] = info
         print(w["name"], seed, name, round(info["train_s"], 2), flush=True)
     save(root / "baselines.json", dict(panel=w["name"], seed=seed, parts=parts, methods=results, files=hashes()))
