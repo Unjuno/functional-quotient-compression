@@ -6,6 +6,6 @@
 
 **D · Interpretation.** FAIL. No seed clears the matched AUC gate or the tolerance to full-table loss. A single bias costs 55,975 B vs rotation 113,321 B and improves mean tail AUC, CPU QPS and logloss in both panels.
 
-**C · Alternative.** Parts of the overall loss gap to full tables may reflect how DHE handles unseen user IDs. A paid mean fallback helps substantially in post hoc analysis. A separate confirmation is required.
+**C · Alternative.** Parts of the overall loss gap to full tables may reflect how DHE handles unseen user IDs. A paid mean fallback helps substantially in post hoc analysis. A [separate C/D confirmation](confirmation/RESULTS.md) meets the simple fallback gate. The full/prior and matched item rotation claims fail.
 
 **U · Open.** The original ML-1M pilot is retired. No GPU, production or capacity inference. [Results](RESULTS.md), [primary verification](VERIFICATION.json) and [secondary checks](SUPPLEMENT_VERIFICATION.json).
