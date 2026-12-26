@@ -32,6 +32,9 @@ python -B source/verify.py
 python -B source/report.py
 python -B source/bootstrap.py
 python -B source/supplement.py
+python -B source/unknown.py
+python -B source/check_supplements.py
+python -B source/explorer.py
 ```
 
 The data cache defaults to `mirror-cache/ma1072` beside the checkout. `MA1072_CACHE` can override it. `ML32_ARCHIVE` can specify an existing copy of the pinned zip. Keep both outside the repo. The original sequence on a clean research branch was `source/run.py bases`, `source/run.py dev`, commit code and records, `source/run.py freeze`, commit that file, and finally `source/run.py audit`. These phases refuse to overwrite the main records. The two developmental passes first select an epoch per baseline, then compare private modifications using the chosen frozen DHE. No audit label is needed to run either pass.
@@ -42,4 +45,4 @@ Each inference payload contains a length-prefixed self-describing UTF-8 JSON hea
 
 Rows in the main CSV charge each configuration for training its own base plus ranking, extracting the selected subset, a temporary full-training embedding pass and private optimization. The same base and preprocessing were physically reused between paired trials. Summing these standalone costs would double-count the work of the sweep. The smoothed count baseline is a single pass with zero gradient updates. MACs cover dense maps, core contractions and the GMF dot product. Hashes, lookups, view arithmetic and nonlinearities are separately identified. Direct QPS includes raw-key lookup, hashing and all private code operations under the stated CPU batch. It excludes file IO and parsing. There is no test of an optimized GPU implementation.
 
-The bootstrap computes weighted ROC AUC with exact half-credit for ties. It resamples users of tail observations with replacement inside each panel, sharing draws across seeds and comparators. The percentile intervals condition on model fitting and omit shared-item correlation between users. Report all selected and nonselected methods. The supplementary diagnostic plan is in [SUPPLEMENT.md](SUPPLEMENT.md).
+The bootstrap computes weighted ROC AUC with exact half-credit for ties. It resamples users of tail observations with replacement inside each panel, sharing draws across seeds and comparators. The percentile intervals condition on model fitting and omit shared-item correlation between users. Report all selected and nonselected methods. See the [pre-audit supplement](SUPPLEMENT.md), [exploratory user intervention](COLD_USER_DIAGNOSTIC.md) and [full report](RESULTS.md). The offline [interactive explorer](EXPLORER.html) uses the verified CSV aggregates only.

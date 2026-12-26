@@ -1,0 +1,932 @@
+{
+  "audit_sha256": "fe616b375bc7abbf23ca580479795500f656cd0eadd20aa579c1a73163d0cb04",
+  "panels": {
+    "A": {
+      "folds": [
+        {
+          "max_abs_delta": 0.0,
+          "name": "rotate.tail5.2048",
+          "passed": true,
+          "replacement_bytes": 178859,
+          "replacement_sha256": "2160ed612f5daf4f3860290fde24727ceca1083d462314c0bf64a50360ddbde6",
+          "seed": 107230,
+          "source_bytes": 113321,
+          "timing": {
+            "original": {
+              "p95_ms": 5.029666349999999,
+              "qps": 174033.02554959687
+            },
+            "replacement": {
+              "p95_ms": 4.049322549999999,
+              "qps": 208255.63521584996
+            }
+          }
+        },
+        {
+          "max_abs_delta": 0.0,
+          "name": "rotate_res.tail5.2048",
+          "passed": true,
+          "replacement_bytes": 178859,
+          "replacement_sha256": "d34ec8d6a2bb6a7b5dd1035f4a03fd7a2e80d5323efc897623f85958dc26bfd4",
+          "seed": 107230,
+          "source_bytes": 244398,
+          "timing": {
+            "original": {
+              "p95_ms": 5.0546507,
+              "qps": 155467.69610623925
+            },
+            "replacement": {
+              "p95_ms": 7.265391949999997,
+              "qps": 103081.05718910502
+            }
+          }
+        },
+        {
+          "max_abs_delta": 0.0,
+          "name": "rotate.tail5.2048",
+          "passed": true,
+          "replacement_bytes": 178859,
+          "replacement_sha256": "ddd7bb203a57438137fec77d15ab60919b1e519bfda473f61b4d39d12373706b",
+          "seed": 107231,
+          "source_bytes": 113321,
+          "timing": {
+            "original": {
+              "p95_ms": 4.71273085,
+              "qps": 177511.7239917182
+            },
+            "replacement": {
+              "p95_ms": 3.5381643499999997,
+              "qps": 200899.3088838155
+            }
+          }
+        },
+        {
+          "max_abs_delta": 0.0,
+          "name": "rotate_res.tail5.2048",
+          "passed": true,
+          "replacement_bytes": 178859,
+          "replacement_sha256": "ab415738400d8d02fe38b1bac4297899856ae32456d5e23a15bc21883f564aaf",
+          "seed": 107231,
+          "source_bytes": 244398,
+          "timing": {
+            "original": {
+              "p95_ms": 7.550683999999996,
+              "qps": 143874.27734547143
+            },
+            "replacement": {
+              "p95_ms": 6.35258345,
+              "qps": 159609.0249122859
+            }
+          }
+        },
+        {
+          "max_abs_delta": 0.0,
+          "name": "rotate.tail5.2048",
+          "passed": true,
+          "replacement_bytes": 178859,
+          "replacement_sha256": "f3590740961376c2feb71f7e6750c10aa0fae1b14b9623f5fb2b9b8b92d6eafa",
+          "seed": 107232,
+          "source_bytes": 113321,
+          "timing": {
+            "original": {
+              "p95_ms": 4.71122895,
+              "qps": 190435.76361323966
+            },
+            "replacement": {
+              "p95_ms": 4.023461449999999,
+              "qps": 210623.77908527476
+            }
+          }
+        },
+        {
+          "max_abs_delta": 0.0,
+          "name": "rotate_res.tail5.2048",
+          "passed": true,
+          "replacement_bytes": 178859,
+          "replacement_sha256": "4e20f89394e0514cef322a2cc0d16de90fceee412a1a4f2950f533be6b399123",
+          "seed": 107232,
+          "source_bytes": 244398,
+          "timing": {
+            "original": {
+              "p95_ms": 6.540712449999998,
+              "qps": 92651.81529245357
+            },
+            "replacement": {
+              "p95_ms": 5.0723296499999995,
+              "qps": 162095.38359589572
+            }
+          }
+        }
+      ],
+      "support": [
+        {
+          "allocation": "frequency",
+          "budget": 128,
+          "negative": 12,
+          "positive": 116,
+          "seen_later": 128,
+          "served": {
+            "cold": 0,
+            "head": 15983,
+            "known_user": 743,
+            "middle": 0,
+            "overall": 15983,
+            "tail": 0,
+            "upper": 0,
+            "warm_tail": 0
+          },
+          "supported": 128,
+          "zero": 0
+        },
+        {
+          "allocation": "frequency",
+          "budget": 512,
+          "negative": 120,
+          "positive": 391,
+          "seen_later": 512,
+          "served": {
+            "cold": 0,
+            "head": 34559,
+            "known_user": 2325,
+            "middle": 0,
+            "overall": 34559,
+            "tail": 0,
+            "upper": 0,
+            "warm_tail": 0
+          },
+          "supported": 511,
+          "zero": 1
+        },
+        {
+          "allocation": "frequency",
+          "budget": 2048,
+          "negative": 648,
+          "positive": 1388,
+          "seen_later": 2042,
+          "served": {
+            "cold": 0,
+            "head": 41578,
+            "known_user": 4559,
+            "middle": 1261,
+            "overall": 52768,
+            "tail": 0,
+            "upper": 9929,
+            "warm_tail": 0
+          },
+          "supported": 2036,
+          "zero": 12
+        },
+        {
+          "allocation": "random",
+          "budget": 128,
+          "negative": 23,
+          "positive": 46,
+          "seen_later": 62,
+          "served": {
+            "cold": 0,
+            "head": 703,
+            "known_user": 89,
+            "middle": 69,
+            "overall": 892,
+            "tail": 26,
+            "upper": 94,
+            "warm_tail": 26
+          },
+          "supported": 69,
+          "zero": 59
+        },
+        {
+          "allocation": "random",
+          "budget": 512,
+          "negative": 89,
+          "positive": 175,
+          "seen_later": 252,
+          "served": {
+            "cold": 0,
+            "head": 1758,
+            "known_user": 290,
+            "middle": 304,
+            "overall": 2668,
+            "tail": 150,
+            "upper": 456,
+            "warm_tail": 150
+          },
+          "supported": 264,
+          "zero": 248
+        },
+        {
+          "allocation": "random",
+          "budget": 2048,
+          "negative": 374,
+          "positive": 639,
+          "seen_later": 995,
+          "served": {
+            "cold": 0,
+            "head": 6780,
+            "known_user": 1178,
+            "middle": 1172,
+            "overall": 10432,
+            "tail": 986,
+            "upper": 1494,
+            "warm_tail": 986
+          },
+          "supported": 1013,
+          "zero": 1035
+        },
+        {
+          "allocation": "tail1",
+          "budget": 128,
+          "negative": 0,
+          "positive": 0,
+          "seen_later": 24,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 4,
+            "middle": 0,
+            "overall": 30,
+            "tail": 30,
+            "upper": 0,
+            "warm_tail": 30
+          },
+          "supported": 0,
+          "zero": 128
+        },
+        {
+          "allocation": "tail1",
+          "budget": 512,
+          "negative": 0,
+          "positive": 0,
+          "seen_later": 106,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 19,
+            "middle": 0,
+            "overall": 134,
+            "tail": 134,
+            "upper": 0,
+            "warm_tail": 134
+          },
+          "supported": 0,
+          "zero": 512
+        },
+        {
+          "allocation": "tail1",
+          "budget": 2048,
+          "negative": 0,
+          "positive": 0,
+          "seen_later": 370,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 80,
+            "middle": 0,
+            "overall": 451,
+            "tail": 451,
+            "upper": 0,
+            "warm_tail": 451
+          },
+          "supported": 0,
+          "zero": 2048
+        },
+        {
+          "allocation": "tail20",
+          "budget": 128,
+          "negative": 0,
+          "positive": 128,
+          "seen_later": 124,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 88,
+            "middle": 495,
+            "overall": 495,
+            "tail": 0,
+            "upper": 0,
+            "warm_tail": 0
+          },
+          "supported": 128,
+          "zero": 0
+        },
+        {
+          "allocation": "tail20",
+          "budget": 512,
+          "negative": 0,
+          "positive": 512,
+          "seen_later": 456,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 251,
+            "middle": 1569,
+            "overall": 1601,
+            "tail": 32,
+            "upper": 0,
+            "warm_tail": 32
+          },
+          "supported": 512,
+          "zero": 0
+        },
+        {
+          "allocation": "tail20",
+          "budget": 2048,
+          "negative": 0,
+          "positive": 2048,
+          "seen_later": 1363,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 632,
+            "middle": 3009,
+            "overall": 3778,
+            "tail": 769,
+            "upper": 0,
+            "warm_tail": 769
+          },
+          "supported": 2048,
+          "zero": 0
+        },
+        {
+          "allocation": "tail5",
+          "budget": 128,
+          "negative": 0,
+          "positive": 128,
+          "seen_later": 79,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 19,
+            "middle": 0,
+            "overall": 148,
+            "tail": 148,
+            "upper": 0,
+            "warm_tail": 148
+          },
+          "supported": 128,
+          "zero": 0
+        },
+        {
+          "allocation": "tail5",
+          "budget": 512,
+          "negative": 0,
+          "positive": 512,
+          "seen_later": 281,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 70,
+            "middle": 0,
+            "overall": 468,
+            "tail": 468,
+            "upper": 0,
+            "warm_tail": 468
+          },
+          "supported": 512,
+          "zero": 0
+        },
+        {
+          "allocation": "tail5",
+          "budget": 2048,
+          "negative": 0,
+          "positive": 1160,
+          "seen_later": 920,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 376,
+            "middle": 0,
+            "overall": 1813,
+            "tail": 1813,
+            "upper": 0,
+            "warm_tail": 1813
+          },
+          "supported": 1160,
+          "zero": 888
+        },
+        {
+          "allocation": "utility",
+          "budget": 128,
+          "negative": 0,
+          "positive": 128,
+          "seen_later": 128,
+          "served": {
+            "cold": 0,
+            "head": 12293,
+            "known_user": 603,
+            "middle": 0,
+            "overall": 12333,
+            "tail": 0,
+            "upper": 40,
+            "warm_tail": 0
+          },
+          "supported": 128,
+          "zero": 0
+        },
+        {
+          "allocation": "utility",
+          "budget": 512,
+          "negative": 0,
+          "positive": 512,
+          "seen_later": 512,
+          "served": {
+            "cold": 0,
+            "head": 21688,
+            "known_user": 1577,
+            "middle": 133,
+            "overall": 23413,
+            "tail": 0,
+            "upper": 1592,
+            "warm_tail": 0
+          },
+          "supported": 512,
+          "zero": 0
+        },
+        {
+          "allocation": "utility",
+          "budget": 2048,
+          "negative": 0,
+          "positive": 2048,
+          "seen_later": 1887,
+          "served": {
+            "cold": 0,
+            "head": 30739,
+            "known_user": 3231,
+            "middle": 2367,
+            "overall": 38449,
+            "tail": 231,
+            "upper": 5112,
+            "warm_tail": 231
+          },
+          "supported": 2048,
+          "zero": 0
+        }
+      ]
+    },
+    "B": {
+      "folds": [
+        {
+          "max_abs_delta": 0.0,
+          "name": "rotate.tail5.2048",
+          "passed": true,
+          "replacement_bytes": 178859,
+          "replacement_sha256": "9cd97662247b5719f40ea55ecd273870116434627097877fe9ed9d4a2b349e81",
+          "seed": 107230,
+          "source_bytes": 113321,
+          "timing": {
+            "original": {
+              "p95_ms": 4.213225199999999,
+              "qps": 199316.16696081738
+            },
+            "replacement": {
+              "p95_ms": 4.7153433,
+              "qps": 197604.38454025504
+            }
+          }
+        },
+        {
+          "max_abs_delta": 0.0,
+          "name": "rotate_res.tail5.2048",
+          "passed": true,
+          "replacement_bytes": 178859,
+          "replacement_sha256": "89c472e1ced68f9845f018cee952ae1257b82c3bb0b344890dc8fd891bf2eb82",
+          "seed": 107230,
+          "source_bytes": 244398,
+          "timing": {
+            "original": {
+              "p95_ms": 4.364751549999999,
+              "qps": 186396.8057157561
+            },
+            "replacement": {
+              "p95_ms": 4.82997575,
+              "qps": 201367.59866533006
+            }
+          }
+        },
+        {
+          "max_abs_delta": 0.0,
+          "name": "rotate.tail5.2048",
+          "passed": true,
+          "replacement_bytes": 178859,
+          "replacement_sha256": "e3f93c856092d450cb4e0612617c28d7091b5b5beb1ebd41214e256dab520719",
+          "seed": 107231,
+          "source_bytes": 113321,
+          "timing": {
+            "original": {
+              "p95_ms": 4.626391149999999,
+              "qps": 181776.40301976493
+            },
+            "replacement": {
+              "p95_ms": 3.7896320999999995,
+              "qps": 199299.08128524458
+            }
+          }
+        },
+        {
+          "max_abs_delta": 0.0,
+          "name": "rotate_res.tail5.2048",
+          "passed": true,
+          "replacement_bytes": 178859,
+          "replacement_sha256": "23e6cbf0ff6410264bbc2513e08638fc0b264c2dcd5a63397a5b7766325d609a",
+          "seed": 107231,
+          "source_bytes": 244398,
+          "timing": {
+            "original": {
+              "p95_ms": 2.51009475,
+              "qps": 250099.0878725679
+            },
+            "replacement": {
+              "p95_ms": 2.10446805,
+              "qps": 278359.57658966735
+            }
+          }
+        },
+        {
+          "max_abs_delta": 0.0,
+          "name": "rotate.tail5.2048",
+          "passed": true,
+          "replacement_bytes": 178859,
+          "replacement_sha256": "8938da3a70cf284c0b84a97d408d10685fd87ed817ae5c0661a7ed9da48fe9b5",
+          "seed": 107232,
+          "source_bytes": 113321,
+          "timing": {
+            "original": {
+              "p95_ms": 2.66144655,
+              "qps": 247075.16255966795
+            },
+            "replacement": {
+              "p95_ms": 2.28125495,
+              "qps": 265574.2591111957
+            }
+          }
+        },
+        {
+          "max_abs_delta": 0.0,
+          "name": "rotate_res.tail5.2048",
+          "passed": true,
+          "replacement_bytes": 178859,
+          "replacement_sha256": "1bb3bf35280876980e2749436c16b184b61632bc153d68b0301c08f63c0583ef",
+          "seed": 107232,
+          "source_bytes": 244398,
+          "timing": {
+            "original": {
+              "p95_ms": 2.5836543499999998,
+              "qps": 240736.00213230035
+            },
+            "replacement": {
+              "p95_ms": 2.61335995,
+              "qps": 259423.4532260575
+            }
+          }
+        }
+      ],
+      "support": [
+        {
+          "allocation": "frequency",
+          "budget": 128,
+          "negative": 17,
+          "positive": 111,
+          "seen_later": 128,
+          "served": {
+            "cold": 0,
+            "head": 15200,
+            "known_user": 738,
+            "middle": 0,
+            "overall": 15200,
+            "tail": 0,
+            "upper": 0,
+            "warm_tail": 0
+          },
+          "supported": 128,
+          "zero": 0
+        },
+        {
+          "allocation": "frequency",
+          "budget": 512,
+          "negative": 113,
+          "positive": 397,
+          "seen_later": 512,
+          "served": {
+            "cold": 0,
+            "head": 34584,
+            "known_user": 2407,
+            "middle": 0,
+            "overall": 34584,
+            "tail": 0,
+            "upper": 0,
+            "warm_tail": 0
+          },
+          "supported": 510,
+          "zero": 2
+        },
+        {
+          "allocation": "frequency",
+          "budget": 2048,
+          "negative": 635,
+          "positive": 1402,
+          "seen_later": 2048,
+          "served": {
+            "cold": 0,
+            "head": 44839,
+            "known_user": 5442,
+            "middle": 314,
+            "overall": 54833,
+            "tail": 0,
+            "upper": 9680,
+            "warm_tail": 0
+          },
+          "supported": 2037,
+          "zero": 11
+        },
+        {
+          "allocation": "random",
+          "budget": 128,
+          "negative": 16,
+          "positive": 39,
+          "seen_later": 61,
+          "served": {
+            "cold": 0,
+            "head": 237,
+            "known_user": 70,
+            "middle": 48,
+            "overall": 440,
+            "tail": 48,
+            "upper": 107,
+            "warm_tail": 48
+          },
+          "supported": 55,
+          "zero": 73
+        },
+        {
+          "allocation": "random",
+          "budget": 512,
+          "negative": 69,
+          "positive": 129,
+          "seen_later": 232,
+          "served": {
+            "cold": 0,
+            "head": 1546,
+            "known_user": 301,
+            "middle": 186,
+            "overall": 2319,
+            "tail": 180,
+            "upper": 407,
+            "warm_tail": 180
+          },
+          "supported": 198,
+          "zero": 314
+        },
+        {
+          "allocation": "random",
+          "budget": 2048,
+          "negative": 265,
+          "positive": 457,
+          "seen_later": 893,
+          "served": {
+            "cold": 0,
+            "head": 4924,
+            "known_user": 1001,
+            "middle": 851,
+            "overall": 7702,
+            "tail": 658,
+            "upper": 1269,
+            "warm_tail": 658
+          },
+          "supported": 722,
+          "zero": 1326
+        },
+        {
+          "allocation": "tail1",
+          "budget": 128,
+          "negative": 0,
+          "positive": 0,
+          "seen_later": 29,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 10,
+            "middle": 0,
+            "overall": 40,
+            "tail": 40,
+            "upper": 0,
+            "warm_tail": 40
+          },
+          "supported": 0,
+          "zero": 128
+        },
+        {
+          "allocation": "tail1",
+          "budget": 512,
+          "negative": 0,
+          "positive": 0,
+          "seen_later": 130,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 50,
+            "middle": 0,
+            "overall": 181,
+            "tail": 181,
+            "upper": 0,
+            "warm_tail": 181
+          },
+          "supported": 0,
+          "zero": 512
+        },
+        {
+          "allocation": "tail1",
+          "budget": 2048,
+          "negative": 0,
+          "positive": 0,
+          "seen_later": 503,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 179,
+            "middle": 0,
+            "overall": 653,
+            "tail": 653,
+            "upper": 0,
+            "warm_tail": 653
+          },
+          "supported": 0,
+          "zero": 2048
+        },
+        {
+          "allocation": "tail20",
+          "budget": 128,
+          "negative": 0,
+          "positive": 128,
+          "seen_later": 125,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 138,
+            "middle": 614,
+            "overall": 614,
+            "tail": 0,
+            "upper": 0,
+            "warm_tail": 0
+          },
+          "supported": 128,
+          "zero": 0
+        },
+        {
+          "allocation": "tail20",
+          "budget": 512,
+          "negative": 0,
+          "positive": 512,
+          "seen_later": 472,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 386,
+            "middle": 1705,
+            "overall": 1751,
+            "tail": 46,
+            "upper": 0,
+            "warm_tail": 46
+          },
+          "supported": 512,
+          "zero": 0
+        },
+        {
+          "allocation": "tail20",
+          "budget": 2048,
+          "negative": 0,
+          "positive": 2048,
+          "seen_later": 1406,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 924,
+            "middle": 3208,
+            "overall": 4021,
+            "tail": 813,
+            "upper": 0,
+            "warm_tail": 813
+          },
+          "supported": 2048,
+          "zero": 0
+        },
+        {
+          "allocation": "tail5",
+          "budget": 128,
+          "negative": 0,
+          "positive": 128,
+          "seen_later": 78,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 37,
+            "middle": 0,
+            "overall": 140,
+            "tail": 140,
+            "upper": 0,
+            "warm_tail": 140
+          },
+          "supported": 128,
+          "zero": 0
+        },
+        {
+          "allocation": "tail5",
+          "budget": 512,
+          "negative": 0,
+          "positive": 512,
+          "seen_later": 290,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 140,
+            "middle": 0,
+            "overall": 486,
+            "tail": 486,
+            "upper": 0,
+            "warm_tail": 486
+          },
+          "supported": 512,
+          "zero": 0
+        },
+        {
+          "allocation": "tail5",
+          "budget": 2048,
+          "negative": 0,
+          "positive": 1353,
+          "seen_later": 1061,
+          "served": {
+            "cold": 0,
+            "head": 0,
+            "known_user": 511,
+            "middle": 0,
+            "overall": 1862,
+            "tail": 1862,
+            "upper": 0,
+            "warm_tail": 1862
+          },
+          "supported": 1353,
+          "zero": 695
+        },
+        {
+          "allocation": "utility",
+          "budget": 128,
+          "negative": 0,
+          "positive": 128,
+          "seen_later": 128,
+          "served": {
+            "cold": 0,
+            "head": 11472,
+            "known_user": 667,
+            "middle": 0,
+            "overall": 11526,
+            "tail": 0,
+            "upper": 54,
+            "warm_tail": 0
+          },
+          "supported": 128,
+          "zero": 0
+        },
+        {
+          "allocation": "utility",
+          "budget": 512,
+          "negative": 0,
+          "positive": 512,
+          "seen_later": 512,
+          "served": {
+            "cold": 0,
+            "head": 21432,
+            "known_user": 1696,
+            "middle": 163,
+            "overall": 22966,
+            "tail": 0,
+            "upper": 1371,
+            "warm_tail": 0
+          },
+          "supported": 512,
+          "zero": 0
+        },
+        {
+          "allocation": "utility",
+          "budget": 2048,
+          "negative": 0,
+          "positive": 2048,
+          "seen_later": 1919,
+          "served": {
+            "cold": 0,
+            "head": 30764,
+            "known_user": 3685,
+            "middle": 2538,
+            "overall": 38264,
+            "tail": 199,
+            "upper": 4763,
+            "warm_tail": 199
+          },
+          "supported": 2048,
+          "zero": 0
+        }
+      ]
+    }
+  },
+  "plan_sha256": "7896770c0866ff2519a8a923c0a5fb45f267ef545b56506d9fe120e73c390379",
+  "primary_unchanged": true,
+  "selected": "rotate.tail5.2048"
+}

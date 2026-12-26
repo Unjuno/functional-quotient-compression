@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MA-1072　映画別パラメータの実測比較</title>
+<style>
+:root{color-scheme:light;--ink:#102c36;--leaf:#007668;--blue:#3158a3;--orange:#ab402c;--line:#cedddf;--muted:#47636c}
+*{box-sizing:border-box}
+body{background:#f5f7f6;margin:0;color:var(--ink);font:15px/1.65 system-ui,"Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1220px;padding:32px 4vw 50px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:12px}
+header div{font-weight:700;font-size:13px;letter-spacing:.13em;color:var(--leaf)}
+header strong{border:1px solid var(--orange);border-radius:4px;padding:3px 10px;color:var(--orange);letter-spacing:.07em}
+h1{margin:5px 0 8px;font-size:clamp(24px,3.4vw,40px);line-height:1.35;letter-spacing:-.02em}
+h2{font-size:18px;margin:12px 0 8px}
+p{margin:0 0 14px;max-width:82ch}
+.note,small,footer{font-size:13px;color:var(--muted)}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:18px 0}
+.controls{display:flex;gap:12px 20px;align-items:end;flex-wrap:wrap;padding:10px 0}
+label{font-size:12px;font-weight:650;color:var(--muted)}
+select,input{display:block;color:var(--ink);font-size:14px;border:1px solid #b3c7ca;background:white;padding:8px 12px;border-radius:5px;max-width:100%;min-height:40px}
+label:last-child{display:flex;gap:6px;align-items:center}
+input[type=checkbox]{accent-color:var(--leaf)}
+#plot{position:relative}svg{display:block;width:100%;overflow:visible}
+circle.dot{stroke:white;stroke-width:1.1;cursor:pointer;opacity:.8}
+circle.dot:hover,circle.dot:focus{stroke:var(--ink);stroke-width:2;outline:none;opacity:1}
+.grid{stroke:#e0eae9;stroke-width:1}.tick{fill:var(--muted);font-size:11px}
+#readout{background:#eaf4f2;padding:12px 15px;border-radius:5px;min-height:52px;overflow-wrap:anywhere}
+#legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:10px 0;font-size:13px}
+#legend span:before{content:"";display:inline-block;vertical-align:middle;width:10px;height:10px;margin-right:6px;border-radius:50%;background:var(--c)}
+.wrap{overflow:auto;max-height:440px;border-top:1px solid var(--line)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid #e1e8e8}th:first-child,td:first-child{text-align:left}
+th{position:sticky;top:0;background:#f4f8f8}
+button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:inherit}
+th button{font-weight:650}tbody tr:hover,tbody tr.focus{background:#eaf4f2}
+tr.picked td:first-child{font-weight:700;color:var(--orange)}
+footer{overflow-wrap:anywhere}
+@media(max-width:580px){main{padding:20px 10px}section{padding:12px}.controls{gap:8px}label{max-width:100%}th,td{padding:9px 8px}h1{font-size:24px}body{font-size:14px}}
+</style>
+<main>
+<header><div>MIRROR / MA-1072</div><strong>__DECISION__</strong></header>
+<h1>映画ごとの専用パラメータ配分</h1>
+<p>MovieLens 32M の期間別比較です。1点は3シードの平均で、左にあるほど推論用ファイルが小さくなります。監査前に選んだ方式を赤い輪で示します。</p>
+<section>
+<div class="controls">
+<label>監査期間<select id="panel"><option value="A">A　2016年7〜12月</option><option value="B">B　2020年7〜12月</option></select></label>
+<label>縦軸<select id="metric">
+<option value="tail_auc">希少映画の AUC</option><option value="warm_auc">1〜5回登場した映画の AUC</option><option value="cold_auc">未登場の映画の AUC</option><option value="head_auc">人気映画の AUC</option><option value="auc">全体の AUC</option><option value="loss">全体の損失</option><option value="qps">CPU 推論件数 / 秒</option><option value="p95_ms">バッチの p95 時間 (ms)</option></select></label>
+<label>専用枠の配分<select id="alloc"><option value="">すべて</option><option value="frequency">出現回数順</option><option value="utility">損失の改善順</option><option value="tail1">出現1回</option><option value="tail5">出現1〜5回</option><option value="tail20">出現1〜20回</option><option value="random">無作為</option></select></label>
+<label>専用枠の数<select id="budget"><option value="">すべて</option><option>128</option><option>512</option><option>2048</option></select></label>
+<label><input id="front" type="checkbox">この2軸で他の方式に負けない点だけ表示</label>
+</div>
+<div id="legend"><span style="--c:#163d4a">基本モデル</span><span style="--c:#3158a3">単純な補正</span><span style="--c:#007668">回転を含む方式</span><span style="--c:#ab402c">監査前に選択</span></div>
+<div id="plot"></div>
+<div id="readout" aria-live="polite"></div>
+<p class="note" id="explain"></p>
+</section>
+<section>
+<h2>実測表　<small id="count"></small></h2>
+<p class="note">列名で並べ替えられます。配分と専用枠のフィルターを適用しても、比較用の基本モデルは残します。点や方式名を選ぶと数値を確認できます。</p>
+<details class="note"><summary>方式名の読み方</summary><p>例として rotate.tail5.2048 は、学習に1〜5回現れた映画から2,048本を選び、映画ごとの回転を加えます。gain は倍率、bias は1個の加算値、residual は加算ベクトル、replace は埋め込みの置換、末尾の _res は加算ベクトルの併用です。frequency は人気順、utility は学習期間内の損失改善順、random は無作為です。映画の枠を使わない基本モデルには prior（補正した高評価率）、dhe（ハッシュから生成）、full（全表）、qr（商と余り）、tt（テンソルトレイン）があります。</p></details><div class="wrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+</section>
+<footer>
+<p>希少映画は学習中の出現が0〜5回、人気映画は51回以上です。AUC と推論件数は高いほど、損失と所要時間は低いほど良好です。固定した2期間・各3シードの記述統計で、条件間に共通の映画が含まれます。表は全方式の探索的比較です。正式判定は監査前に選んだ方式と事前条件に基づきます。</p>
+<p>GroupLens MovieLens 32M · Harper &amp; Konstan (2015) · doi 10.1145/2827872<br>監査記録 SHA-256　__HASH__</p>
+</footer>
+</main>
+<script>
+const rows=__PANEL_DATA__;
+const el=id=>document.getElementById(id);
+const cols=[['method','方式'],['bytes','実バイト'],['tail_auc','希少 AUC'],['warm_auc','1〜5回 AUC'],['head_auc','人気 AUC'],['loss','全体損失'],['auc','全体 AUC'],['qps','件 / 秒'],['p95_ms','p95 ms'],['tail_served','希少で適用した件数']];
+let sort='tail_auc',ascending=false,focus='';
+const low=k=>['loss','p95_ms','bytes'].includes(k);
+const fmt=(k,v)=>v===null?'—':(['bytes','qps','tail_served'].includes(k)?Math.round(v).toLocaleString('ja-JP'):typeof v==='string'?v:v.toFixed(5));
+const color=d=>d.selected?'#ab402c':!d.method.includes('.')?'#163d4a':d.method.startsWith('rotate')?'#007668':'#3158a3';
+function show(d){
+ if(!d){el('readout').textContent='表示できる値がありません。';return}
+ focus=d.method;
+ el('readout').textContent=[d.method,fmt('bytes',d.bytes)+' B','希少 AUC '+fmt('',d.tail_auc),'全体損失 '+fmt('',d.loss),fmt('qps',d.qps)+' 件 / 秒','適用 '+fmt('tail_served',d.tail_served)+' 件（希少）'].join('　');
+ document.querySelectorAll('tbody tr').forEach(tr=>tr.classList.toggle('focus',tr.dataset.name===focus));
+}
+function render(){
+ const metric=el('metric').value,a=el('alloc').value,b=el('budget').value,p=el('panel').value;
+ const subset=rows.filter(d=>{const s=d.method.split('.');return d.panel===p&&d[metric]!==null&&(s.length===1||((!a||s[1]===a)&&(!b||s[2]===b)))});
+ const score=d=>(low(metric)?-1:1)*d[metric];
+ const pareto=subset.filter(d=>!subset.some(o=>o.bytes<=d.bytes&&score(o)>=score(d)&&(o.bytes<d.bytes||score(o)>score(d)))).sort((i,j)=>i.bytes-j.bytes);
+ const data=el('front').checked?pareto:subset;
+ const w=Math.max(285,el('plot').clientWidth),h=w<500?330:390,L=w<500?62:80,R=22,T=22,B=58;
+ const xlo=Math.log10(Math.min(...subset.map(d=>d.bytes))*.9),xhi=Math.log10(Math.max(...subset.map(d=>d.bytes))*1.1);
+ const ylo=Math.min(...subset.map(d=>d[metric])),yhi=Math.max(...subset.map(d=>d[metric])),pad=(yhi-ylo)*.08||.01;
+ const x=v=>L+(w-L-R)*(Math.log10(v)-xlo)/(xhi-xlo),y=v=>T+(h-B-T)*(yhi+pad-v)/(yhi-ylo+2*pad);
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',[0,0,w,h].join(' '));svg.setAttribute('aria-label','保存量と選択指標の散布図');
+ function add(tag,attrs,content){const n=document.createElementNS(svg.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(content!==undefined)n.textContent=content;svg.appendChild(n);return n}
+ for(let i=0;i<=5;i++){let v=ylo+(yhi-ylo)*i/5;if(!i||ylo!==yhi){add('line',{class:'grid',x1:L,x2:w-R,y1:y(v),y2:y(v)});add('text',{class:'tick',x:L-8,y:y(v)+4,'text-anchor':'end'},metric==='qps'?(v/1000).toFixed(0)+'k':v.toFixed(4))}}
+ for(const v of (w<530?[4e4,15e4,1e6]:[4e4,6e4,1e5,2e5,4e5,8e5,1.2e6])){
+ if(x(v)<L-10||x(v)>w-R)continue;add('line',{class:'grid',x1:x(v),x2:x(v),y1:T,y2:h-B});add('text',{class:'tick',x:x(v),y:h-B+20,'text-anchor':'middle'},(v/1000)+'k')}
+ add('text',{class:'tick',x:(w+L-R)/2,y:h-8,'text-anchor':'middle'},'推論ファイルのバイト数（対数軸）');
+ add('polyline',{points:pareto.map(d=>x(d.bytes)+','+y(d[metric])).join(' '),fill:'none',stroke:'#8cbeb3','stroke-width':1.7,'stroke-dasharray':'4 3'});
+ for(const d of [...data].sort((i,j)=>Number(i.selected)-Number(j.selected))){
+ const k=add('circle',{cx:x(d.bytes),cy:y(d[metric]),r:d.selected?6:!d.method.includes('.')?5:4,class:'dot',fill:color(d),tabindex:0,role:'button','aria-label':d.method+' '+fmt(metric,d[metric])});
+ for(const type of ['pointerenter','click','focus'])k.addEventListener(type,()=>show(d));
+ if(d.selected)add('circle',{cx:x(d.bytes),cy:y(d[metric]),r:9,fill:'none',stroke:color(d),'stroke-width':1.7,'pointer-events':'none'});
+ }
+ el('plot').replaceChildren(svg);
+ el('explain').textContent='破線は表示中の2軸で他の方式に劣らない点を結んでいます。'+(low(metric)?'この指標では左下が有利です。':'この指標では左上が有利です。')+' 速度など別の軸を加えると順位は変わります。';
+ el('count').textContent=data.length+' 方式';
+ const tr=document.createElement('tr');
+ for(const [k,title] of cols){const th=document.createElement('th'),btn=document.createElement('button');btn.textContent=title+(k===sort?(ascending?' ↑':' ↓'):'');btn.onclick=()=>{ascending=sort===k?!ascending:low(k)||k==='method';sort=k;render()};th.append(btn);tr.append(th)}
+ el('head').replaceChildren(tr);
+ const body=el('body');body.replaceChildren();
+ const sorted=[...data].sort((i,j)=>((i[sort]>j[sort])-(i[sort]<j[sort]))*(ascending?1:-1));
+ for(const d of sorted){const row=document.createElement('tr');row.dataset.name=d.method;row.classList.toggle('picked',d.selected);
+ for(const [k] of cols){const td=document.createElement('td');if(k==='method'){const btn=document.createElement('button');btn.textContent=d[k];btn.onclick=()=>show(d);td.append(btn)}else td.textContent=fmt(k,d[k]);row.append(td)}
+ body.append(row)}
+ show(data.find(d=>d.method===focus)||data.find(d=>d.selected)||sorted[0]);
+}
+for(const k of ['metric','alloc','panel','budget','front'])el(k).onchange=()=>{focus='';render()};
+window.addEventListener('resize',render);render();
+</script></html>

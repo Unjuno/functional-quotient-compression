@@ -1,0 +1,31 @@
+{
+  "archive_sha256": "e4a68655d7386b8f95f2f2424b2ff975dfdd15ffd59e0d864a14dca43e99d6ee",
+  "commit": "e822251422ecbd031ae01ac31ca3a92d45d8e40e",
+  "decision": "FAIL",
+  "evidence_sha256": "fe616b375bc7abbf23ca580479795500f656cd0eadd20aa579c1a73163d0cb04",
+  "experiment_id": "MA-1072",
+  "freeze_sha256": "0c6b1f995e5cf4a3dc69135a92fbc125e8430711fff77b51bb462ec48fe6ca9b",
+  "fresh_split_integrity_checked": true,
+  "metric_replay": {
+    "checked": true,
+    "max_difference": 2.220446049250313e-16,
+    "reducer": "sklearn grouped ROC and independent softplus",
+    "sets": 7182
+  },
+  "notes": [
+    "All primary and nonselected models verified. Separate UTC panels and disjoint user groups.",
+    "CPU mathematical TT embeddings only. Timing varies. No optimized GPU test or capacity claim."
+  ],
+  "serialization": {
+    "byte_exact": true,
+    "logit_hashes_matched": 798,
+    "roundtrip_checked": true,
+    "sets": 798
+  },
+  "tests": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "failed": 0,
+    "passed": 15
+  },
+  "unallocated_predictions_unchanged": true
+}

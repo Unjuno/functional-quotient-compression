@@ -1,0 +1,91 @@
+{
+  "audit_sha256": "fe616b375bc7abbf23ca580479795500f656cd0eadd20aa579c1a73163d0cb04",
+  "definition": "Candidate minus control. Equal mean over refits. Resample tail users within panel.",
+  "methods": {
+    "candidate": "rotate.tail5.2048",
+    "dhe": "dhe",
+    "frequency": "rotate.frequency.2048",
+    "pair_gain": "gain.tail5.2048",
+    "residual": "residual.tail5.2048"
+  },
+  "panels": {
+    "A": {
+      "comparison": {
+        "dhe": {
+          "delta": 0.0020604221077940763,
+          "percentile95": [
+            0.001125998074910578,
+            0.002987504699428972
+          ],
+          "retained": 2000
+        },
+        "frequency": {
+          "delta": 0.0020604221077940763,
+          "percentile95": [
+            0.001125998074910578,
+            0.002987504699428972
+          ],
+          "retained": 2000
+        },
+        "pair_gain": {
+          "delta": -0.002254139398761105,
+          "percentile95": [
+            -0.003214747232290138,
+            -0.001286331421602023
+          ],
+          "retained": 2000
+        },
+        "residual": {
+          "delta": -0.003084056512835757,
+          "percentile95": [
+            -0.004375202416021187,
+            -0.001735928609717219
+          ],
+          "retained": 2000
+        }
+      },
+      "requested": 2000,
+      "rows": 8593,
+      "users": 607
+    },
+    "B": {
+      "comparison": {
+        "dhe": {
+          "delta": 0.0030746572515966872,
+          "percentile95": [
+            0.00239612472478109,
+            0.004030897141827702
+          ],
+          "retained": 2000
+        },
+        "frequency": {
+          "delta": 0.0030746572515966872,
+          "percentile95": [
+            0.00239612472478109,
+            0.004030897141827702
+          ],
+          "retained": 2000
+        },
+        "pair_gain": {
+          "delta": -0.00211931442938836,
+          "percentile95": [
+            -0.00290841453948931,
+            -0.00148762103140053
+          ],
+          "retained": 2000
+        },
+        "residual": {
+          "delta": -0.0035309779590497747,
+          "percentile95": [
+            -0.004663336030675475,
+            -0.0026517378061339954
+          ],
+          "retained": 2000
+        }
+      },
+      "requested": 2000,
+      "rows": 9888,
+      "users": 617
+    }
+  }
+}
