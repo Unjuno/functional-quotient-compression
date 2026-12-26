@@ -1,0 +1,12 @@
+{
+  "experiment_id": "MA-1080",
+  "date": "2026-12-26",
+  "status": "DESCRIPTIVE",
+  "scope": "Post-outcome diagnosis on the same 110 pairs, all 3 subsample seeds. No fitting, retuning, per-cell choice, or primary revision.",
+  "observation": "Native independent readouts do slightly better than native shared on familiar spectra and drop on both held cells. Each sensor's training spectral role in this two-by-two design matches the opposite sensor's held role. The reverse sign of the rotation wins on held L only.",
+  "hypotheses": [
+    "If the private readouts encode which middle band was present, exchanging their assignments should help on the held lists and hurt on the known lists. A constant exchange on all lists is a negative control. If only isolation or data quantity matters, an exchange need not help.",
+    "With the mirror head fixed, test if simply dispatching signs by the middle role instead of sensor improves both held cells. This predicts the reverse sign on both novel spectra. Separately compare constant L and constant S signs on all lists. The latter are diagnostics motivated by the opened panels."
+  ],
+  "tests": "Feed unchanged native features to paid native shared, sensor-private, swapped-private, role-private (green routes to L and red to S), and mean of the two private logits. All private heads were independently fitted on the same 181 paired training sites per seed. Compare with same-head rotation, opposite sign, constant L or S orientation and no rotation. Cross-check the unchanged scores and report offset-relative mean mIoU with 2000 paired cluster bootstrap replicates. No fresh validation, no deployment, no change of claimed bytes or latency. No selection."
+}
