@@ -1,0 +1,24 @@
+{
+  "experiment_id": "MA-1073",
+  "commit": null,
+  "tests": {
+    "command": "python -m py_compile experiments/mirror_applications/ma-1073-field-codebook-mirror/source/train.py",
+    "passed": 1,
+    "failed": 0
+  },
+  "serialization": {
+    "roundtrip_checked": false,
+    "byte_exact": false
+  },
+  "metric_replay": {
+    "checked": false,
+    "max_difference": null
+  },
+  "fresh_split_integrity_checked": true,
+  "notes": [
+    "DEV-01: deterministic 10% chronological train/dev screen; seed 107300; one epoch.",
+    "No audit access.",
+    "Payload bytes are torch state_dict serialization plus method/field metadata; same method applied to all variants.",
+    "No per-field ablation, latency, convergence, or fresh evidence; pilot cannot support capacity or compression claims."
+  ]
+}
