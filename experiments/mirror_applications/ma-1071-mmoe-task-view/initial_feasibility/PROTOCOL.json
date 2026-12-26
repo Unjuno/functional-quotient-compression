@@ -1,0 +1,20 @@
+{
+  "experiment_id":"MA-1071",
+  "title":"MMoE product x geography Mirror expert address",
+  "status":"UNTESTED",
+  "evidence_lane":"FEASIBILITY_BLOCKED",
+  "base_commit":"c935a903daca5c7d1d48aa50d05b5bd50f239cba",
+  "hypothesis":"A factorized objective x region address can replace Cartesian MMoE task views at lower actual bytes while preserving held-out region-objective pair quality and beating byte-matched simple gate/domain controls.",
+  "physical_object":"Shared MMoE experts and task heads.",
+  "mirror_coordinate":"Objective and geography factors selecting expert views.",
+  "logical_multiplicity":"Held-out objective x region tasks.",
+  "prior_art_refs":["PA343"],
+  "controls":["native MMoE task gates","simple domain adapter/gate","independent per-pair model upper control"],
+  "development":{"worlds_or_seeds":["not run"],"selection_metric":"per-task AUC and cross-pair loss"},
+  "fresh":{"worlds_or_seeds":["not run"],"locked_before_access":true},
+  "storage":{"authority":"actual serialized inference payload bytes","paid_objects":["experts","task heads","gates","Mirror codes","indices","metadata"]},
+  "compute":{"report_tokens_or_examples":true,"report_optimizer_updates":true,"report_active_compute_proxy":true,"report_isolated_wall_clock":true},
+  "success_gate":"All fresh seeds preserve held-out pair quality within preregistered tolerance and improve byte-quality frontier over native MMoE and simple controls.",
+  "failure_gate":"Fresh quality, byte, or compute gate fails, or simple controls match Mirror within tolerance.",
+  "boundaries":["Census-Income two-task MMoE demo does not test region x objective recommender tasks.","No valid task dataset identified; no model trained."]
+}

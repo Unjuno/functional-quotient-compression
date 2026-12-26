@@ -1,0 +1,112 @@
+{
+  "experiment_id": "MA-1071",
+  "title": "Can task and region coordinates replace Cartesian MMoE gates and towers?",
+  "status": "SCREENING",
+  "amendment": "AM-01 on 2026-12-26 reopens feasibility at 4ebdd83d2193369ea92557715b623bda4b416cf9. Prior work trained no models. Checked UCI archive digest, README, headers, feature dictionaries and restaurant location ranges only. No rating values inspected before this specification.",
+  "base_commit": "c935a903daca5c7d1d48aa50d05b5bd50f239cba",
+  "cumulative_parent": "9a752f2276a5fc6e4cd6a2f22e73c7af8207460b",
+  "prior_art_refs": [
+    "PA343"
+  ],
+  "evidence_lane": "RECOMMENDATION/FACTOR/QUALITY/STORAGE/RUNTIME",
+  "hypothesis": "With one shared recommender and three ordinary task gates and towers, an objective rotation followed by a geography rotation on centered gate logits preserves unseen-cell performance while saving complete bytes relative to six stored pair gates and beating simple factorized gate controls.",
+  "physical_object": "One user/restaurant encoder, six affine ReLU experts, 3 native objective gates and 3 objective towers instead of one gate and tower per observed cell.",
+  "mirror_coordinate": "Learn three angles per objective on expert pairs (0,1),(2,3),(4,5) followed by three angles per region on (1,2),(3,4),(5,0), after centering the six gate logits and before softmax. Zero initialization. Evaluate disabling either or both factors at fixed weights.",
+  "logical_multiplicity": "Nine possible (task, region) queries, six supervised cells, three unsupervised cells. A 3 by 3 product does not establish nine independent functions.",
+  "data": {
+    "name": "UCI Restaurant & consumer data, CC BY 4.0",
+    "doi": "10.24432/C5DP41",
+    "url": "https://archive.ics.uci.edu/static/public/232/restaurant+consumer+data.zip",
+    "sha256": "dc61ec3779db8d3bd2cde8d65abf87dc07e9b22ae94f9b9ad6375d57f627e333",
+    "size": 39674,
+    "tasks": [
+      "rating",
+      "food_rating",
+      "service_rating"
+    ],
+    "labels": "positive iff rating equals the top category 2. Inputs exclude every rating.",
+    "region": "Restaurant latitude <20.5 is southern (0), [20.5,23) central (1), >=23 northern (2). Bands separate three observed geographic clusters. Fixed before reading any ratings.",
+    "partition": "Within each region order unique (userID,placeID) by SHA256 of ASCII MA1071|userID|placeID. Rank u starting from zero. u < floor(0.60*n) train, u < floor(0.75*n) dev, rest audit. All objectives of a given interaction stay together. IDs can recur across splits.",
+    "held": "Never use task t = region r in training or development for any primary method. Three held cells are southern overall, central food, northern service. No task labels from audit in train or development. Only supervised upper references may use t=r on training rows after freezing. Hidden dev labels never needed.",
+    "privacy": "Raw IDs, coordinates, per-person features, predictions and learned payloads stay outside Git. All methods use the same context. No external feature statistics.",
+    "inputs": "User U1001..U1138 maps to zero-based slot. Restaurant ID mapped using paid ascending 130-ID lookup. Four learned dimensions each. Append one-hot region, signed price and budget (low=-1, unknown/medium=0, high=1), exact known match, franchise bit and open area bit. Context at query time. No item popularity or user location."
+  },
+  "model": {
+    "embedding": 4,
+    "input": 16,
+    "experts": 6,
+    "hidden": 8,
+    "tower": 8,
+    "description": "Six 16x8 affine ReLU experts. Each gate maps 16 to 6. Tower maps mixture 8x8 ReLU then 8x1 logit. Seed prefixes and task initializations paired. Private variants copy initial state. Methods predict all three tasks once per interaction."
+  },
+  "controls": {
+    "uniform": "Fixed uniform mixture, ordinary three towers.",
+    "native": "PA343 MMoE with three unmodified softmax gates, already sees region one-hot input.",
+    "cart6": "Native MMoE with one gate and tower per supported task-region pair, six stored. Missing cell averages logits from the same task's two trained gates and towers evaluated on this input, no untrained gates.",
+    "bias": "Three region-specific additive six-dimensional gate biases. Eighteen scalars, exact match to m. Native gates can absorb this bias via one-hot context.",
+    "gain": "Non-rotating pairwise gains in the same two successive pairings on centered logits, 18 scalars. Each factor starts at identity.",
+    "rank1": "Residual gate update u_task times the inner product of v_region and centered logits. 36 scalars, u zero, v initially unit direction for expert r.",
+    "mirror": "Sequential noncommuting rotations on centered logits as described above.",
+    "cart9_full": "Supervised reference only. Nine native gates and towers, training all nine cells after freeze. Test interactions remain separate.",
+    "independent_full": "Supervised reference only. Nine separate encoders, expert banks and single-task gates and towers, all training labels available. Same updates per minibatch, separate state. Reference performance may be lower on small data."
+  },
+  "training": {
+    "optimizer": "Adam(lr=0.01), defaults, fixed seeds, one CPU thread, FP32, batch 64 interactions. Use all rows, no dropping. randperm(seed+1009*epoch) with epochs starting at 1. Equal mean BCE over observed labels within minibatch. No class weighting or dropout.",
+    "batch": 64,
+    "lr": 0.01
+  },
+  "development": {
+    "seeds": [
+      107100,
+      107101,
+      107102
+    ],
+    "epochs": [
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "selection_metric": "Choose one common epoch minimizing native MMoE average dev BCE across seeds and six equally weighted observed cells. Earliest tie. Also report all primary methods on dev. No other hyperparameter search."
+  },
+  "fresh": {
+    "seeds": [
+      107110,
+      107111,
+      107112,
+      107113,
+      107114
+    ],
+    "locked_before_access": true,
+    "rule": "Commit protocol and code, then development results, then freeze with hashes and selected epoch before converting any audit labels or held training labels. Train from scratch on training interactions. Report all methods. One evaluation panel and five paired initialization seeds. No reselection.",
+    "eligibility": "All regions represented across splits. All six observed train cells have two classes. Missing class in any of three held audit cells or failure to replay yields NOT ESTABLISHED for the joint question."
+  },
+  "metrics": "Per cell ROC AUC and logistic loss, equal-cell averages for hidden and observed subsets. Use raw logits. Ablate one factor or both at test, report changes and mean absolute probability movement. Logloss primary. For mean across five seeds give descriptive paired held logloss intervals using 2000 user-cluster bootstrap replicates, PCG64(107199), recompute equal cell weight, skip missing regions. Conditional on fixed panel and training, no independent population claim.",
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all field embeddings",
+      "restaurant key dictionary as sorted int32",
+      "all gates and towers",
+      "all experts",
+      "region and task codes",
+      "field transforms, pair fallback, routing and decoder metadata"
+    ],
+    "format": "Canonical UTF-8 JSON with little-endian byte length, contiguous little-endian FP32 or int32 state. Require byte-identical roundtrip and prediction replay."
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true,
+    "definition": "Dense linear and mixture MACs per interaction producing all three scores. Describe extra view arithmetic and any unused scores actually computed. Isolated one-thread CPU, batch 256 from cyclic audit rows, 20 warmups plus 100 timed in-memory batches, QPS and p50/p95 ms. Rotate method order by seed. Excludes parsing and serialization."
+  },
+  "success_gate": "PROMISING requires every seed. (1) held macro BCE at least .005 lower than the best of native, uniform, cart6, bias, gain and rank1, and at least .002 lower than both factors disabled. (2) Each held cell AUC >= native minus .02, each held loss <= cart6 plus .02. Observed-cell mean loss <= native plus .02. (3) At most 90% of cart6 bytes, at most 105% native bytes and at least 60% of native QPS. No gate against differently supervised references.",
+  "failure_gate": "Any missing gate is a scoped FAIL when eligible. Missing labels, invalid splits, nonfinite predictions or failed replay are NOT ESTABLISHED. Separate failure modes in interpretation.",
+  "boundaries": [
+    "No online recommendation, unseen geographic region, independent world, universal compression or capacity inference. Small regions have high uncertainty.",
+    "This study targets objective by location. The three axes are rating facets on the same display. The native three-gate model already shares across regions.",
+    "Full references have strictly more supervision. No ablation, interval or auxiliary result modifies the primary thresholds."
+  ]
+}
