@@ -1,0 +1,118 @@
+{
+  "experiment_id": "MA-1080",
+  "amendment": "AM-01",
+  "status": "SCREENING",
+  "title": "Transfer of a shared readout under crossed sensor and middle-band assignments",
+  "date": "2026-12-26",
+  "base_commit": "5731a0f848f07e22f85c01f5aec440a7fce49046",
+  "prior_art_refs": [
+    "PA345",
+    "MA-1080 post-outcome CROSS and PAIRED"
+  ],
+  "evidence_lane": "CONTROL / READOUT SHARING / MECHANISM / CPU",
+  "motivation": "On urban land cover, the native shared head exceeded both private dispatch and their mean on both new combinations. Role exchange helped private dispatch only slightly. A retrospective constant sign looked plausible. Test these effects on a fresh ACG task without changing parent outcomes.",
+  "hypothesis": "Mixing the two training spectra in a single shared classifier confers a held-combination mIoU gain over assigning a private head to each sensor. The gain should persist when allowing the same 1 image per training place that each separate head gets. Separately test whether the fixed sensor-dependent rotation is required, and whether dropping the sensor sign rescues the two cells.",
+  "physical_object": "Exact parent DOFA ViT-B/16, position grid, normalizers, nominal wavelengths, trained sensor corrections and compressed bank frozen from urban training. Replace the class names in the paid trunk metadata. Fit new readout tensors for this task only. The two training sensors present complementary middle-band roles.",
+  "mirror_coordinate": "Reuse the frozen physical angle bank with the original sign, constant S sign, and zero rotation. All sensor features and coordinates stay fixed. For constant S at L, reverse the L sign using its own physical interpolation fraction. Fit a corresponding new shared readout for each transform. Also test the parent sign policy with a fixed trained head, altered only at inference.",
+  "logical_multiplicity": "Two paid readout slots versus one shared decoder across two optical families and two spectral lists each, with co-located held images. No claimed capacity change.",
+  "data": {
+    "dataset": "blossomiao/ACG-Landsat-Sentinel2-Benchmark",
+    "revision": "f179cc72696ed1e3eb69e4dda7ddc3240a37137c",
+    "base_url": "https://huggingface.co/datasets/blossomiao/ACG-Landsat-Sentinel2-Benchmark/resolve/f179cc72696ed1e3eb69e4dda7ddc3240a37137c/task_train/chesapeake_lc/",
+    "license": "ACG ODbL 1.0. Contains modified Copernicus Sentinel data. Landsat data courtesy of USGS. Chesapeake Bay land use and land cover 2021/22 labels, 2024 Edition CC0, Claggett et al. doi:10.5066/P14BEBRC.",
+    "hashes": {
+      "index.csv": "9a633f01fdbc483c7de4a880e81a59a15fa71e9f2839cd7ca9ffeaf41ff9e0a3",
+      "chesapeake_lc-000.tar": "006b518e8b58331f1fdde3036ddf543c0169b6e35dbbdefede21d96004f0d9e3",
+      "chesapeake_lc-001.tar": "bc69aff247d459700bfce09ea9ceb4d0309ab759b187a7e5741f08034ebb7287"
+    },
+    "classes": [
+      "other impervious",
+      "low vegetation",
+      "tree canopy",
+      "barren",
+      "structures",
+      "water",
+      "roads"
+    ],
+    "partition": "Sort 20 scene groups by SHA256('MA1080AM01:'+scene). First 10 train (311 pairs), next two reserved (126) not loaded. Last eight audit (193 pairs). No filtering. Validate disjoint scene and tile IDs with urban. Coordinates unavailable. Only index metadata were used prior to protocol. Same central crops/target processing as primary. Same held L-red, S-green in this study, including exclusion of their TIFF pages on the fit split. Audit evaluates both known and held lists.",
+    "separation": "All Chesapeake test scenes and labels fresh for this study. Instrument family and wavelength choices are familiar from urban. No sensor family novelty claim."
+  },
+  "controls": [
+    "shared",
+    "half_mix",
+    "half_flip",
+    "private",
+    "by_role",
+    "mean",
+    "offset",
+    "compiled",
+    "rank8",
+    "gate",
+    "free",
+    "rotate",
+    "constant_S",
+    "inverse_fixed",
+    "constant_fixed",
+    "zero_fixed"
+  ],
+  "methods": {
+    "shared": "Native DOFA, all training pairs, one pooled head.",
+    "half_mix": "Native DOFA, one image per training place with one shared head. Pseudorandomly assign one of L or S in nearly equal counts. The other instrument is never used at that place. Match sample and site count of each private head.",
+    "half_flip": "Exchange both training assignments before fitting. This complementary half is a sensitivity control. Report the two halves separately and the mean of their mIoU scores, no ensembling.",
+    "private": "Native DOFA, independent head per sensor. All pairs. Each head gets one image per place.",
+    "by_role": "Same two private heads, route to the training instrument whose middle-band role matches the input (same sensor on known spectra, swapped on held spectra). Pay dispatch.",
+    "mean": "Same two private heads, mean both logits. No free head. Charge two readouts and both applications.",
+    "offset": "Use parent native + sensor offset. All pairs with one head.",
+    "compiled": "Use the exact parent two-list catalog with the new native shared decoder on held spectra.",
+    "rank8": "Parent rank 8 plus spatial mean, no instrument correction, one shared head.",
+    "gate": "Parent spectral diagonal correction over rank8, one shared head.",
+    "free": "Parent unrestricted paired two-channel view, one shared head.",
+    "rotate": "Parent sensor-dependent signed rotation, one new shared head.",
+    "constant_S": "S sign at both sensors, one new shared readout trained with this fixed choice.",
+    "inverse_fixed": "Rotation-trained head, invert signs at inference only.",
+    "constant_fixed": "Rotation-trained head, force S sign only at inference.",
+    "zero_fixed": "Rotation-trained head, disable rotations at inference only."
+  },
+  "development": {
+    "worlds_or_seeds": [
+      108101
+    ],
+    "selection_metric": "No hyperparameter choices. Use the fixed alpha 0.001, same coverage-weighted ridge, FP64 solve, FP32 inference and 85% sample as primary. Only load the training panels. Unit tests and production of all paid files before freeze. The two reserved groups are not used."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      108111,
+      108112,
+      108113,
+      108114,
+      108115
+    ],
+    "locked_before_access": true,
+    "readout": "Choose floor(.85*311) locations uniformly without replacement per seed on sorted tile IDs. Use all corresponding paired or single images according to each policy. Within the common draw use random permutation seeded seed+10000 for L/S single allocations. No updates, refits or changes after opening the eight scenes.",
+    "bootstrap": "Scene-resample with replacement in pairs across all policies and seeds, 4000 draws from PCG64 seed 108120. Primary mIoU over valid pixels as in parent. Average seeds and (for the limited single-input estimate only) both complementary mIoUs inside each sample. Report both full and limited head contrasts vs private, by-role, mean and shared, sign ablations vs rotate, and rotate/constant_S vs simple controls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "common trunk with preprocessing and label map",
+      "one complete generator with calibration state",
+      "one serialized decoder file including one/two/averaged head state and dispatch metadata"
+    ],
+    "constraint": "Never average state sizes across halves. Each half is a deployable single head. Reuse unchanged generator bytes. Constant sign policy paid with decoder dispatch. Report quality at both the fully paid and restricted exposure levels."
+  },
+  "compute": {
+    "threads": 3,
+    "report_tokens_or_examples": true,
+    "report_active_compute_proxy": true,
+    "report_optimizer_updates": true,
+    "report_isolated_wall_clock": true,
+    "clock": "Three warmups then nine measured calls per sensor on the first four standardized held images, cyclic order including kernel generation and logits. Also isolate 31 calls of the head on cached features for all 193 tiles, and 15 calls to generate kernels. Record p50 and p95, main dense MACs and CPU throughput. MACs exclude nonlinearities and preprocessing. No gradient updates."
+  },
+  "support": "At least seven held scenes with valid labels, 120 tiles, five categories, and native shared mIoU >=0.15 on both held lists. Otherwise NOT ESTABLISHED for the quality inferences, regardless of other metrics. No exclusion based on quality.",
+  "success_gate": "Readout PASS if, on BOTH instruments, full and complementary-mean single exposures beat private and by_role by >=.005 each, and full beats mean by >=.005. Each half must individually beat private. All three single heads must be smaller than private, full median batch <=1.15x private, and 95% paired lower bounds for all five threshold contrasts positive. Also check full and both halves at familiar spectra and flag any relative-to-private loss >.01 as a cross-spectrum trade-off. Separately PASS for rotate or constant_S only if BOTH beat the other by >=.005, the best of rank8, gate and free by >=.005 with paired lower limit >0, retain shared mIoU within .01 at <=.85x bytes, and have batch time <=1.10x shared and gate in both held cells.",
+  "failure_gate": "For each subclaim separately, PROMISING if all specified point and byte gates are met but timing or interval conditions fail. Otherwise FAIL if eligible. No inference of a gain against the compressed controls from a common-head result. Keep all outcomes separate from the parent.",
+  "boundaries": [
+    "Full-data pooled readouts get twice as many views per head as each private head. Half controls equalize that exposure but they change sensor diversity. Both halves use the same label sites.",
+    "Nominal optical families and 2 band combinations, coarse predictions. No hypothesis about causal tuning, GPU deployment, effective spatial resolution or unobserved modalities."
+  ]
+}

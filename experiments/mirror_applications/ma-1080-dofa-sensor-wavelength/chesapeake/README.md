@@ -1,0 +1,5 @@
+# MA-1080 AM-01 · Readout sharing on Chesapeake
+
+[Protocol](PROTOCOL.json). The original [urban decision](../RESULTS.md) is final. This amendment tests observations from the opened urban panels on a fresh scene-disjoint task. It uses the same physical DOFA model and fixes the same center wavelengths. Only the downstream labels and per-task decoders change.
+
+Data from [ACG](https://huggingface.co/datasets/blossomiao/ACG-Landsat-Sentinel2-Benchmark/resolve/f179cc72696ed1e3eb69e4dda7ddc3240a37137c/README.md) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Contains modified Copernicus Sentinel data. Landsat data courtesy of the U.S. Geological Survey. Chesapeake Bay land use and land cover, 2024 Edition, [Claggett et al.](https://doi.org/10.5066/P14BEBRC), CC0, merged to seven categories by ACG and aggregated here within 48 × 48 label cells. [Attribution](https://huggingface.co/datasets/blossomiao/ACG-Landsat-Sentinel2-Benchmark/resolve/f179cc72696ed1e3eb69e4dda7ddc3240a37137c/ATTRIBUTION.md).
