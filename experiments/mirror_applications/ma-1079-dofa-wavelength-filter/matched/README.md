@@ -15,3 +15,21 @@ Use new spatial test examples at least 2 km from the earlier test and 5 km from 
 - The source control uses the original single head learned on eight bands for each of the original three seeds. Its seed number is recorded explicitly in the CSV. These are different sampling seeds, so the original head comparison is descriptive.
 
 Each primary file bundle is charged once per seed across both configurations. The compiled control stores two exact sets of generated filters and cannot serve other band lists. Dynamic generation uses the unchanged open-list kernels. See the parent [data and software document](../SOURCES.md).
+
+## Reproduction
+
+Use the [parent environment and data](../README.md). From the parent directory, restore the original artifacts, then work in this folder.
+
+```bash
+export PYTHONPATH=source OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=3 OMP_NUM_THREADS=3
+python -B source/common.py
+python -B verification/restore.py
+cd matched
+export PYTHONPATH=../source:source
+python -B -m unittest discover -s tests -v
+python -B verification/check.py --full
+```
+
+The replay path respects the committed single-use audit marker. It builds new files in temporary storage, verifies the selected probe configuration, checks fresh-site disjointness, repeats the native reference parity checks at nine bands, recomputes all predictions and scores and verifies the recorded time summaries. With the original external cache, omitting `--full` checks the first and last batch of every feature file regenerated from inference state and uses all remaining verified logged features for scoring. The initial run used `source/select_head.py`, then committed the plan and selection, then `source/evaluate.py` following [freeze](FREEZE.json). Reopening that audit path is intentionally disabled.
+
+Macro F1 always averages over the fixed set of ten classes with absent-class F1 set to zero. Site counts and per-class confusion matrices are preserved. Relative comparisons use paired fixed panels. The classifier task mixes are different across panels. The classifier on a nine-band list operates on nine delivered bands of the spatially standardized EuroSAT patches, while the transferred source classifier originally saw eight. No test-dependent radiometry or category filtering is allowed.

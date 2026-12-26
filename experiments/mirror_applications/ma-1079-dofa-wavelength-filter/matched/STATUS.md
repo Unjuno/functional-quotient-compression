@@ -1,3 +1,3 @@
-# MA-1079 AM-02 · SCREENING
+# MA-1079 AM-02 · FAIL
 
-Development selected 0.001 ridge for both matched heads, with 82.125% and 83.875% validation accuracy on C and D using native features. Parent compressors and trunk unchanged. Seven pre-audit tests passed. [Selection](runs/DEVELOPMENT.json)
+Frozen matched-head evaluation completed. Both native floors cleared. The orthogonal view missed quality, generator speed and control advantage on the two additional spatial panels. No change to the earlier unmatched-head verdict. [Results](RESULTS.md) · [Verification](VERIFICATION.json) · [Explorer](EXPLORER.html)

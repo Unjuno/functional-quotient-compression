@@ -1,0 +1,51 @@
+{
+  "experiment_id": "MA-1079",
+  "amendment": "AM-02",
+  "decision": "FAIL",
+  "tests": {
+    "command": "PYTHONPATH=../source:source python -B -m unittest discover -s tests",
+    "passed": 7,
+    "failed": 0
+  },
+  "serialization": {
+    "parent_file_digests_checked": 13,
+    "new_files_recreated": 13,
+    "byte_exact": true,
+    "head_files": 9,
+    "dispatch_files": 3,
+    "compiled_file": 1,
+    "official_model_parity": {
+      "C": {
+        "patch_max": 0.0,
+        "pooled_max": 0.0
+      },
+      "D": {
+        "patch_max": 0.0,
+        "pooled_max": 0.0
+      }
+    }
+  },
+  "metric_replay": {
+    "checked": true,
+    "rows": 180,
+    "max_difference": 3.3306690738754696e-16,
+    "label_counts_exact": true,
+    "bootstrap_checked": true,
+    "test_feature_files": 20,
+    "test_feature_files_rebuilt": 0,
+    "cached_file_checks": "first and last batch in each",
+    "clock_samples": 600,
+    "max_clock_summary_error_ms": 1.1368683772161603e-13
+  },
+  "fresh_split_integrity_checked": true,
+  "wall_s": 122.91217865900035,
+  "sha256": {
+    "FREEZE.json": "87de52f81d867f89c65abc8da9d5b3785f99e2ff20cbde30a0cf723c5967c66b",
+    "RESULTS_CORE.csv": "f1a2d6326253e156295332efa02e297dca040df86f8b667e0a95ecfacdd0668b",
+    "runs/AUDIT.json": "e4967a03aab4555e0ce0c9935ca0dd7fcc5cb3707c566631b30f21e9d32bc21c",
+    "runs/AUDIT_OPENED.json": "792be3bd051d97b8bfe2812ac83fd45d6bc5734372d84546dd7cbd31463ce900",
+    "runs/DECISION.json": "6962c4feb276b1abcef70b85289cb970be1371f4b590e3ab314bc939d2e2d7fd",
+    "runs/DEVELOPMENT.json": "1e6bde6ccad42e3f64d9440be2c00f41a216c15a069c3500befb297cc8b6905d",
+    "verification/check.py": "7bb460aae77a6f0153b4c8f0ce2900e8455fe8c5933064c400a0c8efe189024d"
+  }
+}
