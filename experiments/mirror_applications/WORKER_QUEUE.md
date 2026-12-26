@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-26, MA-1070
+## Current handoff — 2026-12-26, MA-1071
+
+MA-1071 is a scoped FAIL on held-out restaurant region × facet cells. Mirror mean loss .649798 vs .650865 native, .669537 six pair gates and .646514 uniform. Payload 11,255 B vs 13,355 B for six pair gates and 9,896 B uniform. All 45 fits reproduce exactly. Five initializations on one 292-interaction audit. Native task gates can absorb the first rotation. Geographic specialization remains uncertain, especially in the two small regions.
+
+Next actionable P0 is MA-1072. Compare popularity and training-only utility allocation with DHE, QR, TT and direct-table controls. Retire the earlier MovieLens 1M pilot for confirmation and document the new independent source before evaluation. MA-1066, MA-1068 and MA-1069 have external execution constraints.
+
+## Previous handoff — 2026-12-26, MA-1070
 
 MA-1070 is a scoped FAIL on KuaiRand-1K. Task rotations yield click/like AUC .759297/.866662 vs .759355/.867641 for paired gain and .759535/.869450 for rank one. At 190,104 B vs native 189,318 B, eager throughput is 27.8–36.3% of native. All 21 paid models replay exactly. Three training seeds on one later period. Post hoc folding recovers 88.1–94.8% of native QPS with expanded weights. The private-state decomposition uses development dates only. No capacity or production claim.
 
