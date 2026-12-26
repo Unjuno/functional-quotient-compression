@@ -27,3 +27,23 @@ PA347 section 4.1 reports the use of the entire unlabeled PASTIS-HD collection d
 The native single probe uses all training data. The private bank has four full classifiers. Evaluate nearest and interpolated dispatch including linear extrapolation. A gain, rank-one residual, scalar contrast, sensor-agnostic contrast, constant-scale contrast and unrestricted logit-space spatial residual test simpler explanations. The proposal also receives zero strength, the other sensor family's code and the wrong fixed scale at inference, without refitting.
 
 Train on ratios 1 and 3 with Sentinel-1 and Sentinel-2. Use native-only dev scores to select one common training budget. No architecture or thresholds change after the split opens. A joint PASS requires .005 mIoU gains on the held-ratio and simultaneous held-instrument/held-ratio panels over the strongest designated simple control along with the reference, intervention, byte, timing and uncertainty gates. See the protocol for all comparisons and support rules. A miss on an eligible point or storage gate is FAIL. PROMISING requires all point and byte gates, and insufficient support can give NOT ESTABLISHED. A measured fixed-budget win would concern learning efficiency and transfer only.
+
+## Reproduction
+
+Use a full clone including the freeze commit. The reference machine uses Linux, CPython 3.12, three PyTorch threads, one interop thread and no CUDA. From the experiment directory, in a clean virtual environment with the pinned dependencies and the Git command available, run
+
+```bash
+python -m pip install -r requirements.txt
+export MA1081_CACHE="$HOME/.cache/ma1081"
+export PYTHONPATH=source
+export MKL_NUM_THREADS=3 OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=1
+python -B -m unittest discover -s tests
+python -B source/reproduce.py all --rebuild
+python -B source/verify.py
+```
+
+The rebuild is a strict CPU replay. It checks content hashes, including floating-point arrays and all saved prediction digests. BLAS and processor changes can invalidate bit parity. The feature store, source checkout, upstream weights and input objects go in the cache outside Git. Allow about 11 GB of scratch space. Use the published [input index](runs/INPUTS.json) and [official export record](runs/BACKBONE.json) for source filenames, immutable pins, measured byte lengths and SHA-256. Use a new cache for an independent run. None of the replay commands replace the checked result files. The paid payload for one policy is `anysat3.st` and its single policy file. The 39 policy exports cover 13 policies and 3 independent fits per policy, with the specified interventions reusing learned weights. Inference loads one export of each kind. Feature caches are a training and evaluation convenience, never an inference shortcut in the full benchmark.
+
+The first step of the original screen used `source/geography.py index`, `source/bundle.py`, `source/geography.py development`, `source/sampling.py train`, `source/sampling.py dev`, `source/encode.py development` and `source/fitting.py`. The lock covers data selection, configuration, pre-opening results, source and tests. `source/audit.py freeze` requires a clean committed experiment. The single opening requires a committed lock and verified paid files. The benchmark evaluates all policies and the encoder, adding three diagnostic intervention paths to the ten required decoder paths. The full measurement includes preprocessing and argmax after array loading. The encoder trace ends at its dense output. Head-only measurements include recalculation of the local residual. Training times capture elapsed optimizer-loop time on a shared CPU. Only the dedicated inference windows are used in the speed gate.
+
+The [diagnostic plan](DIAGNOSTICS.md) was added after development and before opening the evaluation. `source/diagnostics.py` reproduces the linear decomposition. `source/verify.py` recomputes the full CSV, checks the second implementation of inference, replays site-bootstrap intervals from aggregate counts, and independently recomputes latency summaries. It samples the first and last four inputs per cell for native forward parity against cached features. The original extraction additionally compares the full release and deployment on two observations per cell. The test is conditional on two French test tiles. Pixels, seeds and multiple resolutions at a single place do not create independent sites.
