@@ -21,6 +21,16 @@ Canonical branch: `research/mirror-application-worker-ready-20261007`
 - PROMISING is **not** ADOPTED. Treat reports with strict-gate misses or exploratory protocol deviations at their documented scope.
 - SRM/TM and prior Phase I results are not MA statuses.
 
+## 2026-11-26 execution handoff — MA-1066..1069
+
+MA-1066 remains UNTESTED: the committed hash-locked owner-selected GPU Control contract is visible at the fixed GitHub commit, but inspect/preview return `TRAINING_EXPERIMENT_MANIFEST_INVALID`; this worker has no CUDA. No training or audit ran. See the dedicated MA-1066 branch / FEASIBILITY.md.
+
+MA-1067 remains UNTESTED: MovieLens 1M GMF is single-task and cannot test field×task generalization. Official CriteoClickLogs is 1 TB (CC-BY-NC-SA 4.0), infeasible here. No model/audit ran; see its dedicated branch.
+
+MA-1068 remains UNTESTED: official VQ-Rec requires CUDA/faiss-gpu and processed UniSRec datasets not present in the repository. MA-1069 remains UNTESTED: official HSTU training is CUDA-launched and the worker is CPU-only; its ML-1M config is HSTU-large. No results were produced for either. See their dedicated branches.
+
+Next in registry order: MA-1070 MMoE shared experts + task-specific Mirror coordinate (PA343). Verify permitted multi-task data and native controls before any training.
+
 ## Next candidate
 
 **MA-255 — Mirror context superposition for task models (P0; PA16)**

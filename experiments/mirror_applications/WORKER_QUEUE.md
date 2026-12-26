@@ -457,3 +457,15 @@ A worker may batch implementation work across a family, but scientific status is
 ## Stop rule
 
 If two consecutive candidates in a family fail for the same demonstrated structural reason, stop that family and write a family diagnostic before continuing.
+
+## Current handoff — 2026-11-26, MA-1066..1069 execution screening
+
+MA-1066 remains UNTESTED: exact owner-selected GPU Control source has a committed hash-locked contract, but inspect/preview return `TRAINING_EXPERIMENT_MANIFEST_INVALID`; local worker has no CUDA. No model/audit ran. See dedicated MA-1066 branch and `FEASIBILITY.md`.
+
+MA-1067 remains UNTESTED: MovieLens 1M GMF is single-task and cannot test the registered field×task claim. Official CriteoClickLogs is 1 TB and CC-BY-NC-SA 4.0, so it is not feasible for this worker. No model/audit ran. See dedicated MA-1067 branch.
+
+MA-1068 remains UNTESTED: official VQ-Rec requires PyTorch 1.11/CUDA 11.3/faiss-gpu 1.7.2 and processed UniSRec multi-domain data distributed via Drive/Baidu; neither runtime nor dataset bundle is available here. No model/audit ran. See dedicated MA-1068 branch.
+
+MA-1069 remains UNTESTED: official HSTU uses CUDA device count as its multiprocessing world size; the worker has CPU-only torch. Its published ML-1M config is HSTU-large (8 blocks, sequence length 200, 128 sampled negatives, 101 epochs), and the queue's task/objective label contract needs clarification before training. No model/audit ran. See dedicated MA-1069 branch.
+
+Next in registry order is MA-1070, MMoE shared expert + task-specific Mirror coordinate (PA343). Public CriteoClickLogs is 1 TB; candidate public datasets checked so far lack authorized access. Do not replace true objective-task conflicts with synthetic labels. Continue with other eligible P0 only after the ordered candidate's blocker is preserved.

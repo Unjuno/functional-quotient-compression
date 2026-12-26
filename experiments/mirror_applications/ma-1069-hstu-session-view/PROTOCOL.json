@@ -1,0 +1,19 @@
+{
+  "experiment_id":"MA-1069",
+  "title":"HSTU temporal user behavior Mirror logical preferences",
+  "status":"UNTESTED",
+  "evidence_lane":"RECOMMENDATION/SEQUENCE/QUALITY/STATE/RUNTIME",
+  "base_commit":"c935a903daca5c7d1d48aa50d05b5bd50f239cba",
+  "prior_art_refs":["PA342"],
+  "hypothesis":"A compact session-context m on the shared HSTU readout provides useful multiobjective logical user functions without duplicating user heads or history, while matching native HSTU conditioning in nDCG/recall and improving complete bytes or runtime.",
+  "physical_object":"One HSTU interaction model and history cache.",
+  "mirror_coordinate":"Session-context m on readout.",
+  "logical_multiplicity":"Logical multiobjective user functions.",
+  "controls":["native HSTU historical conditioning", "hard shared readout", "per-objective separate heads", "native task/domain conditioning"],
+  "upstream":{"repository":"facebookresearch/generative-recommenders","commit":"8f2707d403571aec909c347ebe8abce4f596eb98","license":"Apache-2.0"},
+  "development":{"audit_opened":false,"seeds":[]},
+  "fresh":{"audit_opened":false,"seeds":[],"locked_before_access":true},
+  "success_gate":"Freeze after matching task/objective labels, GPU profile and official baseline; before audit access.",
+  "failure_gate":"Mirror-specific gain fails if native historical/task conditioning or a byte-near simple head/control matches it; include history/cache state and P99.",
+  "boundary":"No training occurred; CPU cannot execute the pinned official HSTU main because world_size is torch.cuda.device_count()."
+}
