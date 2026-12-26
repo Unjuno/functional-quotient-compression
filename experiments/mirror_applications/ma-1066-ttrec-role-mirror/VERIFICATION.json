@@ -1,27 +1,60 @@
 {
   "experiment_id": "MA-1066",
-  "commit": "ac5957c0fc1cb497e66e4e1be05ef07419171cf8",
+  "decision": "UNTESTED",
+  "scope": "AM-01 engineering checks only",
+  "date_utc": "2026-12-26",
   "tests": {
-    "command": "pytest -q experiments/mirror_applications/ma-1066-ttrec-role-mirror/tests; python -m py_compile experiments/mirror_applications/ma-1066-ttrec-role-mirror/source/*.py",
-    "passed": 3,
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -B -m pytest -q -p no:cacheprovider tests",
+    "passed": 17,
     "failed": 0
   },
-  "serialization": {
-    "roundtrip_checked": false,
-    "byte_exact": false,
-    "note": "No model has been trained."
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.2.6",
+    "torch": "2.6.0+cpu",
+    "sklearn": "1.7.2",
+    "pytest": "9.2.0"
   },
-  "metric_replay": {
-    "checked": false,
-    "max_difference": null,
-    "note": "No audit metrics exist."
+  "cuda": false,
+  "native_kernels_tested": false,
+  "dataset_accessed": false,
+  "audit_opened": false,
+  "trained_models": 0,
+  "upstream_vendor_tree": "de27f72fc862650c576ace2990d1183aa04d3780",
+  "sha256": {
+    "PROTOCOL.json": "3d8382961a6db2e03de46d1a6991200bb432a76cf50c5793be6563bd528056d9",
+    "source/bootstrap_tt.py": "b911031a847856f998a3a45ccebc9e1dff249006db15146ced67a8bdecad6fae",
+    "source/freeze.py": "f8c64e172038c447c8779f1c260bcc00f02ae692ae9748a7c886b082198b5029",
+    "source/train.py": "a0a9af1752ee97caa7e994288cea46ca3dc0aea74c2a65b25d98837ecc722b89",
+    "source/views.py": "d79ecd19b41caf25fe35b2f4f02047bbc9b0ab35c35171550fe6518bc7f98da3",
+    "tests/test_runner_contract.py": "23a60dc2cee09e829be7c400c5243e25f942497359a3cab0f47b8dd2ba297640",
+    "tests/test_views.py": "a29155c8ba0be857ad951bd933e8844c7a8fa3f03ed95466a55e2d2f3752a4a6"
   },
-  "fresh_split_integrity_checked": false,
-  "notes": [
-    "Preparation only; no training or audit rows were read.",
-    "The dev runner exits with an explicit CUDA-required error in the CPU-only worker.",
-    "The pinned upstream CUDA extension was not built or runtime-tested in this environment.",
-    "GPU Control registration cd662491288542b08c03bf103d9bf8ec for this exact source is pending_review and non-executable; preview returned TRAINING_PROFILE_UNAVAILABLE.",
-    "GPU QPS and optimized TT-EmbeddingBag control are mandatory; CPU-only evidence cannot establish the registered hypothesis."
-  ]
+  "prior_preparation": {
+    "experiment_id": "MA-1066",
+    "commit": "ac5957c0fc1cb497e66e4e1be05ef07419171cf8",
+    "tests": {
+      "command": "pytest -q experiments/mirror_applications/ma-1066-ttrec-role-mirror/tests; python -m py_compile experiments/mirror_applications/ma-1066-ttrec-role-mirror/source/*.py",
+      "passed": 3,
+      "failed": 0
+    },
+    "serialization": {
+      "roundtrip_checked": false,
+      "byte_exact": false,
+      "note": "No model has been trained."
+    },
+    "metric_replay": {
+      "checked": false,
+      "max_difference": null,
+      "note": "No audit metrics exist."
+    },
+    "fresh_split_integrity_checked": false,
+    "notes": [
+      "Preparation only; no training or audit rows were read.",
+      "The dev runner exits with an explicit CUDA-required error in the CPU-only worker.",
+      "The pinned upstream CUDA extension was not built or runtime-tested in this environment.",
+      "GPU Control registration cd662491288542b08c03bf103d9bf8ec for this exact source is pending_review and non-executable; preview returned TRAINING_PROFILE_UNAVAILABLE.",
+      "GPU QPS and optimized TT-EmbeddingBag control are mandatory; CPU-only evidence cannot establish the registered hypothesis."
+    ]
+  }
 }

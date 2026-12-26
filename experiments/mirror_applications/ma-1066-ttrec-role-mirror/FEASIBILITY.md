@@ -24,3 +24,7 @@ MA-1066 compares a role-specific Mirror view over TT-Rec tensor-train embedding 
 4. Run every method on that same GPU and cache setting. If source review or an appropriate GPU remains unavailable, preserve MA-1066 as UNTESTED and report NOT ESTABLISHED; do not substitute CPU latency for GPU QPS.
 
 The consultation with Astra confirmed that GPU QPS and the optimized native TT control are essential for judging the registered hypothesis. It also identified CPU-side adapter, equality, and byte-accounting work as preparatory tasks that do not resolve the GPU claim.
+
+## 2026-12-26 pre-fit correction
+
+[AM-01](AMENDMENT.md) records the offset and device fixes. CPU-only checks do not clear the native GPU requirement. The historical MovieLens 1M split is retired for future confirmation.

@@ -29,6 +29,7 @@ def acquire_archive():
     ARCHIVE.parent.mkdir(parents=True,exist_ok=True)
     urllib.request.urlretrieve(P['dataset']['url'],ARCHIVE)
 def read_rows(include_audit=False):
+    if include_audit: require_eligible_audit()
     acquire_archive()
     if sha(ARCHIVE)!=P['dataset']['archive_sha256'] or ARCHIVE.stat().st_size!=P['dataset']['archive_bytes']:
         raise ValueError('MovieLens archive SHA-256/size mismatch')
@@ -61,9 +62,17 @@ class TTRecRoleModel(nn.Module):
         elif method=='shared_tt_film': self.view=nn.Parameter(torch.zeros(2,64))
         else: self.register_parameter('view',None)
         self.head=nn.Linear(D,1)
+        # Move dense tables, view and readout along with TT cores for fit and reload.
+        self.to(device)
     def lookup(self,table,ids):
-        offsets=torch.arange(ids.numel(),device=ids.device,dtype=torch.long)
-        return table(ids,offsets)
+        if ids.ndim != 1 or ids.numel() == 0:
+            raise ValueError('expected one non-empty vector of categorical IDs')
+        # The pinned FBTT kernel reads offsets[b + 1] and counts len(offsets) - 1 bags.
+        offsets=torch.arange(ids.numel()+1,device=ids.device,dtype=torch.long)
+        result=table(ids,offsets)
+        if result.shape != (ids.numel(),D):
+            raise RuntimeError(f'unexpected TT bag output {tuple(result.shape)} for {ids.numel()} IDs')
+        return result
     def embed(self,u,i,role):
         ids=(u-1) if role==0 else (i-1)
         if self.method=='full_tables': return self.user(ids) if role==0 else self.item(ids)
@@ -133,15 +142,20 @@ def run_dev(output_dir=None):
             torch.save({'method':method,'seed':seed,'selected_epoch':int(selected[method]),'state_dict':model.state_dict()},ckdir/f'{method}_{seed}.pt')
 def load_freeze():
     f=json.loads((ROOT/'FRESH_FREEZE.json').read_text())
-    for key,path in [('protocol_sha256',ROOT/'PROTOCOL.json'),('runner_sha256',ROOT/'source/train.py'),('selection_sha256',RUNS/'DEVELOPMENT_SELECTION.json'),('tt_ops_sha256',VENDOR/'tt_embeddings_ops.py'),('tt_cuda_sha256',VENDOR/'tt_embeddings_cuda.cu')]:
+    for key,path in [('protocol_sha256',ROOT/'PROTOCOL.json'),('runner_sha256',ROOT/'source/train.py'),('views_sha256',ROOT/'source/views.py'),('freeze_sha256',ROOT/'source/freeze.py'),('bootstrap_sha256',ROOT/'source/bootstrap_tt.py'),('selection_sha256',RUNS/'DEVELOPMENT_SELECTION.json'),('tt_ops_sha256',VENDOR/'tt_embeddings_ops.py'),('tt_cuda_sha256',VENDOR/'tt_embeddings_cuda.cu')]:
         if f[key]!=sha(path): raise ValueError(f'freeze mismatch: {key}')
     vh=hashlib.sha256()
-    for path in sorted(x for x in VENDOR.rglob('*') if x.is_file()): vh.update(path.relative_to(VENDOR).as_posix().encode()); vh.update(b'\0'); vh.update(path.read_bytes())
+    for path in sorted(x for x in VENDOR.rglob('*') if x.is_file() and '__pycache__' not in x.parts): vh.update(path.relative_to(VENDOR).as_posix().encode()); vh.update(b'\0'); vh.update(path.read_bytes())
     if f['vendor_tree_sha256']!=vh.hexdigest(): raise ValueError('freeze mismatch: vendor_tree_sha256')
     if f['audit_opened'] is not False: raise ValueError('freeze must precede audit access')
     if f['gpu_model']!=torch.cuda.get_device_name(0) or f['cuda_version']!=torch.version.cuda or f['torch_version']!=torch.__version__: raise ValueError('reviewed runtime mismatch')
     return f
+def require_eligible_audit():
+    if P['dataset']['archive_sha256']=='a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20':
+        raise RuntimeError('ML-1M retired for fresh work after cross-experiment exposure. See AMENDMENT.md.')
+
 def run_audit():
+    require_eligible_audit()
     if not torch.cuda.is_available(): raise RuntimeError('MA-1066 requires a reviewed CUDA GPU profile')
     freeze=load_freeze(); d=RUNS/'audit'; d.mkdir(parents=True,exist_ok=True); marker=d/'AUDIT_OPENED.json'
     if marker.exists() or (d/'results.json').exists(): raise RuntimeError('Audit access already started; do not rerun or overwrite')
