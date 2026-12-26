@@ -14,7 +14,7 @@
     "source": "https://files.grouplens.org/datasets/movielens/ml-1m.zip",
     "archive_sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
     "label": "rating >=4",
-    "split": "After prior-audit exclusions, sort by timestamp; first 50% is base training. Remaining 50% is split into four chronological 10% development adaptation/evaluation windows (windows 1-3 may train later windows; window 4 is final development evaluation). Final 10% is reserved fresh audit and is not read by development runner."
+    "split": "Original ML-1M window split retained for development provenance only. After excluding MA-1063/64 audit pairs, sort by (timestamp,user,item), take floor(N/2) warmup then four windows of floor(N/10). The remaining 81,053 interactions are retired from future assessment."
   },
   "physical_object": "Frozen DHE decoder and GMF head, optionally update states.",
   "mirror_coordinate": "Per-item 16-angle Givens state updated only from past observed windows.",
@@ -39,15 +39,18 @@
     ],
     "selection": "Development chronological windows only; choose update steps and sparse budget from dev windows, then lock before fresh seeds.",
     "sequence": "Fit frozen base on first 50%; each online method sees labels only from prior development windows and evaluates on the immediately following window; never shuffle across windows. Final dev window can evaluate adaptation but not select tuning after accessing its metrics.",
-    "amendment": "DEV-01: data-only window summary confirms nonconstant positive rates on windows 1-4; no audit summary retained. Freeze candidate adaptation budget on windows 1-3 before final audit. User requested ongoing work; no run yet."
+    "amendment": "AM-01 retires the entire ML-1M split as fresh evidence. A data-only run exposed the final label prevalence before any model was trained. See AMENDMENTS.md."
   },
   "fresh": {
     "seeds": [
       107410,
       107411
     ],
-    "locked_before_access": true,
-    "audit_opened": false
+    "locked_before_access": false,
+    "audit_opened": true,
+    "eligible": false,
+    "original_seeds_unused": true,
+    "requires_new_source": true
   },
   "success_gate": "Both fresh seeds: Mirror reaches within 0.002 overall logloss of full online adaptation, reduces writable bytes by >=50% and update compute by >=20% versus full-table update, while improving drift-window AUC by >=0.005 over sparse residual/gate controls at equal update budget.",
   "failure_gate": "Mirror misses quality/bytes/compute gate or sparse residual/simple gate matches within 0.005 AUC.",

@@ -1,9 +1,8 @@
 {
   "experiment_id": "MA-1074",
-  "commit": null,
   "tests": {
-    "command": "python experiments/mirror_applications/ma-1074-dhe-online-drift-mirror/source/windows.py",
-    "passed": 1,
+    "command": "python -B -m unittest discover -v -s experiments/mirror_applications/ma-1074-dhe-online-drift-mirror/tests",
+    "passed": 2,
     "failed": 0
   },
   "serialization": {
@@ -14,11 +13,18 @@
     "checked": false,
     "max_difference": null
   },
-  "fresh_split_integrity_checked": true,
+  "fresh_split_integrity_checked": false,
   "notes": [
-    "Verified archive SHA/size; previous audit pairs excluded.",
-    "Data-only source returns warmup plus four dev windows only; final audit rows are not returned.",
-    "First execution bug: rating string was compared to integer; fixed before valid summary.",
-    "No model training or audit metric access."
-  ]
+    "The original prevalence summary included the reserved final 81,053 labels. No model scores were calculated. This supersedes the prior false audit_opened flag.",
+    "The corrected reader parses only development ratings. Its tests cover invalid tail values, prior exclusions and preservation of the five original summaries."
+  ],
+  "original_audit_exposed": true,
+  "original_audit_valid": false,
+  "supersedes_commit": "9728053f386422bfce6916d361f6b007078b14be",
+  "sources": {
+    "PROTOCOL.json": "cce1550ea0b50f1be33adb447f55428421806f97ec11b9ac2d08387c41906a02",
+    "source/windows.py": "0f9132f6dcfaa04b716efd10730837d941650f1e92c5093093046a13a7b59093",
+    "runs/window_summary.json": "29f046dac8fa7a5ef0a0842481a842bf8c739907915331c2c864d42827253f30",
+    "tests/test_windows.py": "16d1d625b52ff94440988d05bd14327cffb11354fd0629cdd068d3bed006e0a1"
+  }
 }

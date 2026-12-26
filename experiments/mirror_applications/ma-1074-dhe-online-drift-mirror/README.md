@@ -1,11 +1,7 @@
-# MA-1074 — Online DHE drift adaptation
+# MA-1074 · Time-dependent DHE item views
 
-**H:** Updating a small time-window Mirror state on a frozen categorical DHE substrate can recover recommendation quality under temporal drift with fewer online updates and less writable state than updating/rebuilding a full embedding table.
+**Mirror insertion:** a per-item rotation follows the frozen item decoder and changes over time as new labels arrive. The question is whether this state improves predictions relative to sparse residuals, gates, and full online adaptation at lower update cost.
 
-**T (planned):** MovieLens 1M chronological windows; DHE frozen baseline; online controls are no update, trainable DHE decoder/head, sparse item residual update, and item Mirror code update. All update examples are from past windows only. Report AUC/logloss by window, drift lag, writable bytes, update FLOPs and wall time.
+PA338, PA340 and PA342 supply the embedding and temporal controls. See [the corrected status](STATUS.md) and [AM-01](AMENDMENTS.md). The original MovieLens 1M summary is development evidence only.
 
-**D:** SCREENING; protocol design underway.
-
-**C:** Ordinary sparse residual or head/decoder fine-tuning may match Mirror; MovieLens temporal shifts may be weak and not represent production concept drift.
-
-**U:** Whether an actual window shift is present and whether the online Mirror state adapts without lookahead.
+GroupLens MovieLens. F. M. Harper and J. A. Konstan, 2015, The MovieLens Datasets: History and Context, doi:10.1145/2827872. Research use only. The raw archive is not redistributed.
