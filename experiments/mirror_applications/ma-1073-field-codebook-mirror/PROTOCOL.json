@@ -1,0 +1,143 @@
+{
+  "experiment_id": "MA-1073",
+  "title": "What does a field view add to genuinely shared QR codebooks?",
+  "status": "SCREENING",
+  "base_commit": "c935a903daca5c7d1d48aa50d05b5bd50f239cba",
+  "cumulative_parent": "1f141bb3546681f7531cfaad61a20a288e4563d0",
+  "amendment": "AM-01 supersedes the ML-1M DEV-01 feasibility at 2a9f44e7e91385c1d30a5d1aee125c8055b94aa2. No pilot label, metric or hyperparameter selects a configuration. The direct high-cardinality pair is isolated in ML-32M. No gender, ZIP, context or genre address. This protocol and gates are recorded before using any E/F response.",
+  "evidence_lane": "RECOMMENDATION/SHARED-CODEBOOK/QUALITY/STORAGE/CPU",
+  "prior_art_refs": [
+    "PA339",
+    "PA340",
+    "PA338"
+  ],
+  "hypothesis": "Two tiny field-specific rotations applied to shared QR rows improve temporal rating AUC by >=.005 beyond both ordinary sharing and a matched non-Mirror parameterization, with robust warm-pair behavior. Separately ask how much physical table sharing approaches independent full tables and whether the two field views can be stored more directly as interaction weights.",
+  "physical_object": "One pair of complementary partition embedding tables, quotient and remainder. User/movie fields share both, share the remainder only, or keep independent tables in the QR control. GMF interaction uses 16 dimensions and one intercept.",
+  "mirror_coordinate": "After embedding lookup including fallback, rotate each adjacent coordinate pair by an independent angle for each field. Two fields x eight float32 angles. Learn end to end. No per-ID view codes, added private items, nested controllers or side features.",
+  "logical_multiplicity": "Two logical field roles. Count distinct train IDs, code collisions, warm and cold quality, change in BCE under field replacement by that field's train mean. No per-field labels or inference of capacity from address count.",
+  "source": {
+    "name": "GroupLens MovieLens 32M, research use only. Harper and Konstan (2015), DOI 10.1145/2827872.",
+    "url": "https://files.grouplens.org/datasets/movielens/ml-32m.zip",
+    "bytes": 238950008,
+    "sha256": "e4a68655d7386b8f95f2f2424b2ff975dfdd15ffd59e0d864a14dca43e99d6ee",
+    "label": "rating >= 4 on observed ratings. Inputs are raw int32 user and movie IDs only.",
+    "guard": "UTC intervals closed left, open right. Prior to registration only annual key and timestamp counts, never labels. Use userId mod 12 to separate E/F from MA-1072 A/B/C/D. No calendar overlap either. ML-1M is retired. Movies can recur across panels. Ignore every response outside permitted intervals. Global chronology, no knowledge of later dictionaries.",
+    "panels": [
+      {
+        "name": "E",
+        "start": "2004-01-01",
+        "dev": "2006-01-01",
+        "audit": "2006-07-01",
+        "end": "2007-01-01",
+        "remainder": 4
+      },
+      {
+        "name": "F",
+        "start": "2008-01-01",
+        "dev": "2010-01-01",
+        "audit": "2010-07-01",
+        "end": "2011-01-01",
+        "remainder": 5
+      }
+    ]
+  },
+  "architecture": {
+    "dimension": 16,
+    "readout": "b + sum(h * u * i). Block baseline replaces 16 diagonal coefficients and 16 angles by 8 unstructured 2x2 matrices. One intercept in all methods. Independent item-rate comparator has one ID table and global default.",
+    "normalization": "Sorted raw training keys per field define distinct local ranks. Unknown keys receive the unweighted mean of their training-field embeddings. Charge those two means and both key arrays, also for ablation. No train-dependent state outside model. DHE uses the AM-03 logic with sorted keys, both train means for parity and both hashes. Smoothed prior uses its own smaller item dictionary.",
+    "shared": "For each layout use Q[floor(j/m)] + R[j mod m]. Alias intentionally identifies equal local ranks across namespaces. Offset uses j=i+Nusers for items and j=u for users. Partial uses separate quotient ranges and a shared remainder with local ranks. Compute collisions from exact ordered (Q,R) pairs and overlap of physical slots, not raw ID equality.",
+    "budgets": [
+      "compact",
+      "matched"
+    ],
+    "sizing": "Compact takes the smallest Q+R size over all m in [1,min(Nu,Ni)] with smaller m tie-break. Matched chooses the largest realized size not exceeding the independent QR sum, larger m tie-break. All tables are minimal for the given divisor. No padding. Compare measured bytes separately in each panel.",
+    "layouts": [
+      "alias",
+      "offset",
+      "partial"
+    ],
+    "heads": [
+      "plain",
+      "gain",
+      "film",
+      "block",
+      "rotate"
+    ],
+    "head_definitions": "Plain GMF. Gain uses one scalar increment for each adjacent pair per field. FiLM uses per-coordinate scale increment and offset. Block learns four entries per pair directly. Rotate uses independent Givens on the two fields. Zero-coordinate identity at initialization and same initial base and readout across the five methods. The interaction is R_u^T diag(h) R_i. Direct block and rotation have equal learned scalar counts. Also export the selected rotations as ordinary matrices without updating the fit.",
+    "controls": [
+      "full",
+      "qr_add",
+      "qr_mul",
+      "tt4",
+      "tt8",
+      "dhe",
+      "prior"
+    ],
+    "baselines": "Independent full embeddings. Separate balanced ceil-sqrt complementary partitions (sum/product). Three-core selected-row TT rank 4 and 8, column modes 2,2,4. DHE shared 64-hash decoder. Item empirical rate with 12 observations of shrinkage to pooled mean. No claim of optimized TT-EmbeddingBag GPU throughput.",
+    "extra_methods": "All 3 layouts × 2 budgets × 5 heads plus 7 separate baselines. Total 37. Every learned model outputs one logit."
+  },
+  "training": {
+    "optimizer": "Adam, no weight decay. Constant lr .01 for tables, .003 for DHE. BCEWithLogits. CPU float32. Frozen per-seed permutation using seed+313*epoch. Merge singleton batch into previous.",
+    "batch": 2048,
+    "epochs": [
+      2,
+      5,
+      10
+    ],
+    "initialization": "Use MA-1072 native baselines and shared head initialization. Sum-partition entries iid normal std .25/sqrt(2). Block starts with the native diagonal. Raw DHE decoder as in MA-1072. Distinct field means refreshed after training.",
+    "training_split": "Train only, including for audit fits. No development ratings added to training. No audit-tuned hyperparameters."
+  },
+  "development": {
+    "worlds_or_seeds": [
+      107320,
+      107321
+    ],
+    "selection_metric": "Per learned variant choose earliest epoch minimizing mean overall development logloss over both seeds and panels. Prior uses epoch 0. Among the six rotation settings choose highest mean development overall AUC, lower mean BCE then name as deterministic tie breaks. Keep all outcomes regardless of development results, to assess a sharing frontier beyond the primary. Commit paired epoch map and selected name, code fingerprints, original split/protocol hashes and fresh seeds before audit."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      107330,
+      107331,
+      107332
+    ],
+    "locked_before_access": true,
+    "rule": "All 37 variants in each panel and seed. No hyperparameter changes. Selection uses only development. If any overall split has one response class, any warm slice has fewer than 500 observations or one class, required native control unavailable, reference broken, impossible split or invalid payload, the corresponding comparison is NOT ESTABLISHED."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "All trainable weights and buffers",
+      "hash coefficients, indices, means and sorted int32 keys",
+      "Table shapes, field address offsets and QR divisor",
+      "interaction head, view state and any folded matrices",
+      "UTF-8 JSON schema, shape and dtype metadata and framing. Little endian. No persistent caches."
+    ],
+    "replay": "Round-trip the complete file, require identical direct float32 logits, model and score SHA. Measure bytes from file length. For post-fit fold only, report max absolute logit error with 1e-5 absolute tolerance and separately evaluate quality and timing."
+  },
+  "metrics": {
+    "primary": "Overall ROC AUC, binary cross entropy, both-known (warm) ROC AUC, field replacement changes in BCE.",
+    "slices": [
+      "overall",
+      "warm",
+      "known_user_only",
+      "known_movie_only",
+      "cold_both",
+      "seen_movie_tail",
+      "head",
+      "aliased"
+    ],
+    "definitions": "Known means observed in training. Tail has 1..5 training occurrences of the movie. Head >50. Aliased rows have both keys known and identical (Q,R) row identities under that method. Ablate one field by substituting the training mean before interaction. Item rate ignores the user and uses global rate for movie ablation.",
+    "bootstrap": "User-cluster bootstrap on frozen selected predictions. BCE difference to plain, free block, separate QR sum and full. 2000 common PCG64(107399) resamples per panel with seed-averaged event losses. Conditional, percentile 95%, no selection."
+  },
+  "compute": {
+    "timing": "Interleave and rotate methods on the same deterministic 512-row evaluation batch for 8 warmup and 48 recorded calls per panel-seed, one CPU thread. QPS from mean latency and p50/p95. Include raw keys, unknowns, views and readout. Exclude parsing, disk IO and scoring. Report conventional MACs and additional hash, lookup and view operations separately. Training wall and updates include model initialization, working optimization and final field means. No GPU inference.",
+    "scope": "Development max epochs shared between snapshots. Fresh standalone timing. The folded readout reuses the learned model and makes no extra updates."
+  },
+  "success_gate": "Primary PROMISING only if every audit panel-seed of the selected rotation beats the highest overall AUC among the same geometry plain, gain, FiLM and block and all native learned compact controls costing <=1.01x its actual bytes by >=.005, its warm AUC is within .005 of full or better, both field replacement BCE deltas are within .002 of full, and it achieves >=.80x QPS of the strongest compact comparator. Also require <=.85x full bytes and overall loss <= full +.002. Always include the matched four heads even if metadata exceeds 1%. Prior tested separately. If any gate misses, FAIL. The unstructured block has the same function family, so a win would be a fixed-budget optimization signal only.",
+  "failure_gate": "Report the original-style absolute storage-quality test separately for every model (<=.85x full and BCE <=full+.002), without upgrading the primary claim. Additional sharing test for plain versus native independent QR-add: <=.90x actual bytes, overall and warm AUC loss <=.005, BCE excess <=.002 and >=.80x QPS for all six. Report all methods and the empirical multi-axis frontiers. Folded equivalence does not prove identical training. No tuning on the audit.",
+  "boundaries": [
+    "One service, different users and dates, possible common movies. Explicit observed ratings only. Membership support may dominate the overall result.",
+    "This isolates two high-cardinality fields. No demographic and no multi-hot field claims. Analytical equivalence to a block readout applies only to this GMF architecture.",
+    "No near-convergence or independent capacity conclusion. CPU mathematical TT control only."
+  ]
+}

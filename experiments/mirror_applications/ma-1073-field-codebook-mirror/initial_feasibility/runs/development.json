@@ -1,0 +1,90 @@
+{
+  "experiment_id": "MA-1073",
+  "audit_opened": false,
+  "train_rows": 567359,
+  "dev_rows": 121577,
+  "excluded_prior_audit_pairs": 0,
+  "genre_count": 18,
+  "methods": {
+    "independent": {
+      "107300": {
+        "metrics": {
+          "1": {
+            "auc": 0.5098311996593481,
+            "logloss": 0.6916901287611179
+          }
+        },
+        "compute": {
+          "wall_seconds": 2.163620987000286,
+          "updates": 28,
+          "train_examples": 56736
+        },
+        "payload_bytes": 713090
+      }
+    },
+    "qr": {
+      "107300": {
+        "metrics": {
+          "1": {
+            "auc": 0.5112714862418982,
+            "logloss": 0.6917204444113353
+          }
+        },
+        "compute": {
+          "wall_seconds": 0.2927736920000825,
+          "updates": 28,
+          "train_examples": 56736
+        },
+        "payload_bytes": 715236
+      }
+    },
+    "shared": {
+      "107300": {
+        "metrics": {
+          "1": {
+            "auc": 0.5286838780425811,
+            "logloss": 0.6872447254115411
+          }
+        },
+        "compute": {
+          "wall_seconds": 0.477739558000394,
+          "updates": 28,
+          "train_examples": 56736
+        },
+        "payload_bytes": 364145
+      }
+    },
+    "gate": {
+      "107300": {
+        "metrics": {
+          "1": {
+            "auc": 0.5288887387574804,
+            "logloss": 0.687132803540727
+          }
+        },
+        "compute": {
+          "wall_seconds": 0.49025182199966366,
+          "updates": 28,
+          "train_examples": 56736
+        },
+        "payload_bytes": 368261
+      }
+    },
+    "mirror": {
+      "107300": {
+        "metrics": {
+          "1": {
+            "auc": 0.5287171495428293,
+            "logloss": 0.6871977447804107
+          }
+        },
+        "compute": {
+          "wall_seconds": 0.691295612000431,
+          "updates": 28,
+          "train_examples": 56736
+        },
+        "payload_bytes": 365916
+      }
+    }
+  }
+}

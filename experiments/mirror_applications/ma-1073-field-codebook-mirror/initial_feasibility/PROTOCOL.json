@@ -1,0 +1,89 @@
+{
+  "experiment_id": "MA-1073",
+  "title": "Field-wise codebook Mirror sharing across catalogs",
+  "status": "SCREENING",
+  "base_commit": "c935a903daca5c7d1d48aa50d05b5bd50f239cba",
+  "prior_art_refs": [
+    "PA339",
+    "PA340"
+  ],
+  "hypothesis": "At fixed total serialized payload bytes, one shared categorical codebook plus field-specific compact Mirror coordinates preserves temporal MovieLens rating quality and field ablations better than a shared codebook alone or QR-like complementary partition embeddings, and approaches independent per-field embeddings.",
+  "dataset": {
+    "name": "MovieLens 1M",
+    "source": "https://files.grouplens.org/datasets/movielens/ml-1m.zip",
+    "archive_sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "license_note": "Official README permits research use, prohibits redistribution, and requires permission for commercial/revenue use.",
+    "fields": [
+      "user_id",
+      "item_id",
+      "gender",
+      "age_bucket",
+      "occupation",
+      "zip_prefix",
+      "movie_genre_multihot"
+    ],
+    "label": "rating >= 4",
+    "exclusions": "Exclude previous MA-1063/1064 audit user-item pairs by the pinned deterministic SHA rules.",
+    "split": "Sort interactions by timestamp then user_id,item_id; first 70% train, next 15% dev, final 15% audit. Never select based on audit."
+  },
+  "physical_object": "A shared D-dimensional categorical embedding codebook and a shared GMF interaction head.",
+  "mirror_coordinate": "Per-field 16-angle Givens view applied to codebook output; field IDs are disjoint namespaces.",
+  "logical_multiplicity": "Independent logical embeddings for user, item, user context fields, and multi-hot movie genres.",
+  "controls": [
+    "Independent per-field embeddings",
+    "QR-style complementary half-width partitions (exploratory local implementation)",
+    "Shared low-dimensional per-field categorical code + decoder",
+    "Shared code + field-specific diagonal gate",
+    "Shared code + field-specific 8-angle Givens Mirror"
+  ],
+  "development": {
+    "seeds": [
+      107300
+    ],
+    "epochs": [
+      1
+    ],
+    "selection": "Select using overall dev AUC/logloss and per-field ablation delta in logloss (remove one field at a time); do not call this per-field AUC. All methods use identical feature fusion and each MovieLens genre is included as multi-hot. Serialize actual state plus deterministic lookup/reconstruction metadata.",
+    "amendment": "DEV-01 ran deterministic every-10th-row chronological train/dev subsets, seed 107300, one epoch for feasibility only. No fresh selection or capacity claim is authorized from this pilot."
+  },
+  "fresh": {
+    "seeds": [
+      107310,
+      107311
+    ],
+    "locked_before_access": true,
+    "audit_opened": false
+  },
+  "success_gate": "Fresh: Mirror beats shared and byte-matched QR/simple controls by >=0.005 overall AUC while keeping per-field ablation logloss delta within 0.002 of independent tables, or reduces actual payload >=15% at <=0.002 overall logloss delta versus independent tables; throughput >=80% of strongest compact non-Mirror control.",
+  "failure_gate": "Mirror fails quality/bytes/throughput gate or QR/simple field-specific control matches it within 0.005 field AUC.",
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all embedding/codebook tensors",
+      "field view coordinates",
+      "indices and namespace maps",
+      "genre multi-hot map",
+      "head and normalization",
+      "hash or reconstruction state",
+      "metadata"
+    ]
+  },
+  "compute": {
+    "report": [
+      "examples",
+      "updates",
+      "MAC proxy",
+      "wall time",
+      "CPU throughput",
+      "p95 latency"
+    ]
+  },
+  "boundaries": [
+    "MovieLens is an explicit rating benchmark, not a CTR production benchmark.",
+    "MovieLens archive must not be redistributed.",
+    "Integer ID overlap across fields never implies semantic equivalence.",
+    "Fresh audit labels cannot select fields, dimensions, epochs, or methods.",
+    "Pilot code currently has no canonical QR/TT-Rec reproduction; do not call it a QR or TT-Rec result."
+  ],
+  "implementation_note": "All IDs are field-namespaced before hashing. Genre is multi-hot and pooled over all genres. Field utility is measured by ablation delta because rating is the only target label."
+}
