@@ -1,0 +1,113 @@
+{
+  "experiment_id": "MA-1076",
+  "title": "When should a generated item view become a stored vector?",
+  "base_commit": "c935a903daca5c7d1d48aa50d05b5bd50f239cba",
+  "cumulative_parent": "f23a188a1456f607a61363d2ee51ce96ef032ae5",
+  "status": "SCREENING",
+  "evidence_lane": "RECOMMENDATION/MATERIALIZATION/CPU_AND_GPU_SEPARATE",
+  "prior_art_refs": [
+    "PA338",
+    "PA340"
+  ],
+  "hypothesis": "A learned 8-angle view of a DHE item vector is useful at hot IDs and can be faster when statically materialized. At fixed coverage, test rotation against gain, scalar bias, an independent replacement, direct DHE and its own ordinary materialization. Demand end-to-end gains at measured byte and runtime budgets, including the cost of identifying hits and serving misses.",
+  "physical_object": "One frozen 64-hash decoder and one 16d GMF head shared between raw users and movie IDs (movie offset 400000). Train on observed ML-32M ratings. Family of serving payloads retains this exact decoder on every path, bounds hot state by training count. Reuse MA-1072 model and optimizer definitions, not its trained weights, users or final data.",
+  "mirror_coordinate": "Eight adjacent Givens angles on each selected movie vector only. No persistent user table for the DHE variants. Membership by raw movie ID with paid int32 sorted keys. No learned router.",
+  "logical_multiplicity": "Different hot IDs and user-conditioned product scores measured by quality, actual hit coverage and miss behavior. No independent function count.",
+  "controls": [
+    "full",
+    "qr_add",
+    "qr_mul",
+    "tt4",
+    "tt8",
+    "prior",
+    "dhe",
+    "bias",
+    "gain",
+    "rotate",
+    "replace"
+  ],
+  "data": {
+    "dataset": "GroupLens MovieLens 32M. Research use terms. Harper and Konstan (2015), DOI 10.1145/2827872.",
+    "url": "https://files.grouplens.org/datasets/movielens/ml-32m.zip",
+    "sha256": "e4a68655d7386b8f95f2f2424b2ff975dfdd15ffd59e0d864a14dca43e99d6ee",
+    "label": "Observed rating >= 4. Inputs raw user and movie IDs only. No negative sampling.",
+    "panels": [
+      {
+        "name": "G",
+        "start": "2007-01-01",
+        "dev": "2007-07-01",
+        "audit": "2007-09-01",
+        "end": "2008-01-01",
+        "remainder": 6
+      },
+      {
+        "name": "H",
+        "start": "2017-01-01",
+        "dev": "2017-07-01",
+        "audit": "2017-09-01",
+        "end": "2018-01-01",
+        "remainder": 7
+      }
+    ],
+    "guard": "UTC half-open windows. users mod 12. G/H disjoint in users and dates from each other and MA-1072/73 A–F, after retired ML-1M. Possible common movies. Before freeze never parse a G/H audit rating. Use only training IDs and counts for selection, by decreasing training frequency then smaller movie ID. No lookahead. Never access other cohorts' labels."
+  },
+  "training": {
+    "base_epochs": [
+      1,
+      3,
+      6,
+      10
+    ],
+    "private_epochs": 3,
+    "batch": 2048,
+    "optimizer": "MA-1072 native models and training recipe. CPU deterministic one thread FP32, Adam, no weight decay. Learning rates .003 DHE, .01 other trainable bases and .03 hot parameters. Per-epoch permutations generated with seed + 313 * epoch. Prior uses shrinkage 12. Selected rows only for all private fits. Cache age is the immutable serving lifetime of one trained checkpoint. No audit or dev refitting.",
+    "baselines": "Train full table with unknown mean, separate QR sum/product, rank 4/8 three-core TT direct CPU lookup with mean fallback, DHE with raw hashing on every ID and movie-rate prior. Hot mechanisms share the exact selected DHE and same hot keys, initialization and order, code initially identity or replacement initialized to DHE item.",
+    "hot": [
+      64,
+      256,
+      1024
+    ]
+  },
+  "development": {
+    "worlds_or_seeds": [
+      107620,
+      107621
+    ],
+    "selection_metric": "Earliest epoch that minimizes mean development BCE per base over all four panel-seed cells. For each hot set fit one bias, gain, rotate and replacement for three epochs. Choose K for the rotation by highest mean overall development AUC (lazy angles), then least mean BCE and smallest K. No timing selection. Run all K and all methods on audit without further tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      107630,
+      107631,
+      107632
+    ],
+    "locked_before_access": true,
+    "rule": "Commit selection, train/dev digests, protocol and executable fingerprints first. At least 1024 unique train movies, two classes overall and both classes for each hot/cold partition required. Nonfinite or invalid comparable payloads, missing native controls or impossible partitions give NOT ESTABLISHED."
+  },
+  "deployment": {
+    "lazy": "Native direct forward, charge all work executed, including dense view operation before masking for private models. Decoder called on all users and items. Preserve even the intentionally inefficient dense replacement as a check.",
+    "materialized": "At each K use the same paid sorted keys. Write final float32 item vectors for selected IDs, replacing angles, gains or replacement vectors. Ordinary DHE hot values also written at equal coverage. Keep additive logit biases separately only for bias. At inference decode all users and only item misses, gather hits, restore order, then GMF. Static model, no online insertion or weighting. Time the conversion separately. Missing keys always use raw decoder. Direct stored replacement is also the simple private upper control. Do not retain the original angles inside materialized files.",
+    "replay": "For each file: serialize, read back, re-encode identically, require exact direct-vs-decoded predictions for that file. Across implementations allow <=2e-5 max absolute logit discrepancy from the same source across the entire audit sequence, report AUC and BCE change and verify misses against untouched DHE. Do not assume bit-exact equality across different GEMM groupings."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "All weights, means, affine hash coefficients, BN state and GMF",
+      "Every cache entry, ID, private code or logit bias retained at inference",
+      "Complete header, dimensions, schema, operation and framing"
+    ],
+    "boundary": "Individual self-contained files plus numerical resident bytes. No raw IDs, trained artifacts or observations in Git, record hashes. Count source fit separately from actual deployed file. Do not describe increased bytes of a cache as compression."
+  },
+  "compute": {
+    "cpu": "Single-thread pinned to first available core. Batch 1, 64, 512 on chronological windows. For each size and panel-seed take 192 evenly spaced contiguous windows (overlap allowed), 16 preceding warmup iterations, interleave model order by PCG64(107699 + seed + batch). Time raw inputs through logits. P50, P95, P99, QPS from total wall, paired per-batch timings, hit rate, misses, dense MAC proxy and conversion cost, fit examples, updates and training seconds. No CPU cache-counter or GPU claim from software hits.",
+    "gpu": "Separate hardware gate. On an available compatible CUDA device require same DHE paths and native optimized TT-EmbeddingBag (PA340 pinned FBTT), dense control, identical held-out traces and cache settings. Synchronize end-to-end timing. Report device type, max allocated and reserved bytes, hardware L2 misses, actual DRAM bytes and bandwidth per timed interval via device performance counters and P95/P99. Missing access or native TT means GPU claim NOT ESTABLISHED. No proxy bandwidth."
+  },
+  "metrics": "Overall, seen and cold items, hot hits and misses by K. BCE, ROC AUC, number of examples. Compare per panel and paired seed. No new generalization conclusion for timing repeats.",
+  "success_gate": "Primary GPU hypothesis requires all GPU controls and counters and all conditions below on that device. Without these it remains NOT ESTABLISHED. Separate CPU tests are reported even then. For each selected K compare materialized rotation to lazy rotation. Fidelity <=2e-5 plus |AUC delta| <=1e-4 and |BCE delta| <=1e-5, payload <=2x lazy rotation and below full, QPS >=1.15x, p99 <=1.1x at batch 512 on all six. For a view-specific win also require >=.003 overall AUC above the best equal-K bias, gain, private replacement, DHE or native learned compact method at <=1.01x materialized rotation bytes, BCE no more than .001 higher, and >=.8x throughput at 512. Always include all matched operators despite metadata and the extra bias slot. Use their fastest deployment at 512 for speed and strongest AUC for quality. Report batch 1 and 64 separately.",
+  "failure_gate": "Report exact success counts and any trade-off. CPU ancillary result is FAIL on a missed CPU gate or PROMISING if all pass, never an upgrade of the registered hardware claim. Materializing all five operators can explain a speedup without any advantage due to rotation.",
+  "boundaries": [
+    "Real observed ratings of one service. Static, immutable hot table. No optimization of private budget on audit data.",
+    "QPS is specific to code and hardware. Software cache hit counts are not hardware cache misses.",
+    "No capacity or production claim."
+  ]
+}
