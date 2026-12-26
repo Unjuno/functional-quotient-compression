@@ -1,0 +1,116 @@
+{
+  "experiment_id": "MA-1070",
+  "title": "Do task-specific expert rotations add utility beyond MMoE routing?",
+  "status": "SCREENING",
+  "amendment": "AM-01, 2026-12-26. Source and protocol for the previously unrun feasibility case ad72697e. No previous model, development or fresh scores for this MA. The original report and protocol are retained.",
+  "base_commit": "c935a903daca5c7d1d48aa50d05b5bd50f239cba",
+  "cumulative_parent": "4cc03d96ea2af2eee7b601eba986bdcc9d523cb7",
+  "prior_art_refs": [
+    "PA343",
+    "PA17"
+  ],
+  "evidence_lane": "RECOMMENDATION/QUALITY/STORAGE/RUNTIME",
+  "hypothesis": "On two naturally observed objectives, a small task x expert pre-ReLU Givens coordinate improves both future AUCs beyond native MMoE, a same-size paired gain, FiLM and multiplicative rank-one expert weights, without materially increasing stored state or slowing inference.",
+  "physical_object": "One shared categorical encoder, six 24-to-32 affine ReLU experts, two learned softmax gates and two towers.",
+  "mirror_coordinate": "Two tasks x six experts x sixteen zero-initialized angles rotate adjacent preactivation pairs, including their biases. Task gates are retained. No private expert weights.",
+  "logical_multiplicity": "Two outputs per event. Intervene by setting learned angles to zero and swapping the two task codes at fixed weights and gates.",
+  "data": {
+    "dataset": "KuaiRand-1K standard exposure logs, CC BY-SA 4.0, Gao et al. CIKM 2022, doi:10.1145/3511808.3557624",
+    "description": "https://kuairand.com/",
+    "revision": "numberbeat6/kuairand@b86438794b71ac3ebb95d96e167f52d22edccda7",
+    "hashes": "source/inputs.py FILES. Early file header and aggregate feasibility counts inspected. Late file was not accessed before specification.",
+    "labels": [
+      "is_click",
+      "is_like"
+    ],
+    "definition": "is_click is click or valid play depending on UI. is_like is a button event. Standard displays only. Predictions are observational.",
+    "split": "Chronological by time_ms, UTC+8 cutoffs. Early April 8-21 file before 2022-04-18 is train, 18-21 dev. Late April 22-May 8 file from April 22 is audit. Only standard rows with is_rand=0. No overlap. Users may recur. New and repeated user-video pairs reported separately.",
+    "sampling": "Deterministic 1/8 uniform row sample by generator PCG64(107070) for early, PCG64(107071) for late, in physical file order at fixed chunksize 250000, integer in [0,8)==0 before filtering, identical for every method and seed.",
+    "features": [
+      "user_id in [0,999]",
+      "video_id modulo 4096",
+      "tab in [0,14]",
+      "hourmin // 100",
+      "floor(log2(1+duration_ms)) clipped to 0..23"
+    ],
+    "excluded": "No post-display behavior, actual play times, monthly aggregate features or implicit task indicators.",
+    "privacy": "No scored event records, predictions, model checkpoints or user/item IDs committed. Report hashes and aggregate metrics."
+  },
+  "model": {
+    "cards": [
+      1000,
+      4096,
+      15,
+      24,
+      24
+    ],
+    "dims": [
+      8,
+      8,
+      4,
+      2,
+      2
+    ],
+    "experts": 6,
+    "hidden": 32,
+    "tower": 16,
+    "tasks": 2,
+    "init": "common seeded encoder, expert, gate and head for shared variants. Private starts from copies and trains separately."
+  },
+  "controls": {
+    "uniform": "One expert bank with fixed equal mixture",
+    "native": "PA343, independent learned softmax gate and ReLU tower for each task",
+    "gain": "Same 192 coordinates as Mirror, identity-initialized pair gains before ReLU",
+    "film": "Per-task per-expert channel gain and offset before ReLU",
+    "rank1": "PA17-style task x expert multiplicative input and output vectors, bias shared before output scaling",
+    "mirror": "Learned pair rotations on preactivation",
+    "private": "Independent copies of all fields, experts, gates and towers for each task"
+  },
+  "training": {
+    "batch": 2048,
+    "lr": 0.003,
+    "optimizer": "Adam, default betas, no weight decay. Equal mean over tasks of unweighted BCE. No class balancing. randperm(seed + 313 * epoch), epochs numbered from one. All methods see the same rows and updates per epoch.",
+    "threads": 1
+  },
+  "development": {
+    "seeds": [
+      107000,
+      107001
+    ],
+    "epochs": [
+      1,
+      2,
+      3
+    ],
+    "selection": "For each method choose the epoch minimizing the two-seed mean of the equal-weight mean of each task logloss divided by its training Bernoulli entropy. Break ties by earliest. No other tuning."
+  },
+  "fresh": {
+    "seeds": [
+      107010,
+      107011,
+      107012
+    ],
+    "locked_before_access": true,
+    "rule": "Freeze development, runner and selections before fetching late file. Run all seven methods if the native baseline is functional (mean dev AUC >0.55 on both targets), including null comparisons to establish out-of-time stability. Retrain on train only. One temporal holdout, three initializations."
+  },
+  "metrics": "AUC, average precision and logloss by target, macro AUC, AUC gap to private, shared expert weight gradient cosine on 16 training batches, paired cold/repeated IDs, gate entropy, ablations and predicted-probability changes. No causal extrapolation from logged events.",
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all float32 tensors incl fields, codes, gates and towers",
+      "fixed decoder schema, algorithm, field transformations, metadata, shape and dtype header"
+    ],
+    "format": "Length-prefixed canonical UTF8 JSON and concatenated little-endian tensors. Verify byte-identical roundtrip and replay logits."
+  },
+  "compute": {
+    "report": "Training examples, updates, fitting time, evaluation time, dense linear MACs per two outputs plus elementwise view ops. CPU single thread, FP32 batch 1024. Excludes data parsing. Seven warmups, 50 timed inferences. Report examples/s, p50 and p95 batch ms.",
+    "runtime": "Same CPU, one process at a time. Fresh method order rotated by seed. Training wall excludes evaluation and file IO. Excludes elementwise activations and optimizer from dense MAC count."
+  },
+  "success_gate": "Every fresh seed and both targets must gain >=0.002 AUC over the largest AUC of native, gain, film, rank1 and uniform. Per-task logloss <= native +0.002 and AUC >= private -0.005. Mirror must improve both AUCs over the same model with m zero. Payload <=1.05x native and <=0.8x private, QPS >=0.80x native on every seed. All are required.",
+  "failure_gate": "Any miss is a scoped FAIL. If native is nonfunctional or replay fails do not draw a fresh conclusion. No broad claim of superiority from a positive macro score.",
+  "boundaries": [
+    "Two objective prediction in a sampled logged dataset. No independent worlds, production inference, CTR-only, deep MMoE reproduction or capacity claim.",
+    "All shared methods already save an independent bank. Mirror replaces zero native weights, adding 192 learned floats and transform work. Only incremental quality can justify this addition.",
+    "A failed gain does not imply the target behaviors never conflict or that a larger expert bank cannot improve."
+  ]
+}

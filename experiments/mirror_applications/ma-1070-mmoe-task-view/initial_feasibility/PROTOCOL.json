@@ -1,0 +1,19 @@
+{
+  "experiment_id":"MA-1070",
+  "title":"MMoE shared expert + task-specific Mirror function coordinate",
+  "status":"UNTESTED",
+  "evidence_lane":"RECOMMENDATION/MULTITASK/QUALITY/STORAGE/RUNTIME",
+  "base_commit":"c935a903daca5c7d1d48aa50d05b5bd50f239cba",
+  "prior_art_refs":["PA343"],
+  "hypothesis":"A compact task m on the nonlinear weights of native shared MMoE experts adds task-specific function value beyond native per-task MMoE gates, with useful per-task AUC/interference and complete byte/QPS frontier.",
+  "physical_object":"One native shared MMoE expert pool.",
+  "mirror_coordinate":"Task m on expert nonlinear weights.",
+  "logical_multiplicity":"Task-specific logical experts.",
+  "controls":["native MMoE separate gates", "rank-1 fast weights", "hard shared expert pool", "independent experts upper control"],
+  "data":{"status":"unavailable", "must_have":["multiple independently observed objectives", "task conflict/interference", "documented access/license", "valid held-out examples"]},
+  "development":{"audit_opened":false,"seeds":[]},
+  "fresh":{"audit_opened":false,"seeds":[],"locked_before_access":true},
+  "success_gate":"Freeze only after dataset, native implementation, and task definitions are verified; require Mirror > native gates and rank-1 control at matched bytes/compute on each objective.",
+  "failure_gate":"Fail Mirror-specific claim if native gates or rank-1 fast weights match; no conclusion from planted synthetic labels.",
+  "boundary":"No model/data run. Current CriteoClickLogs is 1TB and single-label; not a valid MMoE objective-conflict benchmark."
+}
