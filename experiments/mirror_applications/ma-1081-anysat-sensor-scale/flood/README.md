@@ -24,3 +24,20 @@ The success gate requires a .005 mIoU lead against the strongest designated simp
 ## Data and scope
 
 Bonafilia, Tellman, Anderson and Issenberg, *Sen1Floods11, a georeferenced dataset to train and test deep learning flood algorithms for Sentinel-1*, CVPR Workshops 2020. [Maintainer access and citation instructions](https://github.com/cloudtostreet/Sen1Floods11), [official event metadata](https://storage.googleapis.com/sen1floods11/v1.1/Sen1Floods11_Metadata.geojson), [official catalog](https://storage.googleapis.com/sen1floods11/v1.1/catalog/catalog.json). The public STAC label and input collections specify proprietary. We use the public research access path, record identifiers and report aggregate statistics. We redistribute no imagery or source labels. The official [AnySat code](https://github.com/gastruc/AnySat/blob/5f6f475e1a22ce5e3a56a5b18f4ed6d24eca2a4a/src/data/Sen1floods11.py) motivates the radar ratio and selection of ten optical bands. This screen uses one date per instrument and fixed training statistics. Whole flood events are allocated to one split only. No performance selection of scenes, no pseudo-labeled chips and no direct comparison with the benchmark leaderboard.
+
+## Reproduction
+
+From this folder, with the same dependencies, CPU environment and Git history as the parent, run
+
+```bash
+export MA1081_CACHE="$HOME/.cache/ma1081"
+export PYTHONPATH=source:../source
+export MKL_NUM_THREADS=3 OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=1
+python -B -m unittest discover -s tests
+python -B source/rebuild.py all --rebuild
+python -B source/check_flood.py
+```
+
+Object IDs, source generations and integrity checks are pinned in [INPUTS.json](runs/INPUTS.json). The cache is outside Git. The replay uses official public object generations, checks their checksums and SHA-256 values, strict-loads the released model, rebuilds the deployment and derived features, and repeats all fitting with the selected budget. FP32 parity checks assume the stated software and CPU operations. The timing verification uses the original individual windows. Duplicate executions on other machines may have different timings.
+
+The original first-use commands were `source/events.py index`, `source/events.py fetch`, `source/representation.py` and `source/water.py` before the write-once lock in `source/dispatch.py`. Test data follow a distinct lock. `source/check_flood.py` independently evaluates the stored binary predictions, semantic metrics, event omissions and resampling intervals, followed by full regeneration of the result and identity tables. The baseline uses native dense features with the prescribed scalar logistic readout. The paper reports a larger multimodal configuration on a different split.
