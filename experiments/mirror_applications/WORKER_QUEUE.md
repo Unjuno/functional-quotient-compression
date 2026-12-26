@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-26, MA-1079
+## Current handoff — 2026-12-26, MA-1080
+
+MA-1080 FAIL on ACG urban. Rotation had .16552/.17356 held L/S mIoU vs .17147/.18090 for free maps costing 21,600 B more. Exact two-list storage beats dynamic methods at 345,188,572 B. Chesapeake AM-01 FAIL for mixed readouts and both signs. Mixing still improves Sentinel mIoU by .08296 over private dispatch at equal exposures, but only .00613 over dispatch by band. Rotation minus free is +.00081/+.00035 on this second task. Two optical instrument families with crossed band assignments. Nominal centers, anonymous scenes, coarse token outputs, CPU. Post-outcome diagnostic localizes L tree collapse to the native wavelength switch on Chesapeake. No unseen-instrument, new capacity or GPU claim. Two reports, 436 scores and 26 tests.
+
+Proceed to MA-1081 (PA347). Check native AnySat against sensor and ground-scale conditioned views with a geographic holdout. Keep band assignment transfer separate from sensor and pixel-size novelty.
+
+## Previous handoff — 2026-12-26, MA-1079
 
 MA-1079 FAIL with matched native readouts. On 942 additional EuroSAT images, orthogonal accuracy .70860/.77893 vs .80911/.78794 for an equally sized free map. Initial unmatched probe NOT ESTABLISHED. AM-04 ordinary rank 8 plus channelwise spatial means is PROMISING on 455 additional images, total 350,017,734 vs 444,775,254 B native, mean accuracies .84322/.86227 vs .84542/.86300. Orthogonal addition FAIL. One Sentinel-2 dataset at 64 pixels. Nine observed categories in the matched and mean screens. No overall speedup on both lists or new sensor result. Five reports, 447 scored rows and 33 tests linked in the evidence map.
 

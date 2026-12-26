@@ -66,7 +66,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 details p{margin-top:8px;font-size:14px}
 .ver{background:white;padding:13px;border:1px solid var(--line);border-radius:9px;margin:9px 0}
 .ver p{font-size:13px;color:var(--muted);margin-top:6px}
-.ver .warning{color:#854621}
+.ver .record{color:var(--ink)}
+.detail .scope-note{padding:.7em 1em;border-left:3px solid #466889;background:#edf3fa;font-size:14px;margin:.8em 0}
 .ver a{font-size:13px;margin-right:14px;display:inline-block}
 .empty{padding:21px;color:var(--muted)}
 footer{font-size:12px;color:var(--muted);padding-bottom:22px}
@@ -104,7 +105,7 @@ footer{font-size:12px;color:var(--muted);padding-bottom:22px}
 <label>分野<select id="family"></select></label>
 <button id="reset">すべて表示</button>
 </div>
-<div class="row"><label>記録の種類<select id="kind"><option value="">すべての記録</option><option value="reconciled">別ブランチから再照合</option><option value="multiple">複数の記録あり</option><option value="feasibility">実行可否の確認</option><option value="empty">参照先の登録なし</option></select></label>
+<div class="row"><label>記録の種類<select id="kind"><option value="">すべての記録</option><option value="reconciled">別ブランチから再照合</option><option value="multiple">複数の記録あり</option><option value="feasibility">実行可否の確認</option><option value="mixed">手順ごとに判定が異なる</option><option value="disposition">測定前の保留</option><option value="follow_up">追加検証あり</option><option value="empty">参照先の登録なし</option></select></label>
 <span class="push" id="summary" role="status"></span></div>
 </section>
 <div class="browse">
@@ -166,7 +167,7 @@ function match(r,t){
 function apply(){
  const s=$("status").value,p=$("priority").value,f=$("family").value,k=$("kind").value,q=$("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
  shown=entries.filter(r=>(!s||s===r.status)&&(!p||p===r.priority)&&(!f||f===r.family)&&q.every(t=>match(r,t))&&
- (!k||(k==="empty"?!r.variants.length:k==="multiple"?r.variants.length>1:r.variants.some(v=>v.scope===k))));
+ (!k||(k==="empty"?!r.variants.length:k==="multiple"?r.variants.length>1:k==="mixed"?r.variants.some(v=>v.status!==r.status):r.variants.some(v=>v.scope===k))));
  document.querySelectorAll("#stats button").forEach(e=>e.setAttribute("aria-pressed",String(e.dataset.s===s)));
  offset=0;
  if(!shown.some(r=>r.id===chosen))chosen=shown[0]?.id;
@@ -197,6 +198,12 @@ function detail(){
  let line=el("div","row");line.append(el("span","id",r.id),tag(r.status),el("small","push",r.priority+" · "+r.prior_art_refs));
  host.append(line,el("h2","",r.proposal),el("p","small",r.family));
  let msg=el("div","highlight");msg.append(el("h3","",r.claim?"台帳の結論と適用範囲":"検証する仮説"),el("p","",r.claim||r.mirror_delta));host.append(msg);
+ if(r.variants.some(v=>v.scope==="disposition")){
+  host.append(el("p","scope-note","この記録は測定前の保留です。過去の同系列の結果を受けて実施を見送ったため、この候補自身は未検証のままです。"));
+ }else if(r.variants.some(v=>v.status!==r.status)){
+  const note=r.id==="MA-546"?"Pythia-70Mを使う試験は基準未達、別の固定線形モデルによる試験は判定保留です。異なる試験なので集計では1候補とし、下の記録で各判定を区別します。":"上の判定は候補全体の登録値です。下の記録には別の手順や範囲で判定したものもあります。";
+  host.append(el("p","scope-note",note));
+ }
  let dl=el("dl");for(const [title,v] of [["共有する対象",r.shared_object],["追加する自由度",r.mirror_coordinate],["期待する機能",r.logical_multiplicity],["最小の対照",r.cheapest_control],["主要な指標",r.first_metric]])dl.append(el("dt","",title),el("dd","",v));host.append(dl);
  if(r.claim)host.append(el("h3","","検証した仮説"),el("p","",r.mirror_delta));
  if(r.limits)host.append(el("h3","","制約と補足"),el("p","",r.limits));
@@ -205,10 +212,10 @@ function detail(){
  if(!r.variants.length)host.append(el("p","small","この版で照合した参照先はありません。未検証の候補には手順の検討や保留中のものも含まれます。"));
  for(const v of r.variants){
   let box=el("div","ver");let h=el("div","row");h.append(el("b","",scopes[v.scope]),tag(v.status),el("code","push",v.revision.slice(0,9)));box.append(h);
-  if(v.note)box.append(el("p","warning",v.note));
+  if(v.note)box.append(el("p","record",v.note));
   if(v.tests)box.append(el("p","",(stages[v.stage]||v.stage)+"　今回再実行したテスト "+v.tests+" 件合格"));
   const flag=s=>s==="yes"?"確認済み":s==="no"?"未確認":"標準項目なし";
-  if(v.scope!=="feasibility")box.append(el("p","","元記録の申告　再計算 "+flag(v.replay)+" ／ 保存復元 "+flag(v.roundtrip)));
+  if(!["feasibility","disposition"].includes(v.scope))box.append(el("p","","元記録の申告　再計算 "+flag(v.replay)+" ／ 保存復元 "+flag(v.roundtrip)));
   let link=el("div");for(const [key,label] of Object.entries(labels)){
    const path=v.files[key];if(!path)continue;
    const a=el("a","",label+(key==="table"&&v.rows!==""?" "+v.rows+"行":""));a.href=db.references+path[0]+"/"+path[1];a.target="_blank";a.rel="noopener noreferrer";link.append(a)
