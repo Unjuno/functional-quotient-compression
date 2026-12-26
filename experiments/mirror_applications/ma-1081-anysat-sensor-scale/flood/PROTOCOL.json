@@ -1,0 +1,152 @@
+{
+  "experiment_id": "MA-1081",
+  "amendment": "AM-01",
+  "title": "Separate readout factorization from sensor and scale in flood mapping",
+  "date_utc": "2026-12-26",
+  "status": "SCREENING",
+  "evidence_lane": "EXTERNAL / LINEAR PROBE / STORAGE / RUNTIME",
+  "base_commit": "225d440c6f6850ac27771ad5bcca671186690f9e",
+  "motivation": "Before any primary audit. The native development mean is close to the prespecified support floor and PA347 may have seen all PASTIS locations. A separate binary event transfer problem lets a linear filter reproduce the conditional contrast family without a product parameterization. Separate study, no replacement of the primary population or verdict.",
+  "hypothesis": "Type-times-sampling local contrast will improve held-resolution water segmentation beyond a directly learned contrast filter, pointwise controls, and a scale-free spatial alternative, with lower state than four affine heads. The conditional code must matter in no-refit interventions. This tests a finite-update advantage of the factorization.",
+  "physical_object": "PA347 base frozen dense representation, with S1 and S2 upstream modules, one 1536-to-one logit and a bias. One instrument per request. No fusion, tuning or extra trunk pass.",
+  "mirror_coordinate": "z=w x+b + alpha * (w elementwise a[type]) Lx. Lx is x minus the mean over the replicated 3x3 neighborhood. alpha=(r-1)/2. The executed proposed path multiplies the local term before a shared linear layer, as in the PASTIS primary study. Type distinguishes the two instruments.",
+  "logical_multiplicity": "Four observed sensor and resampling conditions, four held-ratio conditions. Count binary segmentation quality, without assigning independent capacity to every address.",
+  "prior_art_refs": [
+    "PA347",
+    "https://arxiv.org/abs/2412.14123",
+    "https://github.com/cloudtostreet/Sen1Floods11",
+    "https://openaccess.thecvf.com/content_CVPRW_2020/html/w11/Bonafilia_Sen1Floods11_A_Georeferenced_Dataset_to_Train_and_Test_Deep_Learning_CVPRW_2020_paper.html"
+  ],
+  "upstream": {
+    "code": "https://github.com/gastruc/AnySat.git",
+    "commit": "5f6f475e1a22ce5e3a56a5b18f4ed6d24eca2a4a",
+    "paper_sha256": "2e5679a623b4eda7e7a5e2441b7be325918ac6fc679c3ea20c31e72bb3641425",
+    "weights": {
+      "repo": "g-astruc/AnySat",
+      "rev": "63f252119babfe896d200f88631496f86eddacd3",
+      "size": 503756453,
+      "sha256": "ce1246527a28bade624048c448a1fa473ca85791b998f562ce2bcc3dcac93d4f",
+      "file": "models/AnySat.pth"
+    },
+    "license": "MIT",
+    "pretraining_boundary": "PA347 Figure 4 and section 4.1 list Sen1Floods11 as external. This experiment uses event-disjoint partitions of the hand-labeled subset, independent of the publication's split."
+  },
+  "data": {
+    "dataset": "Sen1Floods11 v1.1 HandLabeled",
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/",
+    "meta_sha256": "29790ad85135d03ebc73af1e582907901e43c3aa411b6f571a8a32ac7f1db536",
+    "license": "Official public research access and citation instructions, official STAC collection license field proprietary. Aggregate results, object metadata and methods only. Do not redistribute source pixels or labels.",
+    "inspection": "Only public documentation, STAC and object listing, event geometry, dates and file size/digest metadata examined. No source raster or outcome opened.",
+    "train": [
+      "Ghana",
+      "India",
+      "Paraguay",
+      "Somalia"
+    ],
+    "dev": [
+      "Spain",
+      "Nigeria"
+    ],
+    "test": [
+      "Bolivia",
+      "Pakistan",
+      "Sri-Lanka",
+      "USA"
+    ],
+    "n": {
+      "train": 16,
+      "dev": 12,
+      "test": 15
+    },
+    "selection": "Exact triplets across S1Hand, S2Hand, LabelHand. Group by country. Use the first n per country in ascending SHA256('MA1081-FLOOD:'+country+'_'+chipID), preserving chipID spelling. Entire Mekong event unassigned because the supplied metadata has Cambodia and no matching Mekong date. No outcome filters, resampling of sites or weak labels. Require EPSG:4326, aligned dimensions and bounds. Compute distance between centers across splits with a sphere of radius 6371 km, require >=100 km from held to train/dev. No use of the paper's random split.",
+    "target": "Center [244:268,244:268] of 512x512 at nominal 10 m grid. Water 1 vs land 0, ignore -1. Invalid labels fail. All valid pixels including dry sites contribute.",
+    "input": "At the same crop and single release date per sensor, follow official AnySat Sen1floods11.py. S1 dB VV,VH after nan_to_num, append clipped VV/(VH+1e-10) in [-10000,10000], S2 zero-based planes [1,2,3,4,5,6,7,8,11,12]. Use day of year from each instrument's event metadata. Reject nonfinite final inputs. Area mean pool then repeat r times on each axis, before normalization. For this single-time task apply per-channel population training mean and std with floor 1e-6 fitted on all nominal training crops only, one set per instrument for every ratio. No per-site estimation. Both channels and normalization state are charged. Keep patch size 40 m and dense output at 10 m. No crop shifts, artificial water balance, cloud filtering or nuisance correction.",
+    "known": [
+      1,
+      3
+    ],
+    "held": [
+      2,
+      4
+    ],
+    "sensors": [
+      "s1",
+      "s2"
+    ],
+    "patch_m": 40,
+    "side": 24,
+    "diagnostics": "Report alignment errors, dates, metadata and geography gaps, site label counts aggregated by event and held performance broken down by instrument, ratio and event. These are co-registered acquisitions at offsets up to two days. Human annotation may depend on optical observations. No cross-sensor causality or generality beyond these events."
+  },
+  "controls": [
+    "native",
+    "private",
+    "gate",
+    "linear",
+    "scalar",
+    "common",
+    "spatial",
+    "view",
+    "direct",
+    "independent"
+  ],
+  "methods": {
+    "native": "One shared binary probe across all four training conditions.",
+    "private": "Four independent weights and biases, nearest known ratio with ties to 1. Also interpolate/extrapolate the two anchor logits using alpha without a refit.",
+    "gate": "Sensor-dependent channel gain on x scaled by alpha. Binary rank-one residual is equivalent to a free vector for a single logit. Include the latter as an additional pointwise control named linear.",
+    "scalar": "One multiplier per sensor on local contrast times alpha.",
+    "common": "One common gain vector on local contrast times alpha.",
+    "spatial": "Two gain vectors, alpha=1 at all scales.",
+    "view": "Two gain vectors on local contrast times alpha.",
+    "direct": "z=w x+b+alpha c[type] Lx. Learn c independently, in the same number of scalar weights as the proposed view. This family includes the view, and maps back to a gain for nonzero w. Explicit control for the parameterization.",
+    "independent": "Unrestricted full local affine residual and bias for every one of the four training cells, plus the common classifier. Interpolate residual logits between the two scale anchors for each sensor.",
+    "linear": "z=w x+b+alpha c[type] x. Direct unrestricted pointwise coefficient for a binary logit. Includes a rank-one update and the simple channel-gain family."
+  },
+  "development": {
+    "worlds_or_seeds": [
+      1081111
+    ],
+    "selection_metric": "Choose 4, 8 or 16 epochs on arithmetic mean native mIoU across the 4 known instrument x ratio cells, first tie. Report all controls at chosen count. Same train, no refit on dev. Use no observed outcomes for any other choice.",
+    "optimization": "Single-logit BCE with logits averaged over all valid entries of 8 sites x 4 training conditions per step, ignore invalid, zero gradients on entirely empty batches. Each epoch permutes 64 site indices via PCG64(seed), exactly 8 updates. Same order for every method. Zero initial bias, identical normal iid .01 initial w per trained anchor and seed. Added parameters zero. AdamW (.9,.999) eps 1e-8 decay .01, lr .002 for weight, biases and direct, linear and independent residuals, .02 for gain or scalar controls. No schedules. Freeze and hash every policy file before reading any test image or held ratio. No retuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      1081121,
+      1081122,
+      1081123
+    ],
+    "locked_before_access": true,
+    "panels": "Known and held ratio scores for each sensor averaged over ratios, then seeds. Primary metric is class mean IoU over valid pixels after aggregating counts over all held sites, ignoring empty unions. Also water IoU and macro F1. Report each event separately. S1 and S2 are co-registered. Do not pool as independent regions. Compute held view contrasts with all controls by paired 2000-stratified-site bootstrap draws seed 1081130, draw 15 with replacement inside each test event, average over ratios and seeds after aggregating confusion. Report percentile intervals conditional on events. Check sign by leave-one-event-out for direct comparison.",
+    "interventions": [
+      "zero set strength to zero",
+      "swap exchange sensor addresses",
+      "fixed set strength to 1",
+      "interpolate private anchor logits",
+      "folded store c=w*a for the trained view and deploy using the direct path. Compare maximum logit error, FP32 disagreement, rate and speed.",
+      "inverted apply a=c/w to directly fitted classifiers in FP64 diagnostic only. Check zero columns and ill-conditioning and report maximum absolute coefficient and logit error. No deployment claim."
+    ]
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "AnySat two-projector FP32 model and complete input metadata with means, standard deviations, day convention, grid specification and transform rules",
+      "FP32 single-logit head file including all fitted arrays and method-specific dispatch/contrast information. One file for each policy. Include compiled form separately. No precomputed features paid as free."
+    ]
+  },
+  "compute": {
+    "threads": 3,
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true,
+    "batch": 4,
+    "clock": "All policy paths on the first 4 test examples per instrument and r=4, measured in a single process and rotating order with the first training seed. Preprocessed inputs before block pooling and normalization. Full pipeline timer includes pooling, normalization, encoder, decoder and labels. Report encoder separately. 2 warmups and 7 measured each full, 5 warmups and 51 measured each head. No disk or initial media decoding. Apply the same dense conv, dot product and attention MAC proxy as primary with one date, additional pooling and pointwise operations separate. Time forward latency and throughput per batch."
+  },
+  "support": "All 60 distinct paired test sites, 4 whole events, held sites >=100 km away, at least 150 water and 1500 dry valid pixels overall, native at least .50 mIoU on each held and known sensor panel and at least .10 water IoU on each held panel. If any support condition fails, NOT ESTABLISHED.",
+  "success_gate": "On BOTH held-ratio panels require view mIoU >= strongest simple (native, gate, common, scalar, spatial, linear, direct) plus .005, positive 95% lower bound against each simple, point gains >=.002 over zero/swap/fixed each, within .01 of best of private/interpolate/independent, within .01 of native on each known panel, view minus direct positive for at least 3 of 4 omitted-event rescores for each held panel. Head <=.55x private, <=1.05x direct, and smaller total than private. For PASS require r4 full median <=1.15x native and head median <=1.50x direct per sensor.",
+  "failure_gate": "FAIL for eligible point or storage miss, PROMISING when all point and byte criteria pass but intervals or clocks miss, PASS when all eligible criteria pass. Event omission is a point requirement. Algebraic closure and reparameterization are descriptive diagnostics. A positive result could establish finite-budget transfer or learning efficiency here only.",
+  "boundaries": [
+    "A separate external binary task reported by PA347 as outside GeoPlex. No guarantee against geographic overlap with all pretraining.",
+    "Relative sampling degradation on two known sensor types. No new instrument in AM-01. No claim on unobserved instruments or native optical resolutions.",
+    "The binary classifier family has an ordinary unconstrained equal-parameter realization. No independent function, capacity, full-benchmark or GPU claim."
+  ]
+}
