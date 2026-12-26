@@ -1,19 +1,48 @@
 {
-  "experiment_id": "MA-XXX",
-  "commit": "<sha>",
+  "experiment_id": "MA-1079",
+  "decision": "NOT ESTABLISHED",
+  "revision": "318c53ad7ad7071b758321c67ae896f89cf090e9",
   "tests": {
-    "command": "<command>",
-    "passed": null,
-    "failed": null
+    "command": "PYTHONPATH=source python -B -m unittest discover -s tests",
+    "passed": 13,
+    "failed": 0
   },
   "serialization": {
-    "roundtrip_checked": false,
-    "byte_exact": false
+    "files_regenerated": 14,
+    "byte_exact": true,
+    "roundtrip_checked": true,
+    "native_parity": {
+      "patch_max": 0.0,
+      "pooled_max": 0.0
+    },
+    "train_validation_features_rebuilt": 2
   },
   "metric_replay": {
-    "checked": false,
-    "max_difference": null
+    "checked": true,
+    "rows": 60,
+    "max_difference": 4.440892098500626e-16,
+    "scores_exact": true,
+    "test_feature_files_verified": 20,
+    "test_feature_files_regenerated": 0,
+    "sample_only_on_cache_hit": true,
+    "compiled_features_exact": true,
+    "external_scorer": "NumPy and sklearn",
+    "paired_bootstrap_reproduced": true
   },
-  "fresh_split_integrity_checked": false,
-  "notes": []
+  "timing": {
+    "raw_calls": 600,
+    "max_summary_diff_ms": 1.1368683772161603e-13,
+    "description": "Summary replay from recorded nanoseconds, no repeated latency inference"
+  },
+  "fresh_split_integrity_checked": true,
+  "wall_s": 313.26491817299757,
+  "sha256": {
+    "FREEZE.json": "024872aa88b60d1f227238990527d9f88f7693ed52ed8f1d1e9aaf039d7219ed",
+    "RESULTS_CORE.csv": "11a3e08fa2732685d41ceb0440bcd9f045a47cfb7c9ae422be4133d760c1f4ee",
+    "runs/AUDIT.json": "607c12c50890f3b9716f1fe07c127c7f8dd99b10094082623d7a6f0ecb0730ad",
+    "runs/AUDIT_OPENED.json": "a0823762cbef7dbb40a101616a3fa30b39478a42d84e185a7da9e13ac0c01bad",
+    "runs/DECISION.json": "b1f1a479bbf5ec760269960784a9c2c7d1d021ef9419d931f3c28f707727500c",
+    "runs/DEVELOPMENT.json": "7e1dc326b46c5b102388539c8fc0d2dae76e2e3962c618316db6828a750d5de2",
+    "verification/replay.py": "e04c634bba2b2a2540ddd649150c7f31912a7450cafe65363d9671f55c77840e"
+  }
 }

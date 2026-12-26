@@ -1,3 +1,7 @@
-# MA-1079 · development completed
+# MA-1079 · NOT ESTABLISHED
 
-PA345. Protocol committed at e4f77f77 before development. Training and validation parity with the official model was exact on the checked batches. The first rank reaching 8% filter error on the development list is 8. Native development selected ridge coefficient 0.1 by validation accuracy. Thirteen unit tests passed. See [development](runs/DEVELOPMENT.json). The test images and teacher responses to A/B are reserved for frozen evaluation.
+The frozen native readout missed the 55% accuracy floor on both held band lists. Mirror generator storage fell 88.86% and total storage fell 20.86%. Wavelength interpolation had higher mean accuracy on both panels, for fewer bytes. All 60 rows replayed and all 14 paid files were recreated exactly.
+
+[Report](RESULTS.md) · [Verification](VERIFICATION.json) · [Japanese comparison](EXPLORER.html) · [Descriptive AM-01](diagnostic/RESULTS.md)
+
+AM-01 used the same observations and found strong band-list sensitivity. It leaves the initial decision unchanged.
