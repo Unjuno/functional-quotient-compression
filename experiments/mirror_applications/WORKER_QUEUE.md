@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-26, MA-1066 AM-01
+## Current handoff — 2026-12-26, MA-1079
+
+MA-1079 FAIL with matched native readouts. On 942 additional EuroSAT images, orthogonal accuracy .70860/.77893 vs .80911/.78794 for an equally sized free map. Initial unmatched probe NOT ESTABLISHED. AM-04 ordinary rank 8 plus channelwise spatial means is PROMISING on 455 additional images, total 350,017,734 vs 444,775,254 B native, mean accuracies .84322/.86227 vs .84542/.86300. Orthogonal addition FAIL. One Sentinel-2 dataset at 64 pixels. Nine observed categories in the matched and mean screens. No overall speedup on both lists or new sensor result. Five reports, 447 scored rows and 33 tests linked in the evidence map.
+
+Proceed to MA-1080 (PA345), factor real sensor identity and wavelength using held sensor-band combinations, native DOFA, simple sensor controls and a measured spectrum. Retain the MA-1079 spatial mean baseline when applicable.
+
+## Previous handoff — 2026-12-26, MA-1066 AM-01
 
 MA-1066 AM-01 corrected the terminal bag offset and device placement. All 17 CPU tests passed, including upstream Python forward with stubbed kernels. No native CUDA measurement or new scientific claim. A fresh dataset and reviewed GPU runtime are needed. [Amendment](ma-1066-ttrec-role-mirror/AMENDMENT.md)
 
