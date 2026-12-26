@@ -1,3 +1,3 @@
-# MA-1079 · SCREENING
+# MA-1079 · development completed
 
-Protocol locked before development on 2026-12-26 UTC. Pinned downloads checked by digest. Model shape and CPU speed tested with random inputs. One training GeoTIFF checked for shape and georeferencing. Split file hashes and line counts known. Audit rows and held wavelength responses unopened. The registry remains UNTESTED until verification.
+PA345. Protocol committed at e4f77f77 before development. Training and validation parity with the official model was exact on the checked batches. The first rank reaching 8% filter error on the development list is 8. Native development selected ridge coefficient 0.1 by validation accuracy. Thirteen unit tests passed. See [development](runs/DEVELOPMENT.json). The test images and teacher responses to A/B are reserved for frozen evaluation.
