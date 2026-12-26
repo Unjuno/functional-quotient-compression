@@ -1,0 +1,185 @@
+{
+  "experiment_id": "MA-1080",
+  "title": "Sensor and wavelength factors in a shared DOFA stem",
+  "status": "SCREENING",
+  "date_utc": "2026-12-26",
+  "base_commit": "30923f33774f2529d911cc22811eb1d0ef48ba30",
+  "prior_art_refs": [
+    "PA345",
+    "MA-1079 AM-04"
+  ],
+  "evidence_lane": "MECHANISM / PAIRED STORAGE / CPU",
+  "hypothesis": "A two-anchor wavelength interpolation of a sensor-conditioned orthogonal output transform on a mean-preserving shared DOFA projection will improve mIoU in BOTH unseen sensor-band cells beyond ordinary sensor correction while preserving native quality at lower bytes and generation latency.",
+  "physical_object": "Frozen official DOFA ViT-B/16, 128px grid, all blocks. Exact DOFA context, common rank-8 filter bank from allowed contexts only, exact channelwise spatial means from the official affine decoder. The compressed generator replaces the dense 128 to 196608 projection. One common seven-class token head. No extra per-image or site state.",
+  "mirror_coordinate": "For each B and NIR anchor, pair Landsat and Sentinel measurements by pixel support on train scenes. Regress the cross-sensor alignment of the bias-free single-band patch responses (in their own 3-band train contexts), via exact 2D Procrustes on each adjacent output-channel pair. The signed, shortest-angle half rotations take L towards S and S towards L. At any wavelength use the corresponding sensor's fractional interval B..NIR to linearly blend anchor angles on the shortest arc. Rotate each band kernel before applying it. Never correct the DOFA bias. Cached runtime weights are optional scratch, not additional stored state.",
+  "logical_multiplicity": "One physical spectral stem evaluated on two real instrument families at two held band combinations. B and N are shared roles. L-red and S-green are unavailable for fitting or development including unlabeled normalization. This is new sensor x band transfer, not a wholly unseen sensor or an independent-function count.",
+  "references": {
+    "dataset": "blossomiao/ACG-Landsat-Sentinel2-Benchmark",
+    "revision": "f179cc72696ed1e3eb69e4dda7ddc3240a37137c",
+    "base_url": "https://huggingface.co/datasets/blossomiao/ACG-Landsat-Sentinel2-Benchmark/resolve/f179cc72696ed1e3eb69e4dda7ddc3240a37137c/",
+    "license": "ODbL 1.0, includes modified Copernicus Sentinel and USGS Landsat imagery, EcoVision CC BY 4.0. No source chips or labels in Git.",
+    "index": "task_train/urban_lc/index.csv",
+    "index_sha256": "4ccadc231d3c187c03922392f04e467bd3ede48faf09593903a4ce97972cce3e",
+    "archive": "task_train/urban_lc/urban_lc-000.tar",
+    "archive_sha256": "e63cdccbd23ebbeb39ae52f60a6a2200f15ef385469114c8b1bfa40b052829b8",
+    "archive_bytes": 855726080,
+    "teacher": "Reuse pinned model, code and hashes in ../ma-1079-dofa-wavelength-filter/PROTOCOL.json only. No prior feature, fitted, or dataset files are inputs.",
+    "wavelength_sources": [
+      "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_044033_20210913_02_T1",
+      "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20211009T190311_R013_T10SEH_20211010T065100"
+    ],
+    "spectral_metadata": "Use published EO instrument family band centers and FWHM from representative STAC items for the named physical bands. These are rounded metadata, not patch-specific response curves. No permuting or rounding the two instruments to a common center."
+  },
+  "data": {
+    "roles": [
+      "blue",
+      "green",
+      "red",
+      "nir"
+    ],
+    "sensors": {
+      "L": {
+        "family": "Landsat 8/9 OLI",
+        "keys": [
+          "SR_B2",
+          "SR_B3",
+          "SR_B4",
+          "SR_B5"
+        ],
+        "nm": [
+          480,
+          560,
+          650,
+          870
+        ],
+        "fwhm": [
+          60,
+          60,
+          40,
+          30
+        ],
+        "fit": [
+          0,
+          1,
+          3
+        ],
+        "test": [
+          0,
+          2,
+          3
+        ]
+      },
+      "S": {
+        "family": "Sentinel-2 MSI",
+        "keys": [
+          "B02",
+          "B03",
+          "B04",
+          "B08"
+        ],
+        "nm": [
+          490,
+          560,
+          665,
+          842
+        ],
+        "fwhm": [
+          98,
+          45,
+          38,
+          145
+        ],
+        "fit": [
+          0,
+          2,
+          3
+        ],
+        "test": [
+          0,
+          1,
+          3
+        ]
+      }
+    },
+    "group_rule": "Only ACG task_train/urban_lc. Sort 29 unique scene IDs by SHA256 of 'MA1080:'+scene. First 16 train, next 4 validation, final 9 audit. Keep every listed tile once in its scene with its paired modalities. No filtering by label or coverage. No feeding test/ or other tasks. Never decode audit tiles before freeze. tar transfer and manifest inspection allowed. Same sites across both instruments.",
+    "preprocess": "Take the central 128 x 128 Landsat pixels and corresponding 384 x 384 Sentinel area averaged 3 x 3. Reflectance /10000. Normalize by train-only mean and std per ROLE pooled across allowed sensors and locations, no individual test statistics. Crop labels on Sentinel grid, ignore 255. All 64 tokens after final fc_norm per patch. Segmentation predicts the seven classes on the 8x8 token grid, nearest broadcast over 48 x 48 label cells per token. No pixel alignment beyond supplied co-coverage. Fixed full-resolution confusion over all valid label pixels is primary, token-majority mIoU secondary.",
+    "classes": [
+      "impervious",
+      "grass or shrub",
+      "trees",
+      "soil",
+      "buildings",
+      "water",
+      "agriculture"
+    ]
+  },
+  "controls": [
+    "native",
+    "native_sensor",
+    "compiled",
+    "rank8",
+    "embedding",
+    "gate",
+    "stationary",
+    "mirror",
+    "reverse",
+    "free",
+    "independent"
+  ],
+  "control_details": {
+    "native": "Exact official generator and one shared calibrated head, 128px by bicubic positional resize. Test parity at 224 and 128.",
+    "native_sensor": "Native plus simple learned sensor offset at patch embedding. Subtract each sensor's mean train patch output difference from the pooled mean.",
+    "compiled": "Charge private kernels and bias for both final test lists and the same trained native head. Offline compilation locked before audit, no test examples. No claim of open wavelength support.",
+    "rank8": "Mean-preserving rank-8 unmodified. SVD on hidden codes for all nonempty ordered subsequences of each sensor's fit list, plus both full fit lists repeated eight times. Context compression can see S red and L green only at the true fit wavelengths. Exact mean projection is a function of teacher weights.",
+    "embedding": "Same simple train patch offset correction as native_sensor, applied to rank8.",
+    "gate": "Match geometric mean RMS of L and S responses with one log-gain per anchor per output channel, linearly interpolated at true band wavelengths, opposite signs. Limit log-gains to +/- log(2).",
+    "stationary": "A single midpoint half-angle by channel pair across all wavelengths. Same sensor signs. Tests whether wavelength dependence matters.",
+    "mirror": "Two anchor angles times a signed sensor coordinate. FP32 deployment, rotations on each pair. All non-native controls below use rank8 except independent.",
+    "reverse": "Causal ablation, keep trained mirror head and physical state fixed, supply opposite sensor SIGN at inference without changing any wavelength.",
+    "free": "Two unconstrained 2x2 sensor maps per pair and anchor. Regress each towards (L+S)/2 with ridge 0.01 times mean Gram diagonal towards identity. Interpolate entries.",
+    "independent": "Independent native readouts per sensor sharing native DOFA. No hidden state from held bands."
+  },
+  "development": {
+    "worlds_or_seeds": [
+      108011,
+      108012
+    ],
+    "selection_metric": "Only select a common ridge alpha from 0.001, 0.01, 0.1 on the mean validation native pixel mIoU over paired sensors and seeds using fit spectra. Prefer larger alpha for ties. No adjustment to view, inputs or protocol. Check fixed controls on validation.",
+    "fit": "Each seed selects floor(85% of training tiles) uniformly without replacement in sorted tile order. Use all valid tokens from selected tiles together across both sensors. Centered ridge least squares on 7-vector of area fractions, weight by valid coverage fraction. Intercept unpenalized. Ridge is alpha times total sample weight. Independent heads fitted separately. No gradients to DOFA or the calibration. Coordinate calibration uses all training sites and only permitted bands. Compare ordinary retrained heads and keep the trained mirror head for its ablations."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      108021,
+      108022,
+      108023
+    ],
+    "locked_before_access": true,
+    "scope": "Freeze fitted payloads, code and dev record before opening nine held scenes and either new combination. Prep may charge native compiler output for the fixed published wavelengths without observing held images or scores. No other use of final contexts in calibration or selection. Report both primary panels, and in-support lists on same places. Bootstrap same-scene clusters 2000 times paired across heads, average seeds inside each resample. No iid claim about pixels, seeds or acquisition pairs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "trunk plus preprocessing, vocabulary, physical metadata and routing",
+      "whole generator including spectral context, spatial factors, sensor or private state and format",
+      "one complete head or pair for each deployment seed"
+    ],
+    "scope": "FP32 safetensors, logical independent bundles as sums of file lengths including headers. Reverse is an intervention on the same bundle. No trained lookup or generated kernels at rest except compiled. Break even if removed native state exceeds full additions."
+  },
+  "compute": {
+    "report_optimizer_updates": true,
+    "report_tokens_or_examples": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true,
+    "threads": 3,
+    "batch": 4,
+    "measurement": "CPU warmed round robin, three warmups, 21 generator-only and nine batch4 trials per sensor including generation, token encoding and logits on standardized crops. Report raw traces, p50/p95, throughput, calibration/feature and head fit times, main matrix MAC proxy, emitted kernel bytes. Include static baseline without persistent generation."
+  },
+  "support": "At least 8 held scenes with valid labels, 50 paired tiles, 5 classes, native mean full-resolution mIoU >=0.15 in each held cell. If violated NOT ESTABLISHED. Compare mean over 3 seeds and average IoU of all classes with nonzero union, ignore unsupported classes. No fallback split.",
+  "success_gate": "PASS screen only if BOTH cells gain >=0.005 mean absolute mIoU over best of rank8, embedding, gate, stationary and free, also >=0.005 over reverse, no lower than native, native_sensor, independent minus 0.01, paired 95% interval lower bound >0 vs strongest compressed control, >=15% byte reduction vs native and <=1.01x gate bytes, generation median <= native and batch median <=1.10x native and gate. Report compiled crossover and no general deployment advantage if closed-list dominates.",
+  "failure_gate": "PROMISING only if both gains over strongest compressed control and reversal reach 0.005 and quality, byte gates hold, but uncertainty or timing fails. Otherwise FAIL if eligible. Retain ordinary/non-Mirror improvements separately.",
+  "boundaries": [
+    "The native official pretraining may include these instruments. No new satellite claim.",
+    "No official ACG SR evaluation, city-level separation, acquisition-date or pixel-transfer guarantee. Scene identifiers are the strongest supplied groups.",
+    "One fixed rank, one task and one dual-band intervention on CPU. No convergence, future model capacity, SAR, new modality or GPU claim."
+  ]
+}
