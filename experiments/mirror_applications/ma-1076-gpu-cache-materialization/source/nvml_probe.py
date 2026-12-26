@@ -34,4 +34,11 @@ def probe():
 if __name__ == "__main__":
     out = Path(os.environ.get("OUTPUT_DIR", "."))
     out.mkdir(exist_ok=True, parents=True)
-    (out / "metrics.json").write_text(json.dumps(probe(), indent=2, sort_keys=True) + "\n")
+    result = probe()
+    (out / "metrics.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    # This is a capability checkpoint only. No trainable state is created.
+    checks = out / "checkpoints"
+    checks.mkdir(exist_ok=True)
+    (checks / "preflight.json").write_text(json.dumps(
+        dict(stage="device_inventory", completed=True, nvcc=result["nvcc"], ncu=result["ncu"]),
+        sort_keys=True) + "\n")
