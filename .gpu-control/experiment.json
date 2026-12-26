@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "task": "evaluate",
-  "entrypoint": "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/nvml_probe.py",
+  "task": "train",
+  "entrypoint": "experiments/mirror_applications/ma-1066-ttrec-role-mirror/source/train.py",
   "python_version": "3.12",
   "dependencies_lock": ".gpu-control/generated-requirements.lock",
   "gpu_profiles": [
@@ -10,6 +10,8 @@
   ],
   "outputs": [
     "metrics.json",
+    "development.json",
+    "DEVELOPMENT_SELECTION.json",
     "checkpoints"
   ]
 }

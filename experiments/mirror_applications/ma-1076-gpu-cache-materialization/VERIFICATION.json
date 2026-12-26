@@ -1,19 +1,47 @@
 {
-  "experiment_id": "MA-XXX",
-  "commit": "<sha>",
-  "tests": {
-    "command": "<command>",
-    "passed": null,
-    "failed": null
-  },
-  "serialization": {
-    "roundtrip_checked": false,
-    "byte_exact": false
+  "commit": "93556a70a3340bd34331cce28147361bd975dd5d",
+  "cpu_conversion_passes": 6,
+  "cpu_decision": "FAIL",
+  "cpu_gates_rechecked": true,
+  "cpu_joint_passes": 0,
+  "decision": "NOT ESTABLISHED",
+  "dev_selection_replayed": true,
+  "experiment_id": "MA-1076",
+  "fresh_split_integrity_checked": true,
+  "gpu_counters_measured": false,
+  "hashes": {
+    "FREEZE.json": "5fc76335a181c11bd7343988636b984e010d37242a3b1731e972b9e7d03f0cf4",
+    "RESULTS_CORE.csv": "1466a4aad87daf992c271c8aca7273eb519ca66e8594af40fc318b9e5fd37412",
+    "runs/audit.json": "a6b30efb61c9b04a0e8793f4297c02add6204f62174f3818d78347f520d819f7",
+    "runs/frontiers.json": "95a42c2928303da9f8a2b2498f65249827ff2b5fa84b15f47ab39aa10c009590",
+    "runs/latencies.json": "e731ba0c14c3eb70aa2bb49cf9d80506dc49a11bb785615d051eed7defceb296",
+    "runs/paired.csv": "f4f3c7390ee6c098d44d29c4ab1b40667e767a46acd5a122a45469e8dce4b83b",
+    "runs/summary.csv": "2ef085e48ac6b6307a330cc93a7a39225ebd5379a2f47f60ce158275e4f74913"
   },
   "metric_replay": {
-    "checked": false,
-    "max_difference": null
+    "checked": true,
+    "max_difference": 1.1102230246251565e-16,
+    "max_relative_timing_error": 4.440892098500626e-16,
+    "maximum_source_to_cache_logit_error": 2.384185791015625e-07,
+    "rechecked_windows": 117504,
+    "subsets": 1836,
+    "trace_reductions": 612
   },
-  "fresh_split_integrity_checked": false,
-  "notes": []
+  "notes": [
+    "CPU-only storage, quality and timing. GPU claim remains open.",
+    "Each direct and materialized file is byte-identical to its own reconstruction.",
+    "Changing GEMM grouping can yield small differences between forms."
+  ],
+  "serialization": {
+    "byte_exact": true,
+    "inference_hashes_matched": 204,
+    "materializations": 90,
+    "recreated_files": 204,
+    "roundtrip_checked": true
+  },
+  "tests": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "failed": 0,
+    "passed": 7
+  }
 }

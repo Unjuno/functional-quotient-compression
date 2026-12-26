@@ -1,0 +1,371 @@
+{
+  "axes": {
+    "rate_auc": [
+      "bytes",
+      "+overall_auc"
+    ],
+    "rate_auc_1": [
+      "bytes",
+      "+overall_auc",
+      "+qps_1"
+    ],
+    "rate_auc_512": [
+      "bytes",
+      "+overall_auc",
+      "+qps_512"
+    ],
+    "rate_auc_p99_512": [
+      "bytes",
+      "+overall_auc",
+      "p99_ms_512"
+    ],
+    "rate_loss": [
+      "bytes",
+      "overall_loss"
+    ]
+  },
+  "panels": {
+    "G": {
+      "all": {
+        "rate_auc": [
+          "bias.256",
+          "dhe",
+          "prior",
+          "qr_add",
+          "tt4"
+        ],
+        "rate_auc_1": [
+          "bias.256",
+          "dhe",
+          "gain.64",
+          "prior",
+          "qr_add",
+          "qr_mul",
+          "tt4"
+        ],
+        "rate_auc_512": [
+          "bias.256",
+          "dhe",
+          "prior",
+          "qr_add",
+          "qr_mul",
+          "tt4"
+        ],
+        "rate_auc_p99_512": [
+          "bias.256",
+          "dhe",
+          "full",
+          "prior",
+          "qr_add",
+          "tt4"
+        ],
+        "rate_loss": [
+          "prior",
+          "qr_add",
+          "tt4"
+        ]
+      },
+      "generated": {
+        "rate_auc": [
+          "bias.1024",
+          "bias.256",
+          "dhe",
+          "gain.1024",
+          "replace.1024"
+        ],
+        "rate_auc_1": [
+          "bias.1024",
+          "bias.256",
+          "dhe",
+          "gain.1024",
+          "gain.256",
+          "gain.64",
+          "replace.1024",
+          "replace.256",
+          "stored.replace.1024",
+          "stored.replace.64"
+        ],
+        "rate_auc_512": [
+          "bias.1024",
+          "bias.256",
+          "dhe",
+          "gain.1024",
+          "replace.1024",
+          "replace.64",
+          "stored.dhe.256",
+          "stored.dhe.64",
+          "stored.gain.1024",
+          "stored.gain.256",
+          "stored.replace.1024",
+          "stored.replace.64",
+          "stored.rotate.64"
+        ],
+        "rate_auc_p99_512": [
+          "bias.1024",
+          "bias.256",
+          "dhe",
+          "gain.1024",
+          "replace.1024",
+          "replace.64",
+          "rotate.1024",
+          "stored.dhe.256",
+          "stored.gain.256",
+          "stored.replace.1024",
+          "stored.replace.256",
+          "stored.replace.64",
+          "stored.rotate.1024"
+        ],
+        "rate_loss": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "rotate.1024"
+        ]
+      },
+      "two_fields": {
+        "rate_auc": [
+          "bias.256",
+          "dhe",
+          "qr_add",
+          "replace.1024",
+          "tt4",
+          "tt8"
+        ],
+        "rate_auc_1": [
+          "bias.256",
+          "dhe",
+          "full",
+          "gain.64",
+          "qr_add",
+          "qr_mul",
+          "replace.1024",
+          "stored.replace.1024",
+          "tt4",
+          "tt8"
+        ],
+        "rate_auc_512": [
+          "bias.256",
+          "dhe",
+          "full",
+          "qr_add",
+          "qr_mul",
+          "replace.1024",
+          "stored.replace.1024",
+          "tt4",
+          "tt8"
+        ],
+        "rate_auc_p99_512": [
+          "bias.256",
+          "dhe",
+          "full",
+          "qr_add",
+          "replace.1024",
+          "stored.replace.1024",
+          "tt4",
+          "tt8"
+        ],
+        "rate_loss": [
+          "qr_add",
+          "tt4",
+          "tt8"
+        ]
+      }
+    },
+    "H": {
+      "all": {
+        "rate_auc": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "prior",
+          "tt8"
+        ],
+        "rate_auc_1": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "prior",
+          "qr_mul",
+          "replace.256",
+          "stored.gain.256",
+          "stored.replace.256",
+          "stored.replace.64",
+          "tt8"
+        ],
+        "rate_auc_512": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "prior",
+          "qr_add",
+          "qr_mul",
+          "replace.256",
+          "stored.bias.256",
+          "stored.dhe.256",
+          "stored.replace.256",
+          "stored.replace.64",
+          "stored.rotate.64",
+          "tt4",
+          "tt8"
+        ],
+        "rate_auc_p99_512": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "prior",
+          "qr_add",
+          "qr_mul",
+          "rotate.256",
+          "stored.gain.256",
+          "stored.replace.256",
+          "stored.replace.64",
+          "stored.rotate.64",
+          "tt4",
+          "tt8"
+        ],
+        "rate_loss": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "prior",
+          "qr_add",
+          "tt4",
+          "tt8"
+        ]
+      },
+      "generated": {
+        "rate_auc": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "replace.1024"
+        ],
+        "rate_auc_1": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "gain.1024",
+          "replace.1024",
+          "replace.256",
+          "stored.gain.1024",
+          "stored.gain.256",
+          "stored.replace.256",
+          "stored.replace.64"
+        ],
+        "rate_auc_512": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "replace.1024",
+          "replace.256",
+          "stored.bias.256",
+          "stored.dhe.256",
+          "stored.gain.1024",
+          "stored.replace.1024",
+          "stored.replace.256",
+          "stored.replace.64",
+          "stored.rotate.64"
+        ],
+        "rate_auc_p99_512": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "gain.1024",
+          "replace.1024",
+          "rotate.256",
+          "stored.bias.1024",
+          "stored.gain.1024",
+          "stored.gain.256",
+          "stored.replace.1024",
+          "stored.replace.256",
+          "stored.replace.64",
+          "stored.rotate.1024",
+          "stored.rotate.64"
+        ],
+        "rate_loss": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "rotate.1024",
+          "stored.rotate.1024"
+        ]
+      },
+      "two_fields": {
+        "rate_auc": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "full",
+          "tt8"
+        ],
+        "rate_auc_1": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "full",
+          "qr_mul",
+          "replace.256",
+          "stored.gain.256",
+          "stored.replace.256",
+          "stored.replace.64",
+          "tt8"
+        ],
+        "rate_auc_512": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "full",
+          "qr_add",
+          "qr_mul",
+          "replace.256",
+          "stored.bias.256",
+          "stored.dhe.256",
+          "stored.replace.256",
+          "stored.replace.64",
+          "stored.rotate.64",
+          "tt4",
+          "tt8"
+        ],
+        "rate_auc_p99_512": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "full",
+          "qr_add",
+          "qr_mul",
+          "rotate.256",
+          "stored.gain.256",
+          "stored.replace.256",
+          "stored.replace.64",
+          "stored.rotate.64",
+          "tt4",
+          "tt8"
+        ],
+        "rate_loss": [
+          "bias.1024",
+          "bias.256",
+          "bias.64",
+          "dhe",
+          "qr_add",
+          "tt4",
+          "tt8"
+        ]
+      }
+    }
+  }
+}

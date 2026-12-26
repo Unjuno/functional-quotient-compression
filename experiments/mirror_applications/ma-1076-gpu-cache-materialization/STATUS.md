@@ -1,11 +1,11 @@
-# MA-1076 · Materialization of hot views
+# MA-1076 · Static item views
 
-**H.** Saving a hot item view should recover the cost of generating that view, at a bounded increase in storage, while improving ranking over simple cached controls.
+**H.** Hot movie rotations should retain useful quality and gain speed at bounded physical storage.
 
-**T.** [Registered](PROTOCOL.json) before reading G and H labels. Two disjoint calendar and user panels. Independent checks for operator quality, cache speed, latency tails, payload and hardware counters.
+**T.** Two disjoint MovieLens 32M samples, K=64/256/1024, 34 deployments in each of six late panel-seed blocks. Frozen [settings](FREEZE.json), [results](RESULTS.md), [verification](VERIFICATION.json) and [CPU decomposition](decomposition/RESULTS.md).
 
-**D.** SCREENING. Development used G and H training and development only. [100 epoch records and 16 DHE binaries](runs/development_callback_check.json) match after the checkpoint repair. The [selection](runs/development.json) is 1,024 movies, development AUC .673149. The [device probe](runs/device/metrics.json) found CPU-only PyTorch. The GPU gate requires separate evidence.
+**D.** NOT ESTABLISHED for GPU. CPU joint test FAIL. Converting angles to vectors passed the isolated CPU conversion gate in 6/6, but the rotation lost against the strongest compact AUC control in all six. At K=1024 and batch 512, conversion sped up that predictor 1.365–1.582× for 32,942 B extra.
 
-**C.** Caching DHE outputs, a scalar bias or an ordinary replacement could explain all useful behavior.
+**C.** Avoiding redundant decoder rows works for unrotated DHE too. A stored gain or full private vector costs exactly as many bytes as the stored rotation.
 
-**U.** Held-out fitting and replay, counter access and native accelerator-kernel feasibility.
+**U.** [CUDA and counter evidence](DEVICE.md), optimized TT-Rec, cache behavior under live distribution changes and other services remain open.

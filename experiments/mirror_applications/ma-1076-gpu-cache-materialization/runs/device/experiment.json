@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "task": "evaluate",
+  "entrypoint": "experiments/mirror_applications/ma-1076-gpu-cache-materialization/source/nvml_probe.py",
+  "python_version": "3.12",
+  "dependencies_lock": ".gpu-control/generated-requirements.lock",
+  "gpu_profiles": [
+    "T4",
+    "L4"
+  ],
+  "outputs": [
+    "metrics.json",
+    "checkpoints"
+  ]
+}
