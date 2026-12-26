@@ -19,3 +19,27 @@
 - [PA340, TT-Rec](https://arxiv.org/abs/2101.11714) supplies a strong tensorized embedding control. We contract selected rows of three cores at two ranks with no data-dependent cache. No optimized GPU serving conclusion follows.
 
 AM-02 preserves [the MovieLens 1M pilot](initial_feasibility/STATUS.md) and [its development records](initial_feasibility/runs/development.json). Its counter for excluded events was computed after filtering. It cannot establish the exclusion count. Its earlier “no audit opened” wording is too broad given exposure to aggregate tail information during feasibility. No pilot model is treated as a fresh comparison. The latest ML-1M rating timestamp is in February 2003. Every new event comes from 2014 or later. Details in [AMENDMENTS.md](AMENDMENTS.md).
+
+## Replaying this experiment
+
+Python 3.12, CPU PyTorch, NumPy, SciPy and scikit-learn. Use the versions in the freeze and run the following from this directory in a scratch checkout. The first script downloads the official archive if necessary, checks the archive against the pinned SHA-256, builds the authorized time windows and recreates the paid inference payloads. It checks every file hash against the sealed result. The verifier also works directly if the payloads are already in the external cache. Timing measurements in the supplement may vary.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -B -m unittest discover -s tests -v
+python -B source/rebuild.py
+python -B source/verify.py
+python -B source/report.py
+python -B source/bootstrap.py
+python -B source/supplement.py
+```
+
+The data cache defaults to `mirror-cache/ma1072` beside the checkout. `MA1072_CACHE` can override it. `ML32_ARCHIVE` can specify an existing copy of the pinned zip. Keep both outside the repo. The original sequence on a clean research branch was `source/run.py bases`, `source/run.py dev`, commit code and records, `source/run.py freeze`, commit that file, and finally `source/run.py audit`. These phases refuse to overwrite the main records. The two developmental passes first select an epoch per baseline, then compare private modifications using the chosen frozen DHE. No audit label is needed to run either pass.
+
+## What the costs cover
+
+Each inference payload contains a length-prefixed self-describing UTF-8 JSON header, followed by unpadded little-endian tensor data. A field using compact categorical indices must pay for the sorted raw int32 dictionary. Unknowns use a stored mean embedding for that field. A DHE query hashes raw IDs with the two paid coefficient vectors. There is no inference hash table or persistent generated-embedding cache. The deterministic ranker that selected private rows is a training step. Only the sorted selected IDs and their trained private values are needed at inference.
+
+Rows in the main CSV charge each configuration for training its own base plus ranking, extracting the selected subset, a temporary full-training embedding pass and private optimization. The same base and preprocessing were physically reused between paired trials. Summing these standalone costs would double-count the work of the sweep. The smoothed count baseline is a single pass with zero gradient updates. MACs cover dense maps, core contractions and the GMF dot product. Hashes, lookups, view arithmetic and nonlinearities are separately identified. Direct QPS includes raw-key lookup, hashing and all private code operations under the stated CPU batch. It excludes file IO and parsing. There is no test of an optimized GPU implementation.
+
+The bootstrap computes weighted ROC AUC with exact half-credit for ties. It resamples users of tail observations with replacement inside each panel, sharing draws across seeds and comparators. The percentile intervals condition on model fitting and omit shared-item correlation between users. Report all selected and nonselected methods. The supplementary diagnostic plan is in [SUPPLEMENT.md](SUPPLEMENT.md).
