@@ -49,3 +49,7 @@ python -B source/check_ch.py
 The published-run replayer rebuilds the parent generator state if needed using urban training only. It checks the original paid hashes, then reconstructs every Chesapeake feature and readout under the existing freeze. Verification refreshes VERIFICATION.json, including host and time fields. CPU and library differences may affect exact hashes. Test collection includes an artificial-data replay of all method and seed combinations. No model performance follows from that test.
 
 The original sequence before results was `source/physical.py`, `source/decoders.py`, commit, `source/audit_ch.py freeze`, commit, then `source/audit_ch.py run`. The code refuses to prepare new fits or replace a lock on an opened study. Its `resume` option only finishes the same interrupted run. The archive hash includes all pages. Only permitted TIFF pages and locations are decoded, and the two reserved scenes remain unread.
+
+## Report generation
+
+After verification, run `python -B reporting/summary.py` to update [the table](TABLES.md) and [Japanese comparison](EXPLORER.html). Its `--check` mode compares both artifacts to freshly aggregated records. `python -B reporting/screen.py` optionally uses Playwright and local Chromium at three viewport widths. Parent scores transcribed into the interactive comparison come from the original CSV or the separate [post-outcome table](../CROSS.csv) for the conditions first defined after reading urban outcomes. The computed differences always compare two methods within the same Chesapeake panel.
