@@ -1,11 +1,13 @@
 """Read-only summaries for both tasks and a checked offline comparison."""
 
-from pathlib import Path
-from collections import defaultdict
-from statistics import mean
 import csv
 import json
 import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import mean
+
+from extra import extras
 
 ROOT = Path(__file__).resolve().parents[1]
 PARENT = ROOT.parent
@@ -71,7 +73,7 @@ def measure(root):
                 "batch4_mac",
             }
         }
-        assert len(set(t["bytes"] for t in rows)) == 1
+        assert len({t["bytes"] for t in rows}) == 1
         out.setdefault(p, {})[k] = dict(miou=mean(seeds), seeds=seeds, **slope)
     return out
 
@@ -105,17 +107,19 @@ def gather():
             )
             < 1.0e-12
         )
-    return dict(status=status, labels=LABELS, rows=data, metrics=metrics)
+    return dict(status=status, labels=LABELS, rows=data, metrics=metrics, **extras(data))
 
 
 def emit(data):
     out = [
         "# AM-01 · Complete per-policy results",
         "",
-        "Each mIoU is an arithmetic mean over five heads or pairs. "
-        "One row uses one full file for the classifier and dispatch. Both equal-exposure single-head "
-        "conditions are reported independently. The limited contrast averages scores across these "
-        "conditions. No output ensemble is included in that contrast.",
+        (
+            "Each mIoU is an arithmetic mean over five heads or pairs. "
+            "One row uses one full file for the classifier and dispatch. Both equal-exposure single-head "
+            "conditions are reported independently. The limited contrast averages scores across these "
+            "conditions. No output ensemble is included in that contrast."
+        ),
         "",
     ]
     for k in ["test-L", "test-S", "fit-L", "fit-S"]:

@@ -52,6 +52,15 @@ main{padding:16px 16px 40px}.grid,.tabs{grid-template-columns:1fr;gap:13px}
 .summary strong{font-size:1rem;text-align:right}
 .row{font-size:.82rem;grid-template-columns:112px 1fr 65px}button{padding-inline:8px}
 }
+.sensitivity .wrap{margin:9px 0 16px}
+#effect, #detail{font-weight:630}
+#classes td:nth-child(3),tr.endpoint td{background:#e5f1ea}
+.diagnostics{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 10px}
+.diagnostics label{display:flex;gap:7px;align-items:center;border:1px solid var(--line);padding:9px 11px;border-radius:6px;cursor:pointer}
+.diagnostics input{width:18px;height:18px;accent-color:var(--blue)}
+.diagnostics label:has(:checked){background:#e5f1ea;border-color:var(--green)}
+#switches tr.now td{background:var(--ink);color:white}
+#switches tbody tr{cursor:pointer}
 </style>
 </head>
 <body><main>
@@ -91,6 +100,25 @@ main{padding:16px 16px 40px}.grid,.tabs{grid-template-columns:1fr;gap:13px}
 <div id="cost"></div>
 <p class="fine">集計した全体の保存量にはDOFA本体、フィルター生成器、分類器、補正値、波長と選択情報を含みます。事前保存の対象は未使用の2組に限られます。</p>
 <p class="fine">「同じ向きで学習」は両系列の符号をそろえて分類器を新しく学習しました。「同じ向きで推論」では、センサーに応じた回転で学習した分類器に対して推論時だけ符号をそろえます。</p></div></section>
+<section class="sensitivity"><h2>土地被覆の種類ごとに見る</h2>
+<p id="detail"></p>
+<div class="wrap" tabindex="0" aria-label="分類別のIoU"><table><thead><tr><th>種類</th><th>機器別</th><th>共通</th><th>帯域別</th><th>半数 A</th><th>半数 B</th><th>自由な変換</th><th>機器別の回転</th></tr></thead><tbody id="classes"></tbody></table></div>
+<p class="fine">表示中の衛星と入力帯域でのIoUです。各クラスの5標本平均を使い、7クラスを同じ重みで平均したものがmIoUです。正解に存在するクラスを一度も認識できなければ、IoUは0です。</p>
+</section>
+<section class="sensitivity">
+<h2 id="factor-title">どの変更で樹冠の認識が変わるか</h2>
+<p>ここからは<b>結果を見た後の原因調査</b>です。上で選んだ衛星の両帯域を使います。学習済みの共通分類器を固定し、既知の組み合わせから、選んだ要素だけを入れ替えます。</p>
+<fieldset class="diagnostics" id="switch-controls">
+<legend id="factor-note"></legend>
+<label><input type="checkbox" checked>画像の中央バンド</label>
+<label><input type="checkbox" checked>正規化の統計値</label>
+<label><input type="checkbox" checked>DOFAに渡す波長</label>
+</fieldset>
+<p aria-live="polite" id="effect"></p>
+<div class="wrap" tabindex="0" aria-label="入れ替えの結果"><table id="switches"><thead><tr><th>変えた要素</th><th>mIoU</th><th>樹冠IoU</th><th>樹冠と予測</th><th>樹冠を低い植生と誤認</th></tr></thead><tbody></tbody></table></div>
+<p class="fine">「樹冠と予測」は有効画素全体に占める割合で、「誤認」は実際の樹冠に占める割合です。0個・3個の変更は本測定の条件です。中間の6通りは画像・正規化・波長の対応が崩れるため、実用候補には含めません。</p>
+<p class="fine" id="ordering"></p>
+</section>
 <section><h2>全方式と前回の測定値</h2>
 <p class="fine">数値は各タスク内の方式比較に使ってください。都市とチェサピーク湾では、教師ラベルと対象分布が異なります。前回の帯域別、出力平均、同じ向き・回転なしでの推論は結果を見てから調べた参考値です。</p>
 <div class="wrap" tabindex="0" aria-label="数値の一覧">
@@ -106,10 +134,34 @@ const $=k=>document.getElementById(k);
 let state={context:"test",sensor:"L"};
 const fmt=(v,d=5)=>v==null?"—":v.toFixed(d);
 const pt=x=>(x>0?"+":"")+(100*x).toFixed(3);
+const factors=["画像","正規化","波長"];
+const boxes=[...document.querySelectorAll("#switch-controls input")];
+function showFactors(){
+ const s=state.sensor,bank=data.diagnostic[s],v=bank.cells;
+ const id=boxes.map(b=>b.checked?"1":"0").join("");
+ const label=k=>factors.filter((f,i)=>k[i]==="1").join("・")||"変更なし";
+ $("factor-note").textContent=s==="L"?"Landsat　緑から赤へ":"Sentinel-2　赤から緑へ";
+ $("effect").textContent=label(id)+" ｜ 樹冠IoU "+fmt(v[id]["tree canopy"],4)+"　既知の組み合わせとの差 "+pt(v[id]["tree canopy"]-v["000"]["tree canopy"])+" pt";
+ const body=$("switches").tBodies[0];
+ body.innerHTML=["000","100","010","001","110","101","011","111"].map(k=>{
+   const r=v[k], css=k===id?"now":k==="000"||k==="111"?"endpoint":"";
+   return '<tr data-id="'+k+'" class="'+css+'"><td>'+label(k)+'</td><td>'+fmt(r.miou,5)+'</td><td>'+fmt(r["tree canopy"],4)+'</td><td>'+fmt(100*r.predicted_tree,2)+'%</td><td>'+fmt(100*r.tree_to_low,2)+'%</td></tr>';
+ }).join("");
+ for(const tr of body.rows)tr.onclick=()=>{boxes.forEach((b,i)=>b.checked=tr.dataset.id[i]==="1");showFactors()};
+ $("ordering").textContent="変更順を6通りに変えたときの樹冠IoUへの平均寄与は、"+factors.map((f,i)=>f+" "+pt(bank.effects["tree canopy"][i])+" pt").join("、")+" です。変更の順序によって寄与は異なります。この値は観測した差を分けたものです。";
+}
+for(const b of boxes)b.onchange=showFactors;
+function classes(key){
+ const x=data.classes[key];
+ const names=["その他の不浸透面","低い植生","樹冠","裸地","構造物","水域","道路"];
+ $("classes").innerHTML=names.map((n,i)=>"<tr><td>"+n+"</td>"+["private","shared","by_role","half_mix","half_flip","free","rotate"].map(j=>"<td>"+fmt(x[j][i],4)+"</td>").join("")+"</tr>").join("");
+ $("detail").textContent="共通と機器別の樹冠IoUの差は "+pt(x.shared[2]-x.private[2])+" pt。帯域別の樹冠IoUは "+fmt(x.by_role[2],4)+" です。";
+}
 function paint(){
 const {context:c,sensor:s}=state,p=c+"-"+s;
 for(const key in state)for(const b of $(key).querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.s===state[key]?"true":"false");
 const r=data.rows[p],m=data.metrics[p];
+classes(p);showFactors();
 const middle=({L:{fit:"緑 560 nm",test:"赤 650 nm"},S:{fit:"赤 665 nm",test:"緑 560 nm"}})[s][c];
 $("site").textContent="入力　青 ＋ "+middle+" ＋ 近赤外　／　"+(c==="test"?"判定用":"既知帯域の参考値");
 const max=Math.max(...Object.values(r).map(t=>t.miou));

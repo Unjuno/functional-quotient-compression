@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOFA の実測比較 | MA-1079・1080</title>
+<style>
+:root{--bg:#fbfcfa;--navy:#142d40;--dim:#506576;--line:#d4dede;--gray:#8294a1;--red:#ab3928;--green:#006b56;--blue:#355f9c;--soft:#edf4f0}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;color:var(--navy);background:var(--bg);line-height:1.64}
+main{margin:auto;width:min(1190px,100%);padding:24px 34px 64px}
+header,.spread{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding-bottom:17px;border-bottom:1px solid var(--line);font-weight:720;letter-spacing:.025em}
+h1{font-weight:720;font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.3;letter-spacing:-.045em;margin:28px 0 10px}
+h2{font-size:1.23rem;line-height:1.4;margin:0 0 13px}h3{font-size:1rem;margin:18px 0 6px}
+small,.note{font-size:.86rem;color:var(--dim);letter-spacing:0;font-weight:430}
+p{margin:0 0 13px}a{color:var(--blue);text-underline-offset:3px}
+section{margin-top:25px}
+.bar{background:var(--soft);padding:17px 20px;border-radius:9px}
+.controls{display:grid;grid-template-columns:1.15fr 1fr 1.25fr;gap:18px;align-items:end}
+.controls label{font-size:.84rem;font-weight:680}
+select,input[type=range]{display:block;width:100%;margin-top:6px;min-width:0}
+select,button,input{font:inherit;accent-color:var(--green);cursor:pointer}
+select,button{padding:9px 11px;color:var(--navy);background:white;border:1px solid #b6c6cb;border-radius:5px;font-size:.92rem;min-height:44px}
+select:focus-visible,button:focus-visible,input:focus-visible,tr:focus-visible{outline:3px solid #b6750c;outline-offset:3px}
+button:hover{border-color:var(--green)}.bar input[type=range]{height:36px}
+.options{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;align-items:center;margin-top:10px}.options label{display:flex;align-items:center;gap:6px}
+input[type=checkbox]{width:17px;height:17px;margin:0}
+#status{font-size:.85rem;text-align:left;font-weight:600;color:var(--green)}
+#budget{float:right;color:var(--green);font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1.7fr 1fr;gap:24px}
+#plot{width:100%;height:auto;display:block}
+.focus{border-left:1px solid var(--line);padding:0 0 0 24px}
+.focus select{width:100%}.big{font-size:1.75rem;font-weight:720;letter-spacing:-.025em;margin-top:12px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.nums>div{padding-bottom:7px;border-bottom:1px solid var(--line)}
+.nums small{display:block;font-size:.8rem}.nums b{font-size:1rem}
+.legend{display:flex;gap:13px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.legend i{width:10px;height:10px;display:inline-block;background:currentColor;border-radius:50%;margin-right:4px}
+.up{color:var(--green)}.down{color:var(--red)}
+.wrap{max-width:100%;overflow:auto}table{border-collapse:collapse;width:100%;font-size:.87rem;white-space:nowrap}
+td,th{padding:10px 11px;text-align:right;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{position:sticky;left:0;text-align:left;font-weight:660;background:var(--bg)}
+td,output,.big,.nums{font-variant-numeric:tabular-nums}
+th{font-weight:570;color:var(--dim)}tbody tr{cursor:pointer}
+tbody tr:hover td,tbody tr.selected td{background:#e2efea}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:1px}
+#outcome{padding-block:13px;border-block:1px solid var(--line);font-size:.94rem}
+#qual{font-weight:630}
+#choice{min-height:4em;font-size:.93rem}
+footer{max-width:980px;padding-top:20px;border-top:1px solid var(--line);margin-top:28px}
+@media(max-width:850px){main{padding:16px 17px 48px}.two{grid-template-columns:1fr;gap:13px}.controls{grid-template-columns:1fr 1fr}.controls label:last-child{grid-column:1/-1}.focus{border-left:0;padding:16px 0 0;border-top:1px solid var(--line)}.options{gap:12px}.bar{padding:15px}.legend{gap:9px}}
+@media(max-width:540px){.controls{grid-template-columns:1fr;gap:9px}.options{flex-direction:column;align-items:flex-start}header{gap:6px}.big{font-size:1.5rem}.legend{font-size:.79rem}td,th{padding:9px 7px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>DOFA　／　MA-1079・1080</span><small>実測比較　·　CPU 3スレッド　·　FP32</small></header>
+<h1>2通りの入力を1モデルで扱う</h1>
+<p>保存量を減らしたとき、両方の条件でどこまで精度を保てるかを比較します。下の許容幅を動かすと、実測した方式のうち、条件を満たす最小のファイルが分かります。</p>
+<section class="bar">
+<div class="controls">
+<label>評価データ<select id="study"></select></label>
+<label>比較する費用<select id="mode">
+<option value="bytes">保存量</option>
+<option value="mac">保存量 ＋ 演算量</option>
+<option value="gen">保存量 ＋ 生成時間</option>
+<option value="batch">保存量 ＋ 推論時間</option>
+<option value="all">すべての費用</option>
+</select></label>
+<label>各条件で許す精度低下 <output id="budget"></output>
+<input id="limit" type="range" min="0" max="5" value="0.50" step="0.05"></label>
+</div>
+<div class="options">
+<label><input type="checkbox" id="dynamic">2リスト限定の事前保存を除外</label>
+<label><input type="checkbox" id="zoom">図で圧縮方式を拡大</label>
+<label><input type="checkbox" id="filter">許容範囲だけ表示</label>
+<label><input type="checkbox" id="front">パレート候補だけ表示</label>
+<span id="status"></span>
+</div>
+</section>
+<section id="outcome" aria-live="polite"></section>
+<section class="two">
+<div>
+<div class="spread"><h2>2条件のうち、公式との差が不利な方</h2><small id="xlabel"></small></div>
+<div class="legend note"><span class="up"><i></i>許容内のパレート候補</span><span style="color:var(--blue)"><i></i>許容内の他方式</span><span style="color:var(--gray)"><i></i>許容外</span><span class="down">◯ 選択中</span></div>
+<svg id="plot" role="img" aria-label="保存量と精度の関係。元の値は一覧に記載"></svg>
+<p class="note">縦軸は公式モデルとの差のうち低い方です。両条件で改善すれば正になります。前線の判定は、2条件の精度をそれぞれ使います。横軸は全体の保存量、1 MBは100万バイトです。拡大すると公式版より小さい方式だけを表示します。表には全対象が残ります。</p>
+</div>
+<div class="focus">
+<h2>選択中の方式</h2>
+<select id="focus" aria-label="方式の詳細"></select>
+<div class="big" id="total"></div><div id="savings" class="note"></div>
+<div id="values" class="nums"></div>
+<div id="choice"></div>
+<div id="qual" class="note"></div>
+</div>
+</section>
+<section>
+<div class="spread"><h2>保存量が少ない順</h2><small id="scope"></small></div>
+<div class="wrap" tabindex="0" aria-label="選択できる測定結果の一覧">
+<table>
+<thead><tr><th>方式</th><th>前線</th><th id="a-title"></th><th id="b-title"></th><th>全体 B</th><th>生成器 B</th><th>演算 GMAC</th><th>生成 ms</th><th>推論 ms</th></tr></thead>
+<tbody id="list"></tbody>
+</table></div>
+<p class="note" style="margin-top:10px">行を選ぶと詳細を表示します。生成と推論は両条件の中央値を順に表示。推論の時間は生成を含みます。計測条件とデータが異なる試験をまたいだ速度比較はできません。</p>
+</section>
+<footer class="note">
+<h2>判定と利用上の注意</h2>
+<p>ここでのパレート候補は、選択中の費用すべてで同等以下、かつ両方の平均精度が同等以上で、少なくとも1項目でより良い他方式が存在しないものです。差が小さくても実測した値をそのまま使うため、計測のばらつきで候補が変わる可能性があります。区間や事前の成功条件を含む研究判定は各報告書をご覧ください。</p>
+<p>EuroSATでは2つの9帯域リストに対応する分類器を両方課金しています。都市とチェサピーク湾は、Landsatの赤とSentinel-2の緑を学習から外した7分類の結果です。1パッチで48 × 48ラベル画素をまとめて予測しました。新規のセンサー系列への転移は検証していません。精度差は正解率またはmIoUの差を100倍したポイントです。</p>
+<p>各試験内で同じ入力を使った方式を比較しています。事前保存は指定された2つのリストに限られ、2条件とも公式と同じ出力です。その他の方式にも学習条件と適用域の制約があります。条件数から独立に記憶した機能数を推定することはできません。</p>
+<p>データ提供　EuroSAT・ACG Landsat–Sentinel-2 Benchmark（ODbL 1.0）。Contains modified Copernicus Sentinel data. Landsat data courtesy of USGS. EcoVision © Zhang, Huang, Li &amp; Zhou 2025（CC BY 4.0）。Chesapeake Bay Land Use and Land Cover Database 2024, Claggett et al.（CC0）。画像と元ラベルは同梱していません。</p>
+<div id="source"></div>
+</footer>
+</main>
+<script>
+const D=__FRONT__;
+const $=id=>document.getElementById(id);
+const enc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const mb=v=>(v/1e6).toFixed(3);
+const b=v=>v.toLocaleString("ja-JP");
+const signed=v=>(v>0?"+":"")+v.toFixed(3);
+const times=(a,b)=>[a,b].map(v=>v.toFixed(v<1?3:1)).join(" / ");
+const green="#006b56",blue="#355f9c",gray="#8294a1";
+const area=$("study"),display=$("focus");
+for(const [k,s] of Object.entries(D))area.add(new Option(s.name,k));
+area.value="mean";
+let selected="rank8_dc";
+function draw(rows,limit,point,color){
+ const svg=$("plot"),w=Math.max(280,Math.round(svg.getBoundingClientRect().width)),h=w<500?260:294;
+ svg.setAttribute("viewBox","0 0 "+w+" "+h);
+ if(!rows.length){svg.innerHTML='<text x="12" y="60" fill="#506576">表示条件に該当する方式がありません</text>';return}
+ const initial=rows.length;
+ if($("zoom").checked){
+  const reduced=rows.filter(([k,r])=>r.saving>0);
+  if(reduced.length)rows=reduced;
+ }
+ const left=55,top=22,right=w-16,bottom=h-35;
+ const xx=rows.map(([k,r])=>r.bytes/1e6), yy=rows.map(([k,r])=>r.worst_delta);
+ const space=Math.max(.03,(Math.max(...xx)-Math.min(...xx))*.05);
+ const minx=Math.min(...xx)-space,maxx=Math.max(...xx)+space;
+ const miny=Math.min(-.1,-limit,...yy),maxy=Math.max(.05,...yy);
+ const pad=.09*(maxy-miny),lo=miny-pad,hi=maxy+pad;
+ const x=t=>left+(t-minx)/(maxx-minx)*(right-left),y=t=>bottom-(t-lo)/(hi-lo)*(bottom-top);
+ let s='<rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(y(-limit)-top)+'" fill="#edf4f0"/>';
+ const line=(x1,y1,x2,y2,col,dash="")=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+col+'" stroke-dasharray="'+dash+'"/>';
+ const label=(x1,y1,str,pos="end")=>'<text x="'+x1+'" y="'+y1+'" font-size="11" fill="#506576" text-anchor="'+pos+'">'+enc(str)+'</text>';
+ for(let i=0;i<5;i++){
+  const val=lo+(hi-lo)*i/4;
+  s+=line(left,y(val),right,y(val),"#dae2e1")+label(left-7,y(val)+4,val.toFixed(hi-lo>6?1:2));
+ }
+ for(let i=0;i<=3;i++){
+  const val=minx+(maxx-minx)*i/3;
+  s+=label(x(val),bottom+19,val.toFixed(maxx-minx<1?3:maxx-minx<10?1:0),i===3?"end":i===0?"start":"middle");
+ }
+ s+=line(left,y(0),right,y(0),"#869fa5")+line(left,y(-limit),right,y(-limit),green,"5 4");
+ s+=label(left-7,12,"pt")+label(right,12,"MB");
+ if(rows.length<initial)s+=label(left,12,"拡大中 ・ "+rows.length+" 方式","start");
+ const seq=rows.slice().sort(([a],[b])=>Number(a===point)-Number(b===point));
+ for(const [k,r] of seq){
+  const cx=x(r.bytes/1e6),cy=y(r.worst_delta);
+  const title=enc(r.label+" · "+mb(r.bytes)+" MB · "+signed(r.worst_delta)+" pt");
+  if(k===point)s+='<circle cx="'+cx+'" cy="'+cy+'" r="9" fill="none" stroke="#ab3928" stroke-width="2"/>';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="'+color(k,r)+'" stroke="#fff" stroke-width="1.2" data-item="'+k+'" style="cursor:pointer"><title>'+title+'</title></circle>';
+  if(k===point){
+   const side=cx<(left+right)*.5;
+   s+=label(cx+(side?12:-12),cy+(cy<top+18?18:-12),w<490?mb(r.bytes):r.label,side?"start":"end");
+  }
+ }
+ svg.innerHTML=s;
+ svg.querySelectorAll("circle[data-item]").forEach(c=>c.addEventListener("click",()=>pick(c.dataset.item)));
+}
+function pick(k){selected=k;render()}
+function render(){
+ const areaData=D[area.value],P=areaData.points, mode=$("mode").value,limit=Number($("limit").value);
+ const scope=$("dynamic").checked?"dynamic":"any";
+ const dom=areaData.dominators[mode+"-"+scope];
+ const ok=r=>r.worst_delta>=-limit-1e-10;
+ const order=Object.keys(dom).sort((a,b)=>P[a].bytes-P[b].bytes||P[b].worst_delta-P[a].worst_delta||a.localeCompare(b));
+ const rows=order.filter(k=>(!$("filter").checked||ok(P[k]))&&(!$("front").checked||!dom[k].length)).map(k=>[k,P[k]]);
+ $("budget").textContent=limit.toFixed(2)+" pt";
+ const color=(k,r)=>!ok(r)?gray:dom[k].length?blue:green;
+ const shortlist=order.filter(k=>ok(P[k]));
+ const winners=shortlist.filter(k=>P[k].bytes===P[shortlist[0]].bytes);
+ const winner=P[shortlist[0]], first=winners.map(k=>P[k].label).join("、");
+ $("outcome").textContent=winner?"許容幅に収まる最小の方式は「"+first+"」です。全体 "+b(winner.bytes)+" B、公式モデルから "+winner.saving.toFixed(3)+"% 削減。"+(winners.length>1?"先頭の方式について、":"")+"両条件の精度差は "+signed(winner.da)+" / "+signed(winner.db)+" pt です。":"許容範囲に該当する方式がありません。";
+ $("status").textContent=rows.length+" / "+order.length+" 方式を表示　許容内 "+shortlist.length+" 方式";
+ $("xlabel").textContent=areaData.metric==="accuracy"?"正解率の差（pt）":"mIoU の差（pt）";
+ $("scope").textContent="1バッチ "+areaData.batch+" 枚 ・ "+P[areaData.native].n+" 標本の平均";
+ const [a,bname]=areaData.sides;
+ $("a-title").textContent=a+" 精度";$("b-title").textContent=bname+" 精度";
+ if(!rows.some(([k])=>k===selected))selected=rows.length?rows[0][0]:null;
+ display.replaceChildren(...rows.map(([k,r])=>new Option(r.label,k)));
+ display.disabled=!rows.length;
+ if(selected)display.value=selected;
+ draw(rows,limit,selected,color);
+ const ref=P[selected];
+ $("total").textContent=ref?mb(ref.bytes)+" MB":"該当なし";
+ $("savings").textContent=ref?(ref.saving<0?(-ref.saving).toFixed(4)+"% 増加":ref.saving.toFixed(4)+"% 削減")+"　／　公式比":"";
+ $("values").innerHTML=ref?[[a+" の差",signed(ref.da)+" pt"],[bname+" の差",signed(ref.db)+" pt"],["生成器",b(ref.stem)+" B"],["生成 GMAC",(ref.generator_mac/1e9).toFixed(4)],["生成 ms",times(ref.gen_a,ref.gen_b)],["推論 ms",times(ref.batch_a,ref.batch_b)]].map(([t,v])=>"<div><small>"+t+"</small><b>"+v+"</b></div>").join(""):"";
+ $("choice").textContent=!ref?"":dom[selected].length?"この条件で優位な方式　"+dom[selected].map(k=>P[k].label).join("、"):"この方式は選択中の条件でパレート候補に残ります。";
+ $("qual").textContent=ref?(ref.closed?"対応リストは2種類に限定。":"")+(ok(ref)?"精度は許容範囲です。":"精度は許容範囲を外れます。"):"";
+ $("list").innerHTML=rows.map(([k,r])=>'<tr data-key="'+k+'" class="'+(selected===k?"selected":"")+'" tabindex="0"><td><span class="dot" style="background:'+color(k,r)+'"></span>'+r.label+"</td><td>"+(dom[k].length?"—":"候補")+"</td><td>"+r.a.toFixed(5)+"</td><td>"+r.b.toFixed(5)+"</td><td>"+b(r.bytes)+"</td><td>"+b(r.stem)+"</td><td>"+(r.mac/1e9).toFixed(3)+"</td><td>"+times(r.gen_a,r.gen_b)+"</td><td>"+times(r.batch_a,r.batch_b)+"</td></tr>").join("");
+ document.querySelectorAll("tr[data-key]").forEach(tr=>{tr.onclick=()=>pick(tr.dataset.key);tr.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();const val=tr.dataset.key;pick(val);document.querySelector('tr[data-key="'+val+'"]').focus()}}});
+ $("source").textContent="集計元　"+areaData.source+"/RESULTS_CORE.csv（"+areaData.scores_used+" 行を使用）";
+}
+area.onchange=()=>{selected=D[area.value].candidate;render()};
+for(const k of ["mode","dynamic","filter","front","zoom"])$(k).onchange=render;
+$("limit").oninput=render;display.onchange=()=>pick(display.value);
+window.addEventListener("resize",render);render();
+</script>
+</body></html>

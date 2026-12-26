@@ -18,6 +18,10 @@ This brought the total to 514 ledger IDs including the unrun MA-594 disposition.
 
 **Quarantined data.** MA-436's protocol has a missing comma, also recorded in the ledger. See its amendment in the original tree. MA-898 has a verification file named for MA-897 and one MA-1066 feasibility branch contains the untouched MA-XXX template. Both references are limited to feasibility, with neither counted as a model result. An offline check catches any additional mismatched ID. The ML-1M pilot for MA-1073 and late-window exposure for MA-1074 cannot supply fresh confirmation. MA-945 and MA-990 retain both a reduced screen and a later blocked native implementation. Only the reduced screens are judged. MA-945's source registry accidentally stored FAIL in the prior-art field. Its report, ledger and replay support that scoped decision. The source evidence and historical reports stay unmodified.
 
+## Why some records have different labels
+
+The viewer offers filters for variant decisions and pre-measurement holds. Two historical records needed manual review when the archive was indexed. The [MA-546 Pythia trial](https://github.com/Unjuno/functional-quotient-compression/blob/2ced0e1b346568dc1b9f2086ef2c27607390c016/experiments/mirror_applications/ma-546-representation-symmetry/README.md) is FAIL. The [separate fixed linear block](https://github.com/Unjuno/functional-quotient-compression/blob/b799ca767ac7d1dcf4e9b0b9c2d5658bdb46a7b6/experiments/mirror_applications/ma-546-activation-view-symmetry/README.md) has a scoped NOT ESTABLISHED. Their measurements stay separate. [MA-594](https://github.com/Unjuno/functional-quotient-compression/blob/ab20b8d5267b7c721959c7b163ddd2920c11b191/experiments/mirror_applications/ma-594-hyperformer-mirror-basis/README.md) was put on hold after the MA-461 and MA-462 family diagnostic. The historical note says NOT ESTABLISHED because no measurement was taken. The registry counts it once as UNTESTED.
+
 ## What was rerun
 
 [Historical checks](HISTORICAL_CHECKS.json) lists the exact pinned heads, test-file blobs, commands, test counts and focused replays. All 86 tests in the 29 suites passed after restoring dependencies. A test may check only the split, the code or a stored artifact. It does not imply a new fit. Time and hardware are not replay targets.
@@ -49,3 +53,7 @@ Run `python -B recheck.py 350 /path/to/ma-350-multimodal-mirror-posterior-codebo
 ## Updating this index
 
 Add each confirmed protocol or separate follow-up to PINS.csv with its result commit and the Git blobs for its actual files. Keep local statuses separate for different protocols. Check the source data and manifest, run `verify.py --git-dir /path/to/local/mirror.git --write`, then `build.py`, then the three check commands and the repository registry integrity test. The verifier recomputes object identity for the commit, all traversed trees and each pinned file. Missing boolean fields in CHECKS.csv indicate an unrecognized or omitted field. A table row may be a placeholder, a summary or an actual observation.
+
+## Deployment comparisons
+
+The [paired DOFA comparison](dofa/README.md) adds an offline Japanese chart of quality, serialized bytes, generation time, batch time and dense MACs across four evaluations in MA-1079 and MA-1080. Each evaluation has its own Pareto set. The chart keeps multiple measurements from the same candidate together and separates compiled catalogs from dynamic alternatives.

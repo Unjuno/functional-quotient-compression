@@ -1,19 +1,73 @@
 {
-  "experiment_id": "MA-XXX",
-  "commit": "<sha>",
+  "experiment_id": "MA-1080",
+  "amendment": "AM-01",
+  "decision": "FAIL",
+  "sensor_rotation": "FAIL",
+  "constant_orientation": "FAIL",
+  "verification_passed": true,
   "tests": {
-    "command": "<command>",
-    "passed": null,
-    "failed": null
+    "command": "PYTHONPATH=source:../source python -B -m unittest discover -s tests",
+    "passed": 10,
+    "failed": 0
   },
   "serialization": {
-    "roundtrip_checked": false,
-    "byte_exact": false
+    "roundtrip_checked": true,
+    "byte_exact": true,
+    "new_exact": 81,
+    "reused_generators": {
+      "native.st": 104419000,
+      "native_sensor.st": 104422152,
+      "compiled.st": 4725240,
+      "rank8.st": 9661384,
+      "gate.st": 9667600,
+      "free.st": 9686120,
+      "mirror.st": 9664520
+    }
+  },
+  "features": {
+    "features_hashed": 41,
+    "first_and_last_examples": 663,
+    "max_feature_error": 0.0
   },
   "metric_replay": {
-    "checked": false,
-    "max_difference": null
+    "checked": true,
+    "rows": 310,
+    "max_quality_difference": 0.0,
+    "intervals": 172,
+    "max_interval_error": 0.0
   },
-  "fresh_split_integrity_checked": false,
-  "notes": []
+  "timing_windows": 1760,
+  "environment": {
+    "python": "3.12.14",
+    "system": "Linux",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "threads": 3,
+    "packages": {
+      "torch": "2.6.0+cpu",
+      "numpy": "2.2.6",
+      "scipy": "1.18.1",
+      "timm": "0.9.2",
+      "torchvision": "0.21.0+cpu",
+      "safetensors": "0.8.0",
+      "pyproj": "3.8.0",
+      "tifffile": "2026.12.12",
+      "scikit-learn": "1.7.2"
+    }
+  },
+  "fresh_split_integrity_checked": true,
+  "commit": "7e5e73b93851effb5df4242ca81596f13eb48eba",
+  "hashes": {
+    "FREEZE.json": "908c334d71dc3fa18c75a3ab3bf702dd96d196abe8f7cb4d184d888434bcfd3d",
+    "PROTOCOL.json": "28642e02b6d3a6a7d75396e75d2e0579e6e3506584fc94fdd5673fedfa2de99f",
+    "RESULTS_CORE.csv": "19d61273450b4b600a4a4282d4e756c0496cbb0968721b658aaec4e5358480a9",
+    "runs/AUDIT_FIT.json": "ff82b2f511f22a415233b35c3ed773bc39b5ce081c31af322076ae664e8c273b",
+    "runs/AUDIT_TEST.json": "f403050fb14acc79299ba63ce40b5fc405329db5dbddf0dc5a2255e9e3e79c44",
+    "runs/CONFUSION.json": "439ee7170b12c4b9e995843b309d325a5dfcc22770e6413e8e57a40b66aca574",
+    "runs/DECISION.json": "f5e3bd2bca876411411a277d60b5abc5672fd42875492a33cb61e5d093986a41",
+    "runs/FIT.json": "734eff9dfbe4e06883f761f13e6ebab152bf89a6384d319463dc661ec472e2ae",
+    "runs/METRICS.json": "baf97c4d747ffdbf39e33ff596cf1c2db605aa1b563c2061dc501cdf85077713",
+    "runs/OPEN.json": "9cdd2266f43ce03141bac17567a59133535228ff5f0b9448579ebe63df96c9be",
+    "runs/TIMING.json": "aa1ca293f93e65a3b4088119be3f6371b707c52b0146496868083b10bff3ec91"
+  },
+  "wall_s": 315.8667265289987
 }

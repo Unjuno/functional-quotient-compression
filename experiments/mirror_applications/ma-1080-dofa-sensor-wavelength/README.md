@@ -51,3 +51,7 @@ The [paired-feature question](reporting/DIAGNOSTIC.json) was written during the 
 The initial verification run raised a TypeError when the frozen verifier indexed a filesystem path while independently checking the payload sizes. The [verification wrapper](verification/check.py) implements just that path join and reruns the entire verifier. The frozen original, all gates and original scoring path are unchanged.
 
 The [post-outcome dispatch test](reporting/CROSS.json) uses the verified cache. Run `python -B reporting/cross.py` for [CROSS.csv](CROSS.csv). This comparison is descriptive. No choice from it feeds the primary evaluation.
+
+## Independent label task
+
+[AM-01](chesapeake/README.md) keeps both band configurations and all upstream filters fixed, then replaces the labels and readouts for a new set of ACG scene groups. It tests role-based dispatch, training exposures and rotation signs. See [results](chesapeake/RESULTS.md) and the [interactive paired comparison](../evidence_map/dofa/README.md).

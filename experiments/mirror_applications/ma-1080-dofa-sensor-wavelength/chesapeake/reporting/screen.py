@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from playwright.sync_api import sync_playwright
 from summary import gather
 
@@ -26,6 +27,20 @@ def main():
                     assert page.locator("#rows tr").count() == len(data["rows"][key])
                     assert page.locator("#angles .row").count() == 8
                     assert page.locator("#decoders .row").count() == 6
+                    assert page.locator("#classes tr").count() == 7
+                    assert page.locator("#switches tbody tr").count() == 8
+                    measured = float(
+                        page.locator("#classes tr").nth(2).locator("td").nth(2).inner_text()
+                    )
+                    assert abs(measured - data["classes"][key]["shared"][2]) < 0.000051
+                    for code, cell in data["diagnostic"][s]["cells"].items():
+                        page.locator('#switches tr[data-id="' + code + '"]').click()
+                        assert page.locator("#switches .now").get_attribute("data-id") == code
+                        score = page.locator("#switches .now td").nth(2).inner_text()
+                        assert abs(float(score) - cell["tree canopy"]) < 0.000051
+                        assert score in page.locator("#effect").inner_text()
+                    page.locator("#switch-controls input").first.click()
+                    assert page.locator("#switches .now").get_attribute("data-id") == "011"
                     val = float(page.locator("#decoders .shared b").inner_text())
                     assert abs(val - data["rows"][key]["shared"]["miou"]) < 0.000005
                     for k in page.locator("option").evaluate_all("els=>els.map(el=>el.value)"):
