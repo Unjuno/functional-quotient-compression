@@ -1,0 +1,62 @@
+{
+  "experiment_id": "MA-1080",
+  "amendment": "AM-01",
+  "type": "Descriptive robustness check",
+  "decision_effect": "None",
+  "design": "Defined after known-spectrum scene support was opened and before fresh metric aggregation. Two out of eight groups represent 114 of 193 tiles. No tuning, masking, selection or replacement of the primary pixel estimator.",
+  "checks": [
+    "For each of the eight scenes remove that one group and recompute full area mIoU by method and seed on the remaining seven.",
+    "For each scene use its own confusion matrix and compute scene mIoU with the nonzero-union rule. Report the equal-weight mean over the eight scenes.",
+    "Show the nominal pixel estimator, equal-scene mean and range of leave-one-scene-out estimates and differences. Retain the preregistered best compressed method from the full held sample when forming rotation contrasts. Show the two half exposures independently, mean loss, and per-class and majority baseline behavior on the same label grid."
+  ],
+  "contrasts": [
+    [
+      "shared",
+      "private"
+    ],
+    [
+      "limited",
+      "private"
+    ],
+    [
+      "half_mix",
+      "private"
+    ],
+    [
+      "half_flip",
+      "private"
+    ],
+    [
+      "shared",
+      "by_role"
+    ],
+    [
+      "limited",
+      "by_role"
+    ],
+    [
+      "shared",
+      "mean"
+    ],
+    [
+      "rotate",
+      "best"
+    ],
+    [
+      "constant_S",
+      "best"
+    ],
+    [
+      "constant_S",
+      "rotate"
+    ],
+    [
+      "rank8",
+      "shared"
+    ],
+    [
+      "free",
+      "shared"
+    ]
+  ]
+}
