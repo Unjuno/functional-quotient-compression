@@ -1,0 +1,22 @@
+{
+  "experiment_id": "MA-1080",
+  "type": "Post-lock descriptive mechanism check",
+  "decision_effect": "None. No model, gate, calibration or split changes. Report separately from the preregistered scores.",
+  "design": "Written during the primary run, after AUDIT_FIT metadata were opened and prior to viewing held mIoU. The paired images share a footprint but have no guaranteed exact registration, date or pixel correspondence.",
+  "question": "Does the proposed alignment reduce angular distance for the same geographic patch at blue and near infrared? Does this extend to full, biased patch activations and final features? Do coincident places still look more similar than mismatched places after alignment?",
+  "comparisons": [
+    "native",
+    "rank8",
+    "gate",
+    "stationary",
+    "mirror",
+    "reverse",
+    "free"
+  ],
+  "panels": [
+    "audit fit",
+    "audit test"
+  ],
+  "metrics": "For a matched patch pair use mean cosine on the 768-vector, and symmetric relative RMS distance norm(L-S) / sqrt((norm(L)^2+norm(S)^2)/2). Report both anchors in their respective context without bias, then the whole patch including bias. Compare the final token vectors and the actual segmentation decisions averaged over three subsamples. Roll the S input by one tile within the same held scene as a fixed geographic mismatch control, with the same token indices. Report matched minus shifted cosine. No result will motivate a primary change.",
+  "extra": "For the three principal controls and two rotations, verify the mirror-head interventions and total mIoU gap by instrument. Agreement is a diagnostic, not a separate deployment or proof of useful capacity."
+}
