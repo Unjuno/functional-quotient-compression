@@ -1,0 +1,61 @@
+{
+  "experiment_id": "MA-1093",
+  "title": "Sparse spectral stem exceptions on paired DOFA",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5f53a1a90ccf65d685e53fca9a591320fe0cfe15",
+  "hypothesis": "A shared Landsat stem plus a block orthogonal View requires fewer private kernel rows than tying or channel gains to recover independent Sentinel readout quality.",
+  "physical_object": "Frozen DOFA trunk, compiled four-band Landsat anchor and shared pixel classifier",
+  "mirror_coordinate": "Sentinel-specific orthogonal output blocks of width 16 plus largest residual rows indexed by band and kernel position",
+  "logical_multiplicity": "Two instruments. Real Sentinel response and three synthetic correlation stress settings, priced separately.",
+  "prior_art_refs": [
+    "PA345",
+    "PA347"
+  ],
+  "controls": [
+    "native wavelength generator",
+    "independent compiled stems",
+    "hard tie",
+    "channel gain",
+    "free block least squares",
+    "each compressed family plus 0,64,256,512,1024 highest residual energy rows"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      93
+    ],
+    "selection_metric": "ACG urban_lc. First 18 scenes by SHA256 of 109300:scene for training. 4 matched bands. Fit pooled ridge .001 on exact features per condition. No search."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      93,
+      193,
+      293
+    ],
+    "locked_before_access": true,
+    "selection": "Remaining 11 scenes. 85 percent training tiles per seed. Sentinel pixel mIoU averaged over seeds, same Landsat path. Real kernels and stress targets rho 1,.5,0 relative to anchor with matched-norm independent Gaussian residual orthogonalized globally. Synthetic mechanism only."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "resized trunk",
+      "source kernel and biases",
+      "sensor codes",
+      "residual indices and rows",
+      "radiometry",
+      "classifier",
+      "metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PASS if lowest bytes meeting exact minus .005 beats every simpler family by 5% of nontrunk bytes on real and two simulated settings. PROMISING if beats tie and gain on real by 5% and below independent. Only eligible if exact real Sentinel mIoU >=.20.",
+  "failure_gate": "FAIL otherwise. NOT ESTABLISHED if real independent below .20 on either instrument or fewer than 8 evaluation scenes. Stress rows below .15 exact are unsupported.",
+  "boundaries": [
+    "Synthetic weight correlation not real hardware. Reused archive under new split. Exact trained probe fixed across approximations within each condition."
+  ]
+}
