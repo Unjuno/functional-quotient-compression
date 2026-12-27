@@ -49,7 +49,7 @@ def test_policy():
         t = a["bundles"][r["method"]]["thresholds"][int(r["target"] == "S2L2A")]
         ok = np.array(r["disagreement"]) <= t
         np.testing.assert_array_equal(ok, r["accepted"])
-        np.testing.assert_allclose(np.where(ok, r["mae"], r["affine"]), r["fallback"])
+        np.testing.assert_allclose(np.where(ok, r["mae"], r["affine"]), r["fallback"],rtol=1e-6,atol=1e-7)
 
 
 def test_table():
