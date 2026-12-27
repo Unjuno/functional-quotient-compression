@@ -1,0 +1,1 @@
+Post-result storage diagnostic, original decision unchanged. Replay independent logistic probes and serialize each task vector and intercept at FP16, retaining shared normalization in FP32. Charge an explicit dtype marker and measure multi-task size delta and held F1. Verify full precision predictions match before quantization. Same support and seeds. No further selection.
