@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-1088",
+  "title": "Whole instrument transfer via wavelength kernel alignment",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "767b3cb533c2e1f76170e82e38d031695458f708",
+  "hypothesis": "Block orthogonal maps fitted solely to nominal DOFA kernels improve scene-held pixel mIoU over native and ordinary adapters in both hardware directions without any target samples for fitting.",
+  "physical_object": "DOFA frozen trunk, native generator, one source-only land-cover decoder per independent deployment",
+  "mirror_coordinate": "Ordered instrument pair selects 48 orthogonal blocks of width 16 mapping target patch response to source before transformer. Derived offline from four matched nominal wavelength roles, stored explicitly.",
+  "logical_multiplicity": "Landsat OLI to Sentinel MSI and reverse as two separate holdouts, never pool source heads",
+  "prior_art_refs": [
+    "PA345",
+    "PA347"
+  ],
+  "controls": [
+    "native target wavelengths",
+    "source wavelengths substituted",
+    "diagonal least squares",
+    "unconstrained block ridge",
+    "independent full 768-square ridge adapter per direction",
+    "transpose intervention",
+    "in-domain source hardware reference on evaluation scenes"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      108800
+    ],
+    "selection_metric": "execution only. MA1080 paired urban_lc archive, new scene permutation by SHA256 of 108800:scene, first 18 training, last 11 evaluation. Train probes and radiometry separately per source. Metadata-only maps. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      88,
+      188,
+      288
+    ],
+    "locked_before_access": true,
+    "selection": "Subsample 85% of source tiles by seed. All evaluation tiles, 7-class pixel confusion, skip zero-union classes. Mean over seeds within each direction. No target statistics, paired fitting or target optimization."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "trunk without prior radiometry",
+      "native generator",
+      "source normalization and classifier",
+      "hardware descriptors and map"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PASS +.005 over best cross-hardware control in both directions and below full adapter bytes. PROMISING +.003 over native both directions and better than transpose both.",
+  "failure_gate": "FAIL otherwise. NOT ESTABLISHED if either source reference below .20 or native cross below .10 or fewer than 8 evaluation scenes.",
+  "boundaries": [
+    "Holdout applies to each downstream fit. Pretraining sensor exposure possible. Reused benchmark with new partition. Four corresponding bands. Sensor family transfer only, not previously unseen pretraining hardware."
+  ]
+}
