@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-27, MA-1090
+## Current handoff — 2026-12-27, MA-1091
+
+MA-1091 NOT ESTABLISHED. Prithvi change F1 .25547 View vs .26963 native and .33395 always positive. Seasonal false positives 30.43% View vs 29.76% same-byte gate. Annual CDL presence flips at 600 m only. No event mask or intra-year ground truth.
+
+Proceed to MA-1092 (PA345, PA350). Test few-label land-cover adaptation with site exclusion and paid incremental states.
+
+## Previous handoff — 2026-12-27, MA-1090
 
 MA-1090 FAIL. AVIRIS F1 .44713 View vs .42652 native, .51623 linear and .53363 static center replay. View saves 21.38% total bytes vs native. Median calibration. Static center is descriptive and limited to corresponding slots. No full response reconstruction.
 

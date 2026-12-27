@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1091 · NOT ESTABLISHED · 2026-12-27
+
+MA-1091 NOT ESTABLISHED. Prithvi change F1 .25547 View vs .26963 native and .33395 always positive. Seasonal false positives 30.43% View vs 29.76% same-byte gate.
+
+Annual CDL presence flips at 600 m only. No event mask or intra-year ground truth. [Report](../../experiments/mirror_applications/ma-1091-season-change/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1091-season-change/VERIFICATION.json)
+
 ### MA-1090 · FAIL · 2026-12-27
 
 MA-1090 FAIL. AVIRIS F1 .44713 View vs .42652 native, .51623 linear and .53363 static center replay. View saves 21.38% total bytes vs native.
