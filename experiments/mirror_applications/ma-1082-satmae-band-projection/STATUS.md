@@ -1,3 +1,3 @@
-# MA-1082 · SCREENING · development complete
+# MA-1082 · FAIL · verified
 
-Native validation selected ridge .01 from five settings. All controls retain this choice. Development performance includes .7812 native, .8290 diagonal, .8172 wavelength, .7683 orthogonal View and .3614 reversed. No test imagery or held metrics used to select settings. See runs/DEVELOPMENT.json for the 10 exports and curve.
+The arithmetic tie is smaller and scores .78416 versus .77971 for View. The primary native score is .80264. The [report](RESULTS.md) documents the absent pasture class, rare highway sensitivity and 12/16-head provenance issue. [Verification](VERIFICATION.json) passed. Proceed to MA-1083.
