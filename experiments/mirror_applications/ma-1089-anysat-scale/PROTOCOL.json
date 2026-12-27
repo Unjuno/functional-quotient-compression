@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-1089",
+  "title": "AnySat scale extrapolation inside patch projectors",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a9d9312ccd97b4b110e0444ba348abc80c5b3711",
+  "hypothesis": "Modality-specific orthogonal projector corrections learned from 2x degradation extrapolate to 3x and 4x better than native and ordinary corrections.",
+  "physical_object": "MA1081 AnySat dense encoder, one shared 5-way ridge readout trained on original resolution only",
+  "mirror_coordinate": "For each S1/S2 projector align 2x outputs to original with 16-channel orthogonal blocks. Apply Q or Q squared at ratios 3 and 4 (nearest integer log2 with ties down for 3 by explicit schedule 1,2).",
+  "logical_multiplicity": "Two sensors by two extrapolated degradation levels",
+  "prior_art_refs": [
+    "PA347"
+  ],
+  "controls": [
+    "native",
+    "diagonal gain",
+    "free block ridge",
+    "shared rotation pooled across sensors",
+    "fixed single rotation",
+    "swapped sensor rotation",
+    "inverse rotation",
+    "independent full ridge per modality"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      89
+    ],
+    "selection_metric": "MA1081 PASTIS HD training only, original and ratio 2 for alignment. Execution checks only. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      89,
+      189,
+      289
+    ],
+    "locked_before_access": true,
+    "selection": "Reuse MA1081 geographic test split under new interventions. S1/S2 ratios 3 and 4. Fit shared head from 85 percent training sites each seed. Equal cell and seed mean pixel mIoU. Paired native ratio 1 reference."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "AnySat reduced bundle with metadata",
+      "head",
+      "modality corrections",
+      "scale schedule"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PASS mean +.005 over strongest control with wins in 3/4 cells and smaller than full. PROMISING +.003 vs native and beats fixed and swapped.",
+  "failure_gate": "FAIL otherwise; NOT ESTABLISHED if native fine mean <.15 or fewer than 40 evaluation sites.",
+  "boundaries": [
+    "Reused sites, new interventions and seeds only. Simulated coarse GSD. No new data acquisition. Frozen pretrained weights."
+  ]
+}
