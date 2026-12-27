@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-27, MA-1092
+## Current handoff — 2026-12-27, MA-1093
+
+MA-1093 NOT ESTABLISHED. Exact compiled mIoU .18342/.17564. View needed 512 private rows vs gain 256 at .005 target tolerance. Full synthetic sweep retained. Weak real support, synthetic kernel cosine only. No hardware continuum claim.
+
+Proceed to MA-1094 (PA346, PA349, PA241). Check withheld cross-sensor information and fallback under domain shift.
+
+## Previous handoff — 2026-12-27, MA-1092
 
 MA-1092 FAIL. DOFA sparse F1 .70686 View vs .66121 matched gate and .84806 independent. Incremental bytes 5012 View vs 5014 FP16 independent replay. Known task identity on EuroSAT only. Precision replay descriptive. No cross-sensor claim.
 
