@@ -1,0 +1,66 @@
+{
+  "experiment_id": "MA-1084",
+  "title": "TerraMind bidirectional sensor translation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "c3b27450eabc56cd814f2bedb68921dd36f4862a",
+  "hypothesis": "Block rotations on a common rank-96 decoder subspace improve paired standardized pixel MAE over native and every compressed control in both directions while shrinking the complete two-direction release.",
+  "physical_object": "TerraMind v1 tiny trunk, shared orthonormal output basis, two paid local vocabulary coefficient arrays. Preserve token/logit tying.",
+  "mirror_coordinate": "Second target uses twelve 16x16 orthogonal blocks, first identity. Alternate shared PCA and anchored block Procrustes for 8 iterations on weights only. No paired vocabulary assumption.",
+  "logical_multiplicity": "Two ordered S1RTC/S2L2A translations. Target and source effects confounded.",
+  "prior_art_refs": [
+    "PA349"
+  ],
+  "controls": [
+    "native",
+    "mean hard tie",
+    "shared PCA96",
+    "shared PCA97",
+    "diagonal scaling alternating LS",
+    "independent PCA96",
+    "unconstrained block LS",
+    "transposed rotation intervention"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      "IBM TerraMind example GeoTIFFs, seed 84"
+    ],
+    "selection_metric": "execution and reconstruction sanity only, no quality search"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      1,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70
+    ],
+    "locked_before_access": true,
+    "selection": "TerraMesh val first four distinct valid paired sites per listed shard in tar order excluding development and duplicates. Require at least 24 sites, 6 shards. Paired RNG seed 108400 + shard. Full native sampling except 1 token step and 4 diffusion steps for CPU. Center crop size and batching fixed at freeze."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "two released tokenizer files",
+      "generator including input projections and router state if any",
+      "tables or all factors",
+      "metadata and normalization"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "Both directions MAE lower than every control including native by >=1% aggregate and wins vs best aggregate competitor on >=75% shards, total bytes below native and <= independent. PROMISING if lower than native and shared96 both directions at lower bytes but misses full gate.",
+  "failure_gate": "FAIL otherwise given adequate coverage and native beats cyclically mispaired truth in both directions, else NOT ESTABLISHED.",
+  "boundaries": [
+    "Fixed pretrained post hoc screen, no learning or independent capacity claim",
+    "Report standardized RMSE, band bias, generated token agreement, throughput and pooled channel Frechet diagnostic. No population FID inference on tiny paired set or RGB conversion of radar.",
+    "Generated channels are estimates only. Validation locations not guaranteed unseen during pretraining."
+  ]
+}
