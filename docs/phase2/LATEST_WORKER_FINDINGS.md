@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1082 · FAIL · 2026-12-27
+
+MA-1082 FAIL. Orthogonal band mixing with a shared convolution costs 1,189,272 B and scores .77971 F1. Simple tying costs 120 B less and scores .78416. Native .80264. Reversing the coordinate costs .43014 F1 but does not establish superiority over tying.
+
+EuroSAT spatial subset, 335 images and 94 cells, missing pasture and only 15 highway images. Official Base uses 12 heads, release metadata 16. Native sensitivity only. No temporal claim. [Report](../../experiments/mirror_applications/ma-1082-satmae-band-projection/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1082-satmae-band-projection/VERIFICATION.json)
+
 ### MA-1081 · NOT ESTABLISHED · 2026-12-27
 
 MA-1081 NOT ESTABLISHED. Native crop mIoU .22380/.19069 missed geographic floors. Held S1/S2 View .19610 vs scale-free spatial .20093. View saved 64.73% of private head bytes but only .0198% of deployment. Flood AM-01 NOT ESTABLISHED with held S1 native water IoU .03681. Same-size direct contrast loses to View on S2 but wins on S1. Linear exceeds View on both.
