@@ -1,0 +1,68 @@
+{
+  "experiment_id": "MA-1094",
+  "title": "TerraMind cross-sensor validity and abstention",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "3484d0ed80630be597c8a1698b7e78a2b84aa9f2",
+  "hypothesis": "An orthogonal target View preserves native reconstruction within 2% MAE and beats source-only affine regression while uncertainty flags corrupt input and reduces accepted risk in both directions.",
+  "physical_object": "TerraMind tiny trunk and two native pixel tokenizers, shared rank96 token basis",
+  "mirror_coordinate": "MA1084 target-dependent block rotations. No target inputs at inference.",
+  "logical_multiplicity": "SAR to optical and optical to SAR. Ordered direction confounded with target.",
+  "prior_art_refs": [
+    "PA346",
+    "PA349",
+    "PA241"
+  ],
+  "controls": [
+    "native generation",
+    "shared PCA96",
+    "source-only per-pixel affine ridge",
+    "training target mean",
+    "cyclic target mismatch",
+    "centered spatial detail vs constant prediction"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1,
+      10,
+      20,
+      30
+    ],
+    "selection_metric": "MA1084 paired TerraMesh sites in these shards. Fit affine ridge and target mean and median disagreement threshold per generator/direction on clean inputs only. No quality selection."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      2,
+      12,
+      22,
+      32,
+      42,
+      52,
+      62,
+      72
+    ],
+    "locked_before_access": true,
+    "selection": "First four valid distinct pairs per shard, excluding every MA1084 site. Evaluate clean and central 32x32 source occlusion to native mean, 64x64 windows. Two paired draws seeds 109400+shard and 209400+shard. Standardized pixel MAE of average. Abstain on above-threshold mean absolute disagreement. Fallback to affine estimate; abstention means request observation for real use."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "both complete tokenizers",
+      "generator and factors",
+      "normalization",
+      "affine and mean fallback",
+      "thresholds and metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PASS both directions clean within 2% native and strictly better than affine, mean, shared96 and shifted truth, centered MAE better than spatial constant, accepted risk lower than full risk with >=25% coverage clean and shifted, lower shifted coverage, smaller than native. PROMISING if both directions within 2% native, beat affine, mean and mismatch clean, and shifted fallback improves over raw View.",
+  "failure_gate": "FAIL otherwise. NOT ESTABLISHED if fewer than 24 sites, 6 shards, or native clean does not beat mismatched truth in either direction.",
+  "boundaries": [
+    "Synthetic occlusion, not actual cloud or radar shadow. Reconstruction estimates never observed truth. No independent information recovery claim from output agreement."
+  ]
+}
