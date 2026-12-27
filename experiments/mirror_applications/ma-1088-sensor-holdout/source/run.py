@@ -94,7 +94,7 @@ def feats(net, x, k):
 
 
 @torch.inference_mode()
-def run(test):
+def run(test, diagnostic=False):
     torch.set_num_threads(3)
     check(TAR, R["archive_sha256"])
     state, _ = read(
@@ -171,7 +171,10 @@ def run(test):
         start = time.perf_counter()
         bank = maps(src[0], target_k[0])
         entry["map_fit_s"] = time.perf_counter() - start
-        for name in ["native", "substitute", *bank, "reference"]:
+        names = ["native", "substitute", *bank, "reference"]
+        if diagnostic:
+            names.extend(["source_weight", "source_bias"])
+        for name in names:
             rec = []
             entry["methods"][name] = rec
             for j, (seed, h, fit_s) in enumerate(heads):
@@ -187,6 +190,10 @@ def run(test):
                         if name in ["substitute", "reference"]
                         else kernel(src, target_k, d.get("map"))
                     )
+                    if name == "source_weight":
+                        k = (src[0],target_k[1])
+                    if name == "source_bias":
+                        k = (target_k[0],src[1])
                     image = ref if name == "reference" else raw
                     a = feats(
                         net,
@@ -214,8 +221,8 @@ def run(test):
                     }
                 )
             print(s, name, wall, flush=True)
-    Path("runs/" + ("fresh" if test else "dev") + ".json").write_text(json.dumps(log))
+    Path("runs/" + ("swaps" if diagnostic else "fresh" if test else "dev") + ".json").write_text(json.dumps(log))
 
 
 if __name__ == "__main__":
-    run(sys.argv[1] == "fresh")
+    run(sys.argv[1] in ("fresh","swaps"),sys.argv[1]=="swaps")
