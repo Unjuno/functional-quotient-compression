@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-1098",
+  "title": "Pretrained spectrum versus independent adaptation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f506b30d42e08db495a6c5af09621695860093e8",
+  "hypothesis": "A dense leading 8x8 pretrained spectral core improves held balanced NLL over 64 diagonal spectral shifts and retains rank-one utility at equal payload bytes.",
+  "physical_object": "Single parity-trained 64-64-64-1 ReLU MLP per seed, frozen second matrix targeted by every adapter",
+  "mirror_coordinate": "Leading 8x8 core decoded from frozen second weight SVD",
+  "logical_multiplicity": "Ten digit-vs-rest tasks, six sources, four unseen by basis",
+  "prior_art_refs": [
+    "PA356",
+    "PA353",
+    "PA352"
+  ],
+  "controls": [
+    "base",
+    "64 diagonal spectral shifts",
+    "rank1 float32",
+    "rank4 float64",
+    "source delta span",
+    "fixed random orthogonal core"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      98
+    ],
+    "selection_metric": "Implementation check only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      109801,
+      109802,
+      109803
+    ],
+    "locked_before_access": true,
+    "selection": "MA1096 parity pretraining, data split recipe, independent balanced BCE fits. 100 Adam steps .01 float64 per stage. Ten roles. Held tasks 6-9, source rank-four updates 0-5 only for uncentered principal span. Mean class-balanced logistic NLL per task then seed. Report balanced accuracy, update rank, cold extraction and warm timing."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "serialized float64 base, fixed size method and shape header, all ten codes, stored principal span, random seed. Deterministically recover base SVD with right max sign. Match 64 float64 coefficients to 128 float32 independent factors per role."
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if held mean core NLL at least .01 below diagonal and random, within .01 of rank one and principal span or better, at rank one bytes. No capacity PASS.",
+  "failure_gate": "NOT ESTABLISHED for reload mismatch or mean rank four balanced accuracy below .80. Otherwise FAIL if gate missed.",
+  "boundaries": [
+    "New splits of known small digit corpus. Matched storage uses different serialization precision. Same CPU SVD runtime only."
+  ]
+}
