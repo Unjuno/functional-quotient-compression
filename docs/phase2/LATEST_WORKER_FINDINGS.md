@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1083 · NOT ESTABLISHED · 2026-12-27
+
+MA-1083 NOT ESTABLISHED. After correcting the readout normalization axis, 37 new Sen1Floods11 sites scored .76555 View, .79415 native, .81381 rank12. View plus private rank48 .83026 vs matched ordinary rank60 .82634 with interval crossing zero. Connector savings 46.87%, deployment 1.71%.
+
+Original scoring invalid and preserved separately. New sample below site and event minima. Both new and replay samples miss pre-fusion retrieval support. No Mirror-specific claim. [Report](../../experiments/mirror_applications/ma-1083-croma-bridges/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1083-croma-bridges/VERIFICATION.json)
+
 ### MA-1082 · FAIL · 2026-12-27
 
 MA-1082 FAIL. Orthogonal band mixing with a shared convolution costs 1,189,272 B and scores .77971 F1. Simple tying costs 120 B less and scores .78416. Native .80264. Reversing the coordinate costs .43014 F1 but does not establish superiority over tying.
