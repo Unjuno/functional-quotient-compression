@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-27, MA-1086
+## Current handoff — 2026-12-27, MA-1087
+
+MA-1087 FAIL. EuroSAT DOFA View .54246 vs gate .54695 and rank4 .55176 on unseen masks. With matched mask exposure View .77941, gate .77914 and private .78074. Grouped training masks rank four. Known-mask replay descriptive only. Single sensor simulated missingness.
+
+Proceed to MA-1088 (PA345, PA347). Hold out complete sensor hardware and separate calibration from zero-shot transfer.
+
+## Previous handoff — 2026-12-27, MA-1086
 
 MA-1086 PROMISING by partial gate. 512 held cells, four tasks. View .68080 vs independent .67967 and flipped .64332. Rank three .71016 dominates View at 137224 vs 137432 total bytes. One year, spatially clustered. Independent task margin reverses by seed and range deletion. No Mirror-specific gain.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1087 · FAIL · 2026-12-27
+
+MA-1087 FAIL. EuroSAT DOFA View .54246 vs gate .54695 and rank4 .55176 on unseen masks. With matched mask exposure View .77941, gate .77914 and private .78074.
+
+Grouped training masks rank four. Known-mask replay descriptive only. Single sensor simulated missingness. [Report](../../experiments/mirror_applications/ma-1087-missing-bands/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1087-missing-bands/VERIFICATION.json)
+
 ### MA-1086 · PROMISING · 2026-12-27
 
 MA-1086 PROMISING by partial gate. 512 held cells, four tasks. View .68080 vs independent .67967 and flipped .64332. Rank three .71016 dominates View at 137224 vs 137432 total bytes.
