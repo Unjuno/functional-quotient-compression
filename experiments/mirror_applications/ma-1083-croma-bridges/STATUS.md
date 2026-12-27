@@ -1,3 +1,3 @@
-# MA-1083 · SCREENING · development locked
+# MA-1083 · Original audit invalid
 
-Native development selected ridge 10 and threshold .6. The AM-01 addition retained all eight original development results and hashes. The private residual scored .77235 versus .76013 for rank60. Selection used neither held inputs nor labels. Official native parity on two train sites was exact for all six outputs.
+See [normalization incident](INCIDENT.md). The original quality numbers are quarantined. Native retrieval independently misses the support floor. AM-02 corrects the implementation, with the same gates and additional disjoint IDs.
