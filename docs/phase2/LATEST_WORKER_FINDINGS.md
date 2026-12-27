@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1098 · FAIL · 2026-12-27
+
+MA-1098 FAIL. The pretrained spectral core beats diagonal but loses to equal-byte rank one.
+
+Digit parity base. Post-hoc projection errors bound weights only. [Report](../../experiments/mirror_applications/ma-1098-base-spectrum/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1098-base-spectrum/VERIFICATION.json)
+
 ### MA-1096 · FAIL · 2026-12-27
 
 MA-1096 FAIL. No gauge flips. Diagonal task codes lose 32.68 points on four held digit tasks.

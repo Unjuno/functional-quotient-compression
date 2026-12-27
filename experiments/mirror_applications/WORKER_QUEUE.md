@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-27, MA-1096
+## Current handoff — 2026-12-27, MA-1098
+
+MA-1098 FAIL. The pretrained spectral core beats diagonal but loses to equal-byte rank one. Digit parity base. Post-hoc projection errors bound weights only.
+
+Pause under worker rule 5 after MA-1096 and MA-1098. Review one-sided private input redesign in MA-1098 RESULTS.md before MA-1099.
+
+## Previous handoff — 2026-12-27, MA-1096
 
 MA-1096 FAIL. No gauge flips. Diagonal task codes lose 32.68 points on four held digit tasks. Small parity MLP. Fixed budget. Truncation requires full training.
 
