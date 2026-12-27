@@ -35,7 +35,7 @@ def probe(z, y, seed):
 
 
 @torch.inference_mode()
-def main(test):
+def main(test, diagnostic=False):
     torch.set_num_threads(3)
     start = time.perf_counter()
     native, bank = fit()
@@ -101,6 +101,11 @@ def main(test):
         "train_s": train_s,
         "rows": [],
     }
+    if diagnostic:
+        w, bias = native(nm(0))
+        bank["central"] = dict(w=w, bias=bias)
+        bank["linear_native_bias"] = bank["linear"]
+        bank["native_central_bias"] = bank["linear"]
     for j, off in enumerate([-1, 1] if test else [0]):
         inp = norm(a[:, j], heads[0])
         wl = nm(off)
@@ -118,7 +123,15 @@ def main(test):
                 digest = sha(b)
                 d = load(b)
             start = time.perf_counter()
-            kernel = native(wl) if k == "native" else predict(k, d, wl)
+            if k == "central":
+                kernel = d["w"], d["bias"]
+            elif k.endswith("_bias"):
+                n += (WORK / "native.st").stat().st_size
+                u, v = native(wl)
+                l, b0 = predict("linear", d, wl)
+                kernel = (l, v) if k == "linear_native_bias" else (u, b0)
+            else:
+                kernel = native(wl) if k == "native" else predict(k, d, wl)
             gen = time.perf_counter() - start
             f, wall = features(net, inp, kernel)
             if k == "native":
@@ -144,8 +157,10 @@ def main(test):
                 }
             )
             print(k, off, n, flush=True)
-    Path("runs/" + stage + ".json").write_text(json.dumps(log))
+    Path("runs/" + ("diagnostic" if diagnostic else stage) + ".json").write_text(
+        json.dumps(log)
+    )
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] == "fresh")
+    main(sys.argv[1] in ("fresh", "diagnostic"), sys.argv[1] == "diagnostic")
