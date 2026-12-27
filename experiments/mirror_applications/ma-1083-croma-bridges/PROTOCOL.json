@@ -19,7 +19,8 @@
     "free",
     "view",
     "transpose",
-    "private"
+    "private",
+    "rank60"
   ],
   "development": {
     "worlds_or_seeds": [
@@ -73,7 +74,8 @@
     "free": "Same aligned W as view, replace R by headwise unconstrained LS map K W^T (W W^T)^+.",
     "view": "For each layer and head solve Procrustes R Q ~= K using SVD of K Q^T. Shared W=(Q+R^T K)/2, effective SAR W and optical R W, applied on projected tokens. Store full 48x48 per head. No token-time fitting.",
     "transpose": "R^T instead of R, keep view classifier",
-    "private": "View plus independent rank-48 SVD correction to each remaining Q and K residual. Private frontier point."
+    "private": "View plus independent rank-48 SVD correction to each remaining Q and K residual. Private frontier point.",
+    "rank60": "Arithmetic mean plus rank-60 residual on each role separately by SVD."
   },
   "data": {
     "url": "https://storage.googleapis.com/sen1floods11/v1.1/",
@@ -105,5 +107,13 @@
     "registration": "Require common EPSG4326 512-square bounds within 1e-8 degrees for all 3 objects, minimum 100 km across splits, |event date gap| <=2 days. Report same-day and 2-day events separately. No individual pixel time metadata.",
     "stress": "Hold labels and fits fixed. Shift optical crop right by 8 pixels using source margin. Cyclically mismatch optical by one site within each event in manifest order. SAR speckle synthetic independent Gamma(4,1/4) intensities added as 10log10 factor in dB using NumPy RNG seeds 108311,108312,108313. Report all 6 conditions, event gap strata, per-event and aggregate. Matched native sensor-only GAP cosine retrieval R@1,5 both directions per condition all held sites, ties stable by manifest index. GAP is upstream and shared by every bridge."
   },
-  "support": "NOT ESTABLISHED if alignment/geography fails, <50 sites, <3 events, <500 water or <5000 land positions, native clean mIoU <.55, water IoU <.15 or average directional R@5 <=5/N. Require official native parity within 2e-5."
+  "support": "NOT ESTABLISHED if alignment/geography fails, <50 sites, <3 events, <500 water or <5000 land positions, native clean mIoU <.55, water IoU <.15 or average directional R@5 <=5/N. Require official native parity within 2e-5.",
+  "amendments": [
+    {
+      "id": "AM-01",
+      "stage": "after development before held opening",
+      "file": "AMENDMENT.md",
+      "change": "Add rank60 arithmetic tie comparator to private, no change to original gates."
+    }
+  ]
 }
