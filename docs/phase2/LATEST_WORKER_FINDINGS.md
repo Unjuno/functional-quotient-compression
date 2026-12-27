@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1089 · FAIL · 2026-12-27
+
+MA-1089 FAIL. AnySat PASTIS-HD 3x and 4x mIoU .14891 View vs .14702 native and .14913 pooled. Refit reproduced 114 payload hashes.
+
+Synthetic coarsening and prior benchmark sites. Sensor-specific margin reverses under site deletion. [Report](../../experiments/mirror_applications/ma-1089-anysat-scale/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1089-anysat-scale/VERIFICATION.json)
+
 ### MA-1088 · FAIL · 2026-12-27
 
 MA-1088 FAIL. L to S and S to L mIoU .15110/.15496 View vs .18870/.21494 source substitution. Weight-only swap recovered most of the gain. All 528 original confusion matrices replayed.
