@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-1086",
+  "title": "AlphaEarth regional readouts on Dutch grid scores",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "87e5f123ac2e8eb3207a73d9ca5e6bff7c2ca1eb",
+  "hypothesis": "Task plus regional rotations of frozen AlphaEarth features improve held-area map F1 over independent probes at lower serialized readout bytes.",
+  "physical_object": "2020 AlphaEarth 64D pooled tile index and shared linear classifier",
+  "mirror_coordinate": "Pair rotations indexed by score dimension and west/east region (Dutch grid E1300 boundary), task intercepts",
+  "logical_multiplicity": "four published score maps fys,vrz,won,soc across two regions",
+  "prior_art_refs": [
+    "PA350"
+  ],
+  "controls": [
+    "single pooled head with task biases",
+    "independent task linear",
+    "independent task-region linear",
+    "matched pair gate",
+    "rank3 shared basis",
+    "task rotation alone",
+    "flipped region"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      86
+    ],
+    "selection_metric": "Sanity only. Tar ranges 8 MiB at floor(i*size/32) aligned down to 512 for i=0..31, training i mod 4 in 0,1. First 32 complete valid 2020 records each, exact grid join. Above each training median."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      86,
+      186,
+      286
+    ],
+    "locked_before_access": true,
+    "selection": "i mod 4 in 2,3 with same sampling, exclude grid centers within 1 km of any training cell and all duplicates. Macro binary F1 per score over cells then average tasks and seeds. No absent-class credit."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "FP32 tile means",
+      "grid keys and metadata",
+      "normalization and thresholds",
+      "heads and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PASS +.01 vs strongest aggregate control, smaller readout than task-region independent and strictly wins 3 tasks vs strongest. PROMISING if beats independent task and gate and flipped region with smaller readout than task-region.",
+  "failure_gate": "FAIL otherwise. NOT ESTABLISHED if under 200 cells either split, either region under 40 cells per split, fewer than 8 fresh ranges or independent tasks fail to beat training majority.",
+  "boundaries": [
+    "Single year, spatial screen only. Published indicators are correlated administrative scores, not individual attributes. No causal or population inference. Only archive headers inspected before registration."
+  ]
+}
