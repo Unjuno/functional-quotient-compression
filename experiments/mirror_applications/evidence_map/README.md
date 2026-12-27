@@ -1,5 +1,6 @@
 # Mirror / View · Evidence map
 
+[Paired structure stress tests](paired/README.md) · [Japanese comparison viewer](paired/PAIRED.html) · 46 historical synthetic studies.
 [Open the Japanese offline search](MAP.html) by downloading the HTML and opening it in a browser. Only the explicit links to GitHub need a network connection. Start with any MA ID, priority, family or keyword. The display counts each candidate once, keeps protocol variants separate and records the limits of each comparison. The underlying data remain in [the registry](../IDEA_REGISTRY.csv) and [the ledger](../CLAIM_LEDGER.csv). [Pinned references](PINS.csv), [metadata checks](CHECKS.csv) and [verification](VERIFICATION.json) are machine-readable.
 
 ## Historical reconciliation on 2026-12-26
