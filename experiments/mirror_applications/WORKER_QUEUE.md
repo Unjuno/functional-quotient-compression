@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-27, MA-1087
+## Current handoff — 2026-12-27, MA-1088
+
+MA-1088 FAIL. L to S and S to L mIoU .15110/.15496 View vs .18870/.21494 source substitution. Weight-only swap recovered most of the gain. All 528 original confusion matrices replayed. Downstream holdout only. Four matched bands, reused scenes, pretraining exposure possible. Swaps descriptive.
+
+Proceed to MA-1089 (PA347). Test AnySat scale and modality with explicit coarse-resolution information loss.
+
+## Previous handoff — 2026-12-27, MA-1087
 
 MA-1087 FAIL. EuroSAT DOFA View .54246 vs gate .54695 and rank4 .55176 on unseen masks. With matched mask exposure View .77941, gate .77914 and private .78074. Grouped training masks rank four. Known-mask replay descriptive only. Single sensor simulated missingness.
 

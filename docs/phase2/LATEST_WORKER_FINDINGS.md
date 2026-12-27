@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1088 · FAIL · 2026-12-27
+
+MA-1088 FAIL. L to S and S to L mIoU .15110/.15496 View vs .18870/.21494 source substitution. Weight-only swap recovered most of the gain. All 528 original confusion matrices replayed.
+
+Downstream holdout only. Four matched bands, reused scenes, pretraining exposure possible. Swaps descriptive. [Report](../../experiments/mirror_applications/ma-1088-sensor-holdout/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1088-sensor-holdout/VERIFICATION.json)
+
 ### MA-1087 · FAIL · 2026-12-27
 
 MA-1087 FAIL. EuroSAT DOFA View .54246 vs gate .54695 and rank4 .55176 on unseen masks. With matched mask exposure View .77941, gate .77914 and private .78074.
