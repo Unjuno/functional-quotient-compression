@@ -1,0 +1,61 @@
+{
+  "experiment_id": "MA-1096",
+  "title": "Gauge audit of independently fitted digit LoRAs",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ade82ae293ddcdc1200121825e48fecda6eb1b53",
+  "hypothesis": "Source singular directions with per-task diagonal codes preserve binary recognition at lower bytes than independent LoRA and beat principal task-vector control under GL(4) refactorization.",
+  "physical_object": "Single parity-trained 64-64-64-1 ReLU MLP per seed, frozen second matrix targeted by every adapter",
+  "mirror_coordinate": "Eight paired leading left/right directions of mean source update, eight scalar coefficients",
+  "logical_multiplicity": "Ten digit-vs-rest tasks, six sources, four unseen by basis",
+  "prior_art_refs": [
+    "PA358",
+    "PA359",
+    "PA360",
+    "PA353",
+    "PA372"
+  ],
+  "controls": [
+    "base",
+    "native rank4",
+    "independent truncated rank1 and rank2",
+    "EigenLoRAx-style orthogonal span of six source deltas",
+    "dense 8x8 core",
+    "rank1 trained"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      96
+    ],
+    "selection_metric": "No tuning, audit implementation"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      109601,
+      109602,
+      109603
+    ],
+    "locked_before_access": true,
+    "selection": "sklearn UCI digits /16. stratified 70/30 split per seed. fit parity then independent balanced BCE tasks 0-9. sources 0-5 only, held 6-9. Full batch Adam .01 100 steps per fit, float64, no bias adaptation, shared base. Train code on task samples, posthoc truncated controls. Balanced accuracy macro across held tasks then seeds. Measure projector overlap, relative delta error, prediction agreement. Seeded orthogonal times diag(.5,1,1.5,2) gauge. Compare gauge predictions, errors, projectors and verdict."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float64 base",
+      "basis",
+      "all ten task codes or factors",
+      "metadata and task IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING screen if mean View within .02 native, beats principal span by .01, exceeds best independent alternative at equal or smaller bytes, cheaper than native. No capacity PASS.",
+  "failure_gate": "NOT ESTABLISHED if native below .80 balanced accuracy, gauge drift >1e-7 in geometry or logits or any changed prediction or decision. Otherwise FAIL if gate missed.",
+  "boundaries": [
+    "Small real handwriting, related tasks, random splits may share writers. Independent truncated SVD uses trained deltas. Principal span is a delta-based analogue. No pretrained language transfer claim."
+  ]
+}
