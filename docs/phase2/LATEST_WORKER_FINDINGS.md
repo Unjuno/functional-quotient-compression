@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1085 · FAIL · 2026-12-27
+
+MA-1085 FAIL. Prithvi TL tower site macro F1 .54109 View vs .54937 native and .58007 rank three. Quarter alone matched all 477 decisions.
+
+Single frame GPP proxy. 159 observations in 2020, platform imbalance. No temporal sequence or segmentation claim. [Report](../../experiments/mirror_applications/ma-1085-prithvi-season/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1085-prithvi-season/VERIFICATION.json)
+
 ### MA-1084 · FAIL · 2026-12-27
 
 MA-1084 FAIL. View radar/optical MAE .62160/1.44751 vs native .63201/1.55867. Same-byte free block .61852 radar and reversed rotation 1.37057 optical beat it. Two-direction bytes down 0.496%.
