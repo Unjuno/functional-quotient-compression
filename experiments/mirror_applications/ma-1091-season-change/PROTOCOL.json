@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-1091",
+  "title": "Temporal land-cover change on AVIRIS with Prithvi",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1ffb2ae88c437bf79691361ee6c436d197942748",
+  "hypothesis": "Calendar quarter rotations on joint before/after Prithvi patch features improve annual change F1 while limiting false alarms on seasonally separated stable windows.",
+  "physical_object": "Frozen Prithvi EO 2 tiny TL with joint two-frame time and location coordinates and one change classifier",
+  "mirror_coordinate": "Four shared quarterly rotations on adjacent feature pairs, applied to each date before absolute differencing",
+  "logical_multiplicity": "Ordered quarter pairs at shared readout",
+  "prior_art_refs": [
+    "PA347",
+    "PA348"
+  ],
+  "controls": [
+    "native absolute feature difference",
+    "calendar additive logit embedding",
+    "matched pair gain",
+    "rank2 residual",
+    "independent per quarter-pair heads",
+    "quarter shift by two",
+    "calendar only"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      91
+    ],
+    "selection_metric": "AVIRIS CA fold4 shard0 reused from MA1090. First QC date per year, all cross-year pairs, one most seasonally separated same-year negative per window if gap>=60 days. Change = any flip of published date-specific 13 CDL presence labels. No threshold tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      91,
+      191,
+      291
+    ],
+    "locked_before_access": true,
+    "selection": "Previously unused fold1 shard1. Primary positive F1 on cross-year pairs only. Hard negatives = unchanged cross-year and same-year stable pairs with circular seasonal gap >=60 days. Report false positive rate. Equal mean over seeds. Geographic block exclusion."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "encoder and metadata",
+      "band table",
+      "normalization",
+      "head and quarter states"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PASS +.02 F1 beyond strongest competitor, hard negative FPR <= native +.01 and below private bytes. PROMISING +.01 vs native and gate and above shifted with FPR <= native +.02.",
+  "failure_gate": "FAIL otherwise. NOT ESTABLISHED if spatial overlap, fewer than 100 windows, 80 positive or 80 seasonal negatives, or native F1 below always-change.",
+  "boundaries": [
+    "600m window localization proxy only, annual CDL label flips may be annotation noise or crop rotations. No event time or pixel mask. Simulated six band inputs."
+  ]
+}
