@@ -1,0 +1,60 @@
+{
+  "experiment_id": "MA-1092",
+  "title": "Sparse incremental binary land cover probes",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e65e209ef32b1a7460858d68be97dc6cc6512de8",
+  "hypothesis": "Frozen shared readout plus task-specific feature rotations preserve few-shot performance at lower incremental bytes than separate DOFA probes.",
+  "physical_object": "Frozen DOFA and shared 768D linear vector fitted on two base binary tasks",
+  "mirror_coordinate": "384 adjacent pair angles and one intercept per task",
+  "logical_multiplicity": "Binary EuroSAT pairs by MA1079 class indices. Base (1,3),(8,7). New (0,6),(2,5),(4,9). First is positive.",
+  "prior_art_refs": [
+    "PA345",
+    "PA350"
+  ],
+  "controls": [
+    "independent logistic",
+    "bias only",
+    "matched pair gate",
+    "rank-one LoRA readout update",
+    "nearest centroid",
+    "wrong task rotation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      92
+    ],
+    "selection_metric": "Execution only. MA1087 intact training subset, 40 per base class. Fit shared vector on combined base pairs, freeze, fit separate addresses. New classes 4 and 16 examples per class. No held metrics for selection."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      92,
+      192,
+      292,
+      392,
+      492
+    ],
+    "locked_before_access": true,
+    "selection": "MA1079 EuroSAT spatial val hash order 109201, exclude MA1079 and MA1087 val names, over 5km from both training pools. First 40 per class. Primary mean binary macro F1 across new pairs, shots and seeds. Retention on two original tasks."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "frozen trunk and native wavelength generator",
+      "training-only base moments",
+      "task mapping",
+      "shared and private readout state"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PASS within .01 of independent and +.005 over every other control at smaller 2-to-5 task byte increment than independent with unchanged base predictions. PROMISING within .02 of independent and above gate and wrong with savings.",
+  "failure_gate": "FAIL otherwise. NOT ESTABLISHED if under 20 held sites any class or independent mean below .65.",
+  "boundaries": [
+    "DOFA branch only. No paired AlphaEarth at these locations. Single Sentinel-2 geography transfer. Binary task identity supplied, no ten-way inference."
+  ]
+}
