@@ -1,0 +1,61 @@
+{
+  "experiment_id": "MA-1090",
+  "title": "AVIRIS-C wavelength-conditioned DOFA basis",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "99ee010cbf78bd92e59d7ad6a2f521b997cbd043",
+  "hypothesis": "A wavelength-conditioned orthogonal rotation of a low-rank DOFA filter basis reduces held-center kernel RMSE and preserves land-cover F1 below native bytes.",
+  "physical_object": "Frozen DOFA B16 adjusted to 32px, native wavelength context, shared rank-8 generator projection",
+  "mirror_coordinate": "Continuous wavelength context generates two coefficient vectors. Second uses a common 16-channel block-orthogonal transform of the same eight spatial atoms. Fit to residual by alternating least squares and Procrustes on training kernels.",
+  "logical_multiplicity": "12 matched spectral slots evaluated at two unseen sets of band centers",
+  "prior_art_refs": [
+    "PA345",
+    "PA344"
+  ],
+  "controls": [
+    "native",
+    "nearest and linear interpolation from training-center kernels",
+    "rank8",
+    "rank9",
+    "rank16",
+    "same-size unrestricted block fit",
+    "transposed map"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      90
+    ],
+    "selection_metric": "No search. AVIRIS CA fold 0 shard 0, first QC acquisition each window, train slot indices 2,6,10,14,18,22,28,32,36,40,44,48. Fit projection basis on these centers and offsets +/-2 in separate contexts. No held centers used for fitting."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      90,
+      190,
+      290
+    ],
+    "locked_before_access": true,
+    "selection": "Fold 4 shard 0, first QC date per window. Test two unseen lists by shifting all 12 indices by -1 or +1. Same native head trained on 85% fold0 windows per seed. Average 13-way multilabel micro F1, kernel RMSE vs native, output drift. No fresh fitting."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "trunk",
+      "generator or anchors including biases",
+      "calibration CSV",
+      "normalization and probe",
+      "basis and map",
+      "metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PASS within .01 of native F1, +.005 vs best compressed under or equal View bytes, 5% lower RMSE than best such control, below native bytes. PROMISING within .01 native and better F1 and RMSE than rank8 and interpolation at lower than native bytes.",
+  "failure_gate": "FAIL otherwise. NOT ESTABLISHED if native F1 below .35, either split under 120 valid windows or spatial block overlap.",
+  "boundaries": [
+    "Measured reflectances, released median center and FWHM, not individual flight responses. No synthetic full bandpass recovery. No independent capacity claim."
+  ]
+}
