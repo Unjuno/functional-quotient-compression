@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1086 · PROMISING · 2026-12-27
+
+MA-1086 PROMISING by partial gate. 512 held cells, four tasks. View .68080 vs independent .67967 and flipped .64332. Rank three .71016 dominates View at 137224 vs 137432 total bytes.
+
+One year, spatially clustered. Independent task margin reverses by seed and range deletion. No Mirror-specific gain. [Report](../../experiments/mirror_applications/ma-1086-alphaearth-readout/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1086-alphaearth-readout/VERIFICATION.json)
+
 ### MA-1085 · FAIL · 2026-12-27
 
 MA-1085 FAIL. Prithvi TL tower site macro F1 .54109 View vs .54937 native and .58007 rank three. Quarter alone matched all 477 decisions.
