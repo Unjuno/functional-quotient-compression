@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-27, MA-1093
+## Current handoff — 2026-12-27, MA-1094
+
+MA-1094 FAIL. On 32 paired sites View optical MAE 1.065 vs affine .858. Occlusion increased optical center error and acceptance from 25 to 27 sites. Synthetic occlusion and two draws. Generated channels are estimates. No cross-sensor information recovery claim.
+
+Proceed to MA-1095. Compare EO Pareto evidence, preserve benchmark and hardware boundaries.
+
+## Previous handoff — 2026-12-27, MA-1093
 
 MA-1093 NOT ESTABLISHED. Exact compiled mIoU .18342/.17564. View needed 512 private rows vs gain 256 at .005 target tolerance. Full synthetic sweep retained. Weak real support, synthetic kernel cosine only. No hardware continuum claim.
 

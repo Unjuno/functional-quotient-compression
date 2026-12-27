@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1094 · FAIL · 2026-12-27
+
+MA-1094 FAIL. On 32 paired sites View optical MAE 1.065 vs affine .858. Occlusion increased optical center error and acceptance from 25 to 27 sites.
+
+Synthetic occlusion and two draws. Generated channels are estimates. No cross-sensor information recovery claim. [Report](../../experiments/mirror_applications/ma-1094-sensor-validity/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1094-sensor-validity/VERIFICATION.json)
+
 ### MA-1093 · NOT ESTABLISHED · 2026-12-27
 
 MA-1093 NOT ESTABLISHED. Exact compiled mIoU .18342/.17564. View needed 512 private rows vs gain 256 at .005 target tolerance. Full synthetic sweep retained.
