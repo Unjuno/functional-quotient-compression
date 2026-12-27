@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1090 · FAIL · 2026-12-27
+
+MA-1090 FAIL. AVIRIS F1 .44713 View vs .42652 native, .51623 linear and .53363 static center replay. View saves 21.38% total bytes vs native.
+
+Median calibration. Static center is descriptive and limited to corresponding slots. No full response reconstruction. [Report](../../experiments/mirror_applications/ma-1090-hyperspectral/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1090-hyperspectral/VERIFICATION.json)
+
 ### MA-1089 · FAIL · 2026-12-27
 
 MA-1089 FAIL. AnySat PASTIS-HD 3x and 4x mIoU .14891 View vs .14702 native and .14913 pooled. Refit reproduced 114 payload hashes.
