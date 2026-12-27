@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1081 · NOT ESTABLISHED · 2026-12-27
+
+MA-1081 NOT ESTABLISHED. Native crop mIoU .22380/.19069 missed geographic floors. Held S1/S2 View .19610 vs scale-free spatial .20093. View saved 64.73% of private head bytes but only .0198% of deployment. Flood AM-01 NOT ESTABLISHED with held S1 native water IoU .03681. Same-size direct contrast loses to View on S2 but wins on S1. Linear exceeds View on both.
+
+Downstream probes on frozen AnySat. Two crop tiles and four flood events, simulated coarsening, CPU. All support rules retained. No sensor-general or capacity claim. [Report](../../experiments/mirror_applications/ma-1081-anysat-sensor-scale/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1081-anysat-sensor-scale/VERIFICATION.json)
+
 ### MA-1080 · FAIL · 2026-12-26
 
 MA-1080 FAIL on ACG urban. Rotation had .16552/.17356 held L/S mIoU vs .17147/.18090 for free maps costing 21,600 B more. Exact two-list storage beats dynamic methods at 345,188,572 B. Chesapeake AM-01 FAIL for mixed readouts and both signs. Mixing still improves Sentinel mIoU by .08296 over private dispatch at equal exposures, but only .00613 over dispatch by band. Rotation minus free is +.00081/+.00035 on this second task.
