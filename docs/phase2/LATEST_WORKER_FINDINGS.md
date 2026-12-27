@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1084 · FAIL · 2026-12-27
+
+MA-1084 FAIL. View radar/optical MAE .62160/1.44751 vs native .63201/1.55867. Same-byte free block .61852 radar and reversed rotation 1.37057 optical beat it. Two-direction bytes down 0.496%.
+
+64px windows, four diffusion steps, one draw, acquisition gaps up to seven days. No full-budget FID or speed claim. [Report](../../experiments/mirror_applications/ma-1084-terramind-translation/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1084-terramind-translation/VERIFICATION.json)
+
 ### MA-1083 · NOT ESTABLISHED · 2026-12-27
 
 MA-1083 NOT ESTABLISHED. After correcting the readout normalization axis, 37 new Sen1Floods11 sites scored .76555 View, .79415 native, .81381 rank12. View plus private rank48 .83026 vs matched ordinary rank60 .82634 with interval crossing zero. Connector savings 46.87%, deployment 1.71%.
