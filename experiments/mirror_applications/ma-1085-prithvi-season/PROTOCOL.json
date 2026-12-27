@@ -1,0 +1,60 @@
+{
+  "experiment_id": "MA-1085",
+  "title": "Prithvi season by sensor site transfer",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "0cc97e97ec3bc5247cdf6cfff1ac6144d8ec8d26",
+  "hypothesis": "Season and platform indexed pair rotations of pooled Prithvi TL features improve high daily productivity classification over ordinary modulation at comparable bytes.",
+  "physical_object": "Frozen Prithvi EO V2 tiny TL, native year/day and location, shared linear classifier",
+  "mirror_coordinate": "96 adjacent feature pair angles per quarter plus per platform, added before rotation",
+  "logical_multiplicity": "four calendar quarters by S30/L30, eight candidate roles",
+  "prior_art_refs": [
+    "PA348"
+  ],
+  "controls": [
+    "native linear",
+    "additive calendar and platform intercepts",
+    "matched pair scalar gate",
+    "matched rank3 interaction",
+    "independent eight heads",
+    "quarter rotation only",
+    "sensor rotation only",
+    "wrong quarter+platform at inference"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      85
+    ],
+    "selection_metric": "execution checks only. Train all non-2020 rows outside UTM zones 10,15,31,32. Above training median GPP. No test label selection."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      85,
+      185,
+      285
+    ],
+    "locked_before_access": true,
+    "selection": "2020 only in zones 10,15,31,32. No shared sites. Site mean binary macro F1 with absent class zero. Average seeds then sites."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "encoder",
+      "normalization",
+      "head",
+      "addresses",
+      "thresholds and metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PASS if +.02 over strongest baseline including private and positive on 60% sites vs that method, smaller than private, better than wrong addresses. PROMISING if +.01 vs native and gate, smaller than private and better than wrong.",
+  "failure_gate": "FAIL otherwise. NOT ESTABLISHED if fewer than 6 test sites, fewer than 20 observations either platform, or native fails to beat train majority constant.",
+  "boundaries": [
+    "GPP threshold proxy from HLS flux towers, single frame per observation, no segmentation or temporal sequence claim. Metadata and first CSV record inspected before registration. No weather inputs."
+  ]
+}
