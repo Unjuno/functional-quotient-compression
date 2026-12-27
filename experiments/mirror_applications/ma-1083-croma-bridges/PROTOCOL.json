@@ -1,0 +1,109 @@
+{
+  "experiment_id": "MA-1083",
+  "title": "CROMA SAR query to optical key transport",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM / STORAGE / RUNTIME",
+  "base_commit": "25b0aaf65c5c27e90655097d11d3f2da8487ea19",
+  "hypothesis": "Head-specific orthogonal output views of one projection can replace separate SAR query and optical key projections at every joint layer while keeping paired flood segmentation within .010 native mIoU, beating comparable simple sharing by .005 and maintaining cross-sensor retrieval.",
+  "physical_object": "One shared 768 square FP32 map per fusion layer replaces two. Preserve separate SAR/optical encoders and GAP FFNs, native joint self-attention, values, outputs, layer norms and FFNs.",
+  "mirror_coordinate": "For each layer and head solve Procrustes R Q ~= K using SVD of K Q^T. Shared W=(Q+R^T K)/2, effective SAR W and optical R W, applied on projected tokens. Store full 48x48 per head. No token-time fitting.",
+  "logical_multiplicity": "Two logical roles of each cross-attention projection. Direction fixed by CROMA. No reverse fusion or new sensors claimed.",
+  "prior_art_refs": [
+    "PA346"
+  ],
+  "controls": [
+    "native",
+    "tie",
+    "gain",
+    "lowrank",
+    "free",
+    "view",
+    "transpose",
+    "private"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      108301
+    ],
+    "selection_metric": "Frozen joint 64 patch vectors, binary pixel labels predicted by patch logits repeated 8x8. Train ridge to valid-pixel water fraction with valid pixel weights. Center and L2 normalize per token after subtracting mean train feature, intercept via weighted centering. Native dev mIoU maximizes over ridge [.01,.1,1,10] x thresholds [.25,.4,.5,.6], earliest tie. Apply same settings to all clean fitted readouts, zero updates. Report native probe frozen across variants as secondary diagnostic."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      108310,
+      108311,
+      108312,
+      108313
+    ],
+    "locked_before_access": true,
+    "rule": "108310 used for 2000 paired site bootstrap draws within events. Other seeds control speckle only. Report leaving out each event. No held tuning."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "Common encoder, fusion, GAP, norms, preprocessing, configuration including positional reconstruction. All six Q/K connectors with factors and metadata. Binary readout with threshold and mean. FP32 safetensors, charge full stored tensors and actual headers. Reload before evaluation."
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true,
+    "timing": "CPU three threads batch four first held clean. 2 warmup 9 rounds end-to-end including in-memory normalization, both encoders, GAP, joint, patch decisions, excluding matching gallery and disk. 4 warmup 31 joint-only rounds, 5 warmup 41 connector-only rounds. Rotating order. Record ns, medians, p95, throughput, active MAC proxy."
+  },
+  "success_gate": "View bridge <=55% native and <=105% lowrank, smaller total. Clean view mIoU >= native-.010, >= max(tie,gain,lowrank,free)+.005, >=transpose+.002, >=private-.010, water IoU >= native-.020. Per stress mean mIoU gap vs same-condition native >=-.020 for shift, mismatch and average speckle. Retrieval unchanged. PASS also requires all clean paired lower 95% bounds >0 against simple methods, no event omission gap below -.02 vs native and full latency <=1.15 native. PROMISING for eligible point and storage success with extra misses.",
+  "failure_gate": "Eligible failure of any point, stress or byte gate. Keep private rescue separate.",
+  "boundaries": [
+    "Held controls condition on three selected flood events. Date offset confounded with country. Synthetic speckle is an intervention, not a physical sensor emulator. Retrieval cannot demonstrate bridge improvement. No new pretraining or capacity claim."
+  ],
+  "release": {
+    "code": "https://github.com/antofuller/CROMA",
+    "commit": "59505a6bcadbf36ba20767270154bf9f3067c5e7",
+    "file": "CROMA_base.pt",
+    "repo": "antofuller/CROMA",
+    "revision": "0dd28e3d633bd6715856ae9890e8c49360040598",
+    "sha256": "0238d814b53108f3574bf1ea240e38a0a6edd46173816d9a6962070561893b63",
+    "length": 777563846,
+    "source_digest": "a38567beed29eb08108a47cdc97fe98aec50fd4be0bd98a5266bcd18aafb7c5b",
+    "architecture": "Official base 16 heads, 6 radar, 12 optical and 6 fusion blocks. 64x64 input, 8x8 patches. Require strict state and native deployment parity."
+  },
+  "operators": {
+    "tie": "Arithmetic mean of Q and K",
+    "gain": "Mean plus independent output diagonal gains for Q and K via weight LS",
+    "lowrank": "Mean plus independent rank-12 SVD residuals on Q and K, same tensor count as view",
+    "free": "Same aligned W as view, replace R by headwise unconstrained LS map K W^T (W W^T)^+.",
+    "view": "For each layer and head solve Procrustes R Q ~= K using SVD of K Q^T. Shared W=(Q+R^T K)/2, effective SAR W and optical R W, applied on projected tokens. Store full 48x48 per head. No token-time fitting.",
+    "transpose": "R^T instead of R, keep view classifier",
+    "private": "View plus independent rank-48 SVD correction to each remaining Q and K residual. Private frontier point."
+  },
+  "data": {
+    "url": "https://storage.googleapis.com/sen1floods11/v1.1/",
+    "dataset": "Sen1Floods11 v1.1 HandLabeled",
+    "catalog": {
+      "Label.json": "ddd5bb3b4da6aba676152869019d917d46d01f81afcd006808e399ac36afe373",
+      "S1.json": "bfcf10dda7782dc4e931c66245f3da972d1418031c5cf9c3de1e89698b68acd5",
+      "metadata.geojson": "29790ad85135d03ebc73af1e582907901e43c3aa411b6f571a8a32ac7f1db536",
+      "S2.json": "73bf63e5b0b4cd29e12c272dbd64c6a74ad707d2a9fff108967dbe957b72bf71"
+    },
+    "previous": "fc1370f73bdfc79d82a93ab561f69397b3ca69942e2e2b3bfa2dd55607cbcce2",
+    "exclusions": "All 148 MA-1081 AM-01 IDs. Exclude Mekong for event metadata mismatch. Bolivia exhausted. Same remaining event split as previous study. Fresh image IDs, previously studied events.",
+    "train": {
+      "Ghana": 16,
+      "India": 16,
+      "Paraguay": 16,
+      "Somalia": 10
+    },
+    "dev": {
+      "Spain": 12,
+      "Nigeria": 6
+    },
+    "test": {
+      "Pakistan": 13,
+      "Sri-Lanka": 22,
+      "USA": 22
+    },
+    "order": "First n remaining per event in ascending sha256 of MA1083:ID. Center 64x64 from 512. Full 13 S2 bands except B10 index 10. S1 VV,VH dB. Fixed training mean and sample sd per channel, clip +/-2 sd then truncate uint8 and divide by 255. Nonfinite values zero before fitting. Ignore -1 labels.",
+    "registration": "Require common EPSG4326 512-square bounds within 1e-8 degrees for all 3 objects, minimum 100 km across splits, |event date gap| <=2 days. Report same-day and 2-day events separately. No individual pixel time metadata.",
+    "stress": "Hold labels and fits fixed. Shift optical crop right by 8 pixels using source margin. Cyclically mismatch optical by one site within each event in manifest order. SAR speckle synthetic independent Gamma(4,1/4) intensities added as 10log10 factor in dB using NumPy RNG seeds 108311,108312,108313. Report all 6 conditions, event gap strata, per-event and aggregate. Matched native sensor-only GAP cosine retrieval R@1,5 both directions per condition all held sites, ties stable by manifest index. GAP is upstream and shared by every bridge."
+  },
+  "support": "NOT ESTABLISHED if alignment/geography fails, <50 sites, <3 events, <500 water or <5000 land positions, native clean mIoU <.55, water IoU <.15 or average directional R@5 <=5/N. Require official native parity within 2e-5."
+}
