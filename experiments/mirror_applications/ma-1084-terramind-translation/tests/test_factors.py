@@ -1,5 +1,5 @@
 import torch
-from factors import solve, recover, methods
+from factors import methods, recover, solve
 
 
 def test_blocks():
