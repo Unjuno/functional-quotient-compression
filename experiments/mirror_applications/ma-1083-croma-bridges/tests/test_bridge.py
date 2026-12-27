@@ -106,6 +106,20 @@ class Test(unittest.TestCase):
         self.assertEqual([len(p[k]) for k in ["train", "dev", "test"]], [58, 18, 57])
         self.assertEqual({r["gap"] for r in p["test"]}, {0, 2})
 
+    def test_axis(self):
+        f = torch.zeros(1, 64, 768)
+        f[0, :, 0] = 2
+        w = torch.zeros(768)
+        w[0] = 1
+        h = {"mean": torch.zeros(768), "w": w, "bias": 0, "threshold": 0.5}
+        self.assertTrue(classify(f, h).all())
+        self.assertFalse((torch.nn.functional.normalize(f, dim=1) @ w > 0.5).any())
+
+    def test_confirmation(self):
+        p = plan()
+        self.assertEqual(len(p["confirm"]), 37)
+        self.assertFalse({v["id"] for v in p["test"]} & {v["id"] for v in p["confirm"]})
+
     def test_serialization(self):
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / "bank.st"

@@ -1,3 +1,3 @@
-# MA-1083 · Original audit invalid
+# MA-1083 · AM-02 · SCREENING
 
-See [normalization incident](INCIDENT.md). The original quality numbers are quarantined. Native retrieval independently misses the support floor. AM-02 corrects the implementation, with the same gates and additional disjoint IDs.
+Corrected scoring normalizes the final axis. See [the incident and preregistered correction](INCIDENT.md). The original segmentation metrics are invalid. Report fresh confirmation and replay separately. The remaining 37 locations cannot meet the original 50-site and three-event minimum. No eligibility change.

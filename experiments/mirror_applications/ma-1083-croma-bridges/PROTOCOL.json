@@ -103,9 +103,13 @@
       "Sri-Lanka": 22,
       "USA": 22
     },
-    "order": "First n remaining per event in ascending sha256 of MA1083:ID. Center 64x64 from 512. Full 13 S2 bands except B10 index 10. S1 VV,VH dB. Fixed training mean and sample sd per channel, clip +/-2 sd then truncate uint8 and divide by 255. Nonfinite values zero before fitting. Ignore -1 labels.",
+    "order": "First n remaining per event in ascending sha256 of MA1083:ID. Center 64x64 from 512. Full 13 S2 bands except B10 index 10. S1 VV,VH dB. Fixed training mean and sample sd per channel, clip +/-2 sd then truncate uint8 and divide by 255. Nonfinite values zero before fitting. Ignore -1 labels. Confirmation takes the next available IDs per event, in the same order.",
     "registration": "Require common EPSG4326 512-square bounds within 1e-8 degrees for all 3 objects, minimum 100 km across splits, |event date gap| <=2 days. Report same-day and 2-day events separately. No individual pixel time metadata.",
-    "stress": "Hold labels and fits fixed. Shift optical crop right by 8 pixels using source margin. Cyclically mismatch optical by one site within each event in manifest order. SAR speckle synthetic independent Gamma(4,1/4) intensities added as 10log10 factor in dB using NumPy RNG seeds 108311,108312,108313. Report all 6 conditions, event gap strata, per-event and aggregate. Matched native sensor-only GAP cosine retrieval R@1,5 both directions per condition all held sites, ties stable by manifest index. GAP is upstream and shared by every bridge."
+    "stress": "Hold labels and fits fixed. Shift optical crop right by 8 pixels using source margin. Cyclically mismatch optical by one site within each event in manifest order. SAR speckle synthetic independent Gamma(4,1/4) intensities added as 10log10 factor in dB using NumPy RNG seeds 108311,108312,108313. Report all 6 conditions, event gap strata, per-event and aggregate. Matched native sensor-only GAP cosine retrieval R@1,5 both directions per condition all held sites, ties stable by manifest index. GAP is upstream and shared by every bridge.",
+    "confirm": {
+      "Sri-Lanka": 5,
+      "USA": 32
+    }
   },
   "support": "NOT ESTABLISHED if alignment/geography fails, <50 sites, <3 events, <500 water or <5000 land positions, native clean mIoU <.55, water IoU <.15 or average directional R@5 <=5/N. Require official native parity within 2e-5.",
   "amendments": [
@@ -114,6 +118,12 @@
       "stage": "after development before held opening",
       "file": "AMENDMENT.md",
       "change": "Add rank60 arithmetic tie comparator to private, no change to original gates."
+    },
+    {
+      "id": "AM-02",
+      "registration": "353ea51c",
+      "rule": "INCIDENT.md",
+      "correction": "Normalize last dimension during train, development and inference. Replay original test IDs as diagnostic. Test on remaining 37 sites with unchanged eligibility constraints. No pooling."
     }
   ]
 }

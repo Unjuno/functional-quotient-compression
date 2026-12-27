@@ -136,14 +136,26 @@ def audit(resume):
                 + "\n"
             )
     allowed("test")
-    raw, test = assemble("test")
+    for panel in ("confirm", "test"):
+        log = LOG if panel == "confirm" else LOG / "replay"
+        log.mkdir(exist_ok=True)
+        target = (
+            ROOT / "RESULTS_CORE.csv" if panel == "confirm" else ROOT / "REPLAY.csv"
+        )
+        if resume and (log / "AUDIT.json").exists() and target.exists():
+            continue
+        run_panel(net, stats, banks, heads, doc, panel, log, target)
+
+
+def run_panel(net, stats, banks, heads, doc, panel, log, target):
+    raw, test = assemble("test", panel)
     gaps = {s: distance(test["centers"], v["centers"]) for s, v in doc["media"].items()}
     print(test["counts"], gaps, flush=True)
     a, b = perturb(raw, test["events"], "clean")
     install(net, banks["native"], "native")
     parity = verify_native(net, stats, a[:2], b[:2])
-    write(LOG / "TEST.json", {"media": test, "distances": gaps, "parity": parity})
-    clocks = LOG / "TIMING.json"
+    write(log / "TEST.json", {"media": test, "distances": gaps, "parity": parity})
+    clocks = log / "TIMING.json"
     if not clocks.exists():
         write(clocks, benchmark(net, stats, banks, heads, a[:4], b[:4]))
     times = read(clocks)
@@ -167,19 +179,21 @@ def audit(resume):
             cm[cond][k] = torch.stack([confusion(raw["y"], p) for p in preds])
             refs[k] = {"pred": tensor_sha(preds), "features": tensor_sha(f)}
         assert retrieval(st) == retrievals[cond]
-        rec = save(WORK / f"{cond}-features.st", {**data, **st}, {"condition": cond})
+        rec = save(
+            WORK / f"{panel}-{cond}-features.st", {**data, **st}, {"condition": cond}
+        )
         traces[cond] = {"file": rec, "records": refs, "seconds": perf_counter() - start}
         print(cond, "done", traces[cond]["seconds"], flush=True)
     rows, ci, decision = outcome(cm, test, doc, retrievals, times, gaps)
     write(
-        LOG / "CONFUSIONS.json",
+        log / "CONFUSIONS.json",
         {s: {k: v.tolist() for k, v in g.items()} for s, g in cm.items()},
     )
     write(
-        LOG / "AUDIT.json",
+        log / "AUDIT.json",
         {"traces": traces, "retrieval": retrievals, "ci": ci, "decision": decision},
     )
-    (ROOT / "RESULTS_CORE.csv").write_text(csv_data(rows))
+    (target).write_text(csv_data(rows))
     print(decision, flush=True)
 
 

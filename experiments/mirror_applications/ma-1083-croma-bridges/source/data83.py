@@ -26,8 +26,11 @@ def plan():
             if name not in excluded:
                 rows.setdefault(name, {})[k] = obj
     result = {}
-    for split in ["train", "dev", "test"]:
+    for split in ["train", "dev", "test", "confirm"]:
         sites = []
+        if split == "confirm":
+            for item in result["test"]:
+                del rows[item["id"]]
         for event, n in D[split].items():
             a, b = [datetime.date.fromisoformat(dates[event][k]) for k in ("s1", "s2")]
             gap = abs((a - b).days)
@@ -49,7 +52,7 @@ def plan():
                     }
                 )
         result[split] = sites
-    assert len({s["id"] for p in result.values() for s in p} - excluded) == 133
+    assert len({s["id"] for p in result.values() for s in p} - excluded) == 170
     return result
 
 
@@ -88,7 +91,7 @@ def fetch(arg):
             time.sleep(2**trial)
 
 
-def assemble(split):
+def assemble(split, panel="test"):
     allowed(split)
     records = plan()
     if (LOG / "INPUTS.json").exists():
@@ -96,7 +99,9 @@ def assemble(split):
     else:
         assert split == "train"
         write(LOG / "INPUTS.json", records)
-    rows = records[split]
+    if panel != "test":
+        assert split == "test" and panel == "confirm"
+    rows = records[panel if split == "test" else split]
     tasks = [(split, obj) for r in rows for obj in r["files"].values()]
     with ThreadPoolExecutor(6) as pool:
         hashes = dict(pool.map(fetch, tasks))

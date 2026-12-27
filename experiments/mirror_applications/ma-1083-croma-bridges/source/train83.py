@@ -3,7 +3,7 @@ from time import perf_counter
 import torch
 from bridge83 import export, install, joint, moments, restore, stems, verify_native
 from data83 import assemble, distance, perturb
-from io83 import LOCK, LOG, OPEN, TAGS, WORK, load, save, write
+from io83 import LOCK, LOG, OPEN, ROOT, TAGS, WORK, load, read, save, write
 from torch.nn import functional as F
 
 
@@ -16,7 +16,7 @@ def solve(x, y, r):
     water = blocks(y).eq(1).sum(-1).flatten().double()
     z = x.flatten(0, 1)
     mean = z.double().mean(0).float()
-    a = F.normalize(z - mean).double()
+    a = F.normalize(z - mean, dim=-1).double()
     avg = (a.T @ counts) / counts.sum()
     base = water.sum() / counts.sum()
     a = a - avg
@@ -27,7 +27,7 @@ def solve(x, y, r):
 
 
 def classify(x, h):
-    return F.normalize(x - h["mean"]) @ h["w"] + h["bias"] >= h["threshold"]
+    return F.normalize(x - h["mean"], dim=-1) @ h["w"] + h["bias"] >= h["threshold"]
 
 
 def confusion(y, p):
@@ -89,6 +89,9 @@ def fit(folder=WORK):
     start = perf_counter()
     parts = [assemble(k) for k in ["train", "dev"]]
     media = {k: t for k, (_, t) in zip(["train", "dev"], parts, strict=True)}
+    assert all(
+        media[k] == read(ROOT / "incident/runs/FIT.json")["media"][k] for k in media
+    )
     geo = distance(media["train"]["centers"], media["dev"]["centers"])
     assert geo >= 100
     y, t = [x["y"] for x, _ in parts]
@@ -115,6 +118,11 @@ def fit(folder=WORK):
             h["threshold"] = torch.tensor(opt["threshold"])
             rec = save(folder / (tag + "-probe.st"), h, {"op": "center_l2_ridge_ge"})
         head = load(rec, folder)[0]
+        z = b.double() - head["mean"].double()
+        reference = (z @ head["w"].double()) >= (
+            head["threshold"].double() - head["bias"].double()
+        ) * z.norm(dim=-1).clamp_min(1e-12)
+        assert torch.equal(reference, classify(b, head))
         result[tag] = {
             "head": rec,
             "dev": metrics(confusion(t, classify(b, head))),

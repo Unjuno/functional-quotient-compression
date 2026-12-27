@@ -113,20 +113,78 @@ def verify(record, rebuild):
         capture_output=True,
         text=True,
     )
-    assert "Ran 13 tests" in result.stderr
+    assert "Ran 15 tests" in result.stderr
     doc = read(LOG / "FIT.json")
-    initial = read(LOG / "INITIAL_FIT.json")
-    for k in initial["records"]:
-        assert stripped(initial["records"][k]) == stripped(doc["records"][k])
-        assert initial["banks"][k] == doc["banks"][k]
-    assert initial["selection"] == doc["selection"]
+    initial = read(ROOT / "incident/runs/FIT.json")
+    assert initial["banks"] == doc["banks"] and initial["common"] == doc["common"]
     with tempfile.TemporaryDirectory(dir=WORK) as tmp:
         rerun = fit(WORK if rebuild else Path(tmp))
         assert stripped(rerun) == stripped(doc)
     print("reproduced all training", flush=True)
     net, cal, banks, heads = payloads(doc)
-    raw, media = assemble("test")
-    test = read(LOG / "TEST.json")
+    restored = {}
+    for k, r in initial["records"].items():
+        f = WORK.parent / "work-1083" / r["head"]["file"]
+        if not f.exists():
+            from train83 import solve
+
+            raw, _ = assemble("train")
+            a, b = perturb(raw, doc["media"]["train"]["events"], "clean")
+            install(
+                net,
+                banks["view" if k == "transpose" else k],
+                "view" if k == "transpose" else k,
+            )
+            feat = fused(net, encode(net, a, b, cal))
+            legacy = solve(feat, raw["y"], initial["selection"]["reg"])
+            legacy["threshold"] = torch.tensor(initial["selection"]["threshold"])
+            f.parent.mkdir(exist_ok=True)
+            assert save(f, legacy, {"op": "center_l2_ridge_ge"}) == r["head"]
+        restored[k] = load(r["head"], f.parent)[0]
+    reports = {}
+    for panel in ("confirm", "test"):
+        reports[panel] = verify_panel(
+            panel, doc, net, cal, banks, heads, rebuild, restored
+        )
+    decision = reports["confirm"]["decision"]
+    result = {
+        "experiment_id": "MA-1083",
+        "decision": decision["decision"],
+        "verification_passed": True,
+        "tests": {"passed": 15, "failed": 0},
+        "freeze": lock,
+        "rows": 54,
+        "panels": reports,
+        "site_confusions": sum(p["sites"] for p in reports.values()),
+        "connector_max": max(p["error"] for p in reports.values()),
+        "training_rebuilt": True,
+        "all_features_recomputed": True,
+        "fp64_combined_prediction_hashes": 108,
+        "incident_replayed": True,
+        "retrieval_rank_lists": 24,
+        "paired_intervals": 18,
+        "hashes": {
+            str(f.relative_to(ROOT)): digest(f)
+            for f in [
+                LOCK,
+                ROOT / "RESULTS_CORE.csv",
+                ROOT / "REPLAY.csv",
+                *LOG.rglob("*.json"),
+            ]
+        },
+    }
+    if record:
+        write(ROOT / "VERIFICATION.json", result)
+    else:
+        assert result == read(ROOT / "VERIFICATION.json")
+    print("verified", decision["decision"], result["site_confusions"], flush=True)
+
+
+def verify_panel(panel, doc, net, cal, banks, heads, rebuild, legacy):
+    log = LOG if panel == "confirm" else LOG / "replay"
+    target = ROOT / "RESULTS_CORE.csv" if panel == "confirm" else ROOT / "REPLAY.csv"
+    raw, media = assemble("test", panel)
+    test = read(log / "TEST.json")
     assert media == test["media"]
     gaps = {
         s: distance(media["centers"], v["centers"]) for s, v in doc["media"].items()
@@ -135,8 +193,8 @@ def verify(record, rebuild):
     install(net, banks["native"], "native")
     a, b = perturb(raw, media["events"], "clean")
     assert verify_native(net, cal, a[:2], b[:2]) == test["parity"]
-    trace = read(LOG / "AUDIT.json")
-    archived = read(LOG / "CONFUSIONS.json")
+    trace = read(log / "AUDIT.json")
+    archived = read(log / "CONFUSIONS.json")
     cm = {}
     total = 0
     largest = 0
@@ -158,6 +216,26 @@ def verify(record, rebuild):
             install(net, banks[k], k)
             z = fused(net, st)
             data[k] = z
+            if panel == "test":
+                old = read(ROOT / "incident/runs/AUDIT.json")["traces"][cond][
+                    "records"
+                ][k]
+                assert old["features"] == tensor_sha(z)
+                wrong = []
+                for label in [k, "native"]:
+                    h = legacy[label]
+                    bad = (
+                        torch.nn.functional.normalize(z - h["mean"], dim=1) @ h["w"]
+                        + h["bias"]
+                        >= h["threshold"]
+                    )
+                    wrong.append(bad)
+                assert tensor_sha(torch.stack(wrong)) == old["pred"]
+                if cond == "clean" and k == "native":
+                    assert (
+                        sum(int((p != alternative(z, legacy[k])).sum()) for p in wrong)
+                        == 1144
+                    )
             assert tensor_sha(z) == info["records"][k]["features"]
             preds = torch.stack([alternative(z, heads[tag]) for tag in [k, "native"]])
             assert tensor_sha(preds) == info["records"][k]["pred"]
@@ -179,36 +257,13 @@ def verify(record, rebuild):
                 == info["file"]
             )
         print("replayed", cond, flush=True)
-    t = read(LOG / "TIMING.json")
+    t = read(log / "TIMING.json")
     check_clocks(t)
     rows, ci, decision = outcome(cm, media, doc, trace["retrieval"], t, gaps)
     assert trace["ci"] == ci and decision == trace["decision"]
     intervals(cm["clean"], media["events"], ci)
-    assert csv_data(rows) == (ROOT / "RESULTS_CORE.csv").read_text()
-    result = {
-        "experiment_id": "MA-1083",
-        "decision": decision["decision"],
-        "verification_passed": True,
-        "tests": {"passed": 13, "failed": 0},
-        "freeze": lock,
-        "rows": len(rows),
-        "site_confusions": total,
-        "connector_max": largest,
-        "training_rebuilt": True,
-        "all_features_recomputed": True,
-        "fp64_prediction_hashes": 2 * len(rows),
-        "retrieval_rank_lists": 12,
-        "paired_intervals": len(ci),
-        "hashes": {
-            f.name: digest(f)
-            for f in [LOCK, ROOT / "RESULTS_CORE.csv", *LOG.glob("*.json")]
-        },
-    }
-    if record:
-        write(ROOT / "VERIFICATION.json", result)
-    else:
-        assert result == read(ROOT / "VERIFICATION.json")
-    print("verified", decision["decision"], total, flush=True)
+    assert csv_data(rows) == (target).read_text()
+    return {"decision": decision, "sites": total, "error": largest, "rows": len(rows)}
 
 
 if __name__ == "__main__":

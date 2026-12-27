@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOG = ROOT / "runs"
 OLD = ROOT.parent / "ma-1081-anysat-sensor-scale/flood/runs/INPUTS.json"
 EO = Path(os.environ.get("EO", Path.home() / ".cache/ma1083"))
-WORK = EO / "work-1083"
+WORK = EO / "work-1083-am02"
 WORK.mkdir(parents=True, exist_ok=True)
 CAT = EO / "flood-catalog"
 MEDIA = EO / "sen1floods"
@@ -79,7 +79,9 @@ def git(*a, root=ROOT):
 def manifest():
     paths = [
         ROOT / "AMENDMENT.md",
-        LOG / "INITIAL_FIT.json",
+        ROOT / "INCIDENT.md",
+        ROOT / "incident/runs/FIT.json",
+        ROOT / "incident/runs/INPUTS.json",
         ROOT / "PROTOCOL.json",
         LOG / "INPUTS.json",
         LOG / "FIT.json",

@@ -20,7 +20,7 @@ def counts(rows, index):
 
 
 def build():
-    sites = get("INPUTS")["test"]
+    sites = get("INPUTS")["confirm"]
     cm = get("CONFUSIONS")
     out = []
     all_ids = list(range(len(sites)))
