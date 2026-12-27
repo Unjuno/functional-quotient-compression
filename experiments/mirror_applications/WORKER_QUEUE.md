@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-27, MA-1091
+## Current handoff — 2026-12-27, MA-1092
+
+MA-1092 FAIL. DOFA sparse F1 .70686 View vs .66121 matched gate and .84806 independent. Incremental bytes 5012 View vs 5014 FP16 independent replay. Known task identity on EuroSAT only. Precision replay descriptive. No cross-sensor claim.
+
+Proceed to MA-1093 (PA345, PA347). Sweep sensor similarity and paid private residual allocations.
+
+## Previous handoff — 2026-12-27, MA-1091
 
 MA-1091 NOT ESTABLISHED. Prithvi change F1 .25547 View vs .26963 native and .33395 always positive. Seasonal false positives 30.43% View vs 29.76% same-byte gate. Annual CDL presence flips at 600 m only. No event mask or intra-year ground truth.
 

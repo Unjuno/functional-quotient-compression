@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1092 · FAIL · 2026-12-27
+
+MA-1092 FAIL. DOFA sparse F1 .70686 View vs .66121 matched gate and .84806 independent. Incremental bytes 5012 View vs 5014 FP16 independent replay.
+
+Known task identity on EuroSAT only. Precision replay descriptive. No cross-sensor claim. [Report](../../experiments/mirror_applications/ma-1092-sparse-landcover/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1092-sparse-landcover/VERIFICATION.json)
+
 ### MA-1091 · NOT ESTABLISHED · 2026-12-27
 
 MA-1091 NOT ESTABLISHED. Prithvi change F1 .25547 View vs .26963 native and .33395 always positive. Seasonal false positives 30.43% View vs 29.76% same-byte gate.
