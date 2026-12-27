@@ -1,3 +1,3 @@
-# MA-1083 · AM-02 · SCREENING
+# MA-1083 · NOT ESTABLISHED · AM-02 verified
 
-Corrected scoring normalizes the final axis. See [the incident and preregistered correction](INCIDENT.md). The original segmentation metrics are invalid. Report fresh confirmation and replay separately. The remaining 37 locations cannot meet the original 50-site and three-event minimum. No eligibility change.
+[Corrected results](RESULTS.md) cover 37 new sites and a separate 57-site replay. [Verification](VERIFICATION.json) includes 15 tests, 10,152 site confusion matrices, 108 combined FP64 prediction digests, 24 directional rank lists and 18 intervals. Both panels miss the clean retrieval floor. The original audit under incident/ is invalid. See the [correction](INCIDENT.md).
