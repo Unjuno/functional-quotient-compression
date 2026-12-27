@@ -58,6 +58,7 @@ def main(test):
             cut = g.median()
             y = (g > cut).float()
             for seed in [95, 195, 295] if test else [95]:
+                native = None
 
                 def init(seed=seed, x=x):
                     torch.manual_seed(seed)
@@ -102,7 +103,7 @@ def main(test):
                             opt.step()
                         fit = time.perf_counter() - start
                         if m == "native":
-                            pass
+                            native = p
                     with torch.no_grad():
                         b = save(
                             p,

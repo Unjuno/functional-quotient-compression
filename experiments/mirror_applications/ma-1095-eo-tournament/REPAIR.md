@@ -1,0 +1,1 @@
+During formatting before the freeze commit, automated unused-variable cleanup removed the native = p assignment in the native branch (F821). Restore the assignment from the executed development script and initialize the local before the loop. No scores inspected. Validate development predictions and sizes against the pre-format archive. No model or evaluation changes.
