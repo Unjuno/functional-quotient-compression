@@ -1,3 +1,3 @@
-# MA-1081 · SCREENING
+# MA-1081 · NOT ESTABLISHED · replication in progress
 
-Prior checks and preregistration committed in `078aa244fa92ad2eb83e2a22831ea10b55c4107b` on `ace1550bdfb7b5445cbc2567683449421bd1e46b`. Selection on the native development condition gave 24 epochs for all methods. Training uses only ratios 1 and 3 with Sentinel-1 and Sentinel-2. No images or labels from the held tiles, SPOT photographs or held-scale feature evaluations have been used. The additional [decomposition](DIAGNOSTICS.md) documents a diagnostic motivated by the simple controls on development. It cannot change the primary decision.
+[Primary results](RESULTS.md) and [full tables](TABLES.md) record the frozen 468-row evaluation. Native geographic transfer missed the registered support floors. All 108 diagnostic prediction comparisons passed. The full refit and verifier are running separately from the [event transfer study](flood/STATUS.md). Neither the decision nor the diagnostic modifies the frozen protocol.

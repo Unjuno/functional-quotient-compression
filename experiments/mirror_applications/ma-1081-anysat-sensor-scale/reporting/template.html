@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA-1081｜衛星画像で測る共有と補正</title>
+<style>
+:root{color-scheme:light;--paper:#f3f3ec;--surface:#fffefa;--text:#183532;--soft:#536766;--line:#d8ded6;--green:#055e52;--mint:#d8ece5;--rust:#ae4e29;--gold:#d8b662}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--paper);font-family:system-ui,"Noto Sans CJK JP","Hiragino Sans",sans-serif;font-size:14px;line-height:1.7;font-variant-numeric:tabular-nums}
+main{max-width:1210px;margin:auto;padding:0 32px 40px}header{display:flex;align-items:center;gap:12px;padding:26px 0 18px;border-bottom:1px solid #b9cac2}
+.id,.stamp,.eyebrow,.sn{font:600 11px ui-monospace,monospace;letter-spacing:.09em}header .stamp{margin-left:auto;color:var(--soft)}.icon{display:grid;grid-template-columns:repeat(3,7px);gap:2px;transform:rotate(-9deg)}.icon i{background:var(--green);height:7px}.icon i:nth-child(5),.icon i:nth-child(3){background:var(--gold)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3.5vw,41px);line-height:1.35;letter-spacing:-.045em;font-weight:670;margin:16px 0 8px}h2{font-size:21px;margin-bottom:8px;line-height:1.45}h3{font-size:15px;font-weight:620}p{max-width:72em}.soft,small{color:var(--soft)}.lead{padding:10px 0 20px}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px}.big{font-weight:680;font-size:30px;line-height:1.2}.tab,.pills{display:flex;gap:6px;flex-wrap:wrap}.tab{margin-bottom:6px;gap:12px}button,select{color:inherit;font:inherit;cursor:pointer;background:var(--surface);border:1px solid #b6c6bd;border-radius:7px;padding:8px 13px}
+button:hover,select:hover,button:focus-visible,select:focus-visible{border-color:var(--green);outline:2px solid #82c4b5;outline-offset:2px}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}.tab button{flex:1;text-align:left;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:650;gap:12px;padding:14px 18px}.tab small{color:inherit;font-size:12px;font-weight:400;opacity:.87}
+.section{margin:18px 0;background:var(--surface);border:1px solid var(--line);padding:23px 25px;border-radius:12px}.sectionHead{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}.sectionHead h2{margin:0}.sn{color:var(--green);padding-right:12px}.sticky{position:sticky;top:0;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;z-index:1;flex-wrap:wrap}.sticky p{font-weight:500}.sticky .flag{margin-left:auto}.flag{background:#f6e2d6;padding:5px 10px;color:#823500;font:650 13px ui-monospace,monospace;letter-spacing:.01em;border-radius:6px}
+.flag.good{background:var(--mint);color:var(--green)}.brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:19px}.kpi{padding:15px 17px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}.kpi p,.kpi small{font-size:13px;color:var(--soft)}.kpi b{display:block;margin:6px 0 3px;font-weight:660;font-size:clamp(21px,2.2vw,30px);line-height:1.4;letter-spacing:-.035em}.teal{color:var(--green)}.down{color:var(--rust)}.note{border-left:3px solid var(--gold);background:#f7f4e8;margin:12px 0 2px;padding:10px 16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:32px}.explain{padding:16px 18px;background:#f3f6f3;border-radius:8px}.diagram{display:grid;gap:6px}.bar{display:grid;grid-template-columns:minmax(75px,126px) 1fr 66px;gap:9px;align-items:center;line-height:1.45}.bar .axis{height:12px;border-radius:3px;background:#eef0ec}.axis i{display:block;border-radius:3px;background:#71988e;height:100%}.bar.view .axis i{background:var(--green)}.bar.ref .axis i{background:#d4a558}.bar.ref .label,.bar.view .label{font-weight:650}.bar b{text-align:right;font:600 13px ui-monospace,monospace}.bar .label{font-size:13px}
+table{font-size:13px;border-collapse:collapse;width:100%;white-space:nowrap}th,td{padding:8px 12px;text-align:right;border-bottom:1px solid #dde2dc}th{font-weight:600;font-size:12px;color:var(--soft);background:#f1f3ee}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--surface)}th:first-child{background:#f1f3ee}tr.focus td{background:#def0e9;font-weight:600}tr.selected td{background:#fbf2d9}.scroll{overflow-x:auto;margin-top:12px}td:not(:first-child){font-family:ui-monospace,monospace}.wide{max-width:100%}.shelf{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.shelf select{max-width:100%;padding-right:24px}.step{text-align:right;font-size:12px;color:var(--soft)}#range{padding:18px 0 13px}.line{position:relative;height:30px;margin:12px 15px 4px}.line:before{content:"";position:absolute;left:0;right:0;top:14px;border-top:1px solid #adb8b4}.zero{position:absolute;height:30px;width:1px;background:#6b7774}.strip{position:absolute;height:7px;top:11px;border-radius:4px;background:var(--green)}.dot{position:absolute;width:15px;height:15px;border-radius:50%;background:#17433d;top:7px;border:2px solid white;box-shadow:0 0 0 1px #1e5148;transform:translateX(-50%)}.ticks{display:flex;justify-content:space-between;font:12px ui-monospace,monospace;color:var(--soft)}.explain .big{font-size:28px;margin:10px 0}.smallline{font-size:13px;margin:10px 0}.dataBox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.dataBox .bar{grid-template-columns:76px 1fr 67px}.math{font:14px ui-monospace,monospace;padding:10px 0;margin-top:4px}.rules{display:flex;flex-wrap:wrap;gap:8px}.rule{display:inline-flex;align-items:center;gap:8px;border:1px solid #cfdbd0;padding:4px 10px;border-radius:6px;background:#f8fbf7}.rule em{font-style:normal;font-weight:650}.rule.no{background:#fef3ed;color:#9c4421;border-color:#ead4c8}.legend{font-size:12px;color:var(--soft);margin:8px 0}.muted{opacity:.85}.eyebrow{color:var(--green);font-size:12px}footer{font-size:12px;color:var(--soft);padding:10px 3px 0}code{overflow-wrap:anywhere}select{font-size:14px}#info{padding:9px 1px 0}.titleBlock{flex-grow:1}.compact{max-width:660px}
+@media(max-width:840px){main{padding:0 18px 22px}.pair{grid-template-columns:1fr;gap:20px}.tab button{display:block;text-align:left;padding:12px}.tab small{display:block;font-size:11px}.sticky{position:static}.brief{gap:9px}.kpi{padding:12px}.kpi p,.kpi small{font-size:12px}.section{padding:18px}.sticky .flag{margin-left:0}.pills button{padding:7px 10px}.step{text-align:left}.bar .label{font-size:12px}header .id{font-size:10px}}
+@media(max-width:560px){h1{font-size:clamp(18px,5.85vw,24px);letter-spacing:-.025em}main{padding:0 12px 24px}header{padding:18px 0 14px}.stamp{display:none}.lead{padding-bottom:12px}.hero{display:block}.tab{gap:6px}.tab button{font-size:14px;padding:10px}.tab small{font-size:10px}.brief{grid-template-columns:1fr 1fr;gap:8px;padding-top:10px}.kpi:first-child{grid-column:span 2}.section{padding:15px 12px;margin:12px 0}.sectionHead{gap:9px}.sectionHead h2{font-size:18px}h2{font-size:18px}.bar{grid-template-columns:106px 1fr 58px;gap:6px}.sn{padding-right:7px}.dataBox{grid-template-columns:1fr}.big{font-size:24px}.sticky{gap:8px}.pills{gap:5px}.pills button{font-size:13px}.shelf{gap:7px}.shelf select{padding:7px}.note{padding:8px 11px}.kpi b{font-size:21px}th,td{padding:8px 9px}p{font-size:13px}.explain{padding:13px}.math{font-size:12px}.sticky p{width:100%}}
+@media print{.sticky{position:static}.scroll{overflow:visible}body{font-size:10px}.section{break-inside:avoid}.tab button{padding:5px}th,td{padding:4px}}
+</style></head><body>
+<main><header><div class="icon"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="id">MA-1081 &nbsp; / &nbsp; ANYSAT &nbsp; · &nbsp; PA347</span><span class="stamp">MIRROR / VIEW &nbsp; 2026.12</span></header>
+<div class="lead"><div class="hero"><div class="titleBlock"><h1>衛星画像で測る共有と補正の効果</h1><p class="soft">1つの画像モデルに、センサーと画素間隔で切り替える補正を加えました。比較対象を変えると、どの差が残るでしょうか。</p></div></div></div>
+<nav id="study" class="tab" aria-label="実験"></nav>
+<div class="sticky"><div class="pills" id="panel" aria-label="評価条件"></div><span class="flag" id="status"></span></div>
+<div id="info" class="soft"></div>
+<div id="summary" class="brief" aria-live="polite"></div>
+<section class="section">
+<div class="sectionHead"><h2><span class="sn">01</span>どの方式が正確か</h2><div class="shelf"><label for="ref">比較する方式</label><select id="ref"></select></div></div>
+<div class="pair"><div><div id="chart" class="diagram"></div><p class="legend">横軸は mIoU の0から1。上がるほど正確です。色の濃い緑が提案方式、金色が選択した方式です。</p></div>
+<div class="explain"><h3 id="effecttitle"></h3><div id="range"></div><div id="explain"></div><div class="scroll"><table id="seeds"></table></div></div></div>
+<p class="note" id="boundary"></p>
+</section>
+<section class="section"><div class="sectionHead"><h2><span class="sn">02</span>どの条件で差がつくか</h2><span class="step">選択した2方式を比較</span></div>
+<div id="breakdown" class="scroll"></div><div id="regions" class="scroll"></div><div id="classes" class="scroll"></div><p class="smallline soft" id="siteNote"></p></section>
+<section class="section"><div class="sectionHead"><h2><span class="sn">03</span>保存量と推論時間</h2><div class="shelf"><label for="timing">速度測定</label><select id="timing"></select></div></div>
+<p class="soft" id="budget"></p><div class="scroll" id="cost"></div><p class="smallline soft" id="clocknote"></p></section>
+<section class="section"><div class="sectionHead"><h2><span class="sn">04</span><span id="detailtitle"></span></h2></div><div id="parts"></div></section>
+<section class="section"><div class="sectionHead"><h2><span class="sn">05</span>事前に決めた判定条件</h2></div><div id="rules" class="rules"></div><p class="smallline" id="verdict"></p><div id="system" class="soft"></div></section>
+<footer><p>Unjuno / functional-quotient-compression　研究記録 MA-1081・AM-01</p><p>データ提供　IGNF / PASTIS-HD、THEIA・Copernicus、DINAMIS、Cloud to Street / Sen1Floods11。モデル提供　Astruc ほか、AnySat。集計値のみを収録しています。</p></footer></main>
+<script>
+"use strict";
+const data=__OBSERVATIONS__;
+const el=x=>document.getElementById(x);
+const label={native:'共通分類器',private:'個別分類器',gate:'ゲート',rank1:'ランク1',scalar:'係数のみ',common:'共通の空間補正',spatial:'固定の空間補正',view:'提案方式',free:'自由な空間補正',interpolate:'個別の線形補間',zero:'補正を無効化',swap:'センサー入替',fixed:'強度を固定',linear:'直接の点補正',direct:'直接フィルタ',independent:'4つの空間補正',folded:'変換済みの提案'};
+const desc={native:'全条件で同じ分類器を使用',private:'センサーと学習解像度の組ごとに別の分類器を持ち、最も近いものを使用',gate:'同じ規模の係数で画素ごとのチャネルを補正',rank1:'入力から出力へのランク1の残差',scalar:'センサーごとに1個の係数で空間補正',common:'センサー間で同じ係数ベクトルを共有',spatial:'センサーごとに一定の強度で空間補正を学習',free:'補正の向きも自由に学習',interpolate:'個別分類器の出力を線形補間または外挿',zero:'提案方式の学習済み係数をゼロにして推論',swap:'提案方式で使うセンサー種別を交換',fixed:'提案方式の学習後に強度を1に固定',linear:'画素ごとの直接的な1次補正',direct:'局所的な差に掛ける係数を直接学習',independent:'4つの独立した空間フィルタを学習し、解像度で補間',folded:'学習済み提案方式の積を前もって計算し、その値を保存'};
+const sn={s1:'Sentinel-1',s2:'Sentinel-2',spot:'SPOT'};
+const panels={crop:{GSD:'新しい画素間隔',BOTH:'新しいセンサーと間隔',SENSOR:'新しいセンサー',KNOWN:'学習済み条件'},water:{s1_held:'レーダー・新間隔',s2_held:'光学・新間隔',s1_known:'レーダー・既知',s2_known:'光学・既知'}};
+const fix=(n,d=5)=>n.toFixed(d), signed=(n,d=5)=>(n>0?'+':'')+fix(n,d), fmt=n=>n.toLocaleString('ja-JP');
+const pct=n=>signed(n*100,3)+' pt';
+const row=(cols,cls='')=>'<tr class="'+cls+'">'+cols.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+const header=c=>'<thead><tr>'+c.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead>';
+const table=(c,b)=>'<table>'+header(c)+'<tbody>'+b+'</tbody></table>';
+const btt=(k,n,v)=>'<button type="button" data-key="'+k+'" aria-pressed="'+(v===k)+'">'+n+'</button>';
+const choices=(items,words)=>items.map(k=>'<option value="'+k+'">'+words[k]+'</option>').join('');
+let task='crop',stage='GSD',ref='spatial',sensor='s1';
+function selectTask(k){task=k;choose(Object.keys(panels[k])[0]);}
+function choose(k){stage=k;const d=data[task];ref=task==='crop'?d.groups[k].simple:'direct';sensor=d.groups[k].cells[0].split('-')[0];draw()}
+function draw(){
+const d=data[task],g=d.groups[stage],water=task==='water',scores=g.scores,v=scores.view,b=scores[ref],e=g.vs[ref],a=d.sizes.view,f=d.sizes.private;
+const mt=Object.keys(panels[task]);
+el('study').innerHTML=btt('crop','農地の分類<small>PASTIS-HD　64地点</small>',task)+btt('water','水域の判別<small>Sen1Floods11　60地点</small>',task);
+el('panel').innerHTML=mt.map(k=>btt(k,panels[task][k],stage)).join('');
+el('status').textContent=(water?'AM-01 ':'本試験 ')+d.verdict.decision;
+el('status').className='flag'+(['PROMISING','PASS'].includes(d.verdict.decision)?' good':'');
+el('info').textContent=(water?'評価専用の洪水イベント4件。レーダーと光学は各1時点です。':'フランスの評価専用2地域。Sentinelは4時点、SPOTは1時点です。')+' '+(g.eligible?'この条件は判定の対象です。':'この条件は事前の最低要件を満たさず、数値は参考値です。');
+const kpi=(t,q,w,clr='')=>'<div class="kpi"><p>'+t+'</p><b class="'+clr+'">'+q+'</b><small>'+w+'</small></div>';
+el('summary').innerHTML=kpi('提案方式の mIoU',fix(v.miou),'Macro F1　'+fix(v.macro_f1),'teal')+kpi(label[ref]+'との差',signed(e.delta,5),'区間下限　'+signed(e.ci[0],5),e.delta<0?'down':'teal')+kpi('個別分類器比の削減',fix((1-a.head_bytes/f.head_bytes)*100,2)+'%','全体では '+fix((1-a.total_bytes/f.total_bytes)*100,4)+'%');
+if(el('ref').dataset.task!==task){el('ref').innerHTML=choices(d.methods.filter(k=>k!=='view'),label);el('ref').dataset.task=task}
+el('ref').value=ref;
+el('chart').innerHTML=d.methods.slice().sort((i,j)=>scores[j].miou-scores[i].miou).map(k=>'<div class="bar '+(k==='view'?'view':k===ref?'ref':'')+'"><span class="label">'+label[k]+'</span><span class="axis"><i style="width:'+100*scores[k].miou+'%"></i></span><b>'+fix(scores[k].miou)+'</b></div>').join('');
+el('effecttitle').textContent='提案方式 − '+label[ref];
+const L=Math.max(.0005,Math.abs(e.ci[0]),Math.abs(e.delta),Math.abs(e.ci[1]))*1.18,ptr=x=>50+x/L*50;
+el('range').innerHTML='<div class="big">'+pct(e.delta)+'</div>地点ごとの対応を保った95%区間<br>'+pct(e.ci[0])+' 〜 '+pct(e.ci[1])+'<div class="line"><span class="zero" style="left:50%"></span><span class="strip" style="left:'+ptr(e.ci[0])+'%;width:'+(ptr(e.ci[1])-ptr(e.ci[0]))+'%"></span><i class="dot" style="left:'+ptr(e.delta)+'%"></i></div><div class="ticks"><span>比較方式が高い</span><span>0</span><span>提案方式が高い</span></div>';
+el('explain').innerHTML='<p><strong>'+label[ref]+'</strong>　'+desc[ref]+'。</p><p class="smallline soft">単純な比較方式の最高値は'+label[g.simple]+'（'+fix(scores[g.simple].miou)+'）。個別・高自由度方式の最高値は'+label[g.rich]+'（'+fix(scores[g.rich].miou)+'）です。</p>';
+el('seeds').innerHTML=header(['初期値','提案',label[ref],'差'])+'<tbody>'+d.seeds.map((q,i)=>row([q,fix(v.by_seed[i]),fix(b.by_seed[i]),signed(v.by_seed[i]-b.by_seed[i])])).join('')+'</tbody>';
+el('boundary').textContent='1 pt は mIoU 0.01に相当します。区間は同じ地域内の地点を2,000回抽出して求めました。初期値と解像度を独立した地点として数えていません。';
+const cells=g.cells.map(c=>{const [s,r]=c.split('-');const q=d.cells[c];return row([sn[s],Number(r)*(s==='spot'?1:10)+' m',fix(q.view.miou),fix(q[ref].miou),signed(q.view.miou-q[ref].miou),fix(q.view.macro_f1),fix(q[ref].macro_f1)])}).join('');
+el('breakdown').innerHTML=table(['センサー','間隔','提案 mIoU',label[ref]+' mIoU','差','提案 F1',label[ref]+' F1'],cells);
+el('regions').innerHTML=table([water?'洪水イベント':'衛星タイル','提案 mIoU',label[ref]+' mIoU','差',...(water?['このイベントを除いた差']:[])],d.area.map((q,i)=>row([q,fix(v.regions[q]),fix(b.regions[q]),signed(v.regions[q]-b.regions[q]),...(water?[signed(e.omit[i])]:[])])).join(''));
+el('classes').innerHTML=water?table(['指標','提案',label[ref],'差'],row(['水域 IoU',fix(v.water_iou),fix(b.water_iou),signed(v.water_iou-b.water_iou)])):table(['種類','提案 IoU',label[ref]+' IoU','差'],['非農地','牧草地','麦類など','トウモロコシ','その他の作物'].map((q,i)=>row([q,fix(v.classes[i]),fix(b.classes[i]),signed(v.classes[i]-b.classes[i])])).join(''));
+el('siteNote').textContent=water?'各イベント15地点。水域と陸地を区別し、無効ラベルを除外しました。同じ場所でも撮影日が最大2日異なります。':'各地域32地点。地域別の数値はその地域内で集計した後、画素間隔・センサー・初期値で平均しました。5種類のIoUは全地点で集計してから平均しています。';
+if(el('timing').dataset.task!==task){el('timing').innerHTML=choices(Object.keys(d.clock),sn);el('timing').dataset.task=task}el('timing').value=sensor;
+el('budget').textContent='全方式が '+fmt(a.encoder_bytes)+' バイトの本体を使います。提案方式は共通分類器に '+fmt(a.head_bytes-d.sizes.native.head_bytes)+' バイトを追加し、個別分類器から '+fmt(f.head_bytes-a.head_bytes)+' バイトを削減しました。';
+costs();
+if(water){
+ el('detailtitle').textContent='同じ係数で計算順を変える';
+ const alg=d.algebra;
+ el('parts').innerHTML='<p>水域の判定に必要なのは1つの値です。分類器の重みと補正ベクトルの積を先に保存すれば、学習済みの提案方式を線形フィルタで計算できます。</p><div class="math">c[t,j] = w[j] × a[t,j]</div><div class="dataBox">'+kpi('変換で推定ラベルが変わった位置',fmt(alg.changed_all)+' / '+fmt(alg.positions),'有効な位置で '+fmt(alg.changed_valid)+' 件')+kpi('出力値の最大絶対差',alg.max_abs_logit.toExponential(3),'32ビット浮動小数点')+'</div><p class="smallline">直接学習したフィルタを逆変換した際、変換できない係数は最大 '+fmt(alg.nonrepresentable_columns)+' 個。係数絶対値の最大は '+fmt(Number(alg.max_coefficient.toPrecision(5)))+'、64ビットでの出力差は最大 '+alg.max_inverse_logit_error.toExponential(3)+' でした。</p><p class="note">「直接フィルタ」は別に学習しました。「変換済みの提案」は同じ重みを使います。この2つを比べると、実装と学習の影響を区別できます。</p>';
+}else{
+ el('detailtitle').textContent='どの範囲の情報が効いたか';
+ const detail=d.detail.panels[stage], q=d.detail;
+ el('parts').innerHTML='<p>元の分類器には広域・細部の両方を残し、空間補正を掛ける部分だけを変えました。広域は40mの区画内で繰り返される特徴、細部は10mごとの特徴です。</p><div class="scroll">'+table(['補正を残す部分','提案 mIoU','固定の空間補正 mIoU'],[['neither','なし'],['patch','広域だけ'],['subpatch','細部だけ'],['both','両方']].map(([k,n])=>row([n,fix(detail.view[k].miou),fix(detail.spatial[k].miou)],k==='both'?'focus':'')).join(''))+'</div><p class="smallline">提案方式で補正を切った状態から両方を使うと、有効画素の '+fix(100*detail.view.both.changed_rate,3)+'% で判定が変わりました。正解率の変化は区画の境界で '+pct(detail.view.both.boundary_net_correct_rate)+'、区画内部で '+pct(detail.view.both.inside_net_correct_rate)+' です。</p><p class="note">全条件の合計で、広域だけを補正して区画内部の予測が変わったのは '+fmt(q.patch_only_changes_inside)+' 画素です。補正と分類を別の順で計算したとき、全 '+fmt(q.vectors)+' 予測のうち '+fmt(q.argmax_differences)+' 件に丸め誤差による違いがありました。</p>';
+}
+const flag=(t,s)=>'<span class="rule '+(s?'':'no')+'"><em>'+(s?'達成':'未達')+'</em>'+t+'</span>';
+const gate=d.verdict, held=water?stage.endsWith('held'):['GSD','BOTH'].includes(stage);
+const points=gate.points[water?sensorFor(stage):stage];
+const tests=[flag('評価対象の最低条件',g.eligible)];
+if(g.eligible){
+if(held){
+ tests.push(flag('単純対照から +0.005',points.simple),flag('個別・高自由度方式との差 −0.01 以内',water?points.private:points.strong),flag('補正を崩した3条件に +0.002',water?points.interventions:points.uses_coordinates),flag('単純対照との差の区間下限が正',water?gate.intervals[sensorFor(stage)]:gate.uncertainty[stage]));
+ if (water) tests.push(flag('4回の除外のうち3回以上で優位',points.omitted));
+}else tests.push(flag('共通分類器からの低下 0.01 以内',water?points.known:points.preservation));
+}
+tests.push(flag('保存量の全条件',Object.values(gate.storage).every(Boolean)),flag('推論時間の全条件',Object.values(water?gate.clocks:gate.timing).every(q=>Object.values(q).every(Boolean))));
+el('rules').innerHTML=tests.join('');
+el('verdict').textContent='全条件を合わせた判定は '+gate.decision+' です。学習 '+d.epochs+' 周、各方式 '+a.updates+' 更新。'+fmt(a.examples)+' 画像を延べ '+fmt(a.valid)+' 有効画素で学習しました。容量増加の判定は対象外です。';
+el('system').textContent=water?'洪水はAnySatの論文で事前学習用コレクション外とされるデータです。2種類のセンサーは学習時から使用しました。':'AnySatの事前学習で画像を見た可能性があります。分類器の学習からSPOTと評価地域を除きました。学習時に含めた比率は1と3、評価専用の比率は2と4です。';
+}
+function sensorFor(k){return k.split('_')[0]}
+function costs(){
+const d=data[task],p=d.clock[sensor],g=d.groups[stage];
+el('cost').innerHTML=table(['方式','分類器 B','配備全体 B','選択条件の mIoU','分類器 ms','全体 ms','全体 p95 ms','画像/秒','GMAC/画像'],d.methods.map(k=>row([label[k],fmt(d.sizes[k].head_bytes),fmt(d.sizes[k].total_bytes),fix(g.scores[k].miou),fix(p[k].head,4),fix(p[k].ms,2),fix(p[k].p95,2),fix(p[k].rate,3),fix(d.cells[sensor+'-4'][k].total_mac/1e9,5)],k==='view'?'focus':k===ref?'selected':'')).join(''));
+el('clocknote').textContent='時間はすべて '+sn[sensor]+' の4倍間隔・4画像・CPU 3スレッドです。分類器は特徴の読み込み後、全体は画素の平均化と正規化から予測までを測りました。本体だけでは中央値 '+fix(p.encoder.ms,2)+' ms です。選択中の評価条件と独立に、各センサーの速度を確認できます。';
+}
+el('study').onclick=e=>{const n=e.target.closest('button');if(n) selectTask(n.dataset.key)};
+el('panel').onclick=e=>{const n=e.target.closest('button');if(n) choose(n.dataset.key)};
+el('ref').onchange=e=>{ref=e.target.value;draw()};
+el('timing').onchange=e=>{sensor=e.target.value;costs()};
+selectTask('crop');
+</script></body></html>
