@@ -1,0 +1,64 @@
+{
+  "experiment_id": "MA-1095",
+  "title": "EO tournament: matched hardware-year-region transfer and stratified evidence",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5192db4fd2ed078201ed092c146f8fb175123277",
+  "hypothesis": "A quarter-conditioned rotation of frozen features improves site macro F1 transfer across held instrument, year and geography at a non-dominated byte and time cost in both DOFA and Prithvi.",
+  "physical_object": "Each pretrained trunk plus common scalar high-productivity probe",
+  "mirror_coordinate": "Calendar quarter indexes one adjacent feature-pair rotation per quarter before classifier",
+  "logical_multiplicity": "Quarter roles on each of two independent transfer directions",
+  "prior_art_refs": [
+    "PA344",
+    "PA345",
+    "PA346",
+    "PA347",
+    "PA348",
+    "PA349",
+    "PA350"
+  ],
+  "controls": [
+    "native linear",
+    "quarter bias",
+    "pair gain",
+    "rank-one LoRA readout",
+    "wrong quarter",
+    "DOFA source wavelength substitution",
+    "training majority"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      95
+    ],
+    "selection_metric": "HLS GPP flux, complementary MA1085 split. Non-2020 zones 10,15,31,32. Each sensor trains separately, threshold source median. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      95,
+      195,
+      295
+    ],
+    "locked_before_access": true,
+    "selection": "2020 other zones, opposite sensor. Macro F1 with absent classes zero per tower, average towers then seeds. Joint comparisons only inside direction. Secondary retrospective CPU Pareto analysis of MA1079-1094 tables by matched panels only."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "full encoder and generator",
+      "preprocessing statistics and hardware metadata",
+      "classifier",
+      "task coordinates"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "Full PASS requires GPU wall for five trunks and across both directions View +.01 mean site F1 above strongest non-View on each trunk and undominated for bytes/quality/time. CPU partial signal if both trunk mean gains positive vs native and gate in both supported directions.",
+  "failure_gate": "NOT ESTABLISHED for missing required GPU or unmatched trunks, or any direction under 6 sites or native below majority. Otherwise FAIL if partial gate missed.",
+  "boundaries": [
+    "CPU transfer screen distinct from full GPU tournament. Prior corpus, complementary rows, metadata counts inspected. No calibration with target hardware. Archived panels never pooled across tasks."
+  ]
+}
