@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1096 · FAIL · 2026-12-27
+
+MA-1096 FAIL. No gauge flips. Diagonal task codes lose 32.68 points on four held digit tasks.
+
+Small parity MLP. Fixed budget. Truncation requires full training. [Report](../../experiments/mirror_applications/ma-1096-natural-lora/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1096-natural-lora/VERIFICATION.json)
+
 ### MA-1095 · NOT ESTABLISHED · 2026-12-27
 
 MA-1095 NOT ESTABLISHED. Neither trunk clears the bidirectional gate. 13 of 63 archived View points on within-panel storage-quality fronts.

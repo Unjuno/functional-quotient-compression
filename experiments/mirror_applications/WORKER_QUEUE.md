@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-27, MA-1095
+## Current handoff — 2026-12-27, MA-1096
+
+MA-1096 FAIL. No gauge flips. Diagonal task codes lose 32.68 points on four held digit tasks. Small parity MLP. Fixed budget. Truncation requires full training.
+
+Proceed to MA-1098 (PA356, PA353, PA352). MA-1097 already adjudicated.
+
+## Previous handoff — 2026-12-27, MA-1095
 
 MA-1095 NOT ESTABLISHED. Neither trunk clears the bidirectional gate. 13 of 63 archived View points on within-panel storage-quality fronts. Missing GPU and three matched trunks. Different source thresholds. No pooling across archived tasks.
 
