@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-27, MA-1094
+## Current handoff — 2026-12-27, MA-1095
+
+MA-1095 NOT ESTABLISHED. Neither trunk clears the bidirectional gate. 13 of 63 archived View points on within-panel storage-quality fronts. Missing GPU and three matched trunks. Different source thresholds. No pooling across archived tasks.
+
+Proceed to MA-1096 (PA358, PA359, PA360, PA353). Natural LoRA gauge-invariant audit.
+
+## Previous handoff — 2026-12-27, MA-1094
 
 MA-1094 FAIL. On 32 paired sites View optical MAE 1.065 vs affine .858. Occlusion increased optical center error and acceptance from 25 to 27 sites. Synthetic occlusion and two draws. Generated channels are estimates. No cross-sensor information recovery claim.
 

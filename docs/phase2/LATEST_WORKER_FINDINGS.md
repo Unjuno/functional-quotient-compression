@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1095 · NOT ESTABLISHED · 2026-12-27
+
+MA-1095 NOT ESTABLISHED. Neither trunk clears the bidirectional gate. 13 of 63 archived View points on within-panel storage-quality fronts.
+
+Missing GPU and three matched trunks. Different source thresholds. No pooling across archived tasks. [Report](../../experiments/mirror_applications/ma-1095-eo-tournament/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1095-eo-tournament/VERIFICATION.json)
+
 ### MA-1094 · FAIL · 2026-12-27
 
 MA-1094 FAIL. On 32 paired sites View optical MAE 1.065 vs affine .858. Occlusion increased optical center error and acceptance from 25 to 27 sites.
