@@ -1,0 +1,145 @@
+{
+  "experiment_id": "MA-1082",
+  "title": "SatMAE non-diagonal spectral projection sharing",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM / STORAGE / COMPUTE / RUNTIME",
+  "base_commit": "fdc2d0ec22b8d170a4875699581fdca961d48fcd",
+  "hypothesis": "Post-fit orthogonal input-band mixing between the two four-channel patch convolutions retains native land-cover F1 and improves on diagonal, wavelength and unconstrained shared controls at reduced serialized projection bytes.",
+  "physical_object": "One 768x4x8x8 convolution in place of two. Retain separate SWIR pair convolution, all three biases, positional and channel encodings, frozen transformer and downstream probe.",
+  "mirror_coordinate": "One FP32 4x4 orthogonal matrix for group 1, group 0 identity. Fit Q by Procrustes min ||W0 Q - W1||F, averaging W0 and W1 Q^T for shared kernel. Apply to pixels before conv.",
+  "logical_multiplicity": "Two four-band input maps with a shared spatial kernel. No compression claim for third group.",
+  "prior_art_refs": [
+    "PA344"
+  ],
+  "controls": [
+    "native",
+    "tie",
+    "wavelength",
+    "diagonal",
+    "lowrank",
+    "free",
+    "view",
+    "reverse",
+    "no_group",
+    "heads16"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      108201,
+      108202
+    ],
+    "selection_metric": "Mean of all 432 final normalized patch tokens. Center and L2 normalize relative to training-set mean. Fit one-hot ridge on all training examples, native validation 10-way macro-F1 selects lambda among .001,.01,.1,1,10, earliest tie. Same lambda and fitted per-method probe for all methods. Zero gradient updates."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      108203,
+      108211,
+      108212,
+      108213
+    ],
+    "locked_before_access": true,
+    "rule": "108203 samples geography once. Main fit all training. Three sensitivity fits draw 16 per class from same training split with stated seeds. Identical images for all controls. No quality-based changes. Paired 2000 half-degree cell bootstrap seed 108220 conditional on sites. Include all 10 classes with zero F1 on undefined."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "FP32 safetensors common encoder without patch convolutions, fixed positions, normalization, architecture, band order, class labels, channel codes",
+      "per-method physical kernels, group biases, factors and metadata",
+      "serialized per-fit mean and classifier. Score after reloading. No decoder required. Sum actual lengths."
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true,
+    "timing": "CPU 3 threads, batch 4 first test images. Interleave rotating method order, 2 warmup 7 full and 5 warmup 51 projection windows, medians and p95. Full includes preprocessing, inference and class prediction, excludes disk. MAC proxy for ViT, probe and projection plus extra mixing operations."
+  },
+  "success_gate": "View patch payload <=65% native and <=105% diagonal, total smaller than native. F1 within .015 native, at least .005 above each tie/wavelength/diagonal/free and .005 above reverse, within .01 of lowrank. PASS also requires lower paired 95% bound >0 vs each tie/wavelength/diagonal/free, within .02 native in all three subsamples and full runtime <=1.15 native. PROMISING if point and storage pass but one of these extra tests misses.",
+  "failure_gate": "Any storage or point gate miss with adequate support is FAIL.",
+  "boundaries": [
+    "Fixed downstream linear evaluation on EuroSAT only. Existing satellite data source with new file IDs for evaluation. No temporal test or unseen wavelength claim.",
+    "No independent capacity, optimized runtime, or original training provenance claim. Attention head count is not identifiable from tensor shapes.",
+    "Report kernel and activation relative errors for both four-band groups, accuracy, macro F1, class and spatial breakdown."
+  ],
+  "upstream": {
+    "repo": "https://github.com/sustainlab-group/SatMAE",
+    "commit": "0b210aceb37a14bbbd897110db5b104b3271d818",
+    "release": "MVRL/satmae-vitbase-multispec-pretrain",
+    "revision": "0890e457fc6ed7b88671c985dcf5c2498a3d6ce2",
+    "file": "model.safetensors",
+    "sha256": "3c6e8070958ddd3575c78516318da52fd5756dac3825560af43ff4a5f93e9987",
+    "bytes": 446523128,
+    "architecture": "Official ViT-B factory 12 heads, epsilon 1e-6. Also run native only with 16 heads as metadata sensitivity. No selection between them. Check native forward against pinned upstream via strict state load with compatibility shims and zero masking.",
+    "data": {
+      "dataset": "https://huggingface.co/datasets/torchgeo/eurosat",
+      "data_rev": "68508cef507a0dca26a913adda91d5fc60b28d89",
+      "archive": "EuroSATallBands.zip",
+      "archive_sha256": "751f070f9bffa2eed48b24ca2dd0b02959280c08837e8c9a5532a67ba611df59",
+      "spatial_list_sha256": {
+        "train": "2db7d455afb8dcbca898ea19a00f1f90c091734efdbba89e22aaf24056da243f",
+        "val": "6c758477604b7057a0fd990d7f6327b63b99a6725aac11a6a9d0174a7fdd8f0b",
+        "test": "de22dec83d350cac3b3e4ca8e285cb6733c81ab94bf5bcf9213a567993402452"
+      }
+    }
+  },
+  "data": {
+    "bands": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      12,
+      10,
+      11
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2,
+        6
+      ],
+      [
+        3,
+        4,
+        5,
+        7
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "nm": [
+      490,
+      560,
+      665,
+      705,
+      740,
+      783,
+      842,
+      865,
+      1610,
+      2190
+    ],
+    "normalization": "SentinelNormalize fixed release mean +/-2 sd clipped uint8 then /255, resize 64 to 96 bicubic antialias, clamp [0,1]. EuroSAT TIFF B8A is last.",
+    "selection": "From MA1079 train and val panels use first 24 and 8 per class ordered by sha256 of 108201:filename and 108202:filename. From official test discard all MA1079 A B C D and AM04 test IDs. Skip candidates within 5km of chosen train/val, select at most 40 per class by sha256 of 108203:filename. No guarantee of disjoint spatial cells with historical work. Record class support, cells, nearest distances and names. No fitting on test."
+  },
+  "operators": {
+    "native": "Full three projections and native channel codes.",
+    "tie": "Arithmetic mean, no transforms.",
+    "wavelength": "Mean kernel, per-band input gains generated by affine embedding [1,(nm-800)/500]. Solve pooled weight least squares separately per group.",
+    "diagonal": "Mean kernel, unconstrained input gains per band per group by LS.",
+    "lowrank": "Mean kernel plus independent rank-one SVD residual per group on flattened output x (band*64) matrix. Apply as rank-one conv.",
+    "free": "Mean kernel, unrestricted 4x4 per group by LS. Also compare one matrix on the same shared kernel as View if separately registered later.",
+    "view": "One FP32 4x4 orthogonal matrix for group 1, group 0 identity. Fit Q by Procrustes min ||W0 Q - W1||F, averaging W0 and W1 Q^T for shared kernel. Apply to pixels before conv.",
+    "reverse": "Transpose Q at inference on View, retain same probe.",
+    "no_group": "Native without channel positional embedding, other weights identical.",
+    "heads16": "Native grouped, 16 attention heads according to release metadata. Secondary sensitivity only."
+  },
+  "support": "At least 180 held sites, 8 classes, 15 cells and native macro F1 >=.45. Official implementation parity within 2e-4 on pooled features. Missing support gives NOT ESTABLISHED."
+}
