@@ -1,0 +1,62 @@
+{
+  "experiment_id": "MA-1087",
+  "title": "Missing bands on frozen DOFA",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e2dd9f1bee9a8a2b8c049a8a01fe6cfee09cea8a",
+  "hypothesis": "Rotations indexed by observed wavelengths transfer to unseen missing-band combinations better than mask embeddings and ordinary calibration while using fewer bytes than independent known-mask heads.",
+  "physical_object": "Frozen native DOFA ViT-B/16 and shared EuroSAT classifier",
+  "mirror_coordinate": "Add per-absent-band angles in 384 feature pairs before linear readout. Only observed pixels enter DOFA.",
+  "logical_multiplicity": "Eight registered channels; full plus four known masks and five unseen combinations",
+  "prior_art_refs": [
+    "PA345",
+    "PA347"
+  ],
+  "controls": [
+    "native intact-trained",
+    "joint linear",
+    "mask logit embedding",
+    "matched pair gate",
+    "rank four additive classifier shifts",
+    "independent per training mask full recalibration with nearest Hamming fallback",
+    "wrong address cyclic shift",
+    "full linear recalibration on training imagery under each evaluation mask as mask-aware upper reference"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      108700
+    ],
+    "selection_metric": "EuroSAT spatial train 40 per class via MA1079 selector; full and remove 01,23,45,67 (zero-based MA1079 training order). No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      87,
+      187,
+      287
+    ],
+    "locked_before_access": true,
+    "selection": "Spatial val seed 108701 cap 30/class excluding MA1079 val names and within 5 km of current or MA1079 train. Missing 02,36,147,0257,13456. Average 10-class macro F1 over masks and seeds. Recalibration gets training labels only."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "MA1079 trunk with radiometry and native generator",
+      "labels",
+      "mask catalog",
+      "normalization and classifier state"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PASS +.01 over strongest deployable control and wins on four masks, below independent bank bytes and above wrong. PROMISING +.005 vs joint and mask and above wrong with savings vs independent.",
+  "failure_gate": "FAIL otherwise. NOT ESTABLISHED if below 150 fresh images or fewer than 8 classes or mask-aware upper mean below .30.",
+  "boundaries": [
+    "Simulated missing Sentinel-2 channels only",
+    "No new sensor, missing-pixel imputation, or capacity claim",
+    "Train-only calibration on novel masks excluded from zero-shot gate"
+  ]
+}
