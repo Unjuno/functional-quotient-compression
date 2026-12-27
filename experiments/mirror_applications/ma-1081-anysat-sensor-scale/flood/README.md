@@ -34,10 +34,12 @@ export MA1081_CACHE="$HOME/.cache/ma1081"
 export PYTHONPATH=source:../source
 export MKL_NUM_THREADS=3 OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=1
 python -B -m unittest discover -s tests
-python -B source/rebuild.py all --rebuild
-python -B source/check_flood.py
+python -B ../reporting/verify_am01.py rebuild all --rebuild
+python -B ../reporting/verify_am01.py check_flood
 ```
 
 Object IDs, source generations and integrity checks are pinned in [INPUTS.json](runs/INPUTS.json). The cache is outside Git. The replay uses official public object generations, checks their checksums and SHA-256 values, strict-loads the released model, rebuilds the deployment and derived features, and repeats all fitting with the selected budget. FP32 parity checks assume the stated software and CPU operations. The timing verification uses the original individual windows. Duplicate executions on other machines may have different timings.
 
 The original first-use commands were `source/events.py index`, `source/events.py fetch`, `source/representation.py` and `source/water.py` before the write-once lock in `source/dispatch.py`. Test data follow a distinct lock. `source/check_flood.py` independently evaluates the stored binary predictions, semantic metrics, event omissions and resampling intervals, followed by full regeneration of the result and identity tables. The baseline uses native dense features with the prescribed scalar logistic readout. The paper reports a larger multimodal configuration on a different split.
+
+[Results and verifier path correction](RESULTS.md) · [Tables](TABLES.md) · [Offline comparison](../EXPLORER.html)

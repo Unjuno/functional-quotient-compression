@@ -1,19 +1,76 @@
 {
-  "experiment_id": "MA-XXX",
-  "commit": "<sha>",
+  "experiment_id": "MA-1081",
+  "amendment": "AM-01",
+  "verification_passed": true,
+  "decision": "NOT ESTABLISHED",
+  "audit_opened": true,
   "tests": {
-    "command": "<command>",
-    "passed": null,
-    "failed": null
+    "passed": 17,
+    "failed": 0,
+    "command": "PYTHONPATH=source:../source python -B -m unittest discover -s tests"
   },
   "serialization": {
-    "roundtrip_checked": false,
-    "byte_exact": false
+    "roundtrip_checked": true,
+    "byte_exact": true,
+    "files": 46
   },
+  "fresh_split_integrity_checked": true,
   "metric_replay": {
-    "checked": false,
-    "max_difference": null
+    "checked": true,
+    "prediction_hashes": 360,
+    "site_confusions": 21600,
+    "max_difference": 0.0
   },
-  "fresh_split_integrity_checked": false,
-  "notes": []
+  "code_revision": "ecf4fc6a37872cc27f550c9e98b19fb1bf37fe95",
+  "freeze_revision": "c84d26821a34a775431831abb957ff15e8159fb1",
+  "hashes": {
+    "FREEZE.json": "93962d59b878604977f5a64809073968d55b3d570174f70743213a8917796b55",
+    "PROTOCOL.json": "8bbf56cc7ea643ec1ce46d37f82646f9874e745fd494f4d7a7c95a254416ffe0",
+    "RESULTS_CORE.csv": "2492504f849a79f0e5ee1ecce9d5197ced6973c562bf148c519cf885203d7630",
+    "IDENTITIES.csv": "95780af619aa83f2fe33baeedfa86ee6de801e6f7162f47ca95a9d6464c2b795",
+    "runs/CLOCK.json": "fcb6da78cc722bb23b63c03931be662b540d9f24284b537ccb0b9fdb32feb836",
+    "runs/DECISION.json": "90d22f0ca264647c399dfa17d19aa88a1f1674518857d70090bd879898d1034a",
+    "runs/FIT.json": "cbde28ab4406dc29e208f3f083268f22d16a832c14e0acb8af768103e390f32f",
+    "runs/INPUTS.json": "fc1370f73bdfc79d82a93ab561f69397b3ca69942e2e2b3bfa2dd55607cbcce2",
+    "runs/METRICS.json": "f1fdf9d0904de1a3d0cf309e8378a753ba8cee5bd987dedc578266497e2cfefb",
+    "runs/OPEN.json": "8a0122cbf027c6699330df09b0e54f1137fb9b8ff04325c3bafaca64cdcc45b5",
+    "runs/PREPARE.json": "84db771905a1476fdd41b849b6dfbfbeb396b240bddbaff0b50046f3b8ff466c",
+    "runs/TEST.json": "caece723e0b010fe99dfb364034e573827e70c946c3945de539f5625d785fa97",
+    "runs/SITES.npz": "16014883912719d8a31f01d4cded4ecca8f1637336a7fab5f35f7e946fc79b01"
+  },
+  "checks": {
+    "rebuild": {
+      "development": {
+        "objects": 264,
+        "encoder_roundtrip": true,
+        "feature_images": 352,
+        "release_parity": 16,
+        "feature_examples_replayed": 64,
+        "full_rebuild": false
+      },
+      "fit": {
+        "policies": 45,
+        "development_fits": 10,
+        "transfer_fits": 30,
+        "matched_orders_losses_and_hashes": true
+      },
+      "test": {
+        "objects": 180,
+        "encoder_roundtrip": true,
+        "feature_images": 480,
+        "release_parity": 16,
+        "feature_examples_replayed": 64,
+        "full_rebuild": false
+      }
+    },
+    "timed_windows": 1754,
+    "uncertainty": {
+      "intervals": 56,
+      "omission_contrasts": 224,
+      "max_error": 3.3046482217358175e-16
+    },
+    "full_csv_exact": true,
+    "algebra_csv_exact": true
+  },
+  "wall_s": 70.01642154500041
 }
