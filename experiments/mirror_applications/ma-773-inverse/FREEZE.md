@@ -1,0 +1,1 @@
+No tuning. Compiler runs before serialization so both native and Mirror pay for reduced sequences. Same schedules and numerical kernels imply no execution advantage regardless of timing variation. Accidental cancellations allowed.
