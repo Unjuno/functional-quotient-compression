@@ -1,0 +1,53 @@
+{
+  "experiment_id": "MA-958",
+  "title": "Paid symmetry breaking vs free consistency",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "fa1cf531619c222bce57fb94bd0838b69bec1945",
+  "hypothesis": "Learned task coordinates weighting the odd latent part improve partially symmetric classification and calibration over free consistency and direct skip controls.",
+  "physical_object": "shared 8 to 16 tanh layer plus 8 task heads",
+  "mirror_coordinate": "one signed scalar per task applied to odd hidden component",
+  "logical_multiplicity": "8 reflection regimes",
+  "prior_art_refs": [
+    "PA294"
+  ],
+  "controls": [
+    "plain",
+    "free consistency",
+    "exact invariant pooling",
+    "task scalar direct odd input skip",
+    "private odd head"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      958
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      95801,
+      95802,
+      95803
+    ],
+    "locked_before_access": true,
+    "selection": "8 binary tasks on Gaussian inputs with shared even score x1+x2*x3 and task slopes linearly spaced -1 to 1 times x0 times strength 0 or 1 primary. Bernoulli sigmoid(2 score). 128 train and 2048 held per task. Flip x0 for all methods, supervise original only, hidden consistency MSE weight .1 except plain. Adam .02 200 updates. ECE ten equal probability-width bins."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "64 byte header plus float32 hidden, heads and extras"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if primary accuracy beats free and skip by >1pp each and ECE within .01 of free and bytes below private.",
+  "failure_gate": "FAIL if no gain over free or skip or ECE >.03 worse than free. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic reflection proxy for PA294, supervision shared across methods."
+  ]
+}
