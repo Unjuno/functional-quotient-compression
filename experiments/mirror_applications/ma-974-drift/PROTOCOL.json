@@ -1,0 +1,8 @@
+{
+ "experiment_id":"MA-974","status":"UNTESTED","base_commit":"93267e960417188db4d95df28a4c33e8d1dd3e78",
+ "prior_art_refs":["PA286","PA295"],
+ "hypothesis":"A temperature-conditioned coordinate reduces recalibration energy and stored correction bytes at matched measured matrix MSE.",
+ "controls":["full physical recalibration","temperature servo","unchanged settings"],
+ "required_metrics":["temperature","measured transfer drift","changed actuators","matrix MSE","recalibration seconds","joules","serialized bytes"],
+ "fresh":{"opened":false},"execution_blocker":"Measured device traces and matched controller runs unavailable. Lock trace split and gates before evaluation."
+}

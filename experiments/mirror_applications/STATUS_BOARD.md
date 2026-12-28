@@ -24,7 +24,7 @@ Canonical branch: `research/mirror-application-worker-ready-20261007`
 
 ## Next candidate
 
-Proceed to MA-974. Check availability of measured thermal drift and actuator records.
+MA-974 deferred pending measured thermal traces (ma-974-drift). Proceed to MA-975 (PA287).
 
 ## Verified handoffs
 

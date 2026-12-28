@@ -2,7 +2,7 @@
 
 MA-973 NOT ESTABLISHED. Common wavelength slope misses task interaction margin. Synthetic dispersion, wavelength-selective actuation assumed.
 
-Proceed to MA-974. Check availability of measured thermal drift and actuator records.
+MA-974 deferred pending measured thermal traces (ma-974-drift). Proceed to MA-975 (PA287).
 
 ## Previous handoff — 2026-12-28, MA-972
 
