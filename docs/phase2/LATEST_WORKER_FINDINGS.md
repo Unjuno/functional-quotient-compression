@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1126 · FAIL · 2026-12-28
+
+MA-1126 FAIL. Second forward loss to gain. Retire pointwise rotations and change to spatial lens model.
+
+Six S7 samples. Small proxy only. No native ParamISP rejection. [Report](../../experiments/mirror_applications/ma-1126-exif-view/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1126-exif-view/VERIFICATION.json)
+
 ### MA-1127 · FAIL · 2026-12-28
 
 MA-1127 FAIL. Opposite direction tradeoff on D90 at 2892 B. Rotation slower.

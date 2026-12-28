@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1127
+## Current handoff — 2026-12-28, MA-1126
+
+MA-1126 FAIL. Second forward loss to gain. Retire pointwise rotations and change to spatial lens model. Six S7 samples. Small proxy only. No native ParamISP rejection.
+
+Proceed to MA-1131 (PA397, PA399). Require real spatial PSF measurements.
+
+## Previous handoff — 2026-12-28, MA-1127
 
 MA-1127 FAIL. Opposite direction tradeoff on D90 at 2892 B. Rotation slower. ParamISP sample proxy. No native Uni-ISP or synchronized FiveCam.
 
