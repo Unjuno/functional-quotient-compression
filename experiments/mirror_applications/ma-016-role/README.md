@@ -1,0 +1,5 @@
+# MA-016
+
+Use torch CPU with OMP_NUM_THREADS=1 and PYTHONPATH=source. Run python -m unittest discover -s tests, python source/roles.py development and fresh. Four fixed routes from two rank-two projections on 4D metadata. Six observed ordered role pairs and three unseen pairs. All variants pay the same serialized router. Shared models differ only in output transform. Linear adds two role-selected 2x2 deviations to identity. Rank one uses two role sums and an outer product. The unfactored angle and independent MLP have no training observations for the diagonal, so evaluate their seen error separately. The aligned generator favors the proposed form.
+
+MAC proxy includes router and FFN matrix products plus linear or rank-one products, excludes activations, parameter gathering and elementwise operations (including trig and four multiplies for rotation). Evaluation includes both 3072-example splits. Training timing includes paired data generation. No routing improvement or capacity inference.
