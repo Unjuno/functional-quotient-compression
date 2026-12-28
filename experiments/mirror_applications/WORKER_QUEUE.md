@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-27, MA-1098
+## Current handoff — 2026-12-28, MA-1099
+
+MA-1099 FAIL. G24 loses held digit accuracy to the dense core despite saving 2560 bytes per ten tasks. Parity MLP. Fixed updates. No convergence or capacity claim.
+
+Proceed to MA-1100 (PA351, PA164, PA165). Separate GPU serving requirements from CPU diagnostics.
+
+## Previous handoff — 2026-12-27, MA-1098
 
 MA-1098 FAIL. The pretrained spectral core beats diagonal but loses to equal-byte rank one. Digit parity base. Post-hoc projection errors bound weights only.
 

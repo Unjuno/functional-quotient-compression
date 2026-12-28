@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1099 · FAIL · 2026-12-28
+
+MA-1099 FAIL. G24 loses held digit accuracy to the dense core despite saving 2560 bytes per ten tasks.
+
+Parity MLP. Fixed updates. No convergence or capacity claim. [Report](../../experiments/mirror_applications/ma-1099-structured-core/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1099-structured-core/VERIFICATION.json)
+
 ### MA-1098 · FAIL · 2026-12-27
 
 MA-1098 FAIL. The pretrained spectral core beats diagonal but loses to equal-byte rank one.
