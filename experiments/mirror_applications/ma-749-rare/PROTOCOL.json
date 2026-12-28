@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-749",
+  "title": "Rare relation private corrections",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "80abb745769f54d4b3979e3ce73e545991735a4f",
+  "hypothesis": "Conditional private corrections on positive shared bilinear logits improve rare-relation MRR more than unconditional or randomly allocated residuals.",
+  "physical_object": "Shared four-basis 16D bilinear graph scorer",
+  "mirror_coordinate": "Private rank-two relation score gated by sign of shared logit for low-frequency relations",
+  "logical_multiplicity": "55 relation functions with private allocation to training counts <=12",
+  "prior_art_refs": [
+    "PA188",
+    "PA18"
+  ],
+  "controls": [
+    "shared only",
+    "rare unconditional",
+    "random conditional",
+    "rare full matrices",
+    "independent full matrices",
+    "rare soft gate",
+    "rare vector diagonal"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      749
+    ],
+    "selection_metric": "Validation only. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      74901,
+      74902,
+      74903
+    ],
+    "locked_before_access": true,
+    "selection": "Nations weighted BCE Adam .03 for 200 steps joint training. Filtered test MRR by rare/common and relation label migration/travel or conflict/diplomatic substrings. Random uses same private count. Hard sign gate applied to positive shared scores."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "weights, entity and relation names, private relation indices, header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if rare MRR beats shared, random, unconditional by .01 and common within .01 of shared, smaller than full rare.",
+  "failure_gate": "FAIL if no rare MRR gain over shared or unconditional or common loses >.03. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Transductive Nations, fresh seeds only. Shared basis at scoring layer. Semantic groups descriptive only."
+  ]
+}
