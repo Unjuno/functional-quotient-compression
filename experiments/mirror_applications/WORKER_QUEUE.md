@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1117
+## Current handoff — 2026-12-28, MA-1118
+
+MA-1118 FAIL. Additive context beats rotation on every split. Same payload cost. Nations family-name proxy and overlapping splits.
+
+Proceed to MA-1119 (PA385, PA382, PA389). Ordered paths.
+
+## Previous handoff — 2026-12-28, MA-1117
 
 MA-1117 FAIL. View loses overall and many-to-many while one-to-many gains on three splits. Small overlapping geographic panels. Exploratory subgroup.
 

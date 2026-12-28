@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1118 · FAIL · 2026-12-28
+
+MA-1118 FAIL. Additive context beats rotation on every split. Same payload cost.
+
+Nations family-name proxy and overlapping splits. [Report](../../experiments/mirror_applications/ma-1118-tensor-context/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1118-tensor-context/VERIFICATION.json)
+
 ### MA-1117 · FAIL · 2026-12-28
 
 MA-1117 FAIL. View loses overall and many-to-many while one-to-many gains on three splits.
