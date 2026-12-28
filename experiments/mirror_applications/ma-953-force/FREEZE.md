@@ -1,0 +1,1 @@
+No tuning. Rank-two control projects paired 4-code means to two coefficients. Cartesian private heads retain initialization for diagonal pairs. Matrix MACs only. Evaluate orthogonal maps of both determinant signs after translation.
