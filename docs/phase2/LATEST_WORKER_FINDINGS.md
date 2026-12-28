@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1034 · NOT ESTABLISHED · 2026-12-28
+
+MA-1034 NOT ESTABLISHED. No meaningful rotation advantage. Dev selector chose direct twice.
+
+Three sparse DAVIS tracks. CIFAR novel floor. Concurrent CPU load. [Report](../../experiments/mirror_applications/ma-1034-visual-suite/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1034-visual-suite/VERIFICATION.json)
+
 ### MA-1054 · FAIL · 2026-12-28
 
 MA-1054 FAIL. Ordinary split exactly matches.
