@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1116 · FAIL · 2026-12-28
+
+MA-1116 FAIL. Private corrections lose to uncorrected domain phases across three geographic splits.
+
+Designed head-region proxy. Same Nations graph. [Report](../../experiments/mirror_applications/ma-1116-domain-rotate/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1116-domain-rotate/VERIFICATION.json)
+
 ### MA-1121 · FAIL · 2026-12-28
 
 MA-1121 FAIL. Shared4 beats RotatE on average with fewer bytes but misses independent4 quality gates.

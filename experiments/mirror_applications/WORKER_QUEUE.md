@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1121
+## Current handoff — 2026-12-28, MA-1116
+
+MA-1116 FAIL. Private corrections lose to uncorrected domain phases across three geographic splits. Designed head-region proxy. Same Nations graph.
+
+Proceed to MA-1117 (PA386, PA382). Two-sided relation views.
+
+## Previous handoff — 2026-12-28, MA-1121
 
 MA-1121 FAIL. Shared4 beats RotatE on average with fewer bytes but misses independent4 quality gates. Restricted real channels. Same Nations split. No domain generalization.
 
