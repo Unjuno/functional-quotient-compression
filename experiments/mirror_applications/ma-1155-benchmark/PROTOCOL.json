@@ -1,0 +1,61 @@
+{
+  "experiment_id": "MA-1155",
+  "title": "Joint envelope and spectrum room benchmark",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7cbdcc869fc6e25f0cdd5c0134d238414aa31ceb",
+  "hypothesis": "A joint low-frequency DCT room code improves held microphone log spectral distortion over scalar and rank-one conditioning without increasing decay or direct ratio errors.",
+  "physical_object": "Shared geometry ridge field predicting block and frequency log gains on a measured carrier",
+  "mirror_coordinate": "Two eight-coefficient int8 DCT room offsets with paid scales",
+  "logical_multiplicity": "Few-shot room fields at unseen receivers",
+  "prior_art_refs": [
+    "PA407",
+    "PA408",
+    "PA409",
+    "PA410",
+    "PA411",
+    "PA412"
+  ],
+  "controls": [
+    "geometry",
+    "scalar per domain",
+    "rank one regression update",
+    "full offset",
+    "nearest receiver",
+    "equal bytes segment gains"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1155
+    ],
+    "selection_metric": "Train L207 E112 D105 first 24 unique receivers. Dev L212."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      115501,
+      115502,
+      115503
+    ],
+    "locked_before_access": true,
+    "selection": "Each seed both BUT C236 and Hotel Room112. Permute first 24 distinct receiver coordinates, first 1/4/8 context, last 16 test. 8192 samples unit energy. Predict 64 temporal block RMS and 64 spectral band RMS in dB, ridge 1. First training carrier, spectral then temporal scaling. Primary four shots. Equal room and seed weights."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 carrier and readout",
+      "offsets, scales or low rank update",
+      "retrieval state, metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if LSD .1 dB below scalar and rank one, RT60 within .03 s and DRR within .5 dB of scalar at fewer bytes than rank one.",
+  "failure_gate": "FAIL if no LSD gain over scalar or rank one, or RT60 >.08s worse than scalar. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Measured mono proxy with fixed carrier phase. No native replication, calibration or audiovisual claims. Hotel L-shape omitted from box features."
+  ]
+}
