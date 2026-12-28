@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-1132",
+  "title": "Signed camera codes and round trips",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e8746897166069ef65bafab7e432f965ccaaf62e",
+  "hypothesis": "Signing the device code by direction improves cycle consistency while preserving paired quality relative to two independent networks.",
+  "physical_object": "Shared pointwise MLP, 24 tanh units, sigmoid RGB. Inputs RGB, log ISO and shutter, direction and four camera features.",
+  "mirror_coordinate": "Four floats per camera, negated for inverse",
+  "logical_multiplicity": "Three cameras, two directions",
+  "prior_art_refs": [
+    "PA391",
+    "PA393"
+  ],
+  "controls": [
+    "unsigned shared",
+    "separate codes",
+    "independent forward and inverse",
+    "unsigned with cycle loss"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1132
+    ],
+    "selection_metric": "First 50 percent per device train to 70 percent validation. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      113201,
+      113202,
+      113203
+    ],
+    "locked_before_access": true,
+    "selection": "ParamISP RAISE third nearest complete crop, MA1129 preprocessing. First floor 70 percent per camera train, remainder held out. Adam .01, 500 updates 256 paired cells joint MSE. Cycle control adds .25 summed cycle MSE. Mean per-image PSNR and forward CIE76, average absolute two-way cycle error. Also test raw cycle after clipping doubled sRGB then rounding to 8 bits and halving."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "network weights and metadata",
+      "runtime EXIF and camera id"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING only if less payload than independent, PSNR within .2 dB both directions and cycle MAE at least 5 percent below every control plus native replication.",
+  "failure_gate": "FAIL screen if misses independent size or quality or cycle MAE no better than unsigned. Otherwise NOT ESTABLISHED without native replication.",
+  "boundaries": [
+    "Previously sampled captures, new crops. CPU proxy only. No native Uni-ISP/ParamISP conclusion."
+  ]
+}
