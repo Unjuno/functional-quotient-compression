@@ -26,3 +26,23 @@ class Model(unittest.TestCase):
         t.testing.assert_close(
             score("pair", e, r, [])[2, 1, 3], 3 - (z[1] * a - z[3] * b).abs().sum()
         )
+
+
+class Audit(unittest.TestCase):
+    def test_table(self):
+        a = json.loads(Path("runs/fresh.json").read_text())
+        assert len(a) == 84 and {r["seed"] for r in a} == {112301, 112302, 112303}
+        assert list(
+            csv.DictReader(Path("RESULTS_CORE.csv").read_text().splitlines())
+        ) == [{k: "" if v is None else str(v) for k, v in r.items()} for r in a]
+        for r in a:
+            assert (
+                r["train"] == 1592 and r["test"] == 201 and r["hits1"] <= r["mrr"] <= 1
+            )
+            assert r["bytes"] == r["relation_bytes"] + 2944
+            assert r["drift"] < 1e-5
+
+    def test_filter(self):
+        e, r, y, test, known = dataset(True)
+        assert len(e) == 14 and len(r) == 55 and int(known.sum()) == 1992
+        assert not (y & test).any()
