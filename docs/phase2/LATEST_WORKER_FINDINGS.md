@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-798 · FAIL · 2026-12-28
+
+MA-798 FAIL. Recurrent placement helps but static and modular controls beat state-dependent rotation.
+
+Synthetic stable tanh tasks, supplied codes, fixed training budget. [Report](../../experiments/mirror_applications/ma-798-dynamics/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-798-dynamics/VERIFICATION.json)
+
 ### MA-777 · FAIL · 2026-12-28
 
 MA-777 FAIL. Centered charts miss gated additive transfer despite reduced saturation.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-777
+## Current handoff — 2026-12-28, MA-798
+
+MA-798 FAIL. Recurrent placement helps but static and modular controls beat state-dependent rotation. Synthetic stable tanh tasks, supplied codes, fixed training budget.
+
+Proceed to MA-843 (PA227, PA135, PA136). Reversible nonlinear memory intervention.
+
+## Previous handoff — 2026-12-28, MA-777
 
 MA-777 FAIL. Centered charts miss gated additive transfer despite reduced saturation. Pythia template holdout, no generation claim. Pause chart-only variants.
 
