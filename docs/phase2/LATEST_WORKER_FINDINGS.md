@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-991 · FAIL · 2026-12-28
+
+MA-991 FAIL. Sparse listener offsets miss both nearest and averaged retrieval.
+
+Spectral retrieval screen only. No neural RANF reproduction. [Report](../../experiments/mirror_applications/ma-991-listener/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-991-listener/VERIFICATION.json)
+
 ### MA-989 · FAIL · 2026-12-28
 
 MA-989 FAIL. Per-block policy selection missed the best fixed ULA rate after overhead.

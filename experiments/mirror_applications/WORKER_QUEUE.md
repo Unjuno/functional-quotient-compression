@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-989
+## Current handoff — 2026-12-28, MA-991
+
+MA-991 FAIL. Sparse listener offsets miss both nearest and averaged retrieval. Spectral retrieval screen only. No neural RANF reproduction.
+
+Proceed to MA-992. Check paired anthropometric and measured HRTF data.
+
+## Previous handoff — 2026-12-28, MA-989
 
 MA-989 FAIL. Per-block policy selection missed the best fixed ULA rate after overhead. Synthetic link and assumed power. No device energy claim.
 
