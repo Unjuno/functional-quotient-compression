@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1032 · FAIL · 2026-12-28
+
+MA-1032 FAIL on synthetic first-mask bridge. Constant pointers suffice.
+
+No pointer diversity. Six frames, intact spatial memory. [Report](../../experiments/mirror_applications/ma-1032-bridge/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1032-bridge/VERIFICATION.json)
+
 ### MA-1023 · PROMISING · 2026-12-28
 
 MA-1023 PROMISING for joint readout on related tasks. Native parity exactly matches.

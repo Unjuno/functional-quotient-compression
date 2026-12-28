@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1023
+## Current handoff — 2026-12-28, MA-1032
+
+MA-1032 FAIL on synthetic first-mask bridge. Constant pointers suffice. No pointer diversity. Six frames, intact spatial memory.
+
+Proceed to MA-1034. Real visual task suite.
+
+## Previous handoff — 2026-12-28, MA-1023
 
 MA-1023 PROMISING for joint readout on related tasks. Native parity exactly matches. Two-qubit simulation, product labels, synthetic noise.
 
