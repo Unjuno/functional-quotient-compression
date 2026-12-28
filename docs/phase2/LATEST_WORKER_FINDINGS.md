@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-989 · FAIL · 2026-12-28
+
+MA-989 FAIL. Per-block policy selection missed the best fixed ULA rate after overhead.
+
+Synthetic link and assumed power. No device energy claim. [Report](../../experiments/mirror_applications/ma-989-frontier/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-989-frontier/VERIFICATION.json)
+
 ### MA-986 · FAIL · 2026-12-28
 
 MA-986 FAIL. Neural delta misses linear delta at two-slot delay.

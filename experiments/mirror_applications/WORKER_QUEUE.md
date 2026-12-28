@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-986
+## Current handoff — 2026-12-28, MA-989
+
+MA-989 FAIL. Per-block policy selection missed the best fixed ULA rate after overhead. Synthetic link and assumed power. No device energy claim.
+
+Proceed to MA-991. Recheck measured listener availability from the reconciled MA-990 branch.
+
+## Previous handoff — 2026-12-28, MA-986
 
 MA-986 FAIL. Neural delta misses linear delta at two-slot delay. Synthetic angular motion and error-free feedback.
 
