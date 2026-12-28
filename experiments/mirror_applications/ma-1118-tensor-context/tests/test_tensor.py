@@ -23,3 +23,17 @@ class Model(unittest.TestCase):
     def test_mask(self):
         a = hold(list(range(14)), ["foo", "relfoo1", "relfoo2", "bar"], 1118)
         assert t.equal(a, a.mT) and t.equal(a[0], a[2])
+
+
+class Audit(unittest.TestCase):
+    def test_table(self):
+        a = json.loads(Path("runs/fresh.json").read_text())
+        assert len(a) == 18 and {r["seed"] for r in a} == {111801, 111802, 111803}
+        assert list(
+            csv.DictReader(Path("RESULTS_CORE.csv").read_text().splitlines())
+        ) == [{k: str(v) for k, v in r.items()} for r in a]
+        for r in a:
+            assert r["train"] + r["test"] == 1592
+            self.assertAlmostEqual((r["head"] + r["tail"]) / 2, r["mrr"], places=6)
+            if r["method"] == "view":
+                assert r["bytes"] == 2944 + 14 + 32 + 440 + 4096
