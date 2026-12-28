@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-634",
+  "title": "Relation reuse with addressed exceptions",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "18d99f2934258b1aa335e662a7361a68edb22175",
+  "hypothesis": "Two indexed exception values per fact recover efficacy under sparse novelty at a lower cost than SVD and relation means with identical corrections.",
+  "physical_object": "Shared row and relation prototypes estimated from off-diagonal edits",
+  "mirror_coordinate": "Additive address pair and private signed coordinate exceptions chosen by absolute residual",
+  "logical_multiplicity": "16 edits with consistent or scrambled column semantics",
+  "prior_art_refs": [
+    "PA136"
+  ],
+  "controls": [
+    "independent",
+    "rank two and six SVD",
+    "additive least squares",
+    "least squares plus indexed residual",
+    "median relation only plus indexed residual",
+    "robust additive without residual"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      634
+    ],
+    "selection_metric": "Smoke only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      63401,
+      63402,
+      63403
+    ],
+    "locked_before_access": true,
+    "selection": "MA632 parent ranks 0/2/4/8/16, high reuse equals parent, low reuse permutes columns independently within rows using random shifts unknown to decoder. Add two random coordinate spikes \u00b1.25 per fact in both cases. Fit row and column medians by 12 alternating sweeps on off-diagonal. Compare with least squares and SVD. Private top 2 or 8 absolute taps. Primary high reuse rank zero with 2 taps. Report diagonal relative errors and locality."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "compressed NPZ parent base, schema and edit IDs",
+      "prototype tables, coefficients and indexed exceptions"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if primary error <.05, zero leakage, cheaper than independent and rank six and .01 lower error than LS plus two and relation plus two.",
+  "failure_gate": "FAIL if primary error >.10, nonzero leakage, no saving vs independent or no improvement over LS plus two. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic compression of known targets. Reuse defined by consistency of relation addresses. No language model claim. Coordinate exceptions differ from low rank residual."
+  ]
+}
