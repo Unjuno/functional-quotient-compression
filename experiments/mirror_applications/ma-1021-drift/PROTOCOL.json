@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-1021",
+  "title": "Correlated drift estimation for noncommuting circuits",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4f541f9a6a8ed22da344f358f9cf1fe654fcce60",
+  "hypothesis": "A two-coordinate drift estimate from noisy probes preserves held task signs and reduces gate infidelity versus individual and global calibration.",
+  "physical_object": "two-qubit variational classifier with eight rotations and two CNOTs",
+  "mirror_coordinate": "two coefficients in a learned drift subspace shared across interleaved X and Y rotations",
+  "logical_multiplicity": "32 unseen calibration epochs",
+  "prior_art_refs": [
+    "PA311",
+    "PA309"
+  ],
+  "controls": [
+    "uncorrected",
+    "individual measured angle",
+    "global mean",
+    "matched two-mode DCT",
+    "independent full calibrated bank"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1021
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      102101,
+      102102,
+      102103
+    ],
+    "locked_before_access": true,
+    "selection": "Train classifier for sign(x0*x1) with 256 uniform pairs in [-1,1], Adam .04 150 steps. Test 128 held inputs and 32 new epochs. Train two PCA modes from 64 historical measured drift vectors. Each drift is a combination of two random orthonormal modes coefficients SD .45 and iid SD .03 primary or .25, plus unseen .03 innovation after calibration. Each isolated signed angle estimated from 64 Bernoulli measurements of sine. Score 256 shots/input with common random seeds. Hold circuit topology fixed."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "float32 trained angles, basis and 32 epoch codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if primary accuracy beats individual, global and DCT by 1pp, gate infidelity lower by 10% and bytes below full.",
+  "failure_gate": "FAIL if primary accuracy <= individual or gate infidelity >= individual or no savings vs full. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Noise simulation. Noncommuting local errors cannot generally collapse into a single final rotation. An ordinary PCA calibration law can represent this code. No device claims."
+  ]
+}
