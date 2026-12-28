@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1152 · FAIL · 2026-12-28
+
+MA-1152 FAIL. Fixed scale room code saturates under shift at eight NFE.
+
+Two rooms, normalized envelopes, CPU. No native audiovisual claim. [Report](../../experiments/mirror_applications/ma-1152-flow/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1152-flow/VERIFICATION.json)
+
 ### MA-1151 · PROMISING · 2026-12-28
 
 MA-1151 PROMISING on frozen gate only. Matched wall codes explain far more variance.

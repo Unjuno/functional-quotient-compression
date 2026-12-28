@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1151
+## Current handoff — 2026-12-28, MA-1152
+
+MA-1152 FAIL. Fixed scale room code saturates under shift at eight NFE. Two rooms, normalized envelopes, CPU. No native audiovisual claim.
+
+Proceed to MA-1153 (PA407, PA411). Causal and passive field.
+
+## Previous handoff — 2026-12-28, MA-1151
 
 MA-1151 PROMISING on frozen gate only. Matched wall codes explain far more variance. Synthetic first reflections only, geometry known. No native DANF claim.
 
