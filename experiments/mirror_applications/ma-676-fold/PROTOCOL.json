@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-676",
+  "title": "Threshold reflection inside pruned rank-one atoms",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b76159bd262a547e9df3d4a9b2c09253b90ccc9f",
+  "hypothesis": "Task-specific reflection of scalar activations before atom expansion survives importance pruning better than standard learned gates, random pruning and training small.",
+  "physical_object": "Shared 12D rank-one atom bank physically pruned from 24 to eight",
+  "mirror_coordinate": "Task-specific threshold folds the scalar at its crossing before output scaling",
+  "logical_multiplicity": "Twelve task-conditioned nonlinear response fields",
+  "prior_art_refs": [
+    "PA149",
+    "PA126"
+  ],
+  "controls": [
+    "linear dictionary",
+    "sigmoid input gate",
+    "shifted ReLU",
+    "reflection random pruning",
+    "reflection small from start",
+    "reflection unpruned"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      676
+    ],
+    "selection_metric": "Smoke only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      67601,
+      67602,
+      67603
+    ],
+    "locked_before_access": true,
+    "selection": "12 tasks, 96 train and 128 held Gaussian inputs each, shared random GELU teacher with task shifts and gains on 10 units. Adam .02, 300 steps then 200 with optimizer reset. Importance mean squared train contribution, top eight. Random and small matched updates. Evaluate relative RMS."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all float32 surviving projections and task parameters, header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if pruned relative error 5% below each compact control and within .05 of unpruned at fewer bytes.",
+  "failure_gate": "FAIL if no improvement over best compact control or >.1 worse than unpruned. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic nonlinear residuals. Reflection abs(h-t) is a tied pair of rectifiers. No native MoLE, LM or capacity claim."
+  ]
+}
