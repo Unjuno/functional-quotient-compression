@@ -1,0 +1,1 @@
+No tuning. Add clean rank-zero negative control before fresh because alternating medians may stall under diagonal omission. Primary gates unchanged. Reuse means address consistency rather than number of unique relations.
