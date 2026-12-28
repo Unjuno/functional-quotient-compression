@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-959
+## Current handoff — 2026-12-28, MA-960
+
+MA-960 PROMISING. Quantized SVD saves 68 bytes vs private int8 but loses retention and time. Synthetic rank-three screens only, no Mirror-specific gain.
+
+Proceed to MA-972. Assess fixed photonic mesh controls and hardware boundary. MA-963 and MA-965 remain deferred.
+
+## Previous handoff — 2026-12-28, MA-959
 
 MA-959 FAIL. Orbit addresses alone did not recover independent task maps. Linear C4 lift, fixed addresses.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-960 · PROMISING · 2026-12-28
+
+MA-960 PROMISING. Quantized SVD saves 68 bytes vs private int8 but loses retention and time.
+
+Synthetic rank-three screens only, no Mirror-specific gain. [Report](../../experiments/mirror_applications/ma-960-benchmark/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-960-benchmark/VERIFICATION.json)
+
 ### MA-959 · FAIL · 2026-12-28
 
 MA-959 FAIL. Orbit addresses alone did not recover independent task maps.
