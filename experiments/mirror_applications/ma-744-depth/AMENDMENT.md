@@ -1,0 +1,1 @@
+Pre-development amendment. Multiply each Cartesian or factorized angle by the current message pair norm so that rotation depends on the propagated content. The trig control distributes that norm into both factors before the addition formula. This prevents a static relation-layer matrix from representing the insertion.
