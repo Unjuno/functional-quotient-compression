@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1107
+## Current handoff — 2026-12-28, MA-1108
+
+MA-1108 FAIL. Canonical improves over raw factor routes but loses to principal span on NLL. Known tasks, held fits. Full offline query updates.
+
+Proceed to MA-1109 (PA363, PA368). Text-conditioned generators.
+
+## Previous handoff — 2026-12-28, MA-1107
 
 MA-1107 NOT ESTABLISHED. Five gauge trials per seed stable. Unicast erases shared storage savings. Weak local fit. Single simulated round.
 
