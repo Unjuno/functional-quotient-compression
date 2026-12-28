@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-776",
+  "title": "Shared invertible chart for frozen Pythia states",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a9623537fcad26ad6a4737c4eab4144959f31a33",
+  "hypothesis": "Shared invertible steering matches per-behavior charts with less total state and improves activation transfer over linear steering without greater unrelated displacement.",
+  "physical_object": "Frozen EleutherAI/pythia-70m final normalized activations with two additive coupling blocks",
+  "mirror_coordinate": "Four learned latent translations in one nonlinear invertible chart",
+  "logical_multiplicity": "Four instruction-induced response shifts",
+  "prior_art_refs": [
+    "PA201",
+    "PA96",
+    "PA97"
+  ],
+  "controls": [
+    "identity",
+    "mean difference",
+    "rank-four affine intervention",
+    "per-behavior INNSteer-style invertible charts"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      776
+    ],
+    "selection_metric": "Fixed 64 train and 16 development two-number prompts. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      77601,
+      77602,
+      77603
+    ],
+    "locked_before_access": true,
+    "selection": "Each seed 32 new two-number prompts, compare neutral vs instructed final hidden states for yes/no/true/false directives. Independent unrelated arithmetic completion prompts. Fit on 64 shared training pairs, Adam .003 150 steps, minimize paired displacement MSE plus .25 unrelated displacement penalty. Each coupling 256 to 8 to 256 tanh. Primary normalized RMS transfer error, unrelated relative change, desired-token logit lift and inverse cycle."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "pinned frozen model, config and tokenizer",
+      "all float32 mapper weights, behavior codes and schema"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if error within .02 of independent and 5% below mean and affine with unrelated displacement no greater than mean and fewer bytes than independent.",
+  "failure_gate": "FAIL if no error gain over mean or affine or >.05 worse than independent. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "INNSteer-style forward, translate, inverse mechanism with paired regression. No published benchmark replication. Logit lift is not free generation or semantic success."
+  ]
+}
