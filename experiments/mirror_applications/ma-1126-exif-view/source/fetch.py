@@ -65,7 +65,8 @@ def records(fresh):
             cam == "SM-G935F"
             and (
                 not fresh
-                or "iso_sensitivity: 64" not in (f.parent / "extra.yml").read_text()
+                or "iso_sensitivity: 64"
+                not in (f.parent / "extra.yml").read_text().splitlines()
             )
         ):
             continue

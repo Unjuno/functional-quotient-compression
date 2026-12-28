@@ -29,3 +29,16 @@ class Tests(unittest.TestCase):
             ),
             1,
         )
+
+    def test_exact_iso(self):
+        from fetch import records, root
+        from pathlib import Path
+
+        for row in records(True):
+            if row[0] == "SM-G935F":
+                self.assertIn(
+                    "iso_sensitivity: 64",
+                    (root / Path(row[-1]).parent / "extra.yml")
+                    .read_text()
+                    .splitlines(),
+                )
