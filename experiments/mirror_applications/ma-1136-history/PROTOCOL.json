@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1136",
+  "title": "Causal history adaptation screen",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "89fa6fa2c3a6911512590d214ea1033739dbf54b",
+  "hypothesis": "One predicted scalar instead of two context coordinates preserves tracking after joint dynamics changes while reducing persistent bytes.",
+  "physical_object": "Frozen linear feedback actor pretrained by least squares on force targets, eight-step history MLP",
+  "mirror_coordinate": "One latent with learned linear decode into two policy coordinates",
+  "logical_multiplicity": "Unknown payload and friction changes",
+  "prior_art_refs": [
+    "PA401",
+    "PA400"
+  ],
+  "controls": [
+    "two-coordinate RMA analogue",
+    "explicit system ID",
+    "constant context",
+    "rank-one correction",
+    "FiLM",
+    "scalar plus residual",
+    "independent training-world specialist bank with causal selection"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1136
+    ],
+    "selection_metric": "Off-grid mass and friction development. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      113601,
+      113602,
+      113603
+    ],
+    "locked_before_access": true,
+    "selection": "Scalar cart tracking. dt .05, force limit 10. Mass 1,2,3 and friction .3,1.2,2.1. Train off-diagonal pairs only. Test diagonal pairs, switch at step 80 to next diagonal pair. 96 worlds of 160 steps per seed with both zero and one step actuator delay and sinusoidal terrain. Velocity reference +1 or -1. Train 16 hidden units from 8 past velocity increments and commands plus observed velocity by Adam .005 500 updates of 256 samples from randomized feedback rollouts. Return mean negative absolute error, failure abs velocity >2.5 ever, success last 20 mean error <.1, recovery first 5 consecutive within .1 after change."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "actor, adapter, basis and metadata",
+      "history buffer separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING only if scalar smaller than two-coordinate and no worse than .005 return or .01 failure vs all controls and native legged confirmation.",
+  "failure_gate": "FAIL screen if scalar not smaller or return more than .005 worse than two-coordinate or explicit ID. Otherwise NOT ESTABLISHED without native confirmation.",
+  "boundaries": [
+    "Cart only, no legged RMA or contact/fall claims. No hidden parameters supplied during deployment."
+  ]
+}
