@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-034",
+  "title": "Prompt",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "95d043ed71c3f67f191c49e50fe9cc8ff309e48b",
+  "hypothesis": "A learned shared template rotated per task recovers attention outputs at lower bytes than independent adapters and lower error than a learned linear generator.",
+  "physical_object": "Shared Prompt template",
+  "mirror_coordinate": "Prompt",
+  "logical_multiplicity": "eight task adapters",
+  "prior_art_refs": [
+    "PA04",
+    "PA05",
+    "PA06"
+  ],
+  "controls": [
+    "bank",
+    "hyper",
+    "tie",
+    "gate",
+    "free",
+    "lora"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      34000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      34011,
+      34012,
+      34013
+    ],
+    "locked_before_access": true,
+    "selection": " Eight tasks. Clean evaluation, 512 test inputs per task, independent private negative. Attention width 16. Four virtual tokens plus four real. Prefix uses direct KV, prompt uses shared frozen projections. Aligned teacher rotates a common template in all adjacent planes by one random angle per task. Private teacher iid. Learn templates and codes jointly on 128 queries per task with noise SD .01, Adam .025 400 full batch steps."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "frozen projection matrices when applicable",
+      "adapter tensors",
+      "128 byte header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean MSE beats hyper, gate, tie and LoRA by 10%, within 10% of bank and free or better, adapter bytes <25% bank.",
+  "failure_gate": "FAIL if no gain vs hyper or gate or worse than twice bank. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic single head, no LM or capacity inference."
+  ]
+}
