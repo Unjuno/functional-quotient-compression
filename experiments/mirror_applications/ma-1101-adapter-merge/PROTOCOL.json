@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-1101",
+  "title": "Separate retrieval and average merge",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "d56c7c94b78ddb05dd966daf3d1c3f9d189a3a09",
+  "hypothesis": "An eight-direction shared diagonal View preserves individual task NLL and the performance of a mean merge at lower bytes than independent retrieval.",
+  "physical_object": "One digits parity MLP, ten independently trained rank-two second-layer updates",
+  "mirror_coordinate": "Eight signed coefficients in paired mean singular directions",
+  "logical_multiplicity": "Ten one vs rest functions and equal-weight union score",
+  "prior_art_refs": [
+    "PA352",
+    "PA357"
+  ],
+  "controls": [
+    "independent",
+    "naive dense mean",
+    "joint SVD CtM analogue ranks 4,8,16",
+    "base",
+    "rank-two SVD mean"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1101
+    ],
+    "selection_metric": "No tuning"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      110101,
+      110102,
+      110103
+    ],
+    "locked_before_access": true,
+    "selection": "MA1098 parity pretrain, splits, 100 steps each full batch Adam .01. Rank2 factors. Source basis from all ten trained deltas. Evaluate retrieval on disjoint images via per-task balanced NLL and accuracy. Merge tasks 0-4 at equal weights and evaluate binary digit<5 balanced NLL and accuracy on same test images. No task ID for merge. Report actual bytes of full bank and standalone merged model separately."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "method and shapes",
+      "task codes and dictionaries or standalone merged state"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if View retrieval NLL within .02 independent and View merge within .02 dense mean, bank cheaper than independent and no cheaper dense core matches both.",
+  "failure_gate": "NOT ESTABLISHED if independent mean balanced accuracy below .75 or dense merge below .55 or reload mismatch. Else FAIL on gate miss.",
+  "boundaries": [
+    "Union label is a composition probe. Equal logit update averaging may not implement logical OR. Same corpus new splits."
+  ]
+}
