@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1126
+## Current handoff — 2026-12-28, MA-1131
+
+MA-1131 FAIL. Nine local anchors beat affine residual codes in both errors and total bytes. One held TESS camera with detector response. Synthetic restoration only.
+
+Proceed to MA-1128 (PA392, PA393). Cross-device style conditioning.
+
+## Previous handoff — 2026-12-28, MA-1126
 
 MA-1126 FAIL. Second forward loss to gain. Retire pointwise rotations and change to spatial lens model. Six S7 samples. Small proxy only. No native ParamISP rejection.
 
