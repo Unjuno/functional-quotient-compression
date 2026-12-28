@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-987
+## Current handoff — 2026-12-28, MA-988
+
+MA-988 PROMISING. Shared subspace with causal private fallback matches local gated rate at fewer bytes. Synthetic rank-two sites, orthogonal channels and ideal feedback.
+
+Proceed to MA-986. Test temporal updates under feedback delay and handovers before MA-989.
+
+## Previous handoff — 2026-12-28, MA-987
 
 MA-987 FAIL. Phase ramps equal standard steering despite storage savings vs flat tables. Known synthetic unwrapped phases, FFT-bin mask only.
 

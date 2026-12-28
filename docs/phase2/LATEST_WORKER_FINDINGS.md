@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-988 · PROMISING · 2026-12-28
+
+MA-988 PROMISING. Shared subspace with causal private fallback matches local gated rate at fewer bytes.
+
+Synthetic rank-two sites, orthogonal channels and ideal feedback. [Report](../../experiments/mirror_applications/ma-988-fallback/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-988-fallback/VERIFICATION.json)
+
 ### MA-987 · FAIL · 2026-12-28
 
 MA-987 FAIL. Phase ramps equal standard steering despite storage savings vs flat tables.
