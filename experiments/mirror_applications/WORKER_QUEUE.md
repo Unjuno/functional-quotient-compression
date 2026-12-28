@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1134
+## Current handoff — 2026-12-28, MA-1135
+
+MA-1135 NOT ESTABLISHED. Two-coordinate code dominates full on mean quality and storage only. Fixed basis loses. One enrolled phone, reused captures and no native comparison.
+
+Proceed to MA-1136 (PA401). Causal robot adaptation.
+
+## Previous handoff — 2026-12-28, MA-1134
 
 MA-1134 NOT ESTABLISHED. Radial residual beats PCA on this axial stack. No native zoom or field evidence. One microscope calibration, synthetic restoration.
 

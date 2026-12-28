@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1135 · NOT ESTABLISHED · 2026-12-28
+
+MA-1135 NOT ESTABLISHED. Two-coordinate code dominates full on mean quality and storage only. Fixed basis loses.
+
+One enrolled phone, reused captures and no native comparison. [Report](../../experiments/mirror_applications/ma-1135-camera-frontier/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1135-camera-frontier/VERIFICATION.json)
+
 ### MA-1134 · NOT ESTABLISHED · 2026-12-28
 
 MA-1134 NOT ESTABLISHED. Radial residual beats PCA on this axial stack. No native zoom or field evidence.
