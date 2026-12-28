@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1019
+## Current handoff — 2026-12-28, MA-1020
+
+MA-1020 FAIL. Topology search helps but native layout portfolio reproduces the gain. Qiskit compilation and synthetic depolarizing errors only.
+
+Proceed to MA-1021. Redesign around held drift estimation and restricted feedback, not dispatch equivalence.
+
+## Previous handoff — 2026-12-28, MA-1019
 
 MA-1019 FAIL. Order changes matter but native dispatch matches probabilities and storage. Ideal block-controlled simulation, no physical qRAM.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1020 · FAIL · 2026-12-28
+
+MA-1020 FAIL. Topology search helps but native layout portfolio reproduces the gain.
+
+Qiskit compilation and synthetic depolarizing errors only. [Report](../../experiments/mirror_applications/ma-1020-compile/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1020-compile/VERIFICATION.json)
+
 ### MA-1019 · FAIL · 2026-12-28
 
 MA-1019 FAIL. Order changes matter but native dispatch matches probabilities and storage.
