@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1119",
+  "title": "Ordered quaternion path transfer",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4cd0a2c8d19b0f5415664acc84c2b4003f74f744",
+  "hypothesis": "A sparse phase adjustment of ordered quaternion products improves filtered held-path MRR over native composition and equal-size scaling.",
+  "physical_object": "Nations entity and relation quaternion bank",
+  "mirror_coordinate": "One learned angle per relation applied on a fixed imaginary axis between hops",
+  "logical_multiplicity": "Untrained ordered relation sequences of length two and three",
+  "prior_art_refs": [
+    "PA385",
+    "PA382",
+    "PA389"
+  ],
+  "controls": [
+    "native QuatE",
+    "reverse order",
+    "RotatE",
+    "scalar gate",
+    "last relation only"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1119
+    ],
+    "selection_metric": "Path leakage and quaternion checks"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      111901,
+      111902,
+      111903
+    ],
+    "locked_before_access": true,
+    "selection": "PyKEEN Nations training graph paths only, evaluating compositional queries over known edges. Enumerate ordered sequences with distinct relation names after stripping rel prefix and trailing numbers. Exclude paths with repeated vertices or relation pairs with training inverse overlap >=.5 of smaller edge count. Seeded sample of 128 train and 64 test sequences per length with positives, grouping permutations into one split. Filter all other valid simple-path destinations. Width16 real, four quaternion channels or eight complex. Adam .03 200 steps balanced full BCE averaged equally over one-hop training, two-hop and three-hop training. Mean tail filtered MRR by length. Candidate score RMSE to binary labels after sigmoid."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "entity and normalized relation bank",
+      "angles or gains",
+      "mappings and rule metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if View beats native QuatE, gain, RotatE and last-only by .01 MRR at each length and beats reversed order.",
+  "failure_gate": "NOT ESTABLISHED if insufficient sequences or native QuatE below .20 MRR or reload failure. Otherwise FAIL if missed.",
+  "boundaries": [
+    "Known single edges, withheld relation programs. No new link generalization claim."
+  ]
+}
