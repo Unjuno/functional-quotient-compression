@@ -9,3 +9,5 @@ D (interpretation) PASS for gauge detection. Zero additional functions. The shar
 C (alternative) Ranking alone can hide score changes. Exhaustive scoring bounds this on the measured tables and destructive controls confirm sensitivity.
 
 U Other transformations and finite-precision tie handling on larger graphs remain untested. No storage win.
+
+Registry mapping: PROMISING for the diagnostic only because the registry has no PASS status. Frozen scientific decision remains PASS.
