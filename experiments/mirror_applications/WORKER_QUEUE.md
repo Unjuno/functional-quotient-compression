@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-029
+## Current handoff — 2026-12-28, MA-030
+
+MA-030 PROMISING for mixed private ranks on known template. Synthetic aligned generator. Private bank still wins.
+
+Proceed to MA-031 Mirror-IA3.
+
+## Previous handoff — 2026-12-28, MA-029
 
 MA-029 PROMISING on matched rank-one departures. Known template. Fully private tasks favor bank.
 

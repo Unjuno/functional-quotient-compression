@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-030 · PROMISING · 2026-12-28
+
+MA-030 PROMISING for mixed private ranks on known template.
+
+Synthetic aligned generator. Private bank still wins. [Report](../../experiments/mirror_applications/ma-030-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-030-mix/VERIFICATION.json)
+
 ### MA-029 · PROMISING · 2026-12-28
 
 MA-029 PROMISING on matched rank-one departures.
