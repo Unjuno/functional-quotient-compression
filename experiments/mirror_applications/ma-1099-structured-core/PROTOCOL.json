@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-1099",
+  "title": "Structured core and one-sided redesign",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5c7ca002e060165638d5b1f56edd8e540271b9df",
+  "hypothesis": "24 paired Givens angles with diagonal gains retain dense-core and independent utility at lower cost.",
+  "physical_object": "Single parity-trained 64-64-64-1 ReLU MLP per seed, frozen second matrix targeted by every adapter",
+  "mirror_coordinate": "8 gains plus 1 or 3 butterfly stages each side",
+  "logical_multiplicity": "Ten digit-vs-rest tasks, six sources, four unseen by basis",
+  "prior_art_refs": [
+    "PA351",
+    "PA352",
+    "PA354"
+  ],
+  "controls": [
+    "diagonal",
+    "dense CtS/CtM style joint SVD",
+    "VeRA seeded random scaling",
+    "rank1/2/4",
+    "output shared only",
+    "input shared only"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      99
+    ],
+    "selection_metric": "No tuning. Verify codecs."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      109901,
+      109902,
+      109903
+    ],
+    "locked_before_access": true,
+    "selection": "MA1098 parity MLP and split, float64. 100 parity steps. Full batch balanced Adam .01, 200 steps per adapter, record 100 and 200. Joint left/right leading 8 singular directions of concatenated source rank4 deltas 0-5 only. One-sided fits use leading 2 directions and private 2x64 coefficients. Task 6-9 balanced accuracy mean then seeds, NLL secondary. Primary G24, G8 diagnostic."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fixed 512 byte header, base, shared bases, ten codes, VeRA seed"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if G24 within .01 of dense and rank4, beats diagonal by .01, cheaper than dense and no cheaper method matches its accuracy. Secondary signal if shared output beats shared input by .03 and within .02 of rank4 at lower bytes.",
+  "failure_gate": "NOT ESTABLISHED on reload mismatch or rank4 mean below .80. Otherwise FAIL if primary missed.",
+  "boundaries": [
+    "Same digit corpus, new splits. One sided signal distinct from primary."
+  ]
+}
