@@ -1,0 +1,60 @@
+{
+  "experiment_id": "MA-1112",
+  "title": "Physical cache alias and switch audit",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "724201d7d094bc1311afd127d94a3179e8a7599b",
+  "hypothesis": "Aliased hybrid prefixes retain specialist outputs at fewer resident bytes and cheaper switch cost than independent copies.",
+  "physical_object": "Four agent handles to shared prefix projections and private second KV",
+  "mirror_coordinate": "Query/output transform and agent handle",
+  "logical_multiplicity": "Four agents per resident prefix",
+  "prior_art_refs": [
+    "PA364",
+    "PA365",
+    "PA155",
+    "PA154"
+  ],
+  "controls": [
+    "native resident",
+    "native re-prefill",
+    "hybrid copy",
+    "neutral replay",
+    "adapter activated after prefix",
+    "fused GPU controls"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1112
+    ],
+    "selection_metric": "Address and exactness checks"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      111201,
+      111202,
+      111203
+    ],
+    "locked_before_access": true,
+    "selection": "MA1110 decoder, 128 and 512 token prefixes. 32 alternating probes each. Fixed one byte per synthetic token, count parsing, forks and explicit copies. Native re-prefill per request. Compare unique CPU arrays by addresses, actual serialized bytes, cold build and first call, warm p95, NLL and max error. Late activation has separate neutral-prefix semantics."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "model",
+      "unique buffers",
+      "token provenance and fork mapping",
+      "serialized cache metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING requires GPU VRAM, long-context NLL and fused controls plus exact logits within 1e-9 and fewer allocated bytes than copy.",
+  "failure_gate": "NOT ESTABLISHED without GPU or long-context evidence. CPU alias claims require pointer and output checks.",
+  "boundaries": [
+    "CPU synthetic alias audit only. Array bytes exclude allocator and temporary workspace."
+  ]
+}
