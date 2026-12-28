@@ -1,0 +1,1 @@
+Development only checks code paths. The L207 bank includes development receivers and cannot estimate generalization. No tuning. Fresh excludes all MA-1149 coordinate pairs per room. Metric is mean receiver RMS log magnitude error with 1e-6 floor.
