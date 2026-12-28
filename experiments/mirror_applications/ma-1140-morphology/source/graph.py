@@ -73,6 +73,8 @@ def codec(m, p, x):
 
 
 def rollout(L, w, q, v, U):
+    if w.ndim == 3:
+        w = w[:, None]
     states = []
     for u in U:
         v = v + 0.04 * (features(q, v, u, L) * w).sum(-1)

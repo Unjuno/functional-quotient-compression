@@ -22,3 +22,10 @@ class Test(unittest.TestCase):
     def test_energy(self):
         x = np.ones((1, 1, 1, 8, 2))
         self.assertEqual(energy(x, lap(parents[:1]), np.ones((1, 8))).item(), 12)
+
+    def test_batch(self):
+        L = lap(parents[:2])
+        w = np.ones((2, 8, 5))
+        q = np.ones((2, 4, 8))
+        a = rollout(L, w, q, q, np.ones((5, 2, 4, 8)))
+        self.assertEqual(a.shape, (5, 2, 4, 8, 2))
