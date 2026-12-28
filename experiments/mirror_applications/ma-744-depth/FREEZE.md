@@ -1,0 +1,1 @@
+No tuning. Content-dependent phase as specified in AMENDMENT.md. No test links included in graph. Training mask applied to propagation only. Cartesian masked rows retain their initialized random phases.
