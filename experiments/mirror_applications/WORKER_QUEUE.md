@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1139
+## Current handoff — 2026-12-28, MA-1140
+
+MA-1140 NOT ESTABLISHED. Physical span explains compression. Energy accuracy worse than full. Linear synthetic graphs with per-body calibration.
+
+MA-1141 already recorded. Proceed to MA-1142 (RMA private residuals).
+
+## Previous handoff — 2026-12-28, MA-1139
 
 MA-1139 FAIL. Matched gain wins return. Repeated seed-sensitive slip losses motivate morphology transfer instead. Simulated wheel and frozen GRU only.
 

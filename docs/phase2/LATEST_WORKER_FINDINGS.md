@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1140 · NOT ESTABLISHED · 2026-12-28
+
+MA-1140 NOT ESTABLISHED. Physical span explains compression. Energy accuracy worse than full.
+
+Linear synthetic graphs with per-body calibration. [Report](../../experiments/mirror_applications/ma-1140-morphology/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1140-morphology/VERIFICATION.json)
+
 ### MA-1139 · FAIL · 2026-12-28
 
 MA-1139 FAIL. Matched gain wins return. Repeated seed-sensitive slip losses motivate morphology transfer instead.
