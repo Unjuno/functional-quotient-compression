@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1123 · FAIL · 2026-12-28
+
+MA-1123 FAIL. PairRE target and aggregate losses exceed gate. Projection helps overfit full but trails TuckER.
+
+Nations, no time or domain split. [Report](../../experiments/mirror_applications/ma-1123-kg-private/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1123-kg-private/VERIFICATION.json)
+
 ### MA-1115 · PROMISING · 2026-12-28
 
 MA-1115 PROMISING numerical diagnostic only. Product methods preserve float64 decisions. float32 stress fails.

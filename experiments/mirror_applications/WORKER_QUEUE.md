@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1115
+## Current handoff — 2026-12-28, MA-1123
+
+MA-1123 FAIL. PairRE target and aggregate losses exceed gate. Projection helps overfit full but trails TuckER. Nations, no time or domain split.
+
+Proceed to MA-1121 (PA390). Kraus rank and fanout.
+
+## Previous handoff — 2026-12-28, MA-1115
 
 MA-1115 PROMISING numerical diagnostic only. Product methods preserve float64 decisions. float32 stress fails. Planted common directions. No capacity or optimizer result.
 
