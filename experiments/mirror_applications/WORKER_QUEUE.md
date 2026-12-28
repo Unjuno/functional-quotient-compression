@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1015
+## Current handoff — 2026-12-28, MA-1019
+
+MA-1019 FAIL. Order changes matter but native dispatch matches probabilities and storage. Ideal block-controlled simulation, no physical qRAM.
+
+Proceed to MA-1020. Test device topology and native compilation with held compositions.
+
+## Previous handoff — 2026-12-28, MA-1015
 
 MA-1015 FAIL. Site rotations lose to shared on mean PSNR, SSIM, bytes and CPU time. Two-coil synthetic fixture only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1019 · FAIL · 2026-12-28
+
+MA-1019 FAIL. Order changes matter but native dispatch matches probabilities and storage.
+
+Ideal block-controlled simulation, no physical qRAM. [Report](../../experiments/mirror_applications/ma-1019-order/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1019-order/VERIFICATION.json)
+
 ### MA-1015 · FAIL · 2026-12-28
 
 MA-1015 FAIL. Site rotations lose to shared on mean PSNR, SSIM, bytes and CPU time.
