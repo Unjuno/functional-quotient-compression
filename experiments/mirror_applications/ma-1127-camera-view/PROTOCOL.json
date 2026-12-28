@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-1127",
+  "title": "Camera code transfer screen",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "69dffc1f84f4fcfcc79c4c318822abd992b6689c",
+  "hypothesis": "A per-device rotation improves both directions over native additive and multiplicative codes at equal cost.",
+  "physical_object": "Shared 16-hidden joint pointwise forward/inverse MLP on Bayer cell averages and paired RGB",
+  "mirror_coordinate": "8 angles rotating hidden pairs before tanh",
+  "logical_multiplicity": "Four devices, one complete device excluded from shared training per split",
+  "prior_art_refs": [
+    "PA393",
+    "PA392"
+  ],
+  "controls": [
+    "additive embedding repeated across pairs",
+    "paired gains",
+    "no code",
+    "private per-device MLP"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1127
+    ],
+    "selection_metric": "D40 held out. Pipeline checks only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      112701,
+      112702,
+      112703
+    ],
+    "locked_before_access": true,
+    "selection": "D90 held out. ParamISP RAISE and S7 samples, one nearest-center paired patch per distinct capture timestamp/name. First four sorted target captures enroll only code or private model, rest test. Bayer cell RGB and mean sRGB in [0,1], 32x32 cells via area pooling. Adam .01 shared 300 updates then target 100 updates, 512 cells per update joint MSE. Report mean per-image PSNR, global SSIM and CPU timing."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all deployment weights",
+      "all device codes",
+      "camera names and preprocessing metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING requires .2 dB both directions above all shared controls at equal or smaller payload than additive, plus native Uni-ISP replication.",
+  "failure_gate": "FAIL screen if mean PSNR below additive or gain in either direction, otherwise NOT ESTABLISHED without native replication.",
+  "boundaries": [
+    "Different scenes per device. No synchronized FiveCam access or native Uni-ISP weights. Joint small model proxy. No zero-shot claim."
+  ]
+}
