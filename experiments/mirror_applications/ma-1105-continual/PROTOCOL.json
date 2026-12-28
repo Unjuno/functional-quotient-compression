@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-1105",
+  "title": "Online subspace retention and private residuals",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "3482169b756859f70862afe20ec00da2cb416742",
+  "hypothesis": "A recalibrated shared rank-four output basis plus private rank one preserves old decisions and matches independent rank four NLL at reduced bytes.",
+  "physical_object": "Parity MLP, shared output subspace and per-task low-rank residual",
+  "mirror_coordinate": "Task-specific projection coefficients for evolving left basis",
+  "logical_multiplicity": "Ten sequential binary classifiers scored together without task IDs",
+  "prior_art_refs": [
+    "PA361",
+    "PA362"
+  ],
+  "controls": [
+    "independent rank4",
+    "independent truncated rank1 and rank2",
+    "fixed first basis",
+    "evolving recalibrated without residual",
+    "evolving with private ranks 1 and 2",
+    "uncorrected basis drift"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1105
+    ],
+    "selection_metric": "Codec and retention check only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      110501,
+      110502,
+      110503
+    ],
+    "locked_before_access": true,
+    "selection": "MA1098 UCI digits parity and split, 100 full batch Adam .01 float64 steps per fit. Seeded permutation of ten one-vs-rest tasks. Independent rank4 fit per arrival. Evolve top four left directions via accumulated covariance. Reproject previously decoded deltas only, no replay or old native access. SVD private residual. Evaluate all seen outputs on common test images after each arrival. Mean final balanced NLL and macro accuracy, fraction binary predictions changed from arrival to end on first nine roles, future role NLL before arrival via parity base."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "ordered task IDs and method",
+      "basis and coefficients",
+      "private factors",
+      "separate persistent writable covariance and inference rewrite volume"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if shared plus private rank1 within .02 final NLL of native, <=.01 old flips, smaller inference bytes and beats cheaper rank2 by .01 NLL.",
+  "failure_gate": "NOT ESTABLISHED if independent mean balanced accuracy below .75 or reload mismatch. Otherwise FAIL if missed.",
+  "boundaries": [
+    "Online post-training compression. Training task specified, inference returns all seen logits. PA361 and PA362 inspired mechanisms, no exact reproductions."
+  ]
+}
