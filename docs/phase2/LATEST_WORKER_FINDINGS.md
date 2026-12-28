@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-978 · PROMISING · 2026-12-28
+
+MA-978 PROMISING. Four-bit residuals suffice only for narrow task variation.
+
+Simulated calibrated settings. Ordinary residual quantization. [Report](../../experiments/mirror_applications/ma-978-bits/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-978-bits/VERIFICATION.json)
+
 ### MA-977 · FAIL · 2026-12-28
 
 MA-977 FAIL in resident switch model. Equal decoded schedules imply equal changed words.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-977
+## Current handoff — 2026-12-28, MA-978
+
+MA-978 PROMISING. Four-bit residuals suffice only for narrow task variation. Simulated calibrated settings. Ordinary residual quantization.
+
+Proceed to MA-979. Charge cascade depth and optical loss for composed settings.
+
+## Previous handoff — 2026-12-28, MA-977
 
 MA-977 FAIL in resident switch model. Equal decoded schedules imply equal changed words. No physical energy or latency measurement.
 
