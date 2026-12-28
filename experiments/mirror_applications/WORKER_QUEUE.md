@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1124
+## Current handoff — 2026-12-28, MA-1125
+
+MA-1125 NOT ESTABLISHED. PairRE leads MRR. Complex basis faster and better for 128 B extra. CPU sampled transductive screen. No tuned native or unseen relation result.
+
+Proceed to MA-1127 (PA393, PA392), then MA-1126 (PA391). Camera ISP.
+
+## Previous handoff — 2026-12-28, MA-1124
 
 MA-1124 PASS for invariance only. No new functions in either model. Frozen Nations embeddings. Joint diagonal phase group.
 

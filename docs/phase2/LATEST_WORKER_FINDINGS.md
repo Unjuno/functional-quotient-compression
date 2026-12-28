@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1125 · NOT ESTABLISHED · 2026-12-28
+
+MA-1125 NOT ESTABLISHED. PairRE leads MRR. Complex basis faster and better for 128 B extra.
+
+CPU sampled transductive screen. No tuned native or unseen relation result. [Report](../../experiments/mirror_applications/ma-1125-kg-pareto/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1125-kg-pareto/VERIFICATION.json)
+
 ### MA-1124 · PROMISING · 2026-12-28
 
 MA-1124 PASS for invariance only. No new functions in either model.
