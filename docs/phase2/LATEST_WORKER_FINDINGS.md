@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-972 · NOT ESTABLISHED · 2026-12-28
+
+MA-972 NOT ESTABLISHED. Sparse storage gain only on common support. No measured switching advantage.
+
+Idealized numerical mesh. Thermal hardware unavailable. [Report](../../experiments/mirror_applications/ma-972-mesh/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-972-mesh/VERIFICATION.json)
+
 ### MA-960 · PROMISING · 2026-12-28
 
 MA-960 PROMISING. Quantized SVD saves 68 bytes vs private int8 but loses retention and time.

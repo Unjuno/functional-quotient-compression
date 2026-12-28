@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-960
+## Current handoff — 2026-12-28, MA-972
+
+MA-972 NOT ESTABLISHED. Sparse storage gain only on common support. No measured switching advantage. Idealized numerical mesh. Thermal hardware unavailable.
+
+Proceed to MA-973. Factor task and wavelength controls with explicit dispersion and crosstalk.
+
+## Previous handoff — 2026-12-28, MA-960
 
 MA-960 PROMISING. Quantized SVD saves 68 bytes vs private int8 but loses retention and time. Synthetic rank-three screens only, no Mirror-specific gain.
 
