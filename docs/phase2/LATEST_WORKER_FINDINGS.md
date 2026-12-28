@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1150 · FAIL · 2026-12-28
+
+MA-1150 FAIL. Per-pole gains do not recover private low-band magnitudes.
+
+Three calibrated rooms and order zero poles. No native NAMS replication. [Report](../../experiments/mirror_applications/ma-1150-poles/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1150-poles/VERIFICATION.json)
+
 ### MA-1149 · PROMISING · 2026-12-28
 
 MA-1149 PROMISING descriptor gate only. Image paths explain DRR gains over distance.

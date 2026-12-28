@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1149
+## Current handoff — 2026-12-28, MA-1150
+
+MA-1150 FAIL. Per-pole gains do not recover private low-band magnitudes. Three calibrated rooms and order zero poles. No native NAMS replication.
+
+Proceed to MA-1151 (PA412). Directional ambisonic fields.
+
+## Previous handoff — 2026-12-28, MA-1149
 
 MA-1149 PROMISING descriptor gate only. Image paths explain DRR gains over distance. Three held rooms. Material spelling confound. No native TA-RIR or waveform claim.
 
