@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-1117",
+  "title": "Two-sided relation codes on unseen directed contexts",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "18960fdded1085f263fdc0778d9305c2d2132257",
+  "hypothesis": "Separate regional head and tail gains on a shared rank-eight relation basis retain PairRE MRR at lower bytes and beat scalar controls.",
+  "physical_object": "Nations normalized width16 entities and rank-eight paired relation dictionary",
+  "mirror_coordinate": "Head and tail geography-specific coordinate gains",
+  "logical_multiplicity": "Relations over ordered region pairs",
+  "prior_art_refs": [
+    "PA386",
+    "PA382"
+  ],
+  "controls": [
+    "PairRE",
+    "PairRE plus scalar gates",
+    "PairRE plus independent regional vectors",
+    "basis alone",
+    "basis plus scalar gates",
+    "RotatE"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1117
+    ],
+    "selection_metric": "Check masks and scoring only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      111701,
+      111702,
+      111703
+    ],
+    "locked_before_access": true,
+    "selection": "Nations MA1116 regions. For each relation with multiple unordered region pairs with train positives hold one such pair uniformly and remove both directions from training including negatives. Evaluate those positives filtered by all known answers, candidate-dependent regions. Adam .03 200 full steps float32 balanced BCE. Shared code 8 per relation times 8 by 32 basis, split into two scales; multiply each by one plus learned corresponding head or tail region vector. Scalar alternatives one parameter per side per region. Report filtered MRR, Hits, and one-to-many, many-to-one and many-to-many by train-only mean distinct tails per head and heads per tail >1.5."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base and relation mapping",
+      "region lookup where used",
+      "basis and codes",
+      "gains or native paired vectors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if View MRR within .01 PairRE, .01 better than both scalar controls, cheaper than PairRE and within .02 on many-to-many.",
+  "failure_gate": "NOT ESTABLISHED on reload failure, no many-to-many test support or PairRE MRR below .25. Otherwise FAIL if missed.",
+  "boundaries": [
+    "Same natural graph, new geographic pair splits. No direct reversed training facts under same relation for held cells."
+  ]
+}
