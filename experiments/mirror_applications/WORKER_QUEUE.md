@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1104
+## Current handoff — 2026-12-28, MA-1105
+
+MA-1105 FAIL. Private residuals restore retention but do not beat independent SVD. Covariance adds 32768 bytes. Online compression after fit. Shared inputs across tasks.
+
+Proceed to MA-1106 (PA357). Gauge-canonical interference and held mixtures.
+
+## Previous handoff — 2026-12-28, MA-1104
 
 MA-1104 FAIL. TT rotation misses .01 margin over equal-byte gain. Private rank one beats TT5 at fewer bytes. Tiny vision transformer, fixed update budget.
 

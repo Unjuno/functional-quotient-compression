@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1105 · FAIL · 2026-12-28
+
+MA-1105 FAIL. Private residuals restore retention but do not beat independent SVD. Covariance adds 32768 bytes.
+
+Online compression after fit. Shared inputs across tasks. [Report](../../experiments/mirror_applications/ma-1105-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1105-continual/VERIFICATION.json)
+
 ### MA-1104 · FAIL · 2026-12-28
 
 MA-1104 FAIL. TT rotation misses .01 margin over equal-byte gain. Private rank one beats TT5 at fewer bytes.
