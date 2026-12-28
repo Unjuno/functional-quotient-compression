@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-1151",
+  "title": "Low-bit directional gains for first-order ambisonics",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ba080e077c6a7e83c2fbbbd88e66acdb2f98e0b4",
+  "hypothesis": "A quantized direction-dependent gain field beats a rank-one update and scalar room gain in unseen receiver complex error while preserving phase.",
+  "physical_object": "Shared random Fourier hidden layer on arrival direction with learned FOA output and propagation delay",
+  "mirror_coordinate": "Four signed int8 harmonic gain coefficients per room",
+  "logical_multiplicity": "Directional complex WXYZ responses at new microphones",
+  "prior_art_refs": [
+    "PA412"
+  ],
+  "controls": [
+    "frozen",
+    "scalar",
+    "rank-one output delta",
+    "full output delta",
+    "float harmonic gain",
+    "six private wall gains"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1151
+    ],
+    "selection_metric": "Synthetic sanity only. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      115101,
+      115102,
+      115103
+    ],
+    "locked_before_access": true,
+    "selection": "Each seed eight new rectangular rooms with six independently sampled reflection coefficients, one source, eight calibration and 24 new microphones per room. First reflection order, 32 bins spaced 50 Hz. Fit shared output on 16 rooms seed 5100. Ridge .01 on complex features with real weights. Rank-one truncated full update. Quantize harmonic gain at 1/127 clipping \u00b11. Mean per-room complex normalized squared error and target energy weighted absolute phase radians."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 shared readout and projection seed",
+      "room adapter weights and model header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean NMSE at least 5% lower than rank one and scalar, phase within .01 rad of both, and fewer bytes than rank one.",
+  "failure_gate": "FAIL if no NMSE gain over scalar or rank one, or phase worse by over .03 rad. Otherwise NOT ESTABLISHED unless promising gate met.",
+  "boundaries": [
+    "Analytic synthetic early FOA only. Query includes dimensions, source and receiver. Linear output LoRA proxy, no native DANF replication or measured-room claim."
+  ]
+}
