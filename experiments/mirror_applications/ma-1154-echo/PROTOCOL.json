@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-1154",
+  "title": "Measured private echo budget",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "af2104086cc8447caa99724b9aa0a6a160290e11",
+  "hypothesis": "Sparse private corrections to an aligned room template reduce waveform and decay errors over stand-alone sparse coding at matched payload.",
+  "physical_object": "One shared measured template per room",
+  "mirror_coordinate": "Peak delay, gain and indexed residual taps",
+  "logical_multiplicity": "Reconstructed measured receiver responses",
+  "prior_art_refs": [
+    "PA407",
+    "PA409",
+    "PA411"
+  ],
+  "controls": [
+    "standalone top taps including equal share of template bytes",
+    "raw fp32",
+    "template only",
+    "late-only residual",
+    "retrieval among four context examples"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1154
+    ],
+    "selection_metric": "L207 sanity."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      115401,
+      115402,
+      115403
+    ],
+    "locked_before_access": true,
+    "selection": "BUT Hotel_SkalskyDvur_ConferenceRoom2, VUT_FIT_Q301 and VUT_FIT_L227 respectively. Permute lexical first 24 measured recordings per room. Four context, 20 encoded. Unit energy 16000 samples, align context to median peak by zero-filled shift, average. Fit scalar gain after shifting template to target peak. Top absolute residual 0,64,512,2048 taps uint16 index float32 value. Late ablation restricts residual to >50ms after peak. Evaluate 512 primary."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 context templates, gains and taps",
+      "indices, shift, retrieval ID, headers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if at 512 taps mean NMSE .02 lower than matched standalone and RT60 MAE within .03 s, smaller than raw.",
+  "failure_gate": "FAIL if no NMSE gain or RT60 >.1s worse at 512. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Paid compression of observed waveforms only. No interpolation or geometry claim. Unreliable hotel coordinates unused. No native NAF replication."
+  ]
+}
