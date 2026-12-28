@@ -1,0 +1,64 @@
+{
+  "experiment_id": "MA-1125",
+  "title": "KG relation code Pareto screen",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "187b7a3ba83eb47fe387991810aee9a8a7097587",
+  "hypothesis": "Time-conditioned phase basis beats equal rank complex basis and compact native scores on two-hop supported queries across graphs.",
+  "physical_object": "16 real entity dimensions with shared rank four relation basis",
+  "mirror_coordinate": "Four coefficients per relation plus four shared weekly sinusoid slopes on ICEWS14",
+  "logical_multiplicity": "Known relation and time queries only",
+  "prior_art_refs": [
+    "PA382",
+    "PA383",
+    "PA384",
+    "PA385",
+    "PA386",
+    "PA388",
+    "PA390"
+  ],
+  "controls": [
+    "RotatE",
+    "ComplEx",
+    "TuckER",
+    "PairRE",
+    "QuatE",
+    "rank two real Kraus channel",
+    "rank four complex with same time code",
+    "temporal ComplEx"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1125
+    ],
+    "selection_metric": "Validate pipeline only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      112501,
+      112502,
+      112503
+    ],
+    "locked_before_access": true,
+    "selection": "FB15k-237 WN18RR ConvE and ICEWS14 RE-Net. Development validation or ICEWS train time >=3840. Fresh official test. Exclude train pairs observed either direction across relations and times. Transductive only. Sample up to 64 directed two-hop supported and 64 other tail queries per seed. Filter known true tails at query timestamp across available splits. Rank over all training entities. Adam .01 400 steps 256 positives and 8 uniform corrupt tails each, sampled softmax, float32. Time sine of day with period 7. Report warm p95 single query."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all inference tables and basis",
+      "time parameters",
+      "metadata and labels"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING only with tuned native replication and held-out relation transfer plus mean MRR advantage .01 on each graph overall and two-hop over each no-larger baseline with p95 within 20 percent of RotatE.",
+  "failure_gate": "FAIL screen if no-larger control exceeds phase by .01 overall on two graphs. Otherwise NOT ESTABLISHED if promotion requirements unmet or any graph lacks 10 two-hop queries.",
+  "boundaries": [
+    "CPU sampled tail screen. No unseen relation transfer. Compact analogues only. No promotion from this run."
+  ]
+}
