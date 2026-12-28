@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-746",
+  "title": "Few-shot relation phase on frozen graph embeddings",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6e02061299b990c9ca3f8a93b98f42e4bfe54d08",
+  "hypothesis": "Eight phase coordinates recover new relations within .02 filtered MRR of full matrices while beating matched diagonal and vector controls.",
+  "physical_object": "Frozen 16-dimensional Nations entity embeddings trained with source-only DistMult",
+  "mirror_coordinate": "Eight angular coordinates rotate pairs before dot product",
+  "logical_multiplicity": "Nine held relations per fold",
+  "prior_art_refs": [
+    "PA188",
+    "PA189"
+  ],
+  "controls": [
+    "full bilinear",
+    "DistMult vector",
+    "paired diagonal",
+    "imaginary tangent",
+    "complex gain"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      746
+    ],
+    "selection_metric": "First nine eligible relations, no tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      74601,
+      74602,
+      74603
+    ],
+    "locked_before_access": true,
+    "selection": "Nations training triples only. Sorted relation IDs with at least 12 edges. Three consecutive groups of nine after first nine. Exclude only current nine from encoder. Source DistMult weighted BCE Adam .03 200 steps. Shuffle facts per held relation with fold seed, first 1/4/8 support, remaining after eight query. Optimize only new codes with weighted BCE Adam .05 80 steps. Filter train positives. Primary four-shot pooled head/tail MRR averaged over folds."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "entity embeddings, source and new relation weights, header and dictionaries"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if primary MRR within .02 of full, .01 above best vector, diagonal and tangent, smaller than full and vector.",
+  "failure_gate": "FAIL if >.05 below full or no gain over best vector, diagonal or tangent. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Reused graph. Fresh relation folds within training graph. Frozen embeddings, no unseen entity or native GNN claim."
+  ]
+}
