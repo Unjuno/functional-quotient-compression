@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1139 · FAIL · 2026-12-28
+
+MA-1139 FAIL. Matched gain wins return. Repeated seed-sensitive slip losses motivate morphology transfer instead.
+
+Simulated wheel and frozen GRU only. [Report](../../experiments/mirror_applications/ma-1139-recurrent/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1139-recurrent/VERIFICATION.json)
+
 ### MA-1138 · FAIL · 2026-12-28
 
 MA-1138 FAIL. Better return but mean slip worse than contrastive. One seed drives miss.

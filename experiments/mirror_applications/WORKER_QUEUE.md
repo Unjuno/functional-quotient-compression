@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1138
+## Current handoff — 2026-12-28, MA-1139
+
+MA-1139 FAIL. Matched gain wins return. Repeated seed-sensitive slip losses motivate morphology transfer instead. Simulated wheel and frozen GRU only.
+
+Proceed to MA-1140 (PA404, PA405). Morphology world dynamics.
+
+## Previous handoff — 2026-12-28, MA-1138
 
 MA-1138 FAIL. Better return but mean slip worse than contrastive. One seed drives miss. Single wheel proxy, no native CoRMA claim.
 
