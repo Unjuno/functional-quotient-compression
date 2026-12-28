@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1054 · FAIL · 2026-12-28
+
+MA-1054 FAIL. Ordinary split exactly matches.
+
+One-step synthetic reflected skew. [Report](../../experiments/mirror_applications/ma-1054-tail/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1054-tail/VERIFICATION.json)
+
 ### MA-1044 · NOT ESTABLISHED · 2026-12-28
 
 MA-1044 NOT ESTABLISHED. Fast updates but almost dense exception list.

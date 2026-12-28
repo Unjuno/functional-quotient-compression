@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1044
+## Current handoff — 2026-12-28, MA-1054
+
+MA-1054 FAIL. Ordinary split exactly matches. One-step synthetic reflected skew.
+
+Finalize MA-1034, then MA-1060.
+
+## Previous handoff — 2026-12-28, MA-1044
 
 MA-1044 NOT ESTABLISHED. Fast updates but almost dense exception list. Synthetic monotone keys, concurrent vision job.
 
