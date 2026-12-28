@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-664",
+  "title": "Input-dependent order of noncommuting transitions",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "762e0dd149f1197fdecaeb924bf9ea6cc40cb7d4",
+  "hypothesis": "Selecting the order of two shared transitions using a task threshold plus a rank-one private residual tracks selective recurrences more cheaply than per-task tables and more accurately than static residuals.",
+  "physical_object": "Two shared noncommuting 16x16 orthogonal operators",
+  "mirror_coordinate": "Per task binary order switch from scalar input and threshold, plus private truncated SVD",
+  "logical_multiplicity": "16 task recurrences, 64-step held trajectories",
+  "prior_art_refs": [
+    "PA145"
+  ],
+  "controls": [
+    "static mean plus rank one",
+    "full two tables per task",
+    "cached shared products plus rank one",
+    "dynamic no private",
+    "dynamic rank two",
+    "shared ordered pair plus sparse private entries"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      664
+    ],
+    "selection_metric": "Sanity only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      66401,
+      66402,
+      66403
+    ],
+    "locked_before_access": true,
+    "selection": "Known parent operators. Task thresholds uniform \u00b1.6. Observe exact transition matrices on 32 evenly spaced inputs in [-1,1]. Estimate split by largest adjacent change with midpoint threshold. Base transition .85 times ordered product plus task perturbation spectral norm .08 at ranks 0/1/4/16. Predict held trajectory from zero with shared Gaussian innovations and independent uniform input. Primary rank one."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 operators, thresholds, private factors or values and indices, schema",
+      "live recurrent state reported separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if NMSE below .05 and below static, cheaper than full, and improves on cached product control by .01 NMSE or 10% bytes at matched error.",
+  "failure_gate": "FAIL if no gain over cached products at matched bytes or primary NMSE above .1. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic operator compression with observed transition matrices. No native Mamba claim. Dynamic order reopens 2026-11-04 SSM pause."
+  ]
+}
