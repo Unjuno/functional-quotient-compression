@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-994",
+  "title": "Dynamic azimuth filters",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6e50daa6c13cd9515f64b574ec54a286f426c41e",
+  "hypothesis": "Fourier pose coordinates of aligned HRIRs retain spatial continuity and phase while shrinking a linear interpolation bank and meeting a 1 ms update budget.",
+  "physical_object": "listener-specific azimuth Fourier coefficients of delay-aligned filters",
+  "mirror_coordinate": "head angle harmonics through order eight",
+  "logical_multiplicity": "continuous horizontal head poses",
+  "prior_art_refs": [
+    "PA292"
+  ],
+  "controls": [
+    "nearest table",
+    "linear table",
+    "delay aligned linear",
+    "unaligned Fourier",
+    "aligned Fourier order 14"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1
+    ],
+    "selection_metric": "Smoke only. Full-phase SONICOM FreeFieldComp 48kHz."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ],
+    "locked_before_access": true,
+    "selection": "Train per listener on 36 horizontal 10 degree directions, hold midpoints at 5 degrees. Align by largest absolute sample per ear. Fourier fit by least squares. 720 degree/s tracking at 1kHz for one revolution. Report peak ITD error, broadband ILD error, wrapped phase MAE 375-6000Hz, spectral LSD, p95 frame jumps and p95 single update latency."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with grid",
+      "float32 HRIR coefficients and delays"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean held LSD within .3 dB aligned linear, ITD MAE within 20us and phase MAE within .1 rad, smaller bytes and mean p95 update <1 ms.",
+  "failure_gate": "FAIL if LSD >1 dB worse or ITD >50us worse or phase >.25 rad worse or mean p95 >=1ms. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Full-phase measured HRIR interpolation, no audio generation. Peak ITD is a proxy. Horizontal motion only."
+  ]
+}
