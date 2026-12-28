@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-660 · FAIL · 2026-12-28
+
+MA-660 FAIL. Direct phase observation beats projected updates on aligned streams.
+
+Synthetic prediction, no native TTT claim. [Report](../../experiments/mirror_applications/ma-660-phase/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-660-phase/VERIFICATION.json)
+
 ### MA-634 · FAIL · 2026-12-28
 
 MA-634 FAIL. Alternating median prototypes miss clean additive structure.

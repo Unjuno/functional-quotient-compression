@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-634
+## Current handoff — 2026-12-28, MA-660
+
+MA-660 FAIL. Direct phase observation beats projected updates on aligned streams. Synthetic prediction, no native TTT claim.
+
+Review MA-664 (PA145) with noncommuting selective transitions.
+
+## Previous handoff — 2026-12-28, MA-634
 
 MA-634 FAIL. Alternating median prototypes miss clean additive structure. Synthetic edit coding, not a rejection of sparse correction.
 
