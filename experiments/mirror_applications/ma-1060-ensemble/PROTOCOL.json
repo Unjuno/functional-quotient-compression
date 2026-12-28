@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-1060",
+  "title": "Lag-Llama confidence ensemble",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "bb252dcee5c6d268608afcbf5eeaa47db689db0e",
+  "hypothesis": "A two-component scale mixture with confidence-specific mixing weights improves calibration beyond confidence temperature.",
+  "physical_object": "Lag-Llama frozen head",
+  "mirror_coordinate": "conditional mixture probability",
+  "logical_multiplicity": "two confidence regimes",
+  "prior_art_refs": [
+    "PA326",
+    "PA334"
+  ],
+  "controls": [
+    "native",
+    "regime temperature",
+    "global mixture",
+    "independent regime empirical calibration"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1060
+    ],
+    "selection_metric": "smoke. Fit seed 106000, 512 series"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      106001,
+      106002,
+      106003
+    ],
+    "locked_before_access": true,
+    "selection": "MA1054 reflected lognormal data, 256 series/seed. Split by predicted scale at fit median. Mixture of native Student scaled .6 and 1.8 via CDF inversion, select narrow probability 0:.1:1 per regime by CRPS. Temperature .4:.1:2.4. CRPS, WQL and ECE across 99 quantiles by regime."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "checkpoint",
+      "header",
+      "threshold and probabilities or scales or empirical tables"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if CRPS improves >1% and ECE improves vs both temperature and global mixture, no crossings and fewer bytes than empirical.",
+  "failure_gate": "FAIL if no CRPS gain over temperature or global mixture or any crossing. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic one-step only. No multi-step or real calibration claims."
+  ]
+}
