@@ -1,0 +1,1 @@
+Pre-fresh amendment. Scalar shifts cancel under final normalization so add one linear tilt per domain as a nontrivial two-scalar diagnostic. Keep original gates and scalar. Nyquist zero before time scaling. Retrieval uses standardized geometry vector distance with coordinates divided by five.
