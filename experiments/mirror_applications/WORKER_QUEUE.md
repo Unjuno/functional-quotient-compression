@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-036
+## Current handoff — 2026-12-28, MA-037
+
+MA-037 PROMISING for matched layer rotations. Known A B, synthetic noisy weights.
+
+Proceed to MA-038 task factorization.
+
+## Previous handoff — 2026-12-28, MA-036
 
 MA-036 PROMISING for correlated log norms. Single synthetic projection. No distinctness claim.
 
