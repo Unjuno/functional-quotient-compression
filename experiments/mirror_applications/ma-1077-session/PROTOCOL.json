@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-1077",
+  "title": "Ephemeral session rankings",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5c23cf8a7baf923212b788dbd52aebf48d0b5fd8",
+  "hypothesis": "Ephemeral recency rotations improve history-only ranking at lower persistent bytes than user lookup.",
+  "physical_object": "shared mean history recommender with 32D item table",
+  "mirror_coordinate": "four gap bins selecting eight Givens angles",
+  "logical_multiplicity": "gap-conditioned next item rankings",
+  "prior_art_refs": [
+    "PA342"
+  ],
+  "controls": [
+    "history only",
+    "ordinary additive time embedding",
+    "persistent user embedding",
+    "eight-coordinate gate"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1077
+    ],
+    "selection_metric": "smoke on 60-70 percent. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      107701,
+      107702,
+      107703
+    ],
+    "locked_before_access": true,
+    "selection": "MovieLens latest-small. Train first 60 percent chronological events. Evaluate final 30 percent. Next movie given five strictly earlier events, gap between two latest known events. Equal timestamp held together. Predict among true and 99 uniform distinct training movies, skip unseen targets. Adam .003 batch 256 three epochs. nDCG10 HR10 state bytes latency."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "serialized weights and movie mapping",
+      "session item indices and timestamps",
+      "user row index for persistent only"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean nDCG exceeds history, gate and additive by .005, within .005 of user lookup at fewer bytes.",
+  "failure_gate": "FAIL if no gain over history or gate or additive, else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Sampled negatives, CPU mean history not native HSTU. No privacy guarantee. Same data as MA1074, new task and training seeds."
+  ]
+}
