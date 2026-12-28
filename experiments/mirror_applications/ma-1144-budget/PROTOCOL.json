@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-1144",
+  "title": "Bounded context refresh",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "cd38e7b14f48ca7397bb15bc33090d03e8f19cba",
+  "hypothesis": "Refreshing a two-float context every fourth step retains tracking within .005 of per-step inference while reducing writes, compute and latency.",
+  "physical_object": "MA1136 feedback and eight-step observer",
+  "mirror_coordinate": "Two cached context values refreshed every four steps",
+  "logical_multiplicity": "Four changes per episode without reset",
+  "prior_art_refs": [
+    "PA400",
+    "PA401"
+  ],
+  "controls": [
+    "per-step RMA and UP-OSI analogues",
+    "periods 2 and 8",
+    "constant",
+    "one scalar every four"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1144
+    ],
+    "selection_metric": "Off-grid development. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      114401,
+      114402,
+      114403
+    ],
+    "locked_before_access": true,
+    "selection": "MA1136 training and held diagonal settings, 96 episodes 256 steps per seed. Change settings cyclically at steps 49,101,154,211 without controller reset. Reverse reference at 128. Return negative tracking MAE, recovery first 5 steps within .1 capped 40, failure any speed magnitude >2.5, success last 20 mean error <.1. Count ring and context writes separately."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "network and schedule",
+      "ring buffer and persistent cache separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if RMA period four within .005 of both online methods, recovery within two steps of RMA, faster and fewer logical context writes and native confirmation.",
+  "failure_gate": "FAIL if >.005 return loss vs either online method or no latency reduction vs per-step RMA or constant matches return. Otherwise NOT ESTABLISHED without replication.",
+  "boundaries": [
+    "Scalar simulation only. Logical state traffic is not physical DRAM traffic. CPU runtime and FLOPs not energy measurements."
+  ]
+}
