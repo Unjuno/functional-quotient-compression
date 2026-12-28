@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-987 · FAIL · 2026-12-28
+
+MA-987 FAIL. Phase ramps equal standard steering despite storage savings vs flat tables.
+
+Known synthetic unwrapped phases, FFT-bin mask only. [Report](../../experiments/mirror_applications/ma-987-unitary/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-987-unitary/VERIFICATION.json)
+
 ### MA-979 · NOT ESTABLISHED · 2026-12-28
 
 MA-979 NOT ESTABLISHED. Stage reuse exact only without pair drift in this sweep.

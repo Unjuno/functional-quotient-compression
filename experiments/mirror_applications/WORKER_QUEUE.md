@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-979
+## Current handoff — 2026-12-28, MA-987
+
+MA-987 FAIL. Phase ramps equal standard steering despite storage savings vs flat tables. Known synthetic unwrapped phases, FFT-bin mask only.
+
+Proceed to MA-988. Evaluate private fallback on unexpected channels without future CSI.
+
+## Previous handoff — 2026-12-28, MA-979
 
 MA-979 NOT ESTABLISHED. Stage reuse exact only without pair drift in this sweep. Fourier simulation with assumed loss and serial slots.
 
