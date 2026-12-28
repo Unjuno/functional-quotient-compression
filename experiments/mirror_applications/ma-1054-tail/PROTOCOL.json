@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-1054",
+  "title": "Lag-Llama asymmetric tail calibration",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7c6d35555c6ed96cb82baad204e76d7c3d301c94",
+  "hypothesis": "Separate lower and upper scale views per family improve one-step CRPS and tail calibration over scalar temperature.",
+  "physical_object": "frozen Lag-Llama checkpoint",
+  "mirror_coordinate": "family by tail scale",
+  "logical_multiplicity": "two innovation families, two tail roles",
+  "prior_art_refs": [
+    "PA334"
+  ],
+  "controls": [
+    "native Student t",
+    "global temperature",
+    "family temperature",
+    "family empirical standardized quantiles",
+    "ordinary split scale"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1054
+    ],
+    "selection_metric": "smoke. Fit fixed seed 105400, 256 series per family"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      105401,
+      105402,
+      105403
+    ],
+    "locked_before_access": true,
+    "selection": "128 series per family per seed. Synthetic AR .65 with centered lognormal innovations and their reflections. 1124 history, zero calendar, 32 context. Temperature grid .4 to 2.4 step .1 minimizing discrete CRPS over quantiles .01 to .99. Tail error mean absolute deviation at .05 and .95 by family, interval coverage and crossing."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "full checkpoint",
+      "64 byte decoder header",
+      "fp32 scale tables or empirical quantiles"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean discrete CRPS improves by >1% and tail error decreases vs family temperature, no crossings, and CRPS beats ordinary split by .001.",
+  "failure_gate": "FAIL if CRPS ties ordinary split within .001 or worse or any crossings. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic one-step only. No multi-step or real calibration claims."
+  ]
+}
