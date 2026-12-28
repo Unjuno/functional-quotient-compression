@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1022 · FAIL · 2026-12-28
+
+MA-1022 FAIL for specificity. Compatible measurement reuse is native grouping.
+
+Ideal two-qubit simulation only. [Report](../../experiments/mirror_applications/ma-1022-readout/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1022-readout/VERIFICATION.json)
+
 ### MA-1021 · PROMISING · 2026-12-28
 
 MA-1021 PROMISING under matched current probes. Total-shot matching removes accuracy advantage.

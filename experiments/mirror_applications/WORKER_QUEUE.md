@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1021
+## Current handoff — 2026-12-28, MA-1022
+
+MA-1022 FAIL for specificity. Compatible measurement reuse is native grouping. Ideal two-qubit simulation only.
+
+Proceed to MA-1023. Compare task dispatch with finite-shot and physical resource budgets.
+
+## Previous handoff — 2026-12-28, MA-1021
 
 MA-1021 PROMISING under matched current probes. Total-shot matching removes accuracy advantage. Simulated low-rank angle drift. Ordinary PCA calibration.
 
