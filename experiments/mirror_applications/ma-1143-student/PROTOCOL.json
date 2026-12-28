@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-1143",
+  "title": "Causal student torque distillation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5a926dbc4fde2c9c1c438f36b359f551a1f3e03c",
+  "hypothesis": "A distilled two-coordinate student improves return over matched direct imitation and context regression under unseen contact combinations.",
+  "physical_object": "Common teacher drive law and eight-step causal student",
+  "mirror_coordinate": "Two estimated contact parameters constrained by teacher action loss",
+  "logical_multiplicity": "Held contact pairs and wheel inertia shifts",
+  "prior_art_refs": [
+    "PA406"
+  ],
+  "controls": [
+    "direct action imitation",
+    "context regression",
+    "action-only through same two coordinates",
+    "constant context",
+    "privileged teacher diagnostic only"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1143
+    ],
+    "selection_metric": "Off-grid contact and inertia .25. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      114301,
+      114302,
+      114303
+    ],
+    "locked_before_access": true,
+    "selection": "MA1138 wheel. Source inertia .22 and .28. Train 16 hidden tanh network on 480x100 exploratory teacher-labelled samples. Adam .005 500 updates batch 256. Action MSE plus .1 normalized context MSE for View. 144 test episodes each for inertia .20 and .30, held cyclic contact pairs, contact switch step 80 and command reversal step 120 of 240. Reward negative tracking MAE minus .25 slip frequency. Failure absolute wheel speed >5, success final 20 steps MAE <.15."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "deployed student only including buffers",
+      "eight-step history separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if .005 above all students with no higher slip plus native confirmation.",
+  "failure_gate": "NOT ESTABLISHED if privileged reference fails to beat constant mean return. Otherwise FAIL if any student matches or exceeds View return. No promotion without native replication.",
+  "boundaries": [
+    "Teacher imitation proxy. No native CTS critic or legged deployment."
+  ]
+}
