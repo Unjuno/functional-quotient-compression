@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1130
+## Current handoff — 2026-12-28, MA-1132
+
+MA-1132 FAIL. Reduced round-trip error does not ensure paired reconstruction. Separate codes improve inverse for 48 B. Three cameras, pooled patches and CPU proxy.
+
+Proceed to MA-1133 (PA396, PA391). Sensor noise conditioning.
+
+## Previous handoff — 2026-12-28, MA-1130
 
 MA-1130 FAIL. Rank one neutral deficit .316 exceeds .25 gate. Edit response better in all seeds. CPU staged proxy, synthetic edits and reused captures.
 

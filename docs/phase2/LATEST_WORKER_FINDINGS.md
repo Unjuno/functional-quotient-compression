@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1132 · FAIL · 2026-12-28
+
+MA-1132 FAIL. Reduced round-trip error does not ensure paired reconstruction. Separate codes improve inverse for 48 B.
+
+Three cameras, pooled patches and CPU proxy. [Report](../../experiments/mirror_applications/ma-1132-cycle/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1132-cycle/VERIFICATION.json)
+
 ### MA-1130 · FAIL · 2026-12-28
 
 MA-1130 FAIL. Rank one neutral deficit .316 exceeds .25 gate. Edit response better in all seeds.
