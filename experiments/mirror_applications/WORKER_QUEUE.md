@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1123
+## Current handoff — 2026-12-28, MA-1121
+
+MA-1121 FAIL. Shared4 beats RotatE on average with fewer bytes but misses independent4 quality gates. Restricted real channels. Same Nations split. No domain generalization.
+
+MA-1120 already FAIL. Proceed to MA-1116 (PA382, PA383) then remaining KG candidates.
+
+## Previous handoff — 2026-12-28, MA-1123
 
 MA-1123 FAIL. PairRE target and aggregate losses exceed gate. Projection helps overfit full but trails TuckER. Nations, no time or domain split.
 

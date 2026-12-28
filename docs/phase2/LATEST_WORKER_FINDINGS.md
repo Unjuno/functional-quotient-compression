@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1121 · FAIL · 2026-12-28
+
+MA-1121 FAIL. Shared4 beats RotatE on average with fewer bytes but misses independent4 quality gates.
+
+Restricted real channels. Same Nations split. No domain generalization. [Report](../../experiments/mirror_applications/ma-1121-kraus/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1121-kraus/VERIFICATION.json)
+
 ### MA-1123 · FAIL · 2026-12-28
 
 MA-1123 FAIL. PairRE target and aggregate losses exceed gate. Projection helps overfit full but trails TuckER.
