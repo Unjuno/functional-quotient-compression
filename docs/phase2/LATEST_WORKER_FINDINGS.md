@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1044 · NOT ESTABLISHED · 2026-12-28
+
+MA-1044 NOT ESTABLISHED. Fast updates but almost dense exception list.
+
+Synthetic monotone keys, concurrent vision job. [Report](../../experiments/mirror_applications/ma-1044-delta/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1044-delta/VERIFICATION.json)
+
 ### MA-1043 · FAIL · 2026-12-28
 
 MA-1043 FAIL for distinct Mirror benefit. Ordinary product matches.

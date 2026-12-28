@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1043
+## Current handoff — 2026-12-28, MA-1044
+
+MA-1044 NOT ESTABLISHED. Fast updates but almost dense exception list. Synthetic monotone keys, concurrent vision job.
+
+Resume MA-1034 then MA-1054. MA-1041 and MA-1045 lack direct SSD.
+
+## Previous handoff — 2026-12-28, MA-1043
 
 MA-1043 FAIL for distinct Mirror benefit. Ordinary product matches. Synthetic ScaNN exact mode. Concurrent load.
 
