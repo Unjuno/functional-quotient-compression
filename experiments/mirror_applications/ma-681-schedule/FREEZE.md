@@ -1,0 +1,1 @@
+No tuning. Mean of per-world median throughputs. Mirror materializes an eight-step temporary bias table within each timed call. All outputs materialized. Prefix boundary supplied as input. State bytes exclude common output and transient arithmetic.
