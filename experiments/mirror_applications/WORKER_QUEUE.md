@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1118
+## Current handoff — 2026-12-28, MA-1119
+
+MA-1119 FAIL. Ordered View loses to last-only on both lengths. High destination popularity bias. Composition over known edges. Frequency diagnostic post-hoc.
+
+MA-1120 through MA-1121 already judged. Proceed to MA-1122 (PA387, PA382). Relation messages.
+
+## Previous handoff — 2026-12-28, MA-1118
 
 MA-1118 FAIL. Additive context beats rotation on every split. Same payload cost. Nations family-name proxy and overlapping splits.
 

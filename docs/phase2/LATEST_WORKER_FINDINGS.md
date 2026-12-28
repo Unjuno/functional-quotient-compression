@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1119 · FAIL · 2026-12-28
+
+MA-1119 FAIL. Ordered View loses to last-only on both lengths. High destination popularity bias.
+
+Composition over known edges. Frequency diagnostic post-hoc. [Report](../../experiments/mirror_applications/ma-1119-quaternion-path/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1119-quaternion-path/VERIFICATION.json)
+
 ### MA-1118 · FAIL · 2026-12-28
 
 MA-1118 FAIL. Additive context beats rotation on every split. Same payload cost.
