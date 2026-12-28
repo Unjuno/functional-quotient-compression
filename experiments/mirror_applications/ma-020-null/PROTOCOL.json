@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-020",
+  "title": "Null route for shared expert output",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6bbabfab30ace931f49d25c7fc88851f4f24e040",
+  "hypothesis": "Suppressing weakly supported specialist rotations improves noisy route generalization over unconditional rotation and soft shrinkage.",
+  "physical_object": "four GELU 16-32-16 FFNs",
+  "mirror_coordinate": "per role rotation or identity",
+  "logical_multiplicity": "nine role pairs times four routes",
+  "prior_art_refs": [
+    "PA01",
+    "PA02",
+    "PA03"
+  ],
+  "controls": [
+    "tied",
+    "unconditional angle",
+    "ridge shrinkage",
+    "held-out linear blend",
+    "full independent top1"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      20000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      20011,
+      20012,
+      20013
+    ],
+    "locked_before_access": true,
+    "selection": "Known MA016 shared FFNs. Nine role pairs, six exact identity and three angles -.5,.3,.7. Per role 16 noisy examples for least squares angle, 16 for validation. Gaussian noise .15. Choose identity iff lower validation MSE. Ridge adds .1 to dot product. Blend fits interpolation clipped to [0,1]. Score 1024 clean examples/role. Negative control all angles nonzero. Full teacher upper."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch serialized FFNs, router, codes and mode"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean mixed MSE >10% below unconditional, ridge and blend at fewer bytes than full.",
+  "failure_gate": "FAIL if mixed MSE >= unconditional or ridge or blend. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known shared FFN, analytic calibration, fixed routing, full teacher upper."
+  ]
+}
