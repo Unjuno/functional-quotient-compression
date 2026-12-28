@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-953",
+  "title": "Task and relation conditioned force kernels",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "eeab7b15374d775f904f30ab27887880583e46c0",
+  "hypothesis": "Pairwise rotation of radial features before nonlinear EGNN messages improves withheld task-relation force prediction beyond ordinary conditioning and private heads while preserving equivariance.",
+  "physical_object": "Equivariant coordinate update by scalar edge kernels times displacement",
+  "mirror_coordinate": "Task and relation angles rotate pairs of hidden radial features before tanh",
+  "logical_multiplicity": "Four interaction tasks times four edge species",
+  "prior_art_refs": [
+    "PA277",
+    "PA43",
+    "PA188"
+  ],
+  "controls": [
+    "EGNN concatenated task and relation embeddings",
+    "diagonal gain",
+    "rank-two message update",
+    "private pair heads",
+    "R-GCN four radial bases"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      953
+    ],
+    "selection_metric": "Smoke test, no tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      95301,
+      95302,
+      95303
+    ],
+    "locked_before_access": true,
+    "selection": "Four tasks and four relations. Synthetic spring force dr * (k_task*(norm(dr)-rest_relation)+.1*sin(norm(dr)*freq_task)). Sample k .5\u20131.5, rest .5\u20132, freq 1\u20133. Train on 12 off-diagonal roles with 128 3D edges each, Adam .01 400 updates. Test diagonal roles on 256 new edges each at std 1 and 1.5, train std 1. Check random rotation/reflection and translation equivariance. Width 16."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all learned float32 kernels, codes and header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if held relative RMS 5% below best matched control, equivariance error <1e-5 and smaller than private.",
+  "failure_gate": "FAIL if no gain over embedding or rank two or equivariance error >1e-4. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Two-body EGNN-style update. Relation and task factors observed separately. No molecular simulation claim. PA43 is product key memory, PA188 supplies R-GCN."
+  ]
+}
