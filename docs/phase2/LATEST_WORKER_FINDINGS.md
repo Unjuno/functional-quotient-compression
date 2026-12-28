@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1117 · FAIL · 2026-12-28
+
+MA-1117 FAIL. View loses overall and many-to-many while one-to-many gains on three splits.
+
+Small overlapping geographic panels. Exploratory subgroup. [Report](../../experiments/mirror_applications/ma-1117-two-sided/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1117-two-sided/VERIFICATION.json)
+
 ### MA-1116 · FAIL · 2026-12-28
 
 MA-1116 FAIL. Private corrections lose to uncorrected domain phases across three geographic splits.

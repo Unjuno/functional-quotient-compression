@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1116
+## Current handoff — 2026-12-28, MA-1117
+
+MA-1117 FAIL. View loses overall and many-to-many while one-to-many gains on three splits. Small overlapping geographic panels. Exploratory subgroup.
+
+Proceed to MA-1118 (PA384, PA383). Tensor context operators.
+
+## Previous handoff — 2026-12-28, MA-1116
 
 MA-1116 FAIL. Private corrections lose to uncorrected domain phases across three geographic splits. Designed head-region proxy. Same Nations graph.
 
