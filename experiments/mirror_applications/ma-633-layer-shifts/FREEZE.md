@@ -1,0 +1,1 @@
+No tuning. All modes coded by compressed NPZ. Diagonal targets available to encode, excluded from basis and shift estimation. Inference timing measures materialization from loaded arrays, not applying the base model. Relative error tolerance for float32 interpreted numerically.
