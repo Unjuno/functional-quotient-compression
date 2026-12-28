@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-998",
+  "title": "Species and environment radial coordinates",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6a78509cd6a5c6df5277918b3edca24137139e19",
+  "hypothesis": "Conditioning the radial coordinate before Gaussian expansion improves unseen species-environment force MAE over embedding and gain controls with lower payload than a native embedding MLP.",
+  "physical_object": "shared 16 Gaussian radial pair energy and conservative gradient",
+  "mirror_coordinate": "species and environment scalar shifts and log dilation before basis evaluation",
+  "logical_multiplicity": "six species by six environment labels, six unseen combinations",
+  "prior_art_refs": [
+    "PA297",
+    "PA298"
+  ],
+  "controls": [
+    "shared",
+    "native concatenated four-dimensional embeddings plus tanh MLP",
+    "scalar gain and bias",
+    "radial shift only",
+    "flat pair shift and dilation",
+    "FiLM per radial feature"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      998
+    ],
+    "selection_metric": "Smoke only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      99801,
+      99802,
+      99803
+    ],
+    "locked_before_access": true,
+    "selection": "Synthetic two-site Morse teacher. Equilibrium 1.5 plus two independent uniform offsets +/- .2. Depth and width exp(sum of independent uniform log offsets +/-.2). Additional independent pair equilibrium jitter std .08 primary or zero. Train off-diagonal 30 pairs 32 displacements each, test diagonal six pairs 128 each. Uniform distances 1 to 2.5 isotropic. Full batch Adam .02 400 steps energy MSE plus .1 force component MSE. Test rotation covariance and force balance."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with deterministic radial grid",
+      "all float32 parameters including embeddings"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if primary mean force MAE at least 5% below embedding, gain and shift, no higher energy MAE than embedding, fewer bytes than embedding, covariance <1e-4.",
+  "failure_gate": "FAIL if primary force MAE no better than embedding or shift or covariance >1e-4. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic two-site transfer screen only. Environment given, no chemistry, pretrained MACE or NequIP performance claim."
+  ]
+}
