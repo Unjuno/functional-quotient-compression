@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1116",
+  "title": "Domain-conditioned RotatE on unseen geographic cells",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ea1160b9a618c6dfde54fa4325e285ba37579661",
+  "hypothesis": "Domain phase plus two private seen-cell coordinates improves held-cell MRR over native phases and domain embeddings at lower bytes than a full residual table.",
+  "physical_object": "Nations shared complex entities and per-relation phases",
+  "mirror_coordinate": "Head region phase plus two private coordinates per observed cell",
+  "logical_multiplicity": "Relation by head geography",
+  "prior_art_refs": [
+    "PA382",
+    "PA383"
+  ],
+  "controls": [
+    "RotatE",
+    "domain head embedding offset",
+    "additive domain phase",
+    "full private correction on seen cells",
+    "ComplEx"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1116
+    ],
+    "selection_metric": "Validation triples only. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      111601,
+      111602,
+      111603
+    ],
+    "locked_before_access": true,
+    "selection": "Nations official train plus held-cell mask. Four head groups Americas (Brazil Cuba USA), Europe/Eurasia (Netherlands Poland UK USSR), Egypt Israel Jordan, remaining Asia. Withhold one train-positive domain per relation having >=2 train-positive domains via seeded random choice. All candidates of held cells excluded from training loss. Evaluate withheld training facts only, full head and tail corruption filtered against all known triples. Recompute region from each candidate head. Float32 200 steps Adam .03 balanced BCE, RotatE width8 complex, margin6. Fixed private indices r%8 and (r+4)%8. No exceptions for unseen cells."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "entity table and mappings",
+      "phases and domain state",
+      "head region lookup",
+      "observed cell IDs and private parameters"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if View beats RotatE and domain offset by .01 mean held MRR, beats additive phase and cheaper than full.",
+  "failure_gate": "NOT ESTABLISHED for fewer than 20 withheld cells or native MRR below .25 or reload failure. Otherwise FAIL if missed.",
+  "boundaries": [
+    "Geographic grouping is a designed proxy. Held train cells form new splits of the same known corpus. No external domain claim."
+  ]
+}
