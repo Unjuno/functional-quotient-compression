@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-746
+## Current handoff — 2026-12-28, MA-749
+
+MA-749 FAIL. Private diagonal outperforms gated rank two for rare relations. 13 rare test links and three model seeds.
+
+Proceed to MA-756 (PA194, PA04). Shared control adapters.
+
+## Previous handoff — 2026-12-28, MA-746
 
 MA-746 FAIL. Phase-only adaptation loses to a full relation vector. Nations training graph partitions, fixed adaptation budget.
 
