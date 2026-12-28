@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-017 · FAIL · 2026-12-28
+
+MA-017 FAIL. Better than direct three, no serialized savings.
+
+Synthetic fixed router. Torch archive alignment. [Report](../../experiments/mirror_applications/ma-017-prune/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-017-prune/VERIFICATION.json)
+
 ### MA-016 · PROMISING · 2026-12-28
 
 MA-016 PROMISING for aligned pair composition only.

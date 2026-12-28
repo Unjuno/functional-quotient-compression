@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-016
+## Current handoff — 2026-12-28, MA-017
+
+MA-017 FAIL. Better than direct three, no serialized savings. Synthetic fixed router. Torch archive alignment.
+
+Finalize MA-018.
+
+## Previous handoff — 2026-12-28, MA-016
 
 MA-016 PROMISING for aligned pair composition only. Synthetic teacher favors rotation. Fixed router and update budget.
 
