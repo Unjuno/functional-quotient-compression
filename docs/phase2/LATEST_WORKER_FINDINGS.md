@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-959 · FAIL · 2026-12-28
+
+MA-959 FAIL. Orbit addresses alone did not recover independent task maps.
+
+Linear C4 lift, fixed addresses. [Report](../../experiments/mirror_applications/ma-959-orbit/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-959-orbit/VERIFICATION.json)
+
 ### MA-958 · NOT ESTABLISHED · 2026-12-28
 
 MA-958 NOT ESTABLISHED. Marginal accuracy gap below threshold with higher time and calibration error.

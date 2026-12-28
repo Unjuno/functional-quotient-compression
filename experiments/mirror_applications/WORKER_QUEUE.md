@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-958
+## Current handoff — 2026-12-28, MA-959
+
+MA-959 FAIL. Orbit addresses alone did not recover independent task maps. Linear C4 lift, fixed addresses.
+
+Proceed to MA-960. Benchmark meaningful task recovery across symmetry families.
+
+## Previous handoff — 2026-12-28, MA-958
 
 MA-958 NOT ESTABLISHED. Marginal accuracy gap below threshold with higher time and calibration error. Synthetic reflection labels and pooled calibration.
 
