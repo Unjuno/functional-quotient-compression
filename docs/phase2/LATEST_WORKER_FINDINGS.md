@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-035 · PROMISING · 2026-12-28
+
+MA-035 PROMISING with shared rank-two direction.
+
+Matched scalar modulation, single projection. [Report](../../experiments/mirror_applications/ma-035-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-035-mix/VERIFICATION.json)
+
 ### MA-034 · PROMISING · 2026-12-28
 
 MA-034 PROMISING for matched learned prompts only.

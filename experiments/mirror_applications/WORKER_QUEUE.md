@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-034
+## Current handoff — 2026-12-28, MA-035
+
+MA-035 PROMISING with shared rank-two direction. Matched scalar modulation, single projection.
+
+Finish MA-036 magnitude.
+
+## Previous handoff — 2026-12-28, MA-034
 
 MA-034 PROMISING for matched learned prompts only. Single-head synthetic attention. No LM inference.
 
