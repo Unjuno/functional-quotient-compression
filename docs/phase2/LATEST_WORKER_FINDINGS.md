@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-594 · FAIL · 2026-12-28
+
+MA-594 FAIL. Activation rotations lose to matched gain and mixing.
+
+Synthetic adapters, fixed budget. Prior disposition ab20b8d5 retained. [Report](../../experiments/mirror_applications/ma-594-hyperformer-mirror-basis/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-594-hyperformer-mirror-basis/VERIFICATION.json)
+
 ### MA-1155 · FAIL · 2026-12-28
 
 MA-1155 FAIL. DCT room offsets miss rank one spectral quality.

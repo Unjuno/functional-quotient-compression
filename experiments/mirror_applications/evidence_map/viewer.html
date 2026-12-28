@@ -199,7 +199,7 @@ function detail(){
  host.append(line,el("h2","",r.proposal),el("p","small",r.family));
  let msg=el("div","highlight");msg.append(el("h3","",r.claim?"台帳の結論と適用範囲":"検証する仮説"),el("p","",r.claim||r.mirror_delta));host.append(msg);
  if(r.variants.some(v=>v.scope==="disposition")){
-  host.append(el("p","scope-note","この記録は測定前の保留です。過去の同系列の結果を受けて実施を見送ったため、この候補自身は未検証のままです。"));
+  host.append(el("p","scope-note",r.status!=="UNTESTED"?"測定前の保留後に設計を変更して実験を実施しました。現在の判定と過去の保留記録を分けて表示しています。":"この記録は測定前の保留です。過去の同系列の結果を受けて実施を見送ったため、この候補自身は未検証のままです。"));
  }else if(r.variants.some(v=>v.status!==r.status)){
   const note=r.id==="MA-546"?"Pythia-70Mを使う試験は基準未達、別の固定線形モデルによる試験は判定保留です。異なる試験なので集計では1候補とし、下の記録で各判定を区別します。":"上の判定は候補全体の登録値です。下の記録には別の手順や範囲で判定したものもあります。";
   host.append(el("p","scope-note",note));

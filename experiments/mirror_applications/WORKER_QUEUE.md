@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1155
+## Current handoff — 2026-12-28, MA-594
+
+MA-594 FAIL. Activation rotations lose to matched gain and mixing. Synthetic adapters, fixed budget. Prior disposition ab20b8d5 retained.
+
+Review MA-633 (PA136) for a distinct multi-layer design addressing the ROME pause.
+
+## Previous handoff — 2026-12-28, MA-1155
 
 MA-1155 FAIL. DCT room offsets miss rank one spectral quality. Two measured rooms. Fixed carrier, no native benchmark claim.
 
