@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-022
+## Current handoff — 2026-12-28, MA-023
+
+MA-023 PROMISING with exact rotation prior. Synthetic known factors only.
+
+Proceed to MA-025 top-k Mirror-LoRA.
+
+## Previous handoff — 2026-12-28, MA-022
 
 MA-022 PROMISING for known aligned B factor only. Synthetic noisy weights. No real model task.
 

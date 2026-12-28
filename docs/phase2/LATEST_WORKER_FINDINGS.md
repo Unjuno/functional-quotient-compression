@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-023 · PROMISING · 2026-12-28
+
+MA-023 PROMISING with exact rotation prior.
+
+Synthetic known factors only. [Report](../../experiments/mirror_applications/ma-023-lora/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-023-lora/VERIFICATION.json)
+
 ### MA-022 · PROMISING · 2026-12-28
 
 MA-022 PROMISING for known aligned B factor only.
