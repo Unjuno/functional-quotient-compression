@@ -1,0 +1,1 @@
+No tuning. Sparse keeps 25 indexed entries per task. Matched cached products collapse the two possible orderings to equally many matrices. No gain means absolute NMSE difference below 1e-6 at identical serialized bytes.
