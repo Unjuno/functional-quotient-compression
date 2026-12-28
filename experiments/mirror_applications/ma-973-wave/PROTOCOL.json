@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-973",
+  "title": "Wavelength task composition",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "05d536db67d1cbed8b0e24ba8bedb01512022779",
+  "hypothesis": "Additive phase codes preserve multi-wavelength maps within .02 relative RMS of independent controls at under half the bytes.",
+  "physical_object": "8-port MA-972 mesh with wavelength-selective phase controls",
+  "mirror_coordinate": "task plus wavelength vector",
+  "logical_multiplicity": "16 tasks x 8 channels",
+  "prior_art_refs": [
+    "PA286",
+    "PA295"
+  ],
+  "controls": [
+    "full uint16 12-bit",
+    "full uint8",
+    "task only",
+    "per task linear wavelength regression",
+    "additive with rank-one interaction"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      973
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      97301,
+      97302,
+      97303
+    ],
+    "locked_before_access": true,
+    "selection": "Task phases uniform [1,5], wavelength coordinate z evenly spaced -1 to 1. Add z times common Gaussian slopes std .15 and task-specific slopes std 0, .05 primary, .25. Least squares compilation. Ideal target dispersion free. Test dispersion multiplier 1550/(1550+20z), cell loss .08+.02z dB, adjacent leakage amplitude .03. Also isolate configuration, dispersion, loss and mixing effects."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte metadata header",
+      "uint16 or uint8 settings including offsets and slopes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "Simulation PROMISING if primary mean stressed relative error <= full + .02 and <= linear + .01 at less than half full bytes and fewer than linear.",
+  "failure_gate": "FAIL if primary mean stressed error exceeds full or linear by >.04 or no compression vs full. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Numerical configuration study assuming wavelength-selective actuation. Loss and crosstalk assumed. No hardware claim."
+  ]
+}
