@@ -1,0 +1,65 @@
+{
+  "experiment_id": "MA-993",
+  "title": "Listener by direction acoustic interpolation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e6e1e879baa18b368141b5ed98e4e20dfb3e67a5",
+  "hypothesis": "A shared spectral residual basis plus per-listener angular weights beats a population field and retrieval at lower private bytes than dense kernel interpolation.",
+  "physical_object": "SONICOM mean direction field plus residual spectral PCA",
+  "mirror_coordinate": "16 spectral coefficients per acoustic anchor, multiplied by directional Gaussian weights",
+  "logical_multiplicity": "unseen listener by direction pairs",
+  "prior_art_refs": [
+    "PA292",
+    "PA293"
+  ],
+  "controls": [
+    "mean",
+    "four-listener retrieval",
+    "dense kernel residual",
+    "global listener offset",
+    "sinusoidal direction ridge",
+    "rank four",
+    "rank 32"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "selection_metric": "Smoke only, train 1\u201330."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ],
+    "locked_before_access": true,
+    "selection": "SONICOM P0049-54, same spectral grid as MA-991. Farthest-point calibration starting index 0, 5 or 32 primary anchors. Score all remaining directions. Gaussian chord width .7 ridge .1 on personal residual spectra; compress via global spectral PCA learned on training residuals. Sinusoidal comparison uses xyz sine and cosine at pi and 2pi with intercept and ridge .1. Report mean LSD, ILD RMS, decoded field latency."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte shared header plus actual float32 maps, basis, direction vectors",
+      "32 byte private header plus latent weights or prototype indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if 32-anchor mean LSD beats mean and retrieval by .15 dB, within .1 dB dense kernel, lower total bytes at 100 listeners than dense kernel and beats sinusoidal.",
+  "failure_gate": "FAIL if no gain over mean or retrieval, >.25 dB behind dense, or no total savings at 100 listeners. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Measured spectral field only. Ordinary PCA and kernel interpolation. No perceptual or neural RANF reproduction claim."
+  ]
+}
