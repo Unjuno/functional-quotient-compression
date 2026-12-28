@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-758 · FAIL · 2026-12-28
+
+MA-758 FAIL. Early fusion saves matrix operations but misses independent quality.
+
+Single-step digit proxy. Native output fusion matches unfused predictions. [Report](../../experiments/mirror_applications/ma-758-compose/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-758-compose/VERIFICATION.json)
+
 ### MA-757 · FAIL · 2026-12-28
 
 MA-757 FAIL. Noise phase loses to linear gains on held combinations.

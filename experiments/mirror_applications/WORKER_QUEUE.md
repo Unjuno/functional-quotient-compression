@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-757
+## Current handoff — 2026-12-28, MA-758
+
+MA-758 FAIL. Early fusion saves matrix operations but misses independent quality. Single-step digit proxy. Native output fusion matches unfused predictions.
+
+Proceed to MA-773 (PA199). Ordered invertible composition with runtime control.
+
+## Previous handoff — 2026-12-28, MA-757
 
 MA-757 FAIL. Noise phase loses to linear gains on held combinations. Single-step digit proxy. Pause state phase and redesign composition.
 
