@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-1150",
+  "title": "Shared low frequency multipole coefficients",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6af37b6645588a6e52efe711206d2d5160ca7159",
+  "hypothesis": "A shared complex spectrum bank with role-specific per-pole gains recovers pruned field quality more cheaply across three unseen rooms.",
+  "physical_object": "Seven order-zero poles with mean calibration spectra",
+  "mirror_coordinate": "Three complex gains and pruned pole IDs plus positions per source",
+  "logical_multiplicity": "Three source fields on held microphones",
+  "prior_art_refs": [
+    "PA411"
+  ],
+  "controls": [
+    "direct only",
+    "dense seven",
+    "private pruned",
+    "one complex gain",
+    "private rank one"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1150
+    ],
+    "selection_metric": "L207 first three eligible sources only. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      115001,
+      115002,
+      115003
+    ],
+    "locked_before_access": true,
+    "selection": "BUT E112 D105 L212 respectively. Exclude all MA1149 pairs. Lexical first source with 16 distinct remaining pairs per room. Permute first 16 by fold seed, 10 fit 6 test. Bank from first three eligible L207 sources (16 each). Unit energy FFT 25:25:1600 Hz. Direct plus six reflections, complex ridge .01, retain direct plus top two image poles by coefficient norm, refit. Mean dense spectra over calibration sources. Complex gain least squares."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "complex64 bank once",
+      "per role float32 positions, gain, IDs and metadata",
+      "control coefficients"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean log spectral distortion within .25 dB private pruned and .2 dB better than gain and rank one at fewer total bytes than private pruned.",
+  "failure_gate": "FAIL if over .5 dB worse than private pruned or no better than gain or no byte saving. Otherwise NOT ESTABLISHED unless promising gate met.",
+  "boundaries": [
+    "Order zero only. Fixed image positions. No native NAMS, learned directivity or full band claim. Source calibration in new rooms, no test receiver fit."
+  ]
+}
