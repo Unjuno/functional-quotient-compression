@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-036 · PROMISING · 2026-12-28
+
+MA-036 PROMISING for correlated log norms.
+
+Single synthetic projection. No distinctness claim. [Report](../../experiments/mirror_applications/ma-036-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-036-mix/VERIFICATION.json)
+
 ### MA-035 · PROMISING · 2026-12-28
 
 MA-035 PROMISING with shared rank-two direction.

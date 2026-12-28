@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-035
+## Current handoff — 2026-12-28, MA-036
+
+MA-036 PROMISING for correlated log norms. Single synthetic projection. No distinctness claim.
+
+Proceed to MA-037 layer-shared LoRA.
+
+## Previous handoff — 2026-12-28, MA-035
 
 MA-035 PROMISING with shared rank-two direction. Matched scalar modulation, single projection.
 
