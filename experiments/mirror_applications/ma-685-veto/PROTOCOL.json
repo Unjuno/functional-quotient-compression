@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-685",
+  "title": "Competing memory veto on a shared adapter",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "dff85a4f4168a1762dee5e1ca2d32aaa52154b63",
+  "hypothesis": "Suppressing a write by reflecting its activation across the closest competitor direction reduces wrong-scope changes at matched edit quality compared to native margin rejection.",
+  "physical_object": "Shared retrieved rank-one value bank with two nearest-key routes",
+  "mirror_coordinate": "Input-dependent Householder reflection using runner-up key at low margin before write",
+  "logical_multiplicity": "Write and suppress behavior across 64 memory keys",
+  "prior_art_refs": [
+    "PA141"
+  ],
+  "controls": [
+    "always write",
+    "threshold",
+    "native margin rejection",
+    "soft margin gate",
+    "explicit dual bank with zero suppression adapter",
+    "project out competitor"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      685
+    ],
+    "selection_metric": "Fixed thresholds. Sanity only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      68501,
+      68502,
+      68503
+    ],
+    "locked_before_access": true,
+    "selection": "64 normalized Gaussian 32D keys in 32 close pairs cosine .75, independent unit value vectors. 512 edit paraphrases per world with iid .08 Gaussian noise, 512 ambiguous normalized pair sums with equal noise, 512 unrelated Gaussian queries. Cosine threshold .55 and top-two margin .12. Below margin reflect query about competitor and rectify score, above write unit value. Low margin gate clip modified score divided by top score to [0,1]."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all float32 keys and values, thresholds and schema",
+      "explicit suppression bank for dual"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if edit NMSE within .02 of margin veto, ambiguous squared leakage .02 lower than soft gate, unrelated <=.01, cheaper than dual and improves edit error over margin.",
+  "failure_gate": "FAIL if edit error >.05 above margin or ambiguous leakage >= soft gate or no storage savings vs dual. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic retrieval delta evaluation only. No native RRDA training. Exact zero suppression can be implemented by a gate."
+  ]
+}
