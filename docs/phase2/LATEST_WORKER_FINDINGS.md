@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-953 · FAIL · 2026-12-28
+
+MA-953 FAIL. Equivariance preserved but hidden pair rotation misses gain accuracy.
+
+Synthetic two-body force kernels, no molecular claim. [Report](../../experiments/mirror_applications/ma-953-force/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-953-force/VERIFICATION.json)
+
 ### MA-873 · FAIL · 2026-12-28
 
 MA-873 FAIL. Alternating factor inference misses held programs recovered by joint search.

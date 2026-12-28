@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-873
+## Current handoff — 2026-12-28, MA-953
+
+MA-953 FAIL. Equivariance preserved but hidden pair rotation misses gain accuracy. Synthetic two-body force kernels, no molecular claim.
+
+Proceed to MA-954 (PA278). Native e3nn tensor-product controls.
+
+## Previous handoff — 2026-12-28, MA-873
 
 MA-873 FAIL. Alternating factor inference misses held programs recovered by joint search. Supervised synthetic primitive fitting. CUDA and prior source holds remain untested.
 
