@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-681
+## Current handoff — 2026-12-28, MA-685
+
+MA-685 NOT ESTABLISHED. Competing-key reflection fails to improve on a simple margin gate. Synthetic retrieval deltas. No native RRDA claim.
+
+Reopen MA-743 (PA189, PA188) with nonlinear message transformation and CompGCN control.
+
+## Previous handoff — 2026-12-28, MA-681
 
 MA-681 FAIL. Precomputing phase schedules loses throughput on long prefixes. Synthetic CPU recurrence only.
 

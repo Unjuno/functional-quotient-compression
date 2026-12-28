@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-685 · NOT ESTABLISHED · 2026-12-28
+
+MA-685 NOT ESTABLISHED. Competing-key reflection fails to improve on a simple margin gate.
+
+Synthetic retrieval deltas. No native RRDA claim. [Report](../../experiments/mirror_applications/ma-685-veto/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-685-veto/VERIFICATION.json)
+
 ### MA-681 · FAIL · 2026-12-28
 
 MA-681 FAIL. Precomputing phase schedules loses throughput on long prefixes.
