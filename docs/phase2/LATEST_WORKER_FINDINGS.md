@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1115 · PROMISING · 2026-12-28
+
+MA-1115 PROMISING numerical diagnostic only. Product methods preserve float64 decisions. float32 stress fails.
+
+Planted common directions. No capacity or optimizer result. [Report](../../experiments/mirror_applications/ma-1115-gauge-suite/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1115-gauge-suite/VERIFICATION.json)
+
 ### MA-1114 · NOT ESTABLISHED · 2026-12-28
 
 MA-1114 NOT ESTABLISHED. Dense joint cores lead at intermediate counts only. Independent rank two leads at ten.
