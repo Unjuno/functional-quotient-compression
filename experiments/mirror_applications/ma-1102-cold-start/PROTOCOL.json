@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-1102",
+  "title": "Cold start on disjoint digits",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "774efc1bb70694c413e32bd4c97cfcc7750e432d",
+  "hypothesis": "Paired spectral gains improve few-shot NLL over a principal task span and retain rank-one utility for fewer incremental bytes.",
+  "physical_object": "Frozen parity digit MLP and six rank-two digit adapters from digits 0-5 only",
+  "mirror_coordinate": "Six gains on mean source singular directions",
+  "logical_multiplicity": "Four new binary tasks on digits 6-9 only",
+  "prior_art_refs": [
+    "PA353",
+    "PA361"
+  ],
+  "controls": [
+    "base",
+    "rank1",
+    "rank2",
+    "uncentered EigenLoRAx-like six-component span",
+    "six random paired directions",
+    "dense 6x6 core"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1102
+    ],
+    "selection_metric": "No tuning"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      110201,
+      110202,
+      110203
+    ],
+    "locked_before_access": true,
+    "selection": "MA1098 parity recipe on all UCI digits 0-5 only. Fit six one-vs-rest rank2 adapters on same source. Freeze before target. Sample first 16 shuffled examples per digit 6-9 per seed, all remaining target examples for test. Four one-vs-rest target fits on 64 shots. All stages 100 full batch Adam .01 balanced BCE double. Mean class-balanced test NLL per task then seeds."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "method and shapes",
+      "derived dictionary or random seed",
+      "four new codes",
+      "separately report incremental code bytes and reusable bank cost"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if View improves principal span and random by .01 NLL, within .02 rank1 or better, fewer incremental bytes than rank1, cheaper bank than principal.",
+  "failure_gate": "NOT ESTABLISHED if rank2 mean accuracy below .70, leakage or reload mismatch. Otherwise FAIL if gate missed.",
+  "boundaries": [
+    "Small handwriting, 16 examples per target digit. No target examples even as negatives for source fitting."
+  ]
+}
