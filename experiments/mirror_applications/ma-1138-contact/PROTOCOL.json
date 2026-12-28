@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-1138",
+  "title": "Wheel contact and terrain factors",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "005b6953c248f82cde6b6f17ec93f5b3172deacb",
+  "hypothesis": "A separate two-coordinate contact and terrain predictor reduces bytes and slip relative to a joint contrastive classifier without losing tracking return.",
+  "physical_object": "Eight-step history encoder and common traction limiter",
+  "mirror_coordinate": "Estimated contact stiffness and friction separately limit drive torque",
+  "logical_multiplicity": "Unseen stiffness and friction pairs",
+  "prior_art_refs": [
+    "PA402",
+    "PA401"
+  ],
+  "controls": [
+    "joint prototype contrastive classifier",
+    "joint classifier without contrastive term",
+    "RMA regression",
+    "fixed mean",
+    "slip feedback only"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1138
+    ],
+    "selection_metric": "Off-grid development. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      113801,
+      113802,
+      113803
+    ],
+    "locked_before_access": true,
+    "selection": "Wheel peripheral speed w, body speed v, dt .02. Stiffness 8/16/24 and traction limits 1/2/3. Hold out cyclic pairs (8,2),(16,3),(24,1). 144 episodes 200 steps, change pair and reverse target at step 100, periodic load modulation and one-step delay for half in expectation. Encoder 16 tanh units receives eight triples of v,w,command. Train on exploratory feedback with 500 Adam .005 updates batch 256. Return negative mean absolute speed error minus .25 slip frequency. Slip abs(w-v)>.35. Failure abs(w)>5. Success final 20 mean error <.15. Recovery five consecutive within .15."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "encoder and control parameters, prototype tables and metadata",
+      "eight step ring buffer separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if smaller, lower slip and return within .005 of contrastive and RMA plus native replication.",
+  "failure_gate": "FAIL screen if not smaller than contrastive, return >.005 below contrastive or RMA, or no lower slip than contrastive. Otherwise NOT ESTABLISHED without native replication.",
+  "boundaries": [
+    "Simulated single wheel with saturated contact. No native quadruped or hardware conclusion."
+  ]
+}
