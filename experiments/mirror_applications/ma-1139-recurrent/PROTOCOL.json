@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-1139",
+  "title": "Explicit readout modulation over frozen recurrent control",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e1dc99e43758d438f678e73907cd35ff34e9f0d5",
+  "hypothesis": "Two hidden-state angles rotating recurrent output features improve return over an implicit recurrent controller and matched FiLM without higher slip.",
+  "physical_object": "Frozen GRU 12 units, linear torque readout",
+  "mirror_coordinate": "Two predicted angles rotating adjacent hidden pairs in groups of six",
+  "logical_multiplicity": "History-conditioned wheel policies",
+  "prior_art_refs": [
+    "PA403"
+  ],
+  "controls": [
+    "implicit",
+    "matched FiLM",
+    "matched gain",
+    "readout refit",
+    "zero angles"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1139
+    ],
+    "selection_metric": "MA1138 off-grid development, no tuning"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      113901,
+      113902,
+      113903
+    ],
+    "locked_before_access": true,
+    "selection": "MA1138 wheel dynamics and held pairs. 144 trials x 240 steps. Change physical pair steps 80 and 160, reverse command at 120 only. GRU inputs measured v,w,previous command torque and speed target. Train imitation on 384 exploratory trajectories length 80, 300 Adam .005 updates batch 32. Adapt frozen output with 150 Adam .005 steps batch 512 states. Return negative absolute error minus .25 slip, thresholds as MA1138."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "frozen network and readout adapters",
+      "GRU state and previous command separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if .005 return above every nonablated control, no higher slip or failure and native replication.",
+  "failure_gate": "FAIL screen if matched FiLM, gain or cheaper control matches or exceeds return or slip exceeds implicit by .01. Otherwise NOT ESTABLISHED absent native replication.",
+  "boundaries": [
+    "Wheel proxy only. Modulation adds no new sensor information. No native A-NC conclusion."
+  ]
+}
