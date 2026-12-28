@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-977 · FAIL · 2026-12-28
+
+MA-977 FAIL in resident switch model. Equal decoded schedules imply equal changed words.
+
+No physical energy or latency measurement. [Report](../../experiments/mirror_applications/ma-977-switch/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-977-switch/VERIFICATION.json)
+
 ### MA-976 · FAIL · 2026-12-28
 
 MA-976 FAIL. Sparse codes compress settings but dispersed exceptions need 58 of 64 sites.

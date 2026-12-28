@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-976
+## Current handoff — 2026-12-28, MA-977
+
+MA-977 FAIL in resident switch model. Equal decoded schedules imply equal changed words. No physical energy or latency measurement.
+
+Proceed to MA-978. Redesign comparison around phase precision and calibration cost.
+
+## Previous handoff — 2026-12-28, MA-976
 
 MA-976 FAIL. Sparse codes compress settings but dispersed exceptions need 58 of 64 sites. Simulation only. No physical power measurement.
 
