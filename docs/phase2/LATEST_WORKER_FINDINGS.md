@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-956 · PROMISING · 2026-12-28
+
+MA-956 PROMISING. Four-axis codebook helps versus uniform quantization at 72 bytes.
+
+Clustered synthetic reflections, scalar quantization effect, slower than native. [Report](../../experiments/mirror_applications/ma-956-policy/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-956-policy/VERIFICATION.json)
+
 ### MA-955 · FAIL · 2026-12-28
 
 MA-955 FAIL. Dense sharing improves over rank two but misses smaller cyclic control.

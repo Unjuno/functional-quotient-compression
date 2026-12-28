@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-955
+## Current handoff — 2026-12-28, MA-956
+
+MA-956 PROMISING. Four-axis codebook helps versus uniform quantization at 72 bytes. Clustered synthetic reflections, scalar quantization effect, slower than native.
+
+Proceed to MA-957 (PA275 PA276 PA280). Separate action and semantic task factors.
+
+## Previous handoff — 2026-12-28, MA-955
 
 MA-955 FAIL. Dense sharing improves over rank two but misses smaller cyclic control. Synthetic C8 linear layer, finite normalization.
 
