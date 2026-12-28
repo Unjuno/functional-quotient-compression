@@ -1,0 +1,5 @@
+# MA-1054
+
+Download https://huggingface.co/time-series-foundation-models/Lag-Llama/resolve/main/lag-llama.ckpt to /dev/shm/lag.ckpt. Extract https://codeload.github.com/time-series-foundation-models/lag-llama/tar.gz/refs/heads/main to /dev/shm/lag (strip top directory, check runs/assets.sha256). Install gluonts 0.14.4, toolz, torch 2.6, pandas, pydantic and scipy. Set PYTHONPATH=source:/dev/shm/lag and OMP_NUM_THREADS=2. The namespace shim skips Lightning estimator imports, retaining actual GluonTS distributions and utilities. Inert types stand in for training metadata with weights_only, strict model state loading.
+
+Run python -m unittest discover -s tests and python source/run.py development then fresh. Calendar inputs zeroed. Score mean doubled pinball over 99 quantiles. Shared forward includes synthetic generation and Student inversion. Timings exclude load. For paired split and Mirror the fit objective is identical. The split evaluates negative and positive contributions separately. Storage charges downloaded checkpoint even if training metadata could be removed.
