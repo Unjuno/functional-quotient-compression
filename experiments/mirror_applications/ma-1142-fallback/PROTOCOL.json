@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1142",
+  "title": "Sparse contact fallback",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "199a63d157870920eb0061ef653ba9e751ec4e55",
+  "hypothesis": "A learned four-scalar torque residual triggered by observed slip improves extreme return over a fixed brake at low fallback frequency without losing common return.",
+  "physical_object": "MA1138 split contact predictor and shared drive law",
+  "mirror_coordinate": "Private torque residual on current slip, error, base torque and intercept",
+  "logical_multiplicity": "Normal operation and intermittent low traction",
+  "prior_art_refs": [
+    "PA401",
+    "PA402"
+  ],
+  "controls": [
+    "base",
+    "RMA",
+    "contrastive",
+    "fixed brake",
+    "always residual",
+    "independent 24-input specialist gated and standalone"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1142
+    ],
+    "selection_metric": "Off-grid common and .75 traction stress. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      114201,
+      114202,
+      114203
+    ],
+    "locked_before_access": true,
+    "selection": "MA1138 wheel, training and common evaluation unchanged. Stress replaces limit with .35 from steps 65 to 144 inclusive. Private supervision on separate exploratory histories at limit .6 and stiffness 8,16,24. Fit residual and standalone linear specialist by ridge .01 on slip magnitude >.25, trigger at same threshold. Fixed brake subtracts twice signed slip. 144 episodes per stratum. Return negative tracking MAE minus .25 slip. Success final 20 step MAE <.15."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all network weights and private coefficients",
+      "threshold and control law in header",
+      "history separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if stress return >.005 above base and brake, within .005 gated specialist and common base, fallback below .15 in stress and native replication.",
+  "failure_gate": "FAIL screen if no stress return improvement over brake or base, common loss >.005 or stress fallback >=.15. Otherwise NOT ESTABLISHED without native replication.",
+  "boundaries": [
+    "Single wheel simulation, no hardware. No privileged selection."
+  ]
+}
