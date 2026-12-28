@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-757 · FAIL · 2026-12-28
+
+MA-757 FAIL. Noise phase loses to linear gains on held combinations.
+
+Single-step digit proxy. Pause state phase and redesign composition. [Report](../../experiments/mirror_applications/ma-757-noise/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-757-noise/VERIFICATION.json)
+
 ### MA-756 · FAIL · 2026-12-28
 
 MA-756 FAIL. State phase loses to static gains on pixel error.

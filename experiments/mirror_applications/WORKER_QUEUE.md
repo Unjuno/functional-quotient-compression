@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-756
+## Current handoff — 2026-12-28, MA-757
+
+MA-757 FAIL. Noise phase loses to linear gains on held combinations. Single-step digit proxy. Pause state phase and redesign composition.
+
+Proceed to MA-758 (PA191, PA193). Multi-control precomposition with distinct input maps.
+
+## Previous handoff — 2026-12-28, MA-756
 
 MA-756 FAIL. State phase loses to static gains on pixel error. Single-step digit denoising, no native diffusion claim.
 
