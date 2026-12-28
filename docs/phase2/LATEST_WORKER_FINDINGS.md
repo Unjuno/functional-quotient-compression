@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-973 · NOT ESTABLISHED · 2026-12-28
+
+MA-973 NOT ESTABLISHED. Common wavelength slope misses task interaction margin.
+
+Synthetic dispersion, wavelength-selective actuation assumed. [Report](../../experiments/mirror_applications/ma-973-wave/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-973-wave/VERIFICATION.json)
+
 ### MA-972 · NOT ESTABLISHED · 2026-12-28
 
 MA-972 NOT ESTABLISHED. Sparse storage gain only on common support. No measured switching advantage.
