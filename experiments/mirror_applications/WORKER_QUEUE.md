@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-744
+## Current handoff — 2026-12-28, MA-746
+
+MA-746 FAIL. Phase-only adaptation loses to a full relation vector. Nations training graph partitions, fixed adaptation budget.
+
+Proceed to MA-749 (PA188, PA18). Rare relation private state.
+
+## Previous handoff — 2026-12-28, MA-744
 
 MA-744 FAIL. Content-dependent phase does not beat ordinary graph composition. Transductive Nations. Pause extra message transforms and test new relation generalization.
 

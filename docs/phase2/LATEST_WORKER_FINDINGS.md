@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-746 · FAIL · 2026-12-28
+
+MA-746 FAIL. Phase-only adaptation loses to a full relation vector.
+
+Nations training graph partitions, fixed adaptation budget. [Report](../../experiments/mirror_applications/ma-746-fewshot/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-746-fewshot/VERIFICATION.json)
+
 ### MA-744 · FAIL · 2026-12-28
 
 MA-744 FAIL. Content-dependent phase does not beat ordinary graph composition.
