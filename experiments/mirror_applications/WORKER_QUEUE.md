@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-988
+## Current handoff — 2026-12-28, MA-986
+
+MA-986 FAIL. Neural delta misses linear delta at two-slot delay. Synthetic angular motion and error-free feedback.
+
+Proceed to MA-989. Compare control overhead across wireless families.
+
+## Previous handoff — 2026-12-28, MA-988
 
 MA-988 PROMISING. Shared subspace with causal private fallback matches local gated rate at fewer bytes. Synthetic rank-two sites, orthogonal channels and ideal feedback.
 

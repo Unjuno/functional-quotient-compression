@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-986 · FAIL · 2026-12-28
+
+MA-986 FAIL. Neural delta misses linear delta at two-slot delay.
+
+Synthetic angular motion and error-free feedback. [Report](../../experiments/mirror_applications/ma-986-temporal/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-986-temporal/VERIFICATION.json)
+
 ### MA-988 · PROMISING · 2026-12-28
 
 MA-988 PROMISING. Shared subspace with causal private fallback matches local gated rate at fewer bytes.
