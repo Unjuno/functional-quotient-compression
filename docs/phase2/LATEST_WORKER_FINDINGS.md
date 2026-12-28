@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1151 · PROMISING · 2026-12-28
+
+MA-1151 PROMISING on frozen gate only. Matched wall codes explain far more variance.
+
+Synthetic first reflections only, geometry known. No native DANF claim. [Report](../../experiments/mirror_applications/ma-1151-foa/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1151-foa/VERIFICATION.json)
+
 ### MA-1150 · FAIL · 2026-12-28
 
 MA-1150 FAIL. Per-pole gains do not recover private low-band magnitudes.

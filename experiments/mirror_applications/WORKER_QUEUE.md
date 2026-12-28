@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1150
+## Current handoff — 2026-12-28, MA-1151
+
+MA-1151 PROMISING on frozen gate only. Matched wall codes explain far more variance. Synthetic first reflections only, geometry known. No native DANF claim.
+
+Proceed to MA-1152 (PA413). Few-shot flow conditioning.
+
+## Previous handoff — 2026-12-28, MA-1150
 
 MA-1150 FAIL. Per-pole gains do not recover private low-band magnitudes. Three calibrated rooms and order zero poles. No native NAMS replication.
 
