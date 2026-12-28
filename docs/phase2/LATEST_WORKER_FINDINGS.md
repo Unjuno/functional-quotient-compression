@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-979 · NOT ESTABLISHED · 2026-12-28
+
+MA-979 NOT ESTABLISHED. Stage reuse exact only without pair drift in this sweep.
+
+Fourier simulation with assumed loss and serial slots. [Report](../../experiments/mirror_applications/ma-979-cascade/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-979-cascade/VERIFICATION.json)
+
 ### MA-978 · PROMISING · 2026-12-28
 
 MA-978 PROMISING. Four-bit residuals suffice only for narrow task variation.

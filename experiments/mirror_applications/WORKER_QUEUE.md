@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-978
+## Current handoff — 2026-12-28, MA-979
+
+MA-979 NOT ESTABLISHED. Stage reuse exact only without pair drift in this sweep. Fourier simulation with assumed loss and serial slots.
+
+Proceed to MA-987. Compare structured unitary precoding against flat and codebook controls.
+
+## Previous handoff — 2026-12-28, MA-978
 
 MA-978 PROMISING. Four-bit residuals suffice only for narrow task variation. Simulated calibrated settings. Ordinary residual quantization.
 
