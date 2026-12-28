@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-018",
+  "title": "Adaptive rank expert residuals",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "efc0fad23ab5837c41bc00629d1d42ea2bc27852",
+  "hypothesis": "Calibration-directed variable rank per role pair improves over uniform rank two using equal total factors.",
+  "physical_object": "four GELU 16-32-16 FFNs",
+  "mirror_coordinate": "rank allocation and output residual by role pair",
+  "logical_multiplicity": "nine role pairs times four routes",
+  "prior_art_refs": [
+    "PA01",
+    "PA02",
+    "PA03"
+  ],
+  "controls": [
+    "full top1",
+    "tied",
+    "uniform rank2",
+    "uniform rank4",
+    "permuted allocation",
+    "ordinary truncated SVD"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      18000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      18011,
+      18012,
+      18013
+    ],
+    "locked_before_access": true,
+    "selection": "MA016 fixed top1. Freeze known shared FFNs. Teacher applies rank 0..4 role maps after shared FFN, ranks 0,0,0,1,2,3,4,4,4 shuffled. Negative independent FFNs. Fit 256 examples per role. Least squares residual and SVD. Allocate 18 singular components across nine roles by singular value or whitened calibration energy, cap four. Test 512 per role. Full independent control uses teacher weights folded into FFNs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "raw fp32 FFNs, routing, factors, rank bytes and header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if energy allocation improves mean MSE by >10% over uniform two and ordinary SVD and uses no more bytes than uniform two.",
+  "failure_gate": "FAIL if no gain vs uniform or ordinary SVD within 1e-8 MSE or better. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known shared base and teacher upper control. Synthetic only. No training efficiency claim."
+  ]
+}
