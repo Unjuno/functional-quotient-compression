@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1145
+## Current handoff — 2026-12-28, MA-1147
+
+MA-1147 FAIL. Sparse spectral correction misses dense and retrieval selects anechoic source for office. One held RWCP office. Angular transfer proxy.
+
+Proceed to MA-1146 (PA407, PA408). Shared room field.
+
+## Previous handoff — 2026-12-28, MA-1145
 
 MA-1145 NOT ESTABLISHED. Paired balance task within mean tolerance, no native legged evidence. One hinge model, two integrators. No hardware safety conclusion.
 
