@@ -1,0 +1,61 @@
+{
+  "experiment_id": "MA-1135",
+  "title": "Camera transfer frontier",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "719bec9b3f77573f96b8b6332e18c1ea9be37208",
+  "hypothesis": "A two-dimensional camera code expanded into a shared hidden bias improves quality beyond cheaper metadata controls and matches full bias transfer with less storage.",
+  "physical_object": "Single 16 tanh unit RGB renderer",
+  "mirror_coordinate": "Two coefficients per device and shared 2x16 basis",
+  "logical_multiplicity": "Four camera profiles",
+  "prior_art_refs": [
+    "PA391",
+    "PA392",
+    "PA393",
+    "PA394",
+    "PA397"
+  ],
+  "controls": [
+    "unconditional",
+    "log ISO and shutter",
+    "scene RGB mean",
+    "local 8x8 tile mean",
+    "full device bias",
+    "two coefficients tiled without learned basis",
+    "private renderer"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1135
+    ],
+    "selection_metric": "D90 target, D40 and D7000 sources. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      113501,
+      113502,
+      113503
+    ],
+    "locked_before_access": true,
+    "selection": "ParamISP fourth nearest complete paired crop. Three Nikon sources. S7 target excluded from backbone training, first four sorted unique timestamps enroll codes or private network, rest evaluate. MA1129 preprocessing. All device models include EXIF. Adam .01 400 source steps and 150 enrollment steps, 512 cells per step RGB MSE. Per image PSNR and D65 CIE76, serialized bytes, warm CPU time."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "weights and camera metadata",
+      "all profiles",
+      "runtime device and EXIF separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING only if within .2 dB and .25 CIE76 of full at lower bytes and improves both metrics over all cheaper shared methods plus native confirmation.",
+  "failure_gate": "FAIL screen if worse than full outside tolerance or any cheaper shared method wins both metrics. Otherwise NOT ESTABLISHED absent native confirmation.",
+  "boundaries": [
+    "Pooled real crops from reused captures. CPU mechanism proxies, no native ISP/PSF or LPIPS comparison. Enrollment differs across methods."
+  ]
+}
