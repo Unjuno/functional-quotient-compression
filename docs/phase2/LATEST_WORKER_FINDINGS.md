@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1143 · NOT ESTABLISHED · 2026-12-28
+
+MA-1143 NOT ESTABLISHED. Marginal return improvement below gate. No bytes saved.
+
+Heuristic privileged teacher, no CTS replication. [Report](../../experiments/mirror_applications/ma-1143-student/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1143-student/VERIFICATION.json)
+
 ### MA-1142 · FAIL · 2026-12-28
 
 MA-1142 FAIL. Slip improves over fixed brake in every seed. Stress fallback exceeds 15 percent.

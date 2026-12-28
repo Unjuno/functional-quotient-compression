@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1142
+## Current handoff — 2026-12-28, MA-1143
+
+MA-1143 NOT ESTABLISHED. Marginal return improvement below gate. No bytes saved. Heuristic privileged teacher, no CTS replication.
+
+Proceed to MA-1144 (PA400, PA401). Bounded online updates.
+
+## Previous handoff — 2026-12-28, MA-1142
 
 MA-1142 FAIL. Slip improves over fixed brake in every seed. Stress fallback exceeds 15 percent. Single wheel, extreme success floor.
 
