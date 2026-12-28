@@ -1,0 +1,1 @@
+No tuning. Serial rotation counts include data uploads separately from trainable rotations. Native and Mirror share the same trained joint circuit. Noise is a global output contraction conditioned on ideal address selection.
