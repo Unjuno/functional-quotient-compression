@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-743 · FAIL · 2026-12-28
+
+MA-743 FAIL. Nonlinear relation folding hurts filtered link ranking.
+
+One graph, fresh seeds only. No full CompGCN claim. [Report](../../experiments/mirror_applications/ma-743-message/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-743-message/VERIFICATION.json)
+
 ### MA-685 · NOT ESTABLISHED · 2026-12-28
 
 MA-685 NOT ESTABLISHED. Competing-key reflection fails to improve on a simple margin gate.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-685
+## Current handoff — 2026-12-28, MA-743
+
+MA-743 FAIL. Nonlinear relation folding hurts filtered link ranking. One graph, fresh seeds only. No full CompGCN claim.
+
+Proceed to MA-744 (PA188, PA189). Held relation-layer routing.
+
+## Previous handoff — 2026-12-28, MA-685
 
 MA-685 NOT ESTABLISHED. Competing-key reflection fails to improve on a simple margin gate. Synthetic retrieval deltas. No native RRDA claim.
 
