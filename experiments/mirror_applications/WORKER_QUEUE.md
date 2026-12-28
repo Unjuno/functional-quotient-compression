@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-998
+## Current handoff — 2026-12-28, MA-1002
+
+MA-1002 NOT ESTABLISHED. Rank one stays close to independent but misses sparse-control margin. Four STO-3G functionals, H2 interpolation only.
+
+Proceed to MA-1005. Check licensed materials data and checkpoint support for held-family comparisons.
+
+## Previous handoff — 2026-12-28, MA-998
 
 MA-998 FAIL. Radial dilation and shift miss native embedding and shift-only accuracy. Synthetic two-site transfer. No pretrained chemistry claim.
 

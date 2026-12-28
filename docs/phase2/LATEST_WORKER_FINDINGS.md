@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1002 · NOT ESTABLISHED · 2026-12-28
+
+MA-1002 NOT ESTABLISHED. Rank one stays close to independent but misses sparse-control margin.
+
+Four STO-3G functionals, H2 interpolation only. [Report](../../experiments/mirror_applications/ma-1002-xc/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1002-xc/VERIFICATION.json)
+
 ### MA-998 · FAIL · 2026-12-28
 
 MA-998 FAIL. Radial dilation and shift miss native embedding and shift-only accuracy.
