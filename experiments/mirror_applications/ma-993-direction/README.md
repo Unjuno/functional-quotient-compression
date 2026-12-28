@@ -1,0 +1,5 @@
+# MA-993 | PA292 and PA293 listener and direction factors
+
+Use NumPy, netCDF4 and curl with PYTHONPATH=source and OPENBLAS_NUM_THREADS=1. From a scratch checkout run `python -m unittest discover -s tests`, `python source/direction.py development`, `python source/direction.py fresh`. Input hashes are recorded in runs. The imported MA-990 manifest comes from commit 6573b2bd3d5d69868ea403ae06412a4872322abb. No raw listener data redistributed.
+
+SONICOM FreeFieldCompMinPhase 48 kHz. Use 256-point FFT bins 2–106 in dB. Fit a spectral PCA on residuals from the training direction mean. Personal coefficients are fitted from the calibration directions alone. Decode the complete field by angular kernel interpolation then spectral projection. At rank r and k anchors the two main products require 793 r (k + 210) MACs versus 793 k 210 for dense kernel. Timings include anchor regeneration and reconstruction of 793 directions. Mean returns a view. ILD is RMS dB error of left minus right spectra. No binaural waveform or listening test.
