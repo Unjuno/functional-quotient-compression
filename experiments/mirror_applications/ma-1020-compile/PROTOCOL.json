@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-1020",
+  "title": "Device-conditioned routing portfolio",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4b78f21e509fd2f8256e5c3ba8016332b9e64bfa",
+  "hypothesis": "A compact device-specific initial permutation can preserve circuit quality and gradient variance at fewer bytes than independent device circuits and lower error than native transpilation.",
+  "physical_object": "four-qubit two-layer variational gates",
+  "mirror_coordinate": "permutation index selecting initial layout before routing. Changes physical entangling edges, not scalar angles.",
+  "logical_multiplicity": "eight circuits across three connectivity graphs and two native bases",
+  "prior_art_refs": [
+    "PA311"
+  ],
+  "controls": [
+    "Qiskit native layout",
+    "fixed identity layout shared angles",
+    "native same permutation portfolio",
+    "independent compiled bank"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1020
+    ],
+    "selection_metric": "Smoke only. Linear entangler order."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      102001,
+      102002,
+      102003
+    ],
+    "locked_before_access": true,
+    "selection": "Eight new angle sets and held crossed entanglers. Bidirectional path, ring, star. Qiskit level 1 with cx or cz plus rz sx x. Compare native default vs two fixed starts (identity, swap middle) and default. Select lowest assumed negative log survival, tie by depth. Single-qubit error .001 except virtual rz, edge errors uniform .005-.025 per seed and target. Report compiled depth, two-qubit count, Z0 parameter shift variance under global depolarizing survival and 1024-shot budget per sign."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte metadata header",
+      "native gate bank or fp32 angle table plus target topology, calibration, routing choices and transpiler seed",
+      "serialized circuit bytes separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if error 5% below native and 1% below native portfolio without greater depth and fewer storage bytes than independent.",
+  "failure_gate": "FAIL if matched native portfolio equals or beats error at no greater storage or no compression vs independent. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Qiskit transpilation and synthetic calibration. No device results. Gradient shift reuses fixed compiled survival approximation."
+  ]
+}
