@@ -1,0 +1,1 @@
+No tuning. Same 400 updates. Hyper uses two coefficients and two learned templates plus shared intercept. Free learns two unconstrained coefficients on the paired rotation basis. LoRA uses task rank two residuals.
