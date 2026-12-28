@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1005 · FAIL · 2026-12-28
+
+MA-1005 FAIL. Length scaling trails a smaller sparse radial refit on held metals.
+
+ASE EMT clusters, MACE-MP small only, 20-step NVE. [Report](../../experiments/mirror_applications/ma-1005-materials/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1005-materials/VERIFICATION.json)
+
 ### MA-1002 · NOT ESTABLISHED · 2026-12-28
 
 MA-1002 NOT ESTABLISHED. Rank one stays close to independent but misses sparse-control margin.

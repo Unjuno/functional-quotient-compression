@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1002
+## Current handoff — 2026-12-28, MA-1005
+
+MA-1005 FAIL. Length scaling trails a smaller sparse radial refit on held metals. ASE EMT clusters, MACE-MP small only, 20-step NVE.
+
+Proceed to MA-1015. Equal-budget multicoil synthetic reconstruction frontier.
+
+## Previous handoff — 2026-12-28, MA-1002
 
 MA-1002 NOT ESTABLISHED. Rank one stays close to independent but misses sparse-control margin. Four STO-3G functionals, H2 interpolation only.
 
