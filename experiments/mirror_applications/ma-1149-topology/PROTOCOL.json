@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-1149",
+  "title": "Compact image path and material conditioning",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "68ee1c69b1888731c09d697809004d2f5ea9d54a",
+  "hypothesis": "Quantized dimensions and material flags with six image paths reduce held room DRR error versus distance and unstructured geometry without sacrificing decay or clarity.",
+  "physical_object": "Shared ridge neural readout with fixed physical features predicting three acoustic descriptors",
+  "mirror_coordinate": "Room dimensions in cm, hard floor/walls/ceiling flags, furnishing fraction",
+  "logical_multiplicity": "Unseen room/source/microphone responses",
+  "prior_art_refs": [
+    "PA410"
+  ],
+  "controls": [
+    "constant",
+    "log distance",
+    "raw geometry and materials",
+    "image paths without materials",
+    "float topology",
+    "nonlinear random features on geometry and materials"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1149
+    ],
+    "selection_metric": "First 32 L207 recordings, every fourth for sanity. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      114901,
+      114902,
+      114903
+    ],
+    "locked_before_access": true,
+    "selection": "BUT 19_06 archive order. First four distinct valid rectangular rooms including L207, first 32 distinct coordinate pairs each. Skip flagged Hotel conference room 2, out-of-box or invalid records. Rotate test over last three rooms in order, train on remaining three. Seeds identify folds. Ridge sum squared loss + 1 L2 except intercept. RT60 by T20, DRR peak \u00b12.5ms, C50 peak+50ms. Equal fold weights."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 weights and feature metadata",
+      "one query room descriptor",
+      "fixed projection seed where used"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean DRR MAE beats distance and raw by .2 dB each, C50 and RT60 within .2 dB and .03 s of distance, smaller than float topology.",
+  "failure_gate": "FAIL if mean DRR no better than distance or raw, or misses either quality tolerance. Otherwise NOT ESTABLISHED unless promising gate met.",
+  "boundaries": [
+    "Descriptor prediction only, no full RIR or native TA-RIR comparison. No claim about complex floor plans or material isolation."
+  ]
+}
