@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-1146",
+  "title": "Shared angular spectral field",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "af0ca5898064c8c97bd9319ac568a9585da045e5",
+  "hypothesis": "A four-angle hidden modulation transfers room spectra more accurately than matched additive codes and local interpolation.",
+  "physical_object": "16-unit tanh field with sine/cosine angle, microphone index and 128 output spectral bands",
+  "mirror_coordinate": "Four room angles rotating groups of four hidden units before tanh",
+  "logical_multiplicity": "Six unseen source directions and one unseen receiver per target room",
+  "prior_art_refs": [
+    "PA407",
+    "PA408"
+  ],
+  "controls": [
+    "additive code",
+    "gain code",
+    "unadapted field",
+    "independent local fit",
+    "nearest enrollment",
+    "waveform interpolation",
+    "mean enrollment log spectrum"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1146
+    ],
+    "selection_metric": "RWCP e1b,e1c,e2a source. Office development. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      114601,
+      114602,
+      114603
+    ],
+    "locked_before_access": true,
+    "selection": "RWCP jr1 held out. MA1147 preprocessing. Train source channels 0,1,2. Three stratified target directions on channel 0 for enrollment. Remaining six on channel 3 for test. Adam .01 400 full source steps and 150 enrollment, squared band dB error. Band means over 32 bins excluding Nyquist. Use fixed paid phase template from first e2a channel 0 direction for spectral models. Evaluate rendered waveform LSD and decay."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "weights and room code",
+      "phase template",
+      "local calibration signals when retained",
+      "metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if LSD .25 dB below every control and decay error within .05 s nearest and native replication.",
+  "failure_gate": "FAIL if LSD no better than additive, gain or mean spectrum, or RT60 error >.1 s worse than nearest. Otherwise NOT ESTABLISHED absent native comparison.",
+  "boundaries": [
+    "One unseen room, channel index only, fixed phase, no native NAF or waveform fidelity claim."
+  ]
+}
