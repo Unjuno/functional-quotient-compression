@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-873 · FAIL · 2026-12-28
+
+MA-873 FAIL. Alternating factor inference misses held programs recovered by joint search.
+
+Supervised synthetic primitive fitting. CUDA and prior source holds remain untested. [Report](../../experiments/mirror_applications/ma-873-program/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-873-program/VERIFICATION.json)
+
 ### MA-843 · FAIL · 2026-12-28
 
 MA-843 FAIL. Threshold clamping matches reversible recall suppression with lower collateral change.

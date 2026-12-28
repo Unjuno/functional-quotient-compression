@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-843
+## Current handoff — 2026-12-28, MA-873
+
+MA-873 FAIL. Alternating factor inference misses held programs recovered by joint search. Supervised synthetic primitive fitting. CUDA and prior source holds remain untested.
+
+Review MA-953 (PA277, PA43 and PA188 for R-GCN) with task-conditioned force kernels beyond readout gating.
+
+## Previous handoff — 2026-12-28, MA-843
 
 MA-843 FAIL. Threshold clamping matches reversible recall suppression with lower collateral change. Synthetic output intervention, no memory deletion claim.
 
