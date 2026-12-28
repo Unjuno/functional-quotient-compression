@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-040 · NOT ESTABLISHED · 2026-12-28
+
+MA-040 NOT ESTABLISHED on full bytes. Linear fallback nearly matches.
+
+Known template and separated synthetic regimes. [Report](../../experiments/mirror_applications/ma-040-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-040-mix/VERIFICATION.json)
+
 ### MA-039 · PROMISING · 2026-12-28
 
 MA-039 PROMISING on mean gate, fragile across seeds.

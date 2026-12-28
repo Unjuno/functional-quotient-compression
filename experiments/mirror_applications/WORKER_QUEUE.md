@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-039
+## Current handoff — 2026-12-28, MA-040
+
+MA-040 NOT ESTABLISHED on full bytes. Linear fallback nearly matches. Known template and separated synthetic regimes.
+
+Proceed to MA-042 Q-only attention views.
+
+## Previous handoff — 2026-12-28, MA-039
 
 MA-039 PROMISING on mean gate, fragile across seeds. Duplicated latent rotations only.
 
