@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-743",
+  "title": "Relation-conditioned message reflection",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "da7d99c736dc32a03acaa83d24b75ab73e95ffb5",
+  "hypothesis": "Reflecting only negative pairwise message projections improves filtered link ranking over matched CompGCN-style composition and ordinary activation shifts.",
+  "physical_object": "Shared incoming graph transform with multiplicative entity-relation composition",
+  "mirror_coordinate": "Per-relation eight angles defining half-space folds in eight channel pairs before aggregation",
+  "logical_multiplicity": "Nations relation messages for unseen links",
+  "prior_art_refs": [
+    "PA189",
+    "PA188"
+  ],
+  "controls": [
+    "DistMult",
+    "composition only",
+    "relation pair gain",
+    "shifted ReLU",
+    "linear pair reflection",
+    "learned four basis R-GCN"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      743
+    ],
+    "selection_metric": "Nations validation only. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      74301,
+      74302,
+      74303
+    ],
+    "locked_before_access": true,
+    "selection": "Pinned PyKEEN Nations train graph. Incoming mean aggregation with self residual and tanh, width 16. DistMult scores all pairs. Full batch weighted BCE Adam .03 200 steps. Filtered head and tail test MRR and Hits@1 averaged over seeds, average ties."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 weights, entity and relation names, training adjacency, schema"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean MRR .01 above composition and best matched control with no Hits@1 loss vs composition.",
+  "failure_gate": "FAIL if MRR no better than composition or best matched control. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Single incoming CompGCN-style layer. Transductive Nations previously used, only seeds fresh. No unseen relations or native full benchmark claim."
+  ]
+}
