@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-958 · NOT ESTABLISHED · 2026-12-28
+
+MA-958 NOT ESTABLISHED. Marginal accuracy gap below threshold with higher time and calibration error.
+
+Synthetic reflection labels and pooled calibration. [Report](../../experiments/mirror_applications/ma-958-consistency/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-958-consistency/VERIFICATION.json)
+
 ### MA-957 · FAIL · 2026-12-28
 
 MA-957 FAIL. Steering transfers, paired angles cannot express task-specific radii.

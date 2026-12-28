@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-957
+## Current handoff — 2026-12-28, MA-958
+
+MA-958 NOT ESTABLISHED. Marginal accuracy gap below threshold with higher time and calibration error. Synthetic reflection labels and pooled calibration.
+
+Proceed to MA-959 (PA275 PA241). Audit group orbit information.
+
+## Previous handoff — 2026-12-28, MA-957
 
 MA-957 FAIL. Steering transfers, paired angles cannot express task-specific radii. Synthetic C4 patch scores. Unit pairs favor Mirror.
 
