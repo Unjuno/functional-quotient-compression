@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-1022",
+  "title": "Parity readout reuse",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "8dfcfcecdb43932824e1f80bc7fc06f3392a6426",
+  "hypothesis": "Joint parity readouts reduce repetitions at fixed per-observable variance beyond native local grouping.",
+  "physical_object": "two-qubit state preparation",
+  "mirror_coordinate": "Bell measurement and parity mask. Simultaneous XX ZZ YY measurement requires an entangling basis beyond local angle codes.",
+  "logical_multiplicity": "three observables per measurement family",
+  "prior_art_refs": [
+    "PA308",
+    "PA310"
+  ],
+  "controls": [
+    "independent circuits",
+    "native local angle grouping",
+    "native Clifford grouping",
+    "classical parity of local outcomes"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1022
+    ],
+    "selection_metric": "smoke on single CNOT"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      102201,
+      102202,
+      102203
+    ],
+    "locked_before_access": true,
+    "selection": "32 random states prepared with four independent RY/RX angles and two oppositely directed CNOTs, 64 repeats of 256 shots per measured basis. Local compatible ZI IZ ZZ, Bell compatible XX ZZ YY primary, incompatible XI YI ZI. Compare empirical RMS and analytic marginal variance, total two-qubit executions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "96 byte layout",
+      "four float32 angles per state",
+      "uint8 basis, parity and sign instructions"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if primary RMS within 5% independent, fewer shots and two-qubit executions than local and strictly lower cost than native Clifford.",
+  "failure_gate": "FAIL for specificity if native Clifford ties all resources or no shot reduction vs independent. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Ideal simulation. Shared measurement covariance need not preserve variance of sums. No independent state capacity."
+  ]
+}
