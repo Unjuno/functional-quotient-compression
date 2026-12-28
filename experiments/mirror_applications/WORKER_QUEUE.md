@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-676
+## Current handoff — 2026-12-28, MA-677
+
+MA-677 FAIL. Hard routing does not repair folded activations. Synthetic and fixed budget. Pause folds, see signed branch redesign.
+
+Proceed to MA-681 (PA153, PA10). Test causal stream scheduling with state reuse.
+
+## Previous handoff — 2026-12-28, MA-676
 
 MA-676 FAIL. Importance pruning misses the fidelity of shifted ReLU and small models. Synthetic nonlinear adapters only.
 

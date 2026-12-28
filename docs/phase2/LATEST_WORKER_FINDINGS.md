@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-677 · FAIL · 2026-12-28
+
+MA-677 FAIL. Hard routing does not repair folded activations.
+
+Synthetic and fixed budget. Pause folds, see signed branch redesign. [Report](../../experiments/mirror_applications/ma-677-signed/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-677-signed/VERIFICATION.json)
+
 ### MA-676 · FAIL · 2026-12-28
 
 MA-676 FAIL. Importance pruning misses the fidelity of shifted ReLU and small models.
