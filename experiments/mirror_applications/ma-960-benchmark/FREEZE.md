@@ -1,0 +1,1 @@
+Development only. Initial radial centers 0 to 6 width .45 with default least squares gave unstable extrapolation even for private (runs/initial.json). Freeze centers .5 to 3.2 width .18 and rcond 1e-5 for all. No fresh access before freeze.
