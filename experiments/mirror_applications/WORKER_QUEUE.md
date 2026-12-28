@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1077
+## Current handoff — 2026-12-28, MA-016
+
+MA-016 PROMISING for aligned pair composition only. Synthetic teacher favors rotation. Fixed router and update budget.
+
+Proceed to MA-017 learn many then prune.
+
+## Previous handoff — 2026-12-28, MA-1077
 
 MA-1077 FAIL. Ephemeral addition outperforms persistent user and rotation. Sampled ranking only. No privacy guarantee or native HSTU.
 

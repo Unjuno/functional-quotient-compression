@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-016 · PROMISING · 2026-12-28
+
+MA-016 PROMISING for aligned pair composition only.
+
+Synthetic teacher favors rotation. Fixed router and update budget. [Report](../../experiments/mirror_applications/ma-016-role/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-016-role/VERIFICATION.json)
+
 ### MA-1077 · FAIL · 2026-12-28
 
 MA-1077 FAIL. Ephemeral addition outperforms persistent user and rotation.
