@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-975 · FAIL · 2026-12-28
+
+MA-975 FAIL. Simple quantization retains accuracy with fewer bytes and phase changes.
+
+FFT propagation proxy, no physical switching measurements. [Report](../../experiments/mirror_applications/ma-975-stack/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-975-stack/VERIFICATION.json)
+
 ### MA-973 · NOT ESTABLISHED · 2026-12-28
 
 MA-973 NOT ESTABLISHED. Common wavelength slope misses task interaction margin.

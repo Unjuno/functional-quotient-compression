@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-973
+## Current handoff — 2026-12-28, MA-975
+
+MA-975 FAIL. Simple quantization retains accuracy with fewer bytes and phase changes. FFT propagation proxy, no physical switching measurements.
+
+Proceed to MA-976. Measure sparse private exceptions on optical targets.
+
+## Previous handoff — 2026-12-28, MA-973
 
 MA-973 NOT ESTABLISHED. Common wavelength slope misses task interaction margin. Synthetic dispersion, wavelength-selective actuation assumed.
 
