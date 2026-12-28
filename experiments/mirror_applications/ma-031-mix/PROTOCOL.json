@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-031",
+  "title": "Mirror IA3",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a826a93fdaf1d23149f0b16b29478e548fffbebf",
+  "hypothesis": "One phase per task recovers output scaling at fewer bytes than independent IA3 and better quality than linear generation.",
+  "physical_object": "Frozen projection and IA3 gates",
+  "mirror_coordinate": "Mirror IA3",
+  "logical_multiplicity": "eight task adapters",
+  "prior_art_refs": [
+    "PA04",
+    "PA05",
+    "PA06"
+  ],
+  "controls": [
+    "bank",
+    "hyper",
+    "ia3",
+    "scalar",
+    "linear"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      31000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      31011,
+      31012,
+      31013
+    ],
+    "locked_before_access": true,
+    "selection": "Frozen 32x32 projection. Eight tasks. Gaussian delta noise .01, 512 test inputs per task, independent scaling negative. IA3 teacher scales output channels by one plus .25 cosine of task phase plus evenly spaced channel phase. Private iid scaling SD .25. Fit from noisy weights."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base projection",
+      "128 byte metadata",
+      "fp32 coefficients and learned bases"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned MSE beats independent IA3 and hyper by >10%, beats linear and adapter bytes below 25% IA3.",
+  "failure_gate": "FAIL if aligned no better than IA3 or linear. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known template and supervised noisy weight deltas. No LM or sequential retention claim."
+  ]
+}
