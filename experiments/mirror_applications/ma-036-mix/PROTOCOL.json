@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-036",
+  "title": "DoRA magnitude",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "2c5e960e891585b5816d0c8e648ea005a66c1c17",
+  "hypothesis": "One task coefficient on a learned magnitude basis beats independent DoRA on aligned held-out examples.",
+  "physical_object": "32x32 shared projection and magnitude factor",
+  "mirror_coordinate": "DoRA magnitude",
+  "logical_multiplicity": "eight task adapters",
+  "prior_art_refs": [
+    "PA04",
+    "PA05",
+    "PA06"
+  ],
+  "controls": [
+    "bank",
+    "hyper",
+    "tie",
+    "scalar",
+    "independent"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      36000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      36011,
+      36012,
+      36013
+    ],
+    "locked_before_access": true,
+    "selection": " 512 test inputs per task, independent private negative. 32x32 base. Eight tasks. Known base rows decomposed into norms and directions. Signed task scalar uniform [-1,1]. Direction adds shared rank two delta then normalizes, magnitude multiplies by exp of shared log scale times scalar. Vary only selected component. Negative independent task bases. Train from 96 examples per task, Gaussian output noise .03. Adam .01 300 steps."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "trained factors",
+      "128 byte metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean aligned MSE beats independent and scalar by 10%, within 10% hyper or better and smaller than independent.",
+  "failure_gate": "FAIL if no improvement over independent or scalar. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic, all models fit IO only."
+  ]
+}
