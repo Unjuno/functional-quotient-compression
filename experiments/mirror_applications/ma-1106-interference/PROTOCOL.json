@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-1106",
+  "title": "Gauge invariant output calibration and signed mixtures",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "3f71a17d32cfa2bb65dd70cfa19a714d317dd919",
+  "hypothesis": "A signed coefficient adjustment after common-output projection improves held pair loss over simple calibration, TIES and direct mixing.",
+  "physical_object": "Parity MLP plus ten rank-two digit updates",
+  "mirror_coordinate": "Pair-conditioned signs in shared output basis",
+  "logical_multiplicity": "Ten individual tasks and unseen digit pair contrasts",
+  "prior_art_refs": [
+    "PA357"
+  ],
+  "controls": [
+    "direct factor mix",
+    "uncalibrated shared output",
+    "projector calibrated shared output",
+    "Pico-inspired calibration plus TIES",
+    "independent logit difference"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1106
+    ],
+    "selection_metric": "Implementation checks only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      110601,
+      110602,
+      110603
+    ],
+    "locked_before_access": true,
+    "selection": "MA1098 split and parity recipe, ten rank-two one-vs-rest adapters. No pair training. Test all 25 even vs odd digit pairs on disjoint images from that pair. Compare positive-minus-negative half delta evaluated at base, balanced NLL then pair and seed means. Shared top 8 eigenvectors of average canonical column projectors. Calibration divides coefficients by 1+projector eigenvalue. View zeros direction if signed contributions oppose by negative row dot product. TIES trim top 20 percent per calibrated signed delta, elect sum sign, average agreeing entries. Test GL(2) transformation of factors, individual NLL and sign changes versus independent logit differences."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "task IDs and combination rule",
+      "basis and coefficients including calibration or native factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if View improves mean pair NLL .01 over calibrated core, direct and TIES and cheaper than native.",
+  "failure_gate": "NOT ESTABLISHED if direct pair accuracy below .60, gauge projector drift above 1e-7 or reload mismatch. Otherwise FAIL if missed.",
+  "boundaries": [
+    "Pico-inspired projector control. No exact replication. Known component tasks, held combinations."
+  ]
+}
