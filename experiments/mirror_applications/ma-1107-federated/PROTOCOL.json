@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-1107",
+  "title": "Heterogeneous rank client consensus",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b9af765d742cd5d4ee46d5da27bf29b60f526955",
+  "hypothesis": "A client-specific signed direction code and private rank one improve personalized NLL over gauge-aware consensus at reduced bank storage versus independent.",
+  "physical_object": "Frozen digits parity MLP and shared rank-four consensus left and right spaces",
+  "mirror_coordinate": "Four diagonal gains on shared singular directions plus private rank-one residual",
+  "logical_multiplicity": "Six simulated clients, local ranks 1,2,4 repeated twice",
+  "prior_art_refs": [
+    "PA358",
+    "PA359"
+  ],
+  "controls": [
+    "local factors",
+    "mean delta truncated to local rank",
+    "two-sided mean projector consensus dense code",
+    "diagonal only",
+    "private rank one alone"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1107
+    ],
+    "selection_metric": "Codec and gauge only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      110701,
+      110702,
+      110703
+    ],
+    "locked_before_access": true,
+    "selection": "MA1098 parity and stratified split. Seeded disjoint shuffled train and test partitions into six clients. All classify digit<5. Independent full batch Adam .01 100 steps per client. One aggregation. Top four mean projector spaces paired by SVD of projected mean. Posthoc client residual rank one. Report balanced NLL per local test then seed. Repeat 5 GL perturbations per seed on all local factors, compare reconstructed updates and predictions. Measure server bank, standalone clients, uplink and unicast downlink excluding provisioned base in communication only."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "methods, ranks and IDs",
+      "shared dictionary",
+      "client codes and residuals",
+      "upload and download packets"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if View+private improves dense consensus by .01 NLL, within .02 local, beats private alone by .01 and smaller server bank than local.",
+  "failure_gate": "NOT ESTABLISHED if local mean balanced accuracy below .70 or gauge update drift >1e-7 or prediction changes or reload mismatch. Otherwise FAIL if missed.",
+  "boundaries": [
+    "One round simulated clients. No privacy or multi-round claims. Gauge-aware analogues."
+  ]
+}
