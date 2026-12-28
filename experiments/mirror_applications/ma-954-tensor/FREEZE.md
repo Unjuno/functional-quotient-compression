@@ -1,0 +1,1 @@
+No tuning. Development exact derived coefficient check encountered 2.38e-7 matrix multiplication variation after contiguous reload. Stored tensors must match exactly and derived coefficients use 1e-6 absolute and relative tolerance. All reported scores computed after reload. No cached paths in timing.
