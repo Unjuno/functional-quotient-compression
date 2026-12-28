@@ -1,0 +1,1 @@
+Development amendment before fresh. Add diagnostic packed wall gains after observing float wall control accuracy. Six signed coefficients ranging from -15 to 15 per coefficient (31 levels), five bits each padded to 4 bytes total per room. Original gates unchanged. No tuning. Reflections only, no direct path. Regression targets are residuals from the frozen readout.
