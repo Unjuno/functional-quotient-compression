@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1145 · NOT ESTABLISHED · 2026-12-28
+
+MA-1145 NOT ESTABLISHED. Paired balance task within mean tolerance, no native legged evidence.
+
+One hinge model, two integrators. No hardware safety conclusion. [Report](../../experiments/mirror_applications/ma-1145-sim-transfer/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1145-sim-transfer/VERIFICATION.json)
+
 ### MA-1144 · NOT ESTABLISHED · 2026-12-28
 
 MA-1144 NOT ESTABLISHED. Refresh less often improves CPU time but adds persistent writes. Rank one stronger.

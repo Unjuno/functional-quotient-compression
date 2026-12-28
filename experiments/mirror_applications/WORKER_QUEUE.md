@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1144
+## Current handoff — 2026-12-28, MA-1145
+
+MA-1145 NOT ESTABLISHED. Paired balance task within mean tolerance, no native legged evidence. One hinge model, two integrators. No hardware safety conclusion.
+
+Proceed to MA-1147 (PA409, PA407), then MA-1146. Measured room adaptation.
+
+## Previous handoff — 2026-12-28, MA-1144
 
 MA-1144 NOT ESTABLISHED. Refresh less often improves CPU time but adds persistent writes. Rank one stronger. Cart proxy. No joule measurements.
 
