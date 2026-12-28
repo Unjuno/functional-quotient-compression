@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-677
+## Current handoff — 2026-12-28, MA-681
+
+MA-681 FAIL. Precomputing phase schedules loses throughput on long prefixes. Synthetic CPU recurrence only.
+
+Review MA-685 (PA141). Distinguish write and suppression routing from MA-640.
+
+## Previous handoff — 2026-12-28, MA-677
 
 MA-677 FAIL. Hard routing does not repair folded activations. Synthetic and fixed budget. Pause folds, see signed branch redesign.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-681 · FAIL · 2026-12-28
+
+MA-681 FAIL. Precomputing phase schedules loses throughput on long prefixes.
+
+Synthetic CPU recurrence only. [Report](../../experiments/mirror_applications/ma-681-schedule/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-681-schedule/VERIFICATION.json)
+
 ### MA-677 · FAIL · 2026-12-28
 
 MA-677 FAIL. Hard routing does not repair folded activations.
