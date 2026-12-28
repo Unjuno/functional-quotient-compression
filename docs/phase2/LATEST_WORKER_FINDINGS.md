@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1142 · FAIL · 2026-12-28
+
+MA-1142 FAIL. Slip improves over fixed brake in every seed. Stress fallback exceeds 15 percent.
+
+Single wheel, extreme success floor. [Report](../../experiments/mirror_applications/ma-1142-fallback/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1142-fallback/VERIFICATION.json)
+
 ### MA-1140 · NOT ESTABLISHED · 2026-12-28
 
 MA-1140 NOT ESTABLISHED. Physical span explains compression. Energy accuracy worse than full.

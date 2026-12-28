@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1140
+## Current handoff — 2026-12-28, MA-1142
+
+MA-1142 FAIL. Slip improves over fixed brake in every seed. Stress fallback exceeds 15 percent. Single wheel, extreme success floor.
+
+Proceed to MA-1143 (PA406). Causal student distillation.
+
+## Previous handoff — 2026-12-28, MA-1140
 
 MA-1140 NOT ESTABLISHED. Physical span explains compression. Energy accuracy worse than full. Linear synthetic graphs with per-body calibration.
 
