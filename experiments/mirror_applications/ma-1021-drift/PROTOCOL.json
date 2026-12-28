@@ -17,7 +17,8 @@
     "individual measured angle",
     "global mean",
     "matched two-mode DCT",
-    "independent full calibrated bank"
+    "independent full calibrated bank",
+    "individual matched 192 shots per current angle"
   ],
   "development": {
     "worlds_or_seeds": [
@@ -51,5 +52,6 @@
   "failure_gate": "FAIL if primary accuracy <= individual or gate infidelity >= individual or no savings vs full. Else NOT ESTABLISHED unless promising.",
   "boundaries": [
     "Noise simulation. Noncommuting local errors cannot generally collapse into a single final rotation. An ordinary PCA calibration law can represent this code. No device claims."
-  ]
+  ],
+  "amendment": "Before fresh add total-shot matched control as diagnostic, leave original primary gates unchanged."
 }
