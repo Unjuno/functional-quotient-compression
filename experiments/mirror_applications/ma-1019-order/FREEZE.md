@@ -1,0 +1,1 @@
+Pre-fresh accounting correction. Four branches x eight pairs x nine bytes = 2304 bits loaded once. Each doubly controlled rotation budgeted as four single-axis rotations and four CNOTs via a two-control Gray cycle. Initial development resource counts superseded. Fixed XY stores two fp16 angles per held circuit for byte parity.
