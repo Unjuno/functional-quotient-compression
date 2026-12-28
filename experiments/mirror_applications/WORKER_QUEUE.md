@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-038
+## Current handoff — 2026-12-28, MA-039
+
+MA-039 PROMISING on mean gate, fragile across seeds. Duplicated latent rotations only.
+
+Proceed to MA-040 continual growth.
+
+## Previous handoff — 2026-12-28, MA-038
 
 MA-038 FAIL. Ordinary phase products match. Known rank template, limited angular range.
 
