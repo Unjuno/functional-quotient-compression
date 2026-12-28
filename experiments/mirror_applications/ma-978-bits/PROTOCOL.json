@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-978",
+  "title": "Phase precision accounting",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "792ea147118b8c6280ca6d6901a6a565bb1dbb4f",
+  "hypothesis": "Bounded signed residual phase codes reduce total bytes by 25 percent against the cheapest direct table reaching .03 RMS.",
+  "physical_object": "64 phase controls on 8-port mesh",
+  "mirror_coordinate": "packed offsets from calibrated common phases",
+  "logical_multiplicity": "32 settings",
+  "prior_art_refs": [
+    "PA286",
+    "PA295"
+  ],
+  "controls": [
+    "packed direct phases",
+    "full 12-bit direct",
+    "per-site affine quantizer"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      978
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      97801,
+      97802,
+      97803
+    ],
+    "locked_before_access": true,
+    "selection": "32 maps around a uniform common phase with uniform offsets +/- .2 radians primary or +/- pi. Known site bias Gaussian .04. Shared circular mean and max wrapped deviation per bank. Per-site affine uses circular mean and per-site max. Sweep bits 2 through 12 inclusive. All outputs round to 12-bit DAC. Measure ideal transfer and .1 dB/cell loss. Select minimum payload at mean nominal relative Frobenius error <=.03 across seeds."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte controller metadata",
+      "float32 calibration offsets",
+      "packed codes",
+      "float32 centers and ranges when used",
+      "analytic decoder without LUT"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if primary minimum residual bytes <=75% of qualifying direct and strictly below qualifying affine.",
+  "failure_gate": "FAIL if no qualifying residual or no savings vs direct or affine. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Simulation of deterministic codes, no measurement of silicon or controller energy. Standard residual quantization is not unique to Mirror."
+  ]
+}
