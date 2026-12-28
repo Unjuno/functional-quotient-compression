@@ -1,0 +1,60 @@
+{
+  "experiment_id": "MA-1123",
+  "title": "Natural Nations relation-private frontier",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e126a64c24ac1bac910cbfeffdf7c5cc719b3482",
+  "hypothesis": "A four-dimensional shared code plus two private coordinates preserves independent relation ranking and beats a native compact relation model at lower bytes.",
+  "physical_object": "Nations entity table and source-only relation SVD dictionary per architecture",
+  "mirror_coordinate": "Relation coefficients plus indexed sparse exceptions",
+  "logical_multiplicity": "Actual fitted relations from Nations",
+  "prior_art_refs": [
+    "PA382",
+    "PA386",
+    "PA390"
+  ],
+  "controls": [
+    "RotatE",
+    "PairRE",
+    "full bilinear",
+    "TuckER",
+    "uncorrected dictionary",
+    "independent target coefficients"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1123
+    ],
+    "selection_metric": "Official validation only. No search."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      112301,
+      112302,
+      112303
+    ],
+    "locked_before_access": true,
+    "selection": "PyKEEN Nations official test, train only fitting. Float32 Adam .03 200 full steps balanced all-triple BCE. Real entity width 16. RotatE 8 phases, PairRE normalized entities, full 16x16, TuckER relation width 4. Source relations sorted even indices, target odd. Fit source-only uncentered SVD of learned relation state k2/4. Project target and source. Retain 0,2,4 largest absolute private coordinates each. Isolated relative error and joint filtered head/tail MRR and Hits1/10 using all known positives and average tie ranks. Report odd relation panel separately. Global entity complex phase gauge."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "entity and relation mappings",
+      "entity table",
+      "native operators or dictionary and codes",
+      "private uint8 indices and float32 values",
+      "TuckER core and metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if fixed PairRE k4 private2 within .01 of native overall and target MRR, cheaper than native PairRE, beats all equal or cheaper native models in overall MRR.",
+  "failure_gate": "NOT ESTABLISHED on reload failure, gauge score drift above 1e-5 or native PairRE MRR below .25. Otherwise FAIL if missed.",
+  "boundaries": [
+    "Small natural graph. Transductive compression, all train relations contribute to entity training. No domain or time labels. No audit tuning."
+  ]
+}
