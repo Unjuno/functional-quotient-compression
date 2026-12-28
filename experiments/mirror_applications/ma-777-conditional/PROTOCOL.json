@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-777",
+  "title": "Centered conditional steering on withheld pairs",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "acf1061be329c2ee450cd49315f9ac67437cb06f",
+  "hypothesis": "A centered shared invertible chart with condition and behavior translations improves unseen directive combinations over conditional linear steering at equal false-trigger rate.",
+  "physical_object": "Frozen Pythia final states, nearest-centroid trigger and centered additive coupling chart",
+  "mirror_coordinate": "Condition plus behavior translation, applied only when the inferred condition matches the request",
+  "logical_multiplicity": "Four comparison templates by four directive tokens",
+  "prior_art_refs": [
+    "PA201",
+    "PA101"
+  ],
+  "controls": [
+    "conditional behavior mean",
+    "conditional additive least squares",
+    "uncentered chart",
+    "per-behavior centered charts",
+    "unconditional behavior mean"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      777
+    ],
+    "selection_metric": "32 training and 8 development operand pairs per template. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      77701,
+      77702,
+      77703
+    ],
+    "locked_before_access": true,
+    "selection": "New three-digit comparisons. 16 operand pairs per seed and template. Train off-diagonal only. Withhold matching template and directive. Nearest training centroid trigger. Report trigger recall, false trigger on other templates, conditional success defined as positive target-token logit lift, normalized displacement error, off-target norm. Shared MA776 coupling width eight, mean centering, 150 Adam .003 steps."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "frozen LM files, centroids, learned chart weights and translations, metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if held error 5% below best gated linear and within .02 of independent, success >=.8, false triggers <=.05, cheaper than independent.",
+  "failure_gate": "FAIL if no improvement over best gated linear or false triggers >.1 or success <.6. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Prompt-template identification, no semantic gating or generation claim. Frozen MA776 model."
+  ]
+}
