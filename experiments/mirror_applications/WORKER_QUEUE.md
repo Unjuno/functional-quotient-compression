@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-025
+## Current handoff — 2026-12-28, MA-026
+
+MA-026 PROMISING for constrained mixtures, no specific benefit over simplex. Known synthetic maps. Private targets fail.
+
+Proceed to MA-027 signed mixtures.
+
+## Previous handoff — 2026-12-28, MA-025
 
 MA-025 FAIL. Native sparse coding matches. Known synthetic dictionary, no LM.
 

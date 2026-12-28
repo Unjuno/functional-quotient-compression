@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-026 · PROMISING · 2026-12-28
+
+MA-026 PROMISING for constrained mixtures, no specific benefit over simplex.
+
+Known synthetic maps. Private targets fail. [Report](../../experiments/mirror_applications/ma-026-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-026-mix/VERIFICATION.json)
+
 ### MA-025 · FAIL · 2026-12-28
 
 MA-025 FAIL. Native sparse coding matches.
