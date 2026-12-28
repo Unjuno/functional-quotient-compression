@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-743
+## Current handoff — 2026-12-28, MA-744
+
+MA-744 FAIL. Content-dependent phase does not beat ordinary graph composition. Transductive Nations. Pause extra message transforms and test new relation generalization.
+
+Proceed to MA-746 (PA188, PA189, PA129). Freeze encoder and adapt only new relations.
+
+## Previous handoff — 2026-12-28, MA-743
 
 MA-743 FAIL. Nonlinear relation folding hurts filtered link ranking. One graph, fresh seeds only. No full CompGCN claim.
 

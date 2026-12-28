@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-744 · FAIL · 2026-12-28
+
+MA-744 FAIL. Content-dependent phase does not beat ordinary graph composition.
+
+Transductive Nations. Pause extra message transforms and test new relation generalization. [Report](../../experiments/mirror_applications/ma-744-depth/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-744-depth/VERIFICATION.json)
+
 ### MA-743 · FAIL · 2026-12-28
 
 MA-743 FAIL. Nonlinear relation folding hurts filtered link ranking.
