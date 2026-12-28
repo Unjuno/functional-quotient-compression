@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-955 · FAIL · 2026-12-28
+
+MA-955 FAIL. Dense sharing improves over rank two but misses smaller cyclic control.
+
+Synthetic C8 linear layer, finite normalization. [Report](../../experiments/mirror_applications/ma-955-symmetry/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-955-symmetry/VERIFICATION.json)
+
 ### MA-954 · FAIL · 2026-12-28
 
 MA-954 FAIL. Paired mixing beats gain but misses dense coupling fidelity.

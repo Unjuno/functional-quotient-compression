@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-954
+## Current handoff — 2026-12-28, MA-955
+
+MA-955 FAIL. Dense sharing improves over rank two but misses smaller cyclic control. Synthetic C8 linear layer, finite normalization.
+
+Proceed to MA-956 (PA280). Compile learned augmentation policies, separate discovery from compression.
+
+## Previous handoff — 2026-12-28, MA-954
 
 MA-954 FAIL. Paired mixing beats gain but misses dense coupling fidelity. Synthetic e3nn products only.
 
