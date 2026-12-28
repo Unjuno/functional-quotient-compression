@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1130 · FAIL · 2026-12-28
+
+MA-1130 FAIL. Rank one neutral deficit .316 exceeds .25 gate. Edit response better in all seeds.
+
+CPU staged proxy, synthetic edits and reused captures. [Report](../../experiments/mirror_applications/ma-1130-stage-code/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1130-stage-code/VERIFICATION.json)
+
 ### MA-1129 · FAIL · 2026-12-28
 
 MA-1129 FAIL screen. Rare exception worse than plain rank two. Rank four saves transient bits but costs 184 more model bytes.

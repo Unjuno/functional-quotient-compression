@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1129
+## Current handoff — 2026-12-28, MA-1130
+
+MA-1130 FAIL. Rank one neutral deficit .316 exceeds .25 gate. Edit response better in all seeds. CPU staged proxy, synthetic edits and reused captures.
+
+Proceed to MA-1132 (PA391, PA393). Bidirectional consistency.
+
+## Previous handoff — 2026-12-28, MA-1129
 
 MA-1129 FAIL screen. Rare exception worse than plain rank two. Rank four saves transient bits but costs 184 more model bytes. CPU proxy only. Mandatory mobile and native evidence outstanding.
 
