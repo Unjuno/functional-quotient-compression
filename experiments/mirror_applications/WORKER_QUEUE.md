@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-993
+## Current handoff — 2026-12-28, MA-994
+
+MA-994 FAIL. Dynamic filter compression meets CPU deadline but misses spectral fidelity. Measured horizontal trajectories and peak timing proxy only.
+
+Proceed to MA-995. Compare spectral storage, spatial matching and runtime on new measured listeners.
+
+## Previous handoff — 2026-12-28, MA-993
 
 MA-993 PROMISING. Angular interpolation with spectral PCA compresses measured listener fields. Log spectra only, no perceptual test. Standard factorization.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-994 · FAIL · 2026-12-28
+
+MA-994 FAIL. Dynamic filter compression meets CPU deadline but misses spectral fidelity.
+
+Measured horizontal trajectories and peak timing proxy only. [Report](../../experiments/mirror_applications/ma-994-pose/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-994-pose/VERIFICATION.json)
+
 ### MA-993 · PROMISING · 2026-12-28
 
 MA-993 PROMISING. Angular interpolation with spectral PCA compresses measured listener fields.
