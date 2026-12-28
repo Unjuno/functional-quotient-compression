@@ -1,0 +1,1 @@
+No tuning. Zero codes initialize phase and tangent at identity, remaining controls at zero. Query links excluded from support positives, treated as unobserved in dense BCE. All known train positives filtered for ranking.
