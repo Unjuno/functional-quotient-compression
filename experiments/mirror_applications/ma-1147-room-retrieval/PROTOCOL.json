@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-1147",
+  "title": "Measured angular response retrieval",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "07917ce5fa52ade21651ae1e1b224fdf07643198",
+  "hypothesis": "A sparse room correction on top of matched geometry retrieval reduces log spectral error without retaining enrollment recordings.",
+  "physical_object": "Three source response fields indexed by angle. Select by enrollment spectrum error.",
+  "mirror_coordinate": "Shared per-room log spectral correction, largest 64 bins plus scalar gain",
+  "logical_multiplicity": "Six held directions per room",
+  "prior_art_refs": [
+    "PA409",
+    "PA407"
+  ],
+  "controls": [
+    "geometry retrieval",
+    "gain only",
+    "dense spectral correction",
+    "three nearest enrollment recordings with angular interpolation",
+    "single nearest enrollment",
+    "direct source mean"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1147
+    ],
+    "selection_metric": "RWCP e2a development only, no tuning"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      114701,
+      114702,
+      114703
+    ],
+    "locked_before_access": true,
+    "selection": "OpenSLR28 RWCP type1 ane,e1b,e1c source. Held office ofc. Each seed enrolls three of nine angles, one per ordered third, rest held. First channel at 16kHz first 8192 samples padded and unit normalized. Nearest source angles, minimum enrollment RMS log spectral distance selects room. Phase unchanged. Mean LSD dB, waveform, phase and decay diagnostics. Charge full bank, angle labels, codes and retained enrollment."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "source bank",
+      "angles and metadata",
+      "codes and private indices",
+      "retained calibration waveforms",
+      "offline enrollment budget separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if .25 dB lower LSD than retrieval and gain and within .25 dense and lower added bytes plus native replication.",
+  "failure_gate": "FAIL screen if no LSD improvement vs gain or >.5 dB worse than dense or cheaper calibration interpolator beats View LSD. Otherwise NOT ESTABLISHED absent native comparison.",
+  "boundaries": [
+    "Measured angular transfer only. One office with repeated splits, no receiver transfer or native neural field claim."
+  ]
+}
