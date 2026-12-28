@@ -1,0 +1,1 @@
+No tuning. Remove redundant full-table construction from alternating inference before freeze. Other candidate tables prepared once per shot batch including SVD. Timings include preparation. Count candidate scoring only. Direct and SVD solve one ridge system per episode.
