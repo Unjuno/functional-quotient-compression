@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1105
+## Current handoff — 2026-12-28, MA-1106
+
+MA-1106 NOT ESTABLISHED. The parity base opposes the signed contrasts. Raw logit subtraction wins. Fixed even-positive orientation. Post-hoc checks separate.
+
+Proceed to MA-1107 (PA358, PA359). Gauge-aware heterogeneous clients.
+
+## Previous handoff — 2026-12-28, MA-1105
 
 MA-1105 FAIL. Private residuals restore retention but do not beat independent SVD. Covariance adds 32768 bytes. Online compression after fit. Shared inputs across tasks.
 

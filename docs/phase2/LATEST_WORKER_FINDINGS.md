@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1106 · NOT ESTABLISHED · 2026-12-28
+
+MA-1106 NOT ESTABLISHED. The parity base opposes the signed contrasts. Raw logit subtraction wins.
+
+Fixed even-positive orientation. Post-hoc checks separate. [Report](../../experiments/mirror_applications/ma-1106-interference/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1106-interference/VERIFICATION.json)
+
 ### MA-1105 · FAIL · 2026-12-28
 
 MA-1105 FAIL. Private residuals restore retention but do not beat independent SVD. Covariance adds 32768 bytes.
