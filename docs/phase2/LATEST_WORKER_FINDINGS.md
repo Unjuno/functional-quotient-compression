@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-027 · NOT ESTABLISHED · 2026-12-28
+
+MA-027 NOT ESTABLISHED. 2.98% gain misses 5% gate.
+
+Known exact norm and signed generator. [Report](../../experiments/mirror_applications/ma-027-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-027-mix/VERIFICATION.json)
+
 ### MA-026 · PROMISING · 2026-12-28
 
 MA-026 PROMISING for constrained mixtures, no specific benefit over simplex.
