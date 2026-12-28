@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-664
+## Current handoff — 2026-12-28, MA-676
+
+MA-676 FAIL. Importance pruning misses the fidelity of shifted ReLU and small models. Synthetic nonlinear adapters only.
+
+Review MA-677 (PA148, PA18) for selective private activation correction.
+
+## Previous handoff — 2026-12-28, MA-664
 
 MA-664 FAIL. Two ordered products are cheaper to cache than compose at equal bytes. Synthetic known operators, no native Mamba claim.
 

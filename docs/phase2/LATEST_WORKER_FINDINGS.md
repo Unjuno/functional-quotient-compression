@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-676 · FAIL · 2026-12-28
+
+MA-676 FAIL. Importance pruning misses the fidelity of shifted ReLU and small models.
+
+Synthetic nonlinear adapters only. [Report](../../experiments/mirror_applications/ma-676-fold/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-676-fold/VERIFICATION.json)
+
 ### MA-664 · FAIL · 2026-12-28
 
 MA-664 FAIL. Two ordered products are cheaper to cache than compose at equal bytes.
