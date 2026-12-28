@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1100",
+  "title": "Adapter bank serving screen",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "52ab59beb66a6035ec7ec62f6494f7ee2c16199b",
+  "hypothesis": "Clustered signed diagonal views retain utility versus dense cores while reducing bytes and p95 first output time.",
+  "physical_object": "One 64x64 linear layer plus 1024 rank-two residuals, 16 latent families",
+  "mirror_coordinate": "Eight signed diagonal scales per ID in shared cluster basis",
+  "logical_multiplicity": "1024 synthetic adapter ids",
+  "prior_art_refs": [
+    "PA351",
+    "PA164",
+    "PA165"
+  ],
+  "controls": [
+    "independent factors",
+    "global dense core",
+    "cluster dense core",
+    "S-LoRA and Punica GPU required for serving decision"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1100
+    ],
+    "selection_metric": "Codec and trace check only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      110001,
+      110002,
+      110003
+    ],
+    "locked_before_access": true,
+    "selection": "Float32 Gaussian 64x64 base and random orthonormal 8D left and right frames per family. Each adapter has independent Gaussian 8x2 and 2x8 core factors. Oracle cluster IDs paid. Joint SVD rank 8 per side. CPU batch 16 uniform and Zipf 1.2 traces of 256 batches per seed, first 16 warmup. Compare relative residual RMSE, p95 batch first output and examples per second."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "all 1024 adapters or codes",
+      "cluster IDs and dictionaries",
+      "shape and method metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING requires GPU controls and <=.05 relative RMSE, fewer bytes and lower p95 than clustered dense in both traces.",
+  "failure_gate": "NOT ESTABLISHED without GPU controls. Preserve CPU misses independently.",
+  "boundaries": [
+    "Synthetic residual fidelity only. CPU first vector excludes disk, no language TTFT or KV claim."
+  ]
+}
