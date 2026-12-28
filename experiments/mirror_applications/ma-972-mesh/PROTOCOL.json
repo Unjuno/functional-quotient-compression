@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-972",
+  "title": "MZI sparse phase settings",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "640e588e981b7952c78d96bd2ba137543dd8a84a",
+  "hypothesis": "A common sparse phase support reduces payload and changed phase count with less than .02 relative matrix error and lower measured thermal switch latency than complete programming.",
+  "physical_object": "eight-port rectangular mesh, eight alternating layers of two-phase interferometers plus output phases",
+  "mirror_coordinate": "eight shared active phase indices and task overrides",
+  "logical_multiplicity": "32 settings",
+  "prior_art_refs": [
+    "PA295"
+  ],
+  "controls": [
+    "full 12-bit",
+    "shared",
+    "per-task sparse overrides",
+    "full 4-bit packed"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      972
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      97201,
+      97202,
+      97203
+    ],
+    "locked_before_access": true,
+    "selection": "Simulation only. 32 uniform random 64-phase configurations either sharing all but eight phase locations (primary), eight random locations per task or fully independent. Compile circular means plus largest squared wrapped deviations, compare matrices with ideal targets. Test nominal and .01 rad iid phase offsets plus .1 dB per MZI assumed loss. Count changed settings across consecutive tasks."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "96 byte header with mesh specification",
+      "uint16 DAC words for 12 bits or packed nibbles",
+      "uint8 support indices and base words"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "Physical success requires measured thermal switching improvement plus primary nominal relative error <.02, fewer changed phases and bytes than full.",
+  "failure_gate": "FAIL if primary nominal error exceeds .02 or no payload reduction. Otherwise NOT ESTABLISHED without measured hardware.",
+  "boundaries": [
+    "No accessible calibrated device. CPU synthesis times are not physical latency. Assumed loss and offsets are sensitivity tests. No physical success claim."
+  ]
+}
