@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-016",
+  "title": "Compositional expert roles",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4137fe29cbdc1519e9f5fc5665e22fb8ddc35145",
+  "hypothesis": "A role-pair rotation code recovers unseen role combinations on a shared four-expert bank more accurately than additive gates and rank-one residuals.",
+  "physical_object": "four GELU 16-32-16 FFNs",
+  "mirror_coordinate": "sum of two role angles applied to output channels",
+  "logical_multiplicity": "nine role pairs times four routes",
+  "prior_art_refs": [
+    "PA01",
+    "PA02",
+    "PA03"
+  ],
+  "controls": [
+    "full independent top1",
+    "hard tie",
+    "role gate",
+    "factorized rank one",
+    "unfactored angle",
+    "shared linear 2x2 role maps",
+    "low rank router"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      16000
+    ],
+    "selection_metric": "Smoke only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      16011,
+      16012,
+      16013
+    ],
+    "locked_before_access": true,
+    "selection": "Two 3-valued roles. Withhold diagonal role pairs. Shared fixed rank-two top1 linear router on independent 4-vector metadata. Adam .003 600 steps batch128. Aligned teacher rotates first output pair by sum of role angles. Independent teacher negative control. Score seen and withheld MSE on 3072 each."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 model states, router, method header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean withheld MSE >10% below best non-Mirror and seen MSE within 10% best control, payload <50% independent.",
+  "failure_gate": "FAIL if aligned held out not better than hard tie or linear control or gate. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic fixed router, no learned routing, fixed budget, no capacity claim."
+  ]
+}
