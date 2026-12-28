@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-021 · PROMISING · 2026-12-28
+
+MA-021 PROMISING only with aligned known template.
+
+Synthetic supervised denoising. Independent adapters need private state. [Report](../../experiments/mirror_applications/ma-021-lora/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-021-lora/VERIFICATION.json)
+
 ### MA-020 · FAIL · 2026-12-28
 
 MA-020 FAIL vs blend. Identity gate helps only mixed roles.

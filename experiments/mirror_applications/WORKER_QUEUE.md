@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-020
+## Current handoff — 2026-12-28, MA-021
+
+MA-021 PROMISING only with aligned known template. Synthetic supervised denoising. Independent adapters need private state.
+
+Proceed to MA-022 B factor.
+
+## Previous handoff — 2026-12-28, MA-020
 
 MA-020 FAIL vs blend. Identity gate helps only mixed roles. Known FFN and 16 examples per calibration stage.
 
