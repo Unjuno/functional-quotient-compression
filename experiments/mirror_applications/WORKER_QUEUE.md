@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1103
+## Current handoff — 2026-12-28, MA-1104
+
+MA-1104 FAIL. TT rotation misses .01 margin over equal-byte gain. Private rank one beats TT5 at fewer bytes. Tiny vision transformer, fixed update budget.
+
+Proceed to MA-1105 (PA361, PA362). Continual shared and private frontier.
+
+## Previous handoff — 2026-12-28, MA-1103
 
 MA-1103 FAIL. Rotation after sparse composition loses to gain and native VB. CPU digit tasks. No GPU timings or capacity claim.
 

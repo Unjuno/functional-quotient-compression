@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1104 · FAIL · 2026-12-28
+
+MA-1104 FAIL. TT rotation misses .01 margin over equal-byte gain. Private rank one beats TT5 at fewer bytes.
+
+Tiny vision transformer, fixed update budget. [Report](../../experiments/mirror_applications/ma-1104-global-tt/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1104-global-tt/VERIFICATION.json)
+
 ### MA-1103 · FAIL · 2026-12-28
 
 MA-1103 FAIL. Rotation after sparse composition loses to gain and native VB.
