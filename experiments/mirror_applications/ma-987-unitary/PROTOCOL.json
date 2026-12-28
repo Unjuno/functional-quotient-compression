@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-987",
+  "title": "Structured unitary precoder bank",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "3a3dd653cb685473e1e0a7b0c8c2997eeb69985a",
+  "hypothesis": "A phase ramp coordinate retains beam gain and low EVM at lower payload than arbitrary phase vectors and flat unitary banks.",
+  "physical_object": "8-port unitary DFT precoder",
+  "mirror_coordinate": "one 12-bit phase ramp per state",
+  "logical_multiplicity": "32 known channel states",
+  "prior_art_refs": [
+    "PA288",
+    "PA289"
+  ],
+  "controls": [
+    "flat complex64",
+    "DFT only",
+    "nearest DFT grid shift",
+    "per antenna 8-bit phases",
+    "native steering ramp"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      987
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      98701,
+      98702,
+      98703
+    ],
+    "locked_before_access": true,
+    "selection": "Uniform random ramp plus independent per-antenna Gaussian phase jitter std 0, .1 primary and .5. Effective channel is adjoint of target diagonal times normalized DFT. Compile from known phases, ramp via least squares on unwrapped phase with zero intercept. Evaluate noiseless 64-tone OFDM 32 active center tones with iid QPSK 16 symbols per state. Guard-bin power mask -60 dBc. 5 feedback bits for state except fixed DFT."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with layout and mask",
+      "phase codes or complex matrices",
+      "DFT deterministic"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if primary EVM <=.08, normalized diagonal beam power >=.98, mask met, smaller than phase vectors, and lower EVM than native steering by .01.",
+  "failure_gate": "FAIL for specific advantage if alias of native steering or EVM >.12 or mask missed. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Ideal digital channel bank with known unwrapped calibration, no field or RF hardware inference. Mask is FFT-bin only."
+  ]
+}
