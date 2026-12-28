@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1101 · NOT ESTABLISHED · 2026-12-28
+
+MA-1101 NOT ESTABLISHED. Averaging digit updates fails composition floor. CtM4 cheaper and more accurate than diagonal retrieval.
+
+Small parity MLP. No learned merge weights. [Report](../../experiments/mirror_applications/ma-1101-adapter-merge/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1101-adapter-merge/VERIFICATION.json)
+
 ### MA-1100 · NOT ESTABLISHED · 2026-12-28
 
 MA-1100 NOT ESTABLISHED. Clustered dense restores synthetic residuals, diagonal View error exceeds .92.

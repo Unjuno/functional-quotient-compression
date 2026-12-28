@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1100
+## Current handoff — 2026-12-28, MA-1101
+
+MA-1101 NOT ESTABLISHED. Averaging digit updates fails composition floor. CtM4 cheaper and more accurate than diagonal retrieval. Small parity MLP. No learned merge weights.
+
+Proceed to MA-1102 (PA353, PA361). Entire target digits excluded from source basis.
+
+## Previous handoff — 2026-12-28, MA-1100
 
 MA-1100 NOT ESTABLISHED. Clustered dense restores synthetic residuals, diagonal View error exceeds .92. Oracle family IDs. No GPU or language TTFT.
 
