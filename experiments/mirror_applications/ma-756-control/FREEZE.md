@@ -1,0 +1,1 @@
+No tuning. Common projected hidden input reused across all four conditions in timed batches. Difference maps wrap around edges. VeRA random weights counted. No clamping outputs. Corrected test fixture to include four base arrays before freeze.
