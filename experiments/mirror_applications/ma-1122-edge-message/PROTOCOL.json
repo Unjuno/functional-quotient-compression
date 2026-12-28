@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1122",
+  "title": "Shared relation message kernel on held subgraphs",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "cb50257d77ea51749e63f73be6357fda16f626fe",
+  "hypothesis": "Relation rotations before one shared message kernel improve held subgraph MRR at smaller payload than per-relation matrices and basis mixtures.",
+  "physical_object": "One directed message layer with shared kernel and bilinear diagonal decoder",
+  "mirror_coordinate": "Four angles per edge type, each rotates two adjacent pairs of 16 coordinates",
+  "logical_multiplicity": "55 edge types",
+  "prior_art_refs": [
+    "PA387",
+    "PA382"
+  ],
+  "controls": [
+    "CompGCN product",
+    "R-GCN four bases",
+    "full edge matrices",
+    "matched four gains",
+    "no messages"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1122
+    ],
+    "selection_metric": "Check graph exclusion and reload only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      112201,
+      112202,
+      112203
+    ],
+    "locked_before_access": true,
+    "selection": "Nations. Hold induced subgraph on six uniformly sampled entities per seed across every relation. Remove every internal edge from propagation and BCE including negatives. Official training positives in block are fresh queries. Filtered all-entity head/tail MRR. Width16 float32. Mean incoming messages plus learned self projection and tanh then DistMult decoder. CompGCN product uses decoder relation as composition. Adam .03 200 full balanced BCE steps. Store graph and weights. Count active edges and message MACs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "entity and relation tables",
+      "all message and self parameters",
+      "uint8 train edge triples",
+      "metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if View beats CompGCN, gain and no messages by .01 MRR, within .01 full and basis, cheaper than full and basis.",
+  "failure_gate": "NOT ESTABLISHED if full MRR below .25, held edge in graph or reload mismatch. Otherwise FAIL if missed.",
+  "boundaries": [
+    "Small real directed graph. One-layer mechanism analogues. No sampling. Symmetric decoder limits asymmetric recovery."
+  ]
+}
