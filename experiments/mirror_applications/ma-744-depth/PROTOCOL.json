@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-744",
+  "title": "Relation-layer rotation inside graph propagation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1eb679542437e63b5bee7da0226ecaa046f85bb6",
+  "hypothesis": "Injecting relation and depth angles before tanh preserves unseen relation-layer message quality and beats direct Cartesian and factorized conditioning.",
+  "physical_object": "Three residual incoming graph layers, multiplicative relation messages",
+  "mirror_coordinate": "Sum of relation and depth phases rotates each channel pair before nonlinear message activation",
+  "logical_multiplicity": "55 relations at three depths",
+  "prior_art_refs": [
+    "PA188",
+    "PA189"
+  ],
+  "controls": [
+    "composition",
+    "Cartesian phase",
+    "additive gain",
+    "factorized sine cosine",
+    "R-GCN basis"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      744
+    ],
+    "selection_metric": "Nations validation only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      74401,
+      74402,
+      74403
+    ],
+    "locked_before_access": true,
+    "selection": "MA743 data and loss. Width 16, 150 full-batch Adam steps .02. Remove incoming edges for relation r at depth r mod 3 during training. Evaluate filtered link scores both with graph restored and training mask retained. Apply tanh before aggregation then residual layer with tanh. Primary restored test MRR."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 weights, entity and relation names, training adjacency, schema"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if restored MRR .01 above composition and Cartesian with fewer bytes than Cartesian and .005 above factorized trig.",
+  "failure_gate": "FAIL if no restored gain over composition or within 1e-5 of factorized trig at equal cost or worse than Cartesian. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Graph operator pairings withheld, links and relations transductive. Fixed-budget Nations. Nonlinear insertion tests a trigonometric alias explicitly."
+  ]
+}
