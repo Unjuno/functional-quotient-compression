@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-040
+## Current handoff — 2026-12-28, MA-042
+
+MA-042 PROMISING under matched noisy Q. Synthetic known KV. MHA bytes bracketed.
+
+Proceed to MA-043 K-only views.
+
+## Previous handoff — 2026-12-28, MA-040
 
 MA-040 NOT ESTABLISHED on full bytes. Linear fallback nearly matches. Known template and separated synthetic regimes.
 

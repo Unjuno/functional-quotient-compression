@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-042 · PROMISING · 2026-12-28
+
+MA-042 PROMISING under matched noisy Q.
+
+Synthetic known KV. MHA bytes bracketed. [Report](../../experiments/mirror_applications/ma-042-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-042-mix/VERIFICATION.json)
+
 ### MA-040 · NOT ESTABLISHED · 2026-12-28
 
 MA-040 NOT ESTABLISHED on full bytes. Linear fallback nearly matches.
