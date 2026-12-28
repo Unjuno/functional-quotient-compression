@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1111
+## Current handoff — 2026-12-28, MA-1112
+
+MA-1112 NOT ESTABLISHED. CPU alias verified. Long-context GPU controls missing. Synthetic prefixes, array counts only.
+
+Proceed to MA-1113 (PA366). Binary carrier codes and int4.
+
+## Previous handoff — 2026-12-28, MA-1111
 
 MA-1111 FAIL. Full residual and replay exact, rank16 still misses error bound. Synthetic CPU attention only.
 

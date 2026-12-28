@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1112 · NOT ESTABLISHED · 2026-12-28
+
+MA-1112 NOT ESTABLISHED. CPU alias verified. Long-context GPU controls missing.
+
+Synthetic prefixes, array counts only. [Report](../../experiments/mirror_applications/ma-1112-cache-alias/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1112-cache-alias/VERIFICATION.json)
+
 ### MA-1111 · FAIL · 2026-12-28
 
 MA-1111 FAIL. Full residual and replay exact, rank16 still misses error bound.
