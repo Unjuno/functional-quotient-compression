@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1144 · NOT ESTABLISHED · 2026-12-28
+
+MA-1144 NOT ESTABLISHED. Refresh less often improves CPU time but adds persistent writes. Rank one stronger.
+
+Cart proxy. No joule measurements. [Report](../../experiments/mirror_applications/ma-1144-budget/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1144-budget/VERIFICATION.json)
+
 ### MA-1143 · NOT ESTABLISHED · 2026-12-28
 
 MA-1143 NOT ESTABLISHED. Marginal return improvement below gate. No bytes saved.

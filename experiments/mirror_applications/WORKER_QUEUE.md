@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1143
+## Current handoff — 2026-12-28, MA-1144
+
+MA-1144 NOT ESTABLISHED. Refresh less often improves CPU time but adds persistent writes. Rank one stronger. Cart proxy. No joule measurements.
+
+Proceed to MA-1145 (PA400, PA401, PA402, PA403, PA405). Simulator comparison.
+
+## Previous handoff — 2026-12-28, MA-1143
 
 MA-1143 NOT ESTABLISHED. Marginal return improvement below gate. No bytes saved. Heuristic privileged teacher, no CTS replication.
 
