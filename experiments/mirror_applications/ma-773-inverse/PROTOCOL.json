@@ -1,0 +1,52 @@
+{
+  "experiment_id": "MA-773",
+  "title": "Compiling reversible task chains",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6afad1f2ac3fd2e0f3a752488d63120c79899a6e",
+  "hypothesis": "Cancelling adjacent inverse addresses reduces round-trip latency on held chains with no accuracy loss and beats an equal-byte native cached schedule.",
+  "physical_object": "Eight shared alternating nonlinear additive coupling atoms on 32D inputs",
+  "mirror_coordinate": "Signed ordered atom addresses with stack cancellation",
+  "logical_multiplicity": "64 ordered reversible programs per workload",
+  "prior_art_refs": [
+    "PA199"
+  ],
+  "controls": [
+    "sequential native coupling",
+    "cached native cancellation",
+    "raw additive delta",
+    "independent duplicated chain state"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      773
+    ],
+    "selection_metric": "Sanity only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      77301,
+      77302,
+      77303
+    ],
+    "locked_before_access": true,
+    "selection": "Per seed random 8x16x16 weights std .05. 64 chains of 12 signed atoms per workload, inject 0,2,4 adjacent inverse pairs each in random positions. Primary two. 32 held Gaussian inputs per chain. Compare float32 to sequential float64 reference. Time five round trips with schedules compiled on load. Native cache iteratively deletes adjacent inverse pairs. Mirror stores reduced programs only."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 weights, axis IDs for independent copies, signed addresses, lengths and header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if relative forward and inverse cycle errors below 1e-5, primary time 10% below cached native and payload smaller than original sequence.",
+  "failure_gate": "FAIL if error over 1e-4 or no advantage over native storing the same reduced schedule. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic exact inverse pairs. No learned likelihood claim. Native controls include serialized reduced programs."
+  ]
+}
