@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1119
+## Current handoff — 2026-12-28, MA-1122
+
+MA-1122 FAIL. Product composition beats rotations at lower cost. No-message beats View in all three splits. One directed layer with symmetric decoder.
+
+MA-1123 complete. Proceed to MA-1124 (PA382, PA383, PA241). Gauge audit.
+
+## Previous handoff — 2026-12-28, MA-1119
 
 MA-1119 FAIL. Ordered View loses to last-only on both lengths. High destination popularity bias. Composition over known edges. Frequency diagnostic post-hoc.
 

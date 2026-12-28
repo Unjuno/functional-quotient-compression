@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1122 · FAIL · 2026-12-28
+
+MA-1122 FAIL. Product composition beats rotations at lower cost. No-message beats View in all three splits.
+
+One directed layer with symmetric decoder. [Report](../../experiments/mirror_applications/ma-1122-edge-message/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1122-edge-message/VERIFICATION.json)
+
 ### MA-1119 · FAIL · 2026-12-28
 
 MA-1119 FAIL. Ordered View loses to last-only on both lengths. High destination popularity bias.
