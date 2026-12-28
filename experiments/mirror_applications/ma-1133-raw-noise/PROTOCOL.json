@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-1133",
+  "title": "Real RAW noise conditioning",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e4941de577ce4a287aef849c768d422f6eed686b",
+  "hypothesis": "A scalar camera profile modulating a shared ISO response matches private noise adapters with less state and improves over noise conditioning alone.",
+  "physical_object": "Same Bayer parity 3x3 residual MLP with 16 hidden units, input log ISO and local noise estimate",
+  "mirror_coordinate": "Scalar camera coefficient times shared linear log ISO response on four hidden units",
+  "logical_multiplicity": "Three devices, unseen ISO400",
+  "prior_art_refs": [
+    "PA396",
+    "PA391"
+  ],
+  "controls": [
+    "noise only",
+    "private per camera linear ISO response",
+    "camera bias",
+    "noisy identity",
+    "same parity mean"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1133
+    ],
+    "selection_metric": "Train instances 17 19 22 28 32 34 35 43 48 54 55 63 68. Validate 84 89. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      113301,
+      113302,
+      113303
+    ],
+    "locked_before_access": true,
+    "selection": "SIDD-CC Raw train custom split. Same training instances. Test 130 160 168 189 first pair sorted, ISO400 scenes 6-8. Use central 256 square crop, exclude 2 pixel border. Adam .003 500 batches of 512 pixels, MSE. Mean per capture clipped RAW PSNR. Report residual noise by intensity."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 state",
+      "device mapping and metadata",
+      "query device and ISO"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if within .1 dB private and .1 better than noise and bias and smaller than private and native replication.",
+  "failure_gate": "FAIL screen if below noise only or over .1 below private or no size saving, else NOT ESTABLISHED absent native replication.",
+  "boundaries": [
+    "Small real sensor crop screen. Not official test or native backbone. Lighting not isolated."
+  ]
+}
