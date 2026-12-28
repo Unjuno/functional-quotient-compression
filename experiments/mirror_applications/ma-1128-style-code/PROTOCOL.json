@@ -1,0 +1,53 @@
+{
+  "experiment_id": "MA-1128",
+  "title": "Compositional phone color transfer",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5479a5adcb55f1efed8ddfa687f30fdf1423bf6c",
+  "hypothesis": "Signed target minus source style embedding improves unseen directed color transfer over target-only conditioning.",
+  "physical_object": "Shared scene mean conditioned residual MLP on 8x8 pooled sRGB",
+  "mirror_coordinate": "Target embedding minus source embedding, four channels per device",
+  "logical_multiplicity": "Two phones, two identities and two directed transfers",
+  "prior_art_refs": [
+    "PA392",
+    "PA393"
+  ],
+  "controls": [
+    "target embedding",
+    "independent source and target embeddings",
+    "identity",
+    "per-channel color offset from opposite direction"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1128
+    ],
+    "selection_metric": "First 36 pairs train, next 8 validation. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      112801,
+      112802,
+      112803
+    ],
+    "locked_before_access": true,
+    "selection": "Pinned camvcam FiveCam JPEG subset ordered by pairs.json. Train first 44 pairs. Test final 16. Each direction separately omit that combination from training and train both identities plus reverse transfer. Adam .01, 250 steps of 256 random cells. 16 tanh units. Mean D65 CIE76 and RGB PSNR."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all weights, device mapping and mode header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING requires .25 lower DeltaE than every control both directions without more bytes than target-only plus native MetaISP replication.",
+  "failure_gate": "FAIL if any control beats View mean DeltaE over both directions. Otherwise NOT ESTABLISHED without native replication.",
+  "boundaries": [
+    "JPEG pairs only. Pool to reduce framing differences. No RAW, skin/chart, LPIPS or native model claims."
+  ]
+}
