@@ -1,0 +1,5 @@
+# MA-994 | PA292 dynamic horizontal filter proxy
+
+Use NumPy, netCDF4, curl, OPENBLAS_NUM_THREADS=1 and PYTHONPATH=source. Run in a scratch checkout via `python -m unittest discover -s tests`, `python source/pose.py development` and `python source/pose.py fresh`. Source SONICOM FreeFieldComp 48 kHz from Imperial College public WebDAV. Input hashes in runs. No raw listener data distributed.
+
+Each listener supplies 36 measured filters at 10-degree spacing. Aligned methods shift the absolute peak in each ear to sample 64, interpolate the shifted filters and delays, then restore delays by circular FFT shifts. The order-eight projection uses 17 times 514 coefficients per pose. Alignment adds forward and inverse transforms per ear. Table interpolation uses two rows. Each serialized payload includes a 128-byte controller description. A 500-frame trajectory at 1 kHz covers a full turn. CPU timings measure filter updates only. ITD uses peak differences and ILD uses broadband energy ratios. Phase is mean absolute wrapped difference in radians. No listening or playback measurement.
