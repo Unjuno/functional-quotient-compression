@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1074 · FAIL · 2026-12-28
+
+MA-1074 FAIL. Low optimizer state does not preserve AUC.
+
+Same timeline, three seeds. Dense raw ID controls. [Report](../../experiments/mirror_applications/ma-1074-online/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1074-online/VERIFICATION.json)
+
 ### MA-1060 · FAIL · 2026-12-28
 
 MA-1060 FAIL. Confidence temperature wins at equal bytes.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1060
+## Current handoff — 2026-12-28, MA-1074
+
+MA-1074 FAIL. Low optimizer state does not preserve AUC. Same timeline, three seeds. Dense raw ID controls.
+
+MA-1077 ephemeral session control then MA-016. MA-1078 needs GPU.
+
+## Previous handoff — 2026-12-28, MA-1060
 
 MA-1060 FAIL. Confidence temperature wins at equal bytes. Synthetic one-step. CPU inversion.
 
