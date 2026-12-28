@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-018 · FAIL · 2026-12-28
+
+MA-018 FAIL. SVD matches under exact rank budget.
+
+Frozen known FFN, privileged full control. [Report](../../experiments/mirror_applications/ma-018-adaptive/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-018-adaptive/VERIFICATION.json)
+
 ### MA-017 · FAIL · 2026-12-28
 
 MA-017 FAIL. Better than direct three, no serialized savings.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-017
+## Current handoff — 2026-12-28, MA-018
+
+MA-018 FAIL. SVD matches under exact rank budget. Frozen known FFN, privileged full control.
+
+Proceed to MA-020 explicit shared route.
+
+## Previous handoff — 2026-12-28, MA-017
 
 MA-017 FAIL. Better than direct three, no serialized savings. Synthetic fixed router. Torch archive alignment.
 
