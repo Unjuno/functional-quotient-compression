@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-028
+## Current handoff — 2026-12-28, MA-029
+
+MA-029 PROMISING on matched rank-one departures. Known template. Fully private tasks favor bank.
+
+Proceed to MA-030 adaptive rank LoRA.
+
+## Previous handoff — 2026-12-28, MA-028
 
 MA-028 FAIL. Ordinary fused indexing matches. Finite rank dictionary. Composition only.
 

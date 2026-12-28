@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-029 · PROMISING · 2026-12-28
+
+MA-029 PROMISING on matched rank-one departures.
+
+Known template. Fully private tasks favor bank. [Report](../../experiments/mirror_applications/ma-029-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-029-mix/VERIFICATION.json)
+
 ### MA-028 · FAIL · 2026-12-28
 
 MA-028 FAIL. Ordinary fused indexing matches.
