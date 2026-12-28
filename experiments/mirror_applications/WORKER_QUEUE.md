@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-023
+## Current handoff — 2026-12-28, MA-025
+
+MA-025 FAIL. Native sparse coding matches. Known synthetic dictionary, no LM.
+
+Proceed to MA-026 soft mixture.
+
+## Previous handoff — 2026-12-28, MA-023
 
 MA-023 PROMISING with exact rotation prior. Synthetic known factors only.
 

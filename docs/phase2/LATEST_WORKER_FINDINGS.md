@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-025 · FAIL · 2026-12-28
+
+MA-025 FAIL. Native sparse coding matches.
+
+Known synthetic dictionary, no LM. [Report](../../experiments/mirror_applications/ma-025-topk/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-025-topk/VERIFICATION.json)
+
 ### MA-023 · PROMISING · 2026-12-28
 
 MA-023 PROMISING with exact rotation prior.
