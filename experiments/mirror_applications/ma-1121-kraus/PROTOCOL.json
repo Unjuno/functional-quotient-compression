@@ -1,0 +1,52 @@
+{
+  "experiment_id": "MA-1121",
+  "title": "Trace-preserving relation channels",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5bb237028a8280f7cc4218538feb07303dca4876",
+  "hypothesis": "Four shared orthogonal channels with relation-specific mixture weights retain native rank-four MRR including high fanout at lower bytes.",
+  "physical_object": "Nations unit entity vectors and real Kraus operator bank",
+  "mirror_coordinate": "Per-relation simplex weights and shared orthogonal operators",
+  "logical_multiplicity": "55 relation channels",
+  "prior_art_refs": [
+    "PA390",
+    "PA382"
+  ],
+  "controls": [
+    "independent real Kraus rank1/2/4 via stacked QR",
+    "shared uniform channel",
+    "RotatE"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1121
+    ],
+    "selection_metric": "Trace and reload checks"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      112101,
+      112102,
+      112103
+    ],
+    "locked_before_access": true,
+    "selection": "Nations official splits as MA1123. Adam .03 200 full BCE steps float32. Width8 normalized real entity states. Score 10 times sum squared tail overlaps minus 2. Shared rank2/4/8 with softmax weights, rank4 primary. High fanout panel top quartile by max train tails per head including ties. Filtered head/tail MRR and Hits. Max absolute completeness error."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "entity mappings, states, normalized operator bank, mixture weights and metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if shared4 within .01 of independent4 overall and high fanout, beats uniform by .01 and cheaper than independent4, no cheaper native matches overall.",
+  "failure_gate": "NOT ESTABLISHED on completeness error above 1e-5, reload mismatch or native4 MRR below .25. Otherwise FAIL if missed.",
+  "boundaries": [
+    "Real restricted Kraus analogue. Same Nations corpus, new seeds and frozen split. Held triples not zero-shot relation types."
+  ]
+}
