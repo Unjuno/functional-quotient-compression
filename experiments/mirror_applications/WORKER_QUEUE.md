@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-995
+## Current handoff — 2026-12-28, MA-998
+
+MA-998 FAIL. Radial dilation and shift miss native embedding and shift-only accuracy. Synthetic two-site transfer. No pretrained chemistry claim.
+
+Proceed to MA-1002. Compare offset-calibrated functional transfer with frozen MACE-MP.
+
+## Previous handoff — 2026-12-28, MA-995
 
 MA-995 PROMISING. Combined spectral PCA and int8 residuals improve the measured storage-quality frontier. Spectral localization proxy. No listening or unique Mirror claim.
 

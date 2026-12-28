@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-998 · FAIL · 2026-12-28
+
+MA-998 FAIL. Radial dilation and shift miss native embedding and shift-only accuracy.
+
+Synthetic two-site transfer. No pretrained chemistry claim. [Report](../../experiments/mirror_applications/ma-998-radial/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-998-radial/VERIFICATION.json)
+
 ### MA-995 · PROMISING · 2026-12-28
 
 MA-995 PROMISING. Combined spectral PCA and int8 residuals improve the measured storage-quality frontier.
