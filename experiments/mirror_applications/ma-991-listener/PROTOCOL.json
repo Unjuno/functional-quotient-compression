@@ -1,0 +1,63 @@
+{
+  "experiment_id": "MA-991",
+  "title": "Retrieved listener plus sparse private correction",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "8ad8df1c21e2549d012d1961ecae768bdc65ab6b",
+  "hypothesis": "A sparse private spectral correction to a measured prototype improves held listener LSD beyond retrieval and a dense global correction at lower private bytes.",
+  "physical_object": "shared bank of 30 measured binaural spectral fields",
+  "mirror_coordinate": "prototype index plus largest 16 ear-frequency offsets",
+  "logical_multiplicity": "unseen listener fields from five measured directions",
+  "prior_art_refs": [
+    "PA292"
+  ],
+  "controls": [
+    "nearest training listener",
+    "dense global ear-frequency offset",
+    "per-ear scalar gain",
+    "nearest four averaged",
+    "ordinary sparse residual",
+    "spatial kernel ridge private adaptation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "selection_metric": "Smoke only. Train SONICOM 1-30."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ],
+    "locked_before_access": true,
+    "selection": "SONICOM 48kHz FreeFieldCompMinPhase P0043-48, disjoint from MA-990. Calibrate indices 0,4,8,203,612 only. Evaluate remaining 788 directions. Log magnitude dB bins 2..106 of 256 point FFT, floor 1e-7. Mean direction-ear RMS log spectral distortion (LSD), interaural level difference RMS. Select prototype by calibration MSE. Average residual across calibration directions then keep largest 16 entries. Kernel ridge uses unit-sphere Gaussian width 1 and ridge .1."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte shared header plus fp32 measured bank and direction vectors",
+      "32 byte listener header plus indices and fp32 corrections"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING for storage-quality if mean LSD .1 dB below nearest, within .05 dB of best dense or kernel, beats scalar by .05 dB and fewer private bytes than dense.",
+  "failure_gate": "FAIL if no improvement over nearest or >.15 dB worse than best dense or kernel. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Measured spectral retrieval proxy only. No RANF+ reproduction, phase synthesis or perceptual claims. Ordinary sparse indexing is an exact alias."
+  ]
+}
