@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-988",
+  "title": "Causal private beam fallback",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f3f07b8782f52acfe74be63304867204cfc2f199",
+  "hypothesis": "A gated private phase vector preserves delayed sum rate on rare off-site channels while using fewer feedback bits than always private and less storage than local codebooks.",
+  "physical_object": "8 antenna array and shared learned rank-two complex basis",
+  "mirror_coordinate": "site coefficients with thresholded 4-bit per-antenna phase fallback",
+  "logical_multiplicity": "16 sites, common and unexpected channels",
+  "prior_art_refs": [
+    "PA288",
+    "PA289"
+  ],
+  "controls": [
+    "native site eigenbeam",
+    "shared only",
+    "always private",
+    "site eigenbeam plus identical fallback",
+    "shared plus 64-grid fallback"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      988
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      98801,
+      98802,
+      98803
+    ],
+    "locked_before_access": true,
+    "selection": "16 sites in a common random two dimensional complex subspace. Fit on 64 noisy channels/site, test 1024 per site. Replace .1 primary or .5 by isotropic channels. Unit-normalized channels. Observe current CSI plus .03 complex noise. Use fallback when observed normalized gain <.65. Next CSI normalized rho current plus sqrt(1-rho squared) independent unit innovation, rho .95 primary or .5. Sum 16 orthogonal single-user log2(1+10 gain) rates, charge 1 trigger and optional 32 phase bits or 6 grid bits per 256-symbol block at one bit/symbol."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "complex64 weights",
+      "resident one active private phase vector (4 bytes per site) or grid index"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if primary net sum rate >=99% of local gated, >=98% always private and >1% above shared and grid with less than half always-private feedback and fewer bytes than gated local.",
+  "failure_gate": "FAIL if primary net rate no better than shared or grid or <95% gated local or feedback >= always private. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic orthogonal links. Site known at both ends. No future CSI for decisions."
+  ]
+}
