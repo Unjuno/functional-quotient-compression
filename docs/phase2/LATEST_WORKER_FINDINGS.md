@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-031 · PROMISING · 2026-12-28
+
+MA-031 PROMISING for prescribed sinusoidal gates only.
+
+Synthetic amplitude and frequency known. [Report](../../experiments/mirror_applications/ma-031-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-031-mix/VERIFICATION.json)
+
 ### MA-030 · PROMISING · 2026-12-28
 
 MA-030 PROMISING for mixed private ranks on known template.

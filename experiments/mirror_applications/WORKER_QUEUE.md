@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-030
+## Current handoff — 2026-12-28, MA-031
+
+MA-031 PROMISING for prescribed sinusoidal gates only. Synthetic amplitude and frequency known.
+
+Proceed to MA-032 bottleneck adapters.
+
+## Previous handoff — 2026-12-28, MA-030
 
 MA-030 PROMISING for mixed private ranks on known template. Synthetic aligned generator. Private bank still wins.
 
