@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-1019",
+  "title": "Controlled noncommuting order and postselection",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b6936c89807e9fef28e96053233563f2aaf80a84",
+  "hypothesis": "Classical order addresses retain held noncommuting compositions at lower storage than independent circuits and lower accepted-shot cost than coherent address postselection while improving on a matched native angle bank.",
+  "physical_object": "one data qubit with X and Y rotations, two address qubits in coherent arm",
+  "mirror_coordinate": "discrete order and sign switch, changing gate sequence instead of an additive angle in fixed XY order",
+  "logical_multiplicity": "four signed order branches on each of eight angle pairs",
+  "prior_art_refs": [
+    "PA310"
+  ],
+  "controls": [
+    "native fixed XY two angles per target optimized by Frobenius fit",
+    "native ordered compiler using same primitives",
+    "independent exact per-target angles and axes",
+    "coherent uniformly addressed four-branch multiplexor"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1019
+    ],
+    "selection_metric": "Smoke only. Positive XY and negative YX establish composition rule."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      101901,
+      101902,
+      101903
+    ],
+    "locked_before_access": true,
+    "selection": "8 new uniform angle pairs in [.3,2.8]. Test complementary positive YX and negative XY. Negative denotes negating X angle. Six Pauli eigenstate inputs, three Pauli observables, 256 accepted shots per setting. Conditional ideal simulation, geometric attempts with probability 1/4. Native XY fit by analytic rank-one quaternion projection. Exact target sign-of-expectation labels with magnitude >=.2."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "96 byte controller",
+      "float32 parameter words and branch program bytes",
+      "coherent full branch loading and two address qubits"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if accuracy >.98, storage below independent, fewer attempts than coherent, >.02 gain over fixed XY and >.01 over native ordered compiler.",
+  "failure_gate": "FAIL for specific benefit if tied by native ordered compiler on predicted probabilities and bytes or accuracy <.95. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Ideal branch selection, no hardware. No fixed-order angle adjustment can generically reverse the sign of the commutator term while preserving other quaternion components. Native order dispatch may be exact."
+  ]
+}
