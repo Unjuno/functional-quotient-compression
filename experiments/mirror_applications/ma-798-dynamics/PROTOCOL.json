@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-798",
+  "title": "State-dependent signed recurrent composition",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "d8d37ce35ded29b8c6c9c9cbe67a88899c4c15a0",
+  "hypothesis": "A state-dependent rotation inside a low-rank recurrent intervention improves unseen signed task compositions over static and nonlinear modular controls without unstable rollout.",
+  "physical_object": "Frozen stable 16D tanh recurrent backbone with four learned rank-two atoms",
+  "mirror_coordinate": "Signed task code scales each atom after rotation by its first projected state coordinate",
+  "logical_multiplicity": "Signed pairs of four components including two unseen pairs",
+  "prior_art_refs": [
+    "PA212"
+  ],
+  "controls": [
+    "static low-rank recurrent",
+    "tanh modular recurrent",
+    "sigmoid-gated recurrent",
+    "state rotation at input",
+    "state rotation at readout",
+    "zero code ablation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      798
+    ],
+    "selection_metric": "Sanity only, no tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      79801,
+      79802,
+      79803
+    ],
+    "locked_before_access": true,
+    "selection": "Synthetic teacher .65 orthogonal transition plus four signed tanh rank-three modules of norm .3 each inside tanh. Train on four cyclic pairs with all signs, hold diagonals (0,2),(1,3) all signs. 16 sequences per seen pair-sign, length 12 Gaussian innovations std .4. Adam .02 250 minibatches of 64. Test 32 independent length 64 sequences per held pair-sign. Report rollout relative RMS, zero-code ablation, final perturbation amplification at initial norm 1e-4 and CPU time."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 transition, input and output factors, all signed task codes and metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if recurrent rotation beats every native recurrent control by 5% relative RMS with final amplification <1 and zero-code error 10% higher.",
+  "failure_gate": "FAIL if no gain over best native recurrence or amplification >=1. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic trained nonlinear operator screen. Teacher nonlinearities favor tanh. No capacity claim."
+  ]
+}
