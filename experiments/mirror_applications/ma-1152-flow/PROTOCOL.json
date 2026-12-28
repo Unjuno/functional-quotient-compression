@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-1152",
+  "title": "Room conditioning for measured envelope flow matching",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "aac5d1382fc4e2f8db87ca8bedbc9955d8022bc0",
+  "hypothesis": "Four quantized temporal cosine coefficients match full few-shot residual conditioning at equal sampling steps and improve on scalar and equal-byte segment means.",
+  "physical_object": "Conditional affine flow on 32 log RMS time blocks with geometry regression",
+  "mirror_coordinate": "Int8 DCT residual code from four measured examples",
+  "logical_multiplicity": "Held room envelope distributions at new receiver positions",
+  "prior_art_refs": [
+    "PA413"
+  ],
+  "controls": [
+    "no room",
+    "scalar",
+    "four int8 segments",
+    "full residual",
+    "float DCT"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1152
+    ],
+    "selection_metric": "L207 D105 E112 train first 48 distinct positions each. L212 development only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      115201,
+      115202,
+      115203
+    ],
+    "locked_before_access": true,
+    "selection": "L227 Q301. First 48 lexical distinct receivers per room if available else all, random four context and next 16 queries per seed. Ridge .1 geometry then linear flow matching on demeaned residuals with Gaussian source std 5 dB and time and state interaction, 16 noise draws per training case. Eight Euler evaluations, eight samples per query. Energy score with RMS dB distances, mean envelope RMSE. Int8 quarter dB steps. Equal room weighting."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 geometry and velocity weights",
+      "room conditioning code and header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if energy score within .2 dB of full and .1 dB better than scalar and segment at fewer bytes than full.",
+  "failure_gate": "FAIL if no improvement over scalar or segment or >.5 worse than full. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Measured envelope only. No phase, audiovisual prior, native model or GPU latency claim. Splits repeated within two rooms."
+  ]
+}
