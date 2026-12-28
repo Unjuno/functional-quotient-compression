@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1108
+## Current handoff — 2026-12-28, MA-1109
+
+MA-1109 NOT ESTABLISHED. Held-pair View NLL .678 versus .616 dense and .800 wrong prompt. Fixed English template. No language-model transfer.
+
+Proceed to MA-1110 (PA364, PA365, PA156). Multi-adapter cache provenance.
+
+## Previous handoff — 2026-12-28, MA-1108
 
 MA-1108 FAIL. Canonical improves over raw factor routes but loses to principal span on NLL. Known tasks, held fits. Full offline query updates.
 

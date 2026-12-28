@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1109 · NOT ESTABLISHED · 2026-12-28
+
+MA-1109 NOT ESTABLISHED. Held-pair View NLL .678 versus .616 dense and .800 wrong prompt.
+
+Fixed English template. No language-model transfer. [Report](../../experiments/mirror_applications/ma-1109-text-generator/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1109-text-generator/VERIFICATION.json)
+
 ### MA-1108 · FAIL · 2026-12-28
 
 MA-1108 FAIL. Canonical improves over raw factor routes but loses to principal span on NLL.
