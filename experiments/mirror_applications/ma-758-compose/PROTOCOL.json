@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-758",
+  "title": "Signed fusion before control projection",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "eeaa87cefe8232ec41a3d5c98cfed5af38c797b3",
+  "hypothesis": "Per-control signed spatial codes applied before one projection retain four-control denoising quality at lower arithmetic cost than independent adapters and improve on native direct fusion.",
+  "physical_object": "Frozen MA756 digit denoiser and shared rank-eight projection",
+  "mirror_coordinate": "Learned per-pixel signed condition weights normalized across active controls by L1 norm",
+  "logical_multiplicity": "Single, paired and four-way image controls",
+  "prior_art_refs": [
+    "PA191",
+    "PA193"
+  ],
+  "controls": [
+    "independent bank",
+    "shared gain per latent with separate output projections",
+    "same gain weights with fused output",
+    "mean inputs",
+    "native unnormalized spatial weights",
+    "concatenated rank eight"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      758
+    ],
+    "selection_metric": "MA756 validation, no tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      75801,
+      75802,
+      75803
+    ],
+    "locked_before_access": true,
+    "selection": "MA756 data split, frozen base training, noise .6. Fit adapters Adam .005 400 batches of 64 cycling four singletons then six unordered pairs. Test unseen simultaneous four controls and seen pairs. Normalize bank and gain sums by active count, concatenate with inactive inputs zeroed and divide by active count. Native spatial gains use arithmetic mean. Compare MSE and reapplied active control MSE."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 frozen denoiser and all adapter weights including random matrices, codes, schema"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if four-way MSE within .001 of bank, 2% below native spatial and mean inputs, control MSE within .001 of bank and fewer bytes and adapter MACs than bank.",
+  "failure_gate": "FAIL if four-way MSE >.002 above bank or no improvement over either native spatial or mean. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Single-step digit proxy. L1 normalization depends on active subset. Test exact linear fusion identity separately."
+  ]
+}
