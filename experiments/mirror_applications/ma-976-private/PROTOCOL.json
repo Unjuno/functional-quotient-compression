@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-976",
+  "title": "Private phase exception footprint",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "49e5c85e1547bf44e0764224cebaf42c2c9be4bf",
+  "hypothesis": "Four exceptions per task beyond eight common sites recover related maps within .01 RMS while requiring at most 16 extra physical sites and fewer bytes than full.",
+  "physical_object": "MA-972 eight-port mesh",
+  "mirror_coordinate": "eight common tunable phase sites plus indexed exceptions",
+  "logical_multiplicity": "32 optical maps",
+  "prior_art_refs": [
+    "PA286",
+    "PA295"
+  ],
+  "controls": [
+    "independent 12 bit",
+    "common eight",
+    "common twelve",
+    "private budgets 1,2,4,8",
+    "per-task top twelve"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      976
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      97601,
+      97602,
+      97603
+    ],
+    "locked_before_access": true,
+    "selection": "Uniform 64-phase base, eight common varying sites, four independent random additional sites per task from a 12-site pool or all remaining 56 (primary). Also independent random phases and iid complex Gaussian matrix targets with polar unitary lower error bound. Estimate base by modal quantized setting and common sites by change frequency. Measure union of required actuators, ideal error and .1 dB per cell stress."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "96 byte header",
+      "uint16 12-bit settings and base",
+      "uint8 indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "Simulation PROMISING if primary mean RMS <.01 with four exceptions, <=16 extra sites and fewer bytes than full, beating common twelve error.",
+  "failure_gate": "FAIL if primary RMS >.05 or >24 extra sites or no compression. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Actuator union counts phase sites including output shifters. No measured power. Nonunitary random matrices use analytic ideal bound only."
+  ]
+}
