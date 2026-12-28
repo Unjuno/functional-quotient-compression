@@ -1,0 +1,5 @@
+# MA-1023 | PA308–311 fixed shot comparison
+
+Use NumPy, CPU PyTorch and PYTHONPATH=source in a scratch checkout with `python -m unittest discover -s tests`, `python source/tournament.py development`, `python source/tournament.py fresh`.
+
+Predict signs of two coordinates and their product. Two data uploads and eight trainable rotations act on a line of two data qubits. Joint measurement computes three parities from each accepted pair. Independent uses three trained angle rows. Rank one learns an outer product. Postselection multiplexes the independent bank with a fourth dummy branch, adding two address qubits. A 1024-bit preload is charged in the model. Each of eight controlled rotations costs four CNOTs and four rotations. Two address Hadamards, four data rotations and two ordinary CNOTs are also counted. Serial depth sums these gates. This is an optimistic all-to-address connectivity budget, omitting any extra routing. Address success is ideal and conditional output polarization contracts by assumed gate survival. No physical circuit claim.
