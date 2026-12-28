@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1113",
+  "title": "Packed sign carriers and task masks",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "18af11b021a58c31b7f915548c044921889565cb",
+  "hypothesis": "Grouped sign masks recover independent binary factor quality at lower serialized cost and beat a shared sign bank.",
+  "physical_object": "Parity MLP and shared rank-two LoRA sign vectors",
+  "mirror_coordinate": "Task bit per contiguous eight coordinates per factor vector",
+  "logical_multiplicity": "Ten digit classifiers",
+  "prior_art_refs": [
+    "PA366"
+  ],
+  "controls": [
+    "float32 native factors",
+    "symmetric int4",
+    "independent binary with per-vector scales",
+    "shared majority sign with scalar orientation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1113
+    ],
+    "selection_metric": "Packing and unmerged inference checks"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      111301,
+      111302,
+      111303
+    ],
+    "locked_before_access": true,
+    "selection": "MA1098 stratified UCI digits parity and rank-two ten-task recipe. 100 full batch Adam steps .01 float64 balanced BCE then float32 storage and inference. SVD balance each update. Majority signs of aligned vectors, task group sign by least squares correlation and global per-vector mean absolute scale. Int4 per-vector max/7. True packed signs and nibbles. Evaluate unmerged test balanced NLL, accuracy, cold unpack and warm latency."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "all factor bits",
+      "scales",
+      "shared signs",
+      "task mask bits",
+      "method metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING CPU signal if View within .02 NLL of independent binary, improves shared sign .01 and cheaper than independent binary.",
+  "failure_gate": "NOT ESTABLISHED if float32 accuracy below .75 or reload mismatch. Else FAIL on miss.",
+  "boundaries": [
+    "Post-training PA366-inspired binary control. No energy inference without hardware counters."
+  ]
+}
