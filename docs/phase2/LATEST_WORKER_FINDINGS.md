@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-664 · FAIL · 2026-12-28
+
+MA-664 FAIL. Two ordered products are cheaper to cache than compose at equal bytes.
+
+Synthetic known operators, no native Mamba claim. [Report](../../experiments/mirror_applications/ma-664-order/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-664-order/VERIFICATION.json)
+
 ### MA-660 · FAIL · 2026-12-28
 
 MA-660 FAIL. Direct phase observation beats projected updates on aligned streams.
