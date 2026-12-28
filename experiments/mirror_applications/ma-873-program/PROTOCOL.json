@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-873",
+  "title": "Online inference of held module and rule pairs",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "c7756c5421f01c1d032a199b0b035321b9311d1e",
+  "hypothesis": "Alternating discrete module and rule inference recovers unobserved combinations with fewer candidate evaluations than joint enumeration while preserving held quality.",
+  "physical_object": "Eight learned quadratic scalar modules and four learned binary recombination rules",
+  "mirror_coordinate": "Two discrete indices inferred via alternating residual minimization on support examples",
+  "logical_multiplicity": "32 programs, eight held combinations",
+  "prior_art_refs": [
+    "PA234",
+    "PA217"
+  ],
+  "controls": [
+    "joint enumeration",
+    "seen-only lookup",
+    "full Cartesian coefficient table",
+    "low-rank SVD dictionary ridge",
+    "direct polynomial ridge"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      873
+    ],
+    "selection_metric": "Sanity only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      87301,
+      87302,
+      87303
+    ],
+    "locked_before_access": true,
+    "selection": "Generate eight Gaussian 3-vectors and four Gaussian 4-vectors. Module m maps x to [1,x,x\u00b2] dot m. Rule maps [1,m(x),y,m(x)y] to output. Fit each factor independently on 64 noisy examples by least squares. Hold (i,i mod 4), four repeated episodes each, 1/4/16 noisy supports and 128 noiseless queries. Noise .05. Alternating starts rule 0, two sweeps of eight modules then four rules. Primary 4 shots. Train SVD on 24 seen coefficient vectors, rank four, ridge .01."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 learned factors or candidate banks, IDs or regression states and header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if relative RMS within .05 of joint enumeration, .1 better than seen-only, fewer candidate evaluations than enumeration and smaller than Cartesian.",
+  "failure_gate": "FAIL if >.10 worse than enumeration or no gain over seen-only or no candidate reduction. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic with supervised primitive discovery. Combinations withheld, factors observed. No learned program induction claim."
+  ]
+}
