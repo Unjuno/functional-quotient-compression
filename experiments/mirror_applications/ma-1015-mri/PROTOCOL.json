@@ -1,0 +1,60 @@
+{
+  "experiment_id": "MA-1015",
+  "title": "Synthetic multicoil matched calibration",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "480ca99b17a5286f4a2b97a361751688b46b7042",
+  "hypothesis": "Site-specific feature rotations improve over a shared prior and match private tuning with fewer complete bytes at matched calibration exposure.",
+  "physical_object": "shared three-convolution two-coil reconstruction prior with acquired-line projection",
+  "mirror_coordinate": "two angles per site",
+  "logical_multiplicity": "three scanner sites",
+  "prior_art_refs": [
+    "PA302",
+    "PA303",
+    "PA304",
+    "PA305",
+    "PA307"
+  ],
+  "controls": [
+    "zero filled",
+    "shared",
+    "site FiLM",
+    "private full tuning",
+    "two scalar channel group gains"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1015
+    ],
+    "selection_metric": "Smoke only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      101501,
+      101502,
+      101503
+    ],
+    "locked_before_access": true,
+    "selection": "MA-1012 synthetic 32x32 two-coil phantoms. Exactly 8 of 32 frequency columns including DC, four central and four random. Source 32 fully supervised examples Adam .003 80 updates. Each site four calibration examples, SSDU held line loss on one random acquired outer line, 32 updates Adam .003 for all adapters. Score 12 separate images per site using all acquired lines. Hard replace acquired coil data after learned correction. Magnitude PSNR, seven-pixel local SSIM, projected residual, CPU time."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 parameters and site codes",
+      "known sensitivity maps complex64",
+      "mask and acquired data are sample inputs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean PSNR improves .2 dB vs shared, within .1 dB private and FiLM, beats gains by .1 dB, SSIM within .005 private and DC residual below 1e-6 at lower bytes than private.",
+  "failure_gate": "FAIL if no PSNR gain vs shared or gains, >.5 dB below private or DC violation. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic only. No patient or full VarNet/MoDL reproduction claims. DC evaluated on projected coil data before sensitivity combination."
+  ]
+}
