@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1134 · NOT ESTABLISHED · 2026-12-28
+
+MA-1134 NOT ESTABLISHED. Radial residual beats PCA on this axial stack. No native zoom or field evidence.
+
+One microscope calibration, synthetic restoration. [Report](../../experiments/mirror_applications/ma-1134-focus/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1134-focus/VERIFICATION.json)
+
 ### MA-1133 · FAIL · 2026-12-28
 
 MA-1133 FAIL screen. No profile gain over local noise conditioning. Simple mean wins on two smoother crops.
