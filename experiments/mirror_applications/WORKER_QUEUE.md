@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1125
+## Current handoff — 2026-12-28, MA-1127
+
+MA-1127 FAIL. Opposite direction tradeoff on D90 at 2892 B. Rotation slower. ParamISP sample proxy. No native Uni-ISP or synchronized FiveCam.
+
+Proceed to MA-1126 (PA391). EXIF conditioning.
+
+## Previous handoff — 2026-12-28, MA-1125
 
 MA-1125 NOT ESTABLISHED. PairRE leads MRR. Complex basis faster and better for 128 B extra. CPU sampled transductive screen. No tuned native or unseen relation result.
 
