@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-843 · FAIL · 2026-12-28
+
+MA-843 FAIL. Threshold clamping matches reversible recall suppression with lower collateral change.
+
+Synthetic output intervention, no memory deletion claim. [Report](../../experiments/mirror_applications/ma-843-veto/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-843-veto/VERIFICATION.json)
+
 ### MA-798 · FAIL · 2026-12-28
 
 MA-798 FAIL. Recurrent placement helps but static and modular controls beat state-dependent rotation.

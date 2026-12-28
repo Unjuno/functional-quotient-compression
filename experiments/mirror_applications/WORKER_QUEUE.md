@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-798
+## Current handoff — 2026-12-28, MA-843
+
+MA-843 FAIL. Threshold clamping matches reversible recall suppression with lower collateral change. Synthetic output intervention, no memory deletion claim.
+
+Proceed to MA-873 (PA234, PA217). Held structural recombination rules.
+
+## Previous handoff — 2026-12-28, MA-798
 
 MA-798 FAIL. Recurrent placement helps but static and modular controls beat state-dependent rotation. Synthetic stable tanh tasks, supplied codes, fixed training budget.
 
