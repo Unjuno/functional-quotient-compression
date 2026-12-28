@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-994
+## Current handoff — 2026-12-28, MA-995
+
+MA-995 PROMISING. Combined spectral PCA and int8 residuals improve the measured storage-quality frontier. Spectral localization proxy. No listening or unique Mirror claim.
+
+Proceed to MA-998. Redesign insertion using species-conditioned radial coordinates against native embeddings.
+
+## Previous handoff — 2026-12-28, MA-994
 
 MA-994 FAIL. Dynamic filter compression meets CPU deadline but misses spectral fidelity. Measured horizontal trajectories and peak timing proxy only.
 

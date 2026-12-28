@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-995 · PROMISING · 2026-12-28
+
+MA-995 PROMISING. Combined spectral PCA and int8 residuals improve the measured storage-quality frontier.
+
+Spectral localization proxy. No listening or unique Mirror claim. [Report](../../experiments/mirror_applications/ma-995-auditory/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-995-auditory/VERIFICATION.json)
+
 ### MA-994 · FAIL · 2026-12-28
 
 MA-994 FAIL. Dynamic filter compression meets CPU deadline but misses spectral fidelity.
