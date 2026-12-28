@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1005
+## Current handoff — 2026-12-28, MA-1015
+
+MA-1015 FAIL. Site rotations lose to shared on mean PSNR, SSIM, bytes and CPU time. Two-coil synthetic fixture only.
+
+Proceed to MA-1019. Reopen with held noncommuting order compositions and explicit postselection costs.
+
+## Previous handoff — 2026-12-28, MA-1005
 
 MA-1005 FAIL. Length scaling trails a smaller sparse radial refit on held metals. ASE EMT clusters, MACE-MP small only, 20-step NVE.
 

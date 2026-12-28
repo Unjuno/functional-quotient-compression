@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1015 · FAIL · 2026-12-28
+
+MA-1015 FAIL. Site rotations lose to shared on mean PSNR, SSIM, bytes and CPU time.
+
+Two-coil synthetic fixture only. [Report](../../experiments/mirror_applications/ma-1015-mri/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1015-mri/VERIFICATION.json)
+
 ### MA-1005 · FAIL · 2026-12-28
 
 MA-1005 FAIL. Length scaling trails a smaller sparse radial refit on held metals.
