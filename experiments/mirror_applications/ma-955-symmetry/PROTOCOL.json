@@ -1,0 +1,53 @@
+{
+  "experiment_id": "MA-955",
+  "title": "Dense stochastic symmetry addresses",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e74c92db77c4d70f1edcc14d7f6440affc241b5d",
+  "hypothesis": "Two task coordinates in a shared Sinkhorn generator recover off-orbit classification at lower cost than private stochastic maps and improve over linear sharing.",
+  "physical_object": "8 by 8 stochastic operator",
+  "mirror_coordinate": "two task scalars weighting two dense logit offsets",
+  "logical_multiplicity": "16 approximate cyclic regimes",
+  "prior_art_refs": [
+    "PA279"
+  ],
+  "controls": [
+    "private Sinkhorn",
+    "shared Sinkhorn",
+    "rank two unconstrained affine map bank",
+    "exact per-task C8 convolution",
+    "private dense"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      955
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      95501,
+      95502,
+      95503
+    ],
+    "locked_before_access": true,
+    "selection": "Generate C8 convolution logits per task from N(0,1) filters plus iid dense Gaussian drift 0 or .6 primary. Normalize by 8 Sinkhorn iterations. Fit output regression on 64 iid Gaussian inputs per task (Adam .05 300 steps), classify argmax on 256 new inputs. Record relative cyclic commutator and row/column residual."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 parameters and fixed header including method and shapes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING within 2pp of private stochastic accuracy, at least 2pp above rank2 and exact C8, fewer bytes than private, stochastic residual below .01 on primary (seed means).",
+  "failure_gate": "FAIL if >5pp below private or no improvement over either rank2 or exact C8 on primary. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "PA279 mechanism proxy on a single linear layer. No paper reproduction or capacity claim."
+  ]
+}
