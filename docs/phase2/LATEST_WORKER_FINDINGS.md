@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1103 · FAIL · 2026-12-28
+
+MA-1103 FAIL. Rotation after sparse composition loses to gain and native VB.
+
+CPU digit tasks. No GPU timings or capacity claim. [Report](../../experiments/mirror_applications/ma-1103-vector-bank/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1103-vector-bank/VERIFICATION.json)
+
 ### MA-1102 · FAIL · 2026-12-28
 
 MA-1102 FAIL. Strict source separation. View loses to principal span and independent rank one.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1102
+## Current handoff — 2026-12-28, MA-1103
+
+MA-1103 FAIL. Rotation after sparse composition loses to gain and native VB. CPU digit tasks. No GPU timings or capacity claim.
+
+Proceed to MA-1104 (PA355, PA368). Global tensor train addresses.
+
+## Previous handoff — 2026-12-28, MA-1102
 
 MA-1102 FAIL. Strict source separation. View loses to principal span and independent rank one. Digits, fixed Adam budget, no asymptotic capacity claim.
 
