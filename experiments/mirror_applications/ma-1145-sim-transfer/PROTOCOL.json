@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-1145",
+  "title": "Cross simulator balance control",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5431dfe540185005fd260f23a65a59c71b137fbb",
+  "hypothesis": "A one-dimensional context factor preserves balance on held pendulum morphologies across MuJoCo and semiimplicit simulation at smaller payload than two-dimensional identification.",
+  "physical_object": "Shared upright feedback and causal gain observer",
+  "mirror_coordinate": "One scalar shared by gravity and inertia corrections",
+  "logical_multiplicity": "Balance policies over length, mass and damping",
+  "prior_art_refs": [
+    "PA400",
+    "PA401",
+    "PA402",
+    "PA403",
+    "PA405"
+  ],
+  "controls": [
+    "constant feedback",
+    "explicit ID",
+    "two-dimensional latent",
+    "contrastive classifier",
+    "implicit GRU"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1145
+    ],
+    "selection_metric": "Interpolated length mass. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      114501,
+      114502,
+      114503
+    ],
+    "locked_before_access": true,
+    "selection": "Point bob inertia mL\u00b2+.01 on upright motor hinge. Train length .45/.75 mass .7/1.3 damping .05/.25 via random one-step shots concatenated as 8-step exploratory rollouts in semiimplicit simulator. Test length .35/.9 mass .55/1.5 damping .02/.35. MuJoCo RK4 and semiimplicit Euler dt .02. 48 episodes each seed and engine, 150 steps, impulse disturbances and actuator gain drop halfway. Initial angles within .3. Fall above .8 rad latched. Mean upright reward exp(-4 angle\u00b2-.1 velocity\u00b2) until fall then zero. Adam .005 400 updates batch 128 estimating teacher feedback gains from eight angle, speed, command triples."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all feedback weights and metadata",
+      "history bytes separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if smaller than ID, within .005 reward and .01 fall of every control in both engines plus native legged replication.",
+  "failure_gate": "FAIL screen if worse than ID by >.005 reward or >.01 falls in either engine, or constant matches both returns. Otherwise NOT ESTABLISHED without native replication.",
+  "boundaries": [
+    "Single hinge simulation. No legged hardware, simulator-to-real or native adaptation claim."
+  ]
+}
