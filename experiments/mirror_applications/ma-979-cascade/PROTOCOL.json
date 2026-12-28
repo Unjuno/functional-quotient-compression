@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-979",
+  "title": "Composed phase stages",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "3c7e61fadf0d99786cd4b5da3eb3ce22ac731bca",
+  "hypothesis": "Factorized stage programs compress two-stage cascades by at least four times with at most .02 extra relative RMS after loss.",
+  "physical_object": "two fixed eight-port Fourier stages with programmable phase masks",
+  "mirror_coordinate": "pair of stage indices",
+  "logical_multiplicity": "8 x 8 stage combinations",
+  "prior_art_refs": [
+    "PA287"
+  ],
+  "controls": [
+    "independent 12-bit stage settings",
+    "8-bit independent",
+    "one common cascade",
+    "one-stage merged phase approximation",
+    "ordinary circular averaging by stage"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      979
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      97901,
+      97902,
+      97903
+    ],
+    "locked_before_access": true,
+    "selection": "Eight random uniform phase vectors per stage, all Cartesian pairs. Add pair-specific Gaussian phase drift std 0, .05 primary, .4. Use stagewise circular means with 12-bit DAC. Charge .35 dB per traversal and report ideal and lossy matrix errors, transmission, serial stage slots and CPU time."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "96 byte header",
+      "phase words and nonimplicit indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if primary mean lossy relative RMS within .02 of independent and bytes <=25% of independent 12-bit and no extra stages.",
+  "failure_gate": "FAIL if gap >.04 or bytes exceed half independent. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Simulation of a fixed two-stage Fourier path. No physical power measurement. Ordinary factorization is identical to Mirror."
+  ]
+}
