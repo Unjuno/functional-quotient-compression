@@ -1,0 +1,1 @@
+Development 31–36 only. No tuning. Report four-prototype averaging even though pre-registered failure gates only compare nearest and dense/kernel. Original manifest from MA-990 commit 6573b2bd3d5d69868ea403ae06412a4872322abb.
