@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-1109",
+  "title": "Text conditioned generation for unseen digit pairs",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "c557d15209420db8696dca039e5725f5402e64ba",
+  "hypothesis": "Generating diagonal coefficients from text retains held pair quality at lower payload cost than generated LoRA factors.",
+  "physical_object": "Frozen parity MLP plus text encoder and shared generator",
+  "mirror_coordinate": "Eight generated signed gains on learned directions",
+  "logical_multiplicity": "45 two-digit detection descriptions, ten held combinations",
+  "prior_art_refs": [
+    "PA363",
+    "PA368"
+  ],
+  "controls": [
+    "factorized hypernetwork generating rank2 factors",
+    "direct linear factor generator",
+    "FiLM",
+    "dense 8x8 core",
+    "wrong prompt"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1109
+    ],
+    "selection_metric": "Parser and payload check only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      110901,
+      110902,
+      110903
+    ],
+    "locked_before_access": true,
+    "selection": "MA1098 split and parity. Detect digit a or b from lowercase English digit names. Hold all ten cyclic neighboring pairs including nine-zero, train remaining 35. Shared architecture across methods for learned mean word embeddings width 12, tanh linear hidden 16, method-specific linear decoder. Direct control skips hidden. FiLM on second preactivation. Adam .003 balanced BCE 300 steps batches 64 images on all train prompts, float32. Evaluate balanced NLL and accuracy over ten unseen pair descriptions and held images. Wrong prompt shifts both numbers by 3 mod 10."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "word vocabulary and embedding",
+      "generator",
+      "learned bases",
+      "metadata",
+      "report request bytes separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if View within .02 NLL of generated rank2 and dense, .01 better than FiLM and direct, .05 better than wrong and smaller than generated rank2.",
+  "failure_gate": "NOT ESTABLISHED if generated rank2 mean accuracy below .70 or reload mismatch. Otherwise FAIL if missed.",
+  "boundaries": [
+    "Controlled English template. Known words, new combinations. Architecture analogues only."
+  ]
+}
