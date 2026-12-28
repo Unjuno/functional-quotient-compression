@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1043",
+  "title": "Query role by ScaNN shard",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "3cddab7a93785af51ac8f922b72313c46d7cec5d",
+  "hypothesis": "Factorized diagonal relevance views recover held-out role-shard rankings more cheaply than independent fitted tables and better than simple additive calibration.",
+  "physical_object": "Four native ScaNN dot-product indexes, one copy per disjoint shard",
+  "mirror_coordinate": "role and shard log-weight sum decoded by exp",
+  "logical_multiplicity": "16 ranking policies, diagonal four held out",
+  "prior_art_refs": [
+    "PA318",
+    "PA322"
+  ],
+  "controls": [
+    "plain ScaNN",
+    "role only",
+    "additive two-way",
+    "independent cells with global fallback",
+    "ordinary multiplicative gains",
+    "oracle"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1043
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      104301,
+      104302,
+      104303
+    ],
+    "locked_before_access": true,
+    "selection": "32D gaussian vectors. 2048 documents per shard, 64 calibration pairs per seen cell with noisy real relevance from diagonal teacher, least squares. 64 unseen queries per diagonal cell. Teacher weights exp(role+shard+interaction), normal SD .35,.35,.2. Label exact top10. Compare binary nDCG10. No optimizer. Native exact ScaNN brute force."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "serialized ScaNN indexes",
+      "role and shard tables with header",
+      "explicit document ids"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING when mean nDCG > .01 above every nonoracle control, fewer total bytes than independent and p99 <=1.25x additive.",
+  "failure_gate": "FAIL if ordinary product matches within .001 or beats Mirror, or no gain over additive. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic, exact ScaNN, no PLAID or SSD claim."
+  ]
+}
