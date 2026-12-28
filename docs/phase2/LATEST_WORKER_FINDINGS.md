@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1023 · PROMISING · 2026-12-28
+
+MA-1023 PROMISING for joint readout on related tasks. Native parity exactly matches.
+
+Two-qubit simulation, product labels, synthetic noise. [Report](../../experiments/mirror_applications/ma-1023-tournament/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1023-tournament/VERIFICATION.json)
+
 ### MA-1022 · FAIL · 2026-12-28
 
 MA-1022 FAIL for specificity. Compatible measurement reuse is native grouping.

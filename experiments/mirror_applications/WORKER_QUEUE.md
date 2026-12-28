@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1022
+## Current handoff — 2026-12-28, MA-1023
+
+MA-1023 PROMISING for joint readout on related tasks. Native parity exactly matches. Two-qubit simulation, product labels, synthetic noise.
+
+Proceed to MA-1032. Inspect frozen visual and mask bridge assets and matched controls.
+
+## Previous handoff — 2026-12-28, MA-1022
 
 MA-1022 FAIL for specificity. Compatible measurement reuse is native grouping. Ideal two-qubit simulation only.
 
