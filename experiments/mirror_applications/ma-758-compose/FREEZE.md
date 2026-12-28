@@ -1,0 +1,1 @@
+No tuning. Fused reuses gain training weights. Mirror and native start at all ones. CPU timing includes control selection and mixing from precomputed condition maps. Matrix MACs and input multiplications recorded separately.
