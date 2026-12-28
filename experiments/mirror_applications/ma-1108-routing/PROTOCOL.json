@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1108",
+  "title": "Canonical routing for task banks",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ceff7882b2cc470683edbee0152ff578b8274c30",
+  "hypothesis": "Gauge-invariant nearest source routing improves held adapter NLL and route stability over raw factors and a global principal dictionary.",
+  "physical_object": "Frozen digits parity MLP and fitted source rank-two update bank",
+  "mirror_coordinate": "Nearest family address and scalar coefficient",
+  "logical_multiplicity": "Ten independent query fits routed to ten unlabeled source atoms",
+  "prior_art_refs": [
+    "PA360",
+    "PA359"
+  ],
+  "controls": [
+    "raw factor distance",
+    "global uncentered principal span rank 10",
+    "random route",
+    "native query factors"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1108
+    ],
+    "selection_metric": "Codec and routing checks only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      110801,
+      110802,
+      110803
+    ],
+    "locked_before_access": true,
+    "selection": "MA1098 split and parity. Stratified halves of training partition for independent source and query rank2 adapter fits, ten one-vs-rest digits each. Adam .01 100 full steps. Freeze randomly permuted source atoms before queries. No labels used in fitting dictionaries or routing. Route by cosine of flattened update using canonical SVD, fit scalar by projection. Raw factor cosine and random controls. Principal span via thin SVD of all source deltas. Evaluate same-digit retrieval, route entropy and balanced NLL over common test. Apply 5 independent GL transforms per seed."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "source factors or principal basis",
+      "uint8 route IDs",
+      "float64 coefficients",
+      "metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if canonical beats raw and principal by .01 mean NLL, at least .60 same-digit precision, no gauge switches, cheaper than principal.",
+  "failure_gate": "NOT ESTABLISHED if native mean accuracy below .75 or reload mismatch. Otherwise FAIL if gate missed.",
+  "boundaries": [
+    "Known task families. Held fits and images. Pretraining uses all training examples. W2T-inspired, no token encoder reproduction."
+  ]
+}
