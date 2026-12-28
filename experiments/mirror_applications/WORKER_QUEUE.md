@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-018
+## Current handoff — 2026-12-28, MA-020
+
+MA-020 FAIL vs blend. Identity gate helps only mixed roles. Known FFN and 16 examples per calibration stage.
+
+Proceed to MA-021 LoRA A factor.
+
+## Previous handoff — 2026-12-28, MA-018
 
 MA-018 FAIL. SVD matches under exact rank budget. Frozen known FFN, privileged full control.
 
