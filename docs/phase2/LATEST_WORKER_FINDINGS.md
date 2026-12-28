@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1043 · FAIL · 2026-12-28
+
+MA-1043 FAIL for distinct Mirror benefit. Ordinary product matches.
+
+Synthetic ScaNN exact mode. Concurrent load. [Report](../../experiments/mirror_applications/ma-1043-shards/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1043-shards/VERIFICATION.json)
+
 ### MA-1032 · FAIL · 2026-12-28
 
 MA-1032 FAIL on synthetic first-mask bridge. Constant pointers suffice.

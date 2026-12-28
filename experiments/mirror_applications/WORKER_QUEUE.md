@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1032
+## Current handoff — 2026-12-28, MA-1043
+
+MA-1043 FAIL for distinct Mirror benefit. Ordinary product matches. Synthetic ScaNN exact mode. Concurrent load.
+
+Return to MA-1034 fresh results. MA-1041 still lacks direct SSD.
+
+## Previous handoff — 2026-12-28, MA-1032
 
 MA-1032 FAIL on synthetic first-mask bridge. Constant pointers suffice. No pointer diversity. Six frames, intact spatial memory.
 
