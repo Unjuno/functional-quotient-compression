@@ -1,0 +1,63 @@
+{
+  "experiment_id": "MA-992",
+  "title": "Anthropometric listener latent precision",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "c51a35e3c047a1e9c2543480af490423a08a3af7",
+  "hypothesis": "Quantized anthropometric latents preserve unseen-listener LSD and direction matching vs float latent prediction and improve over population mean at lower listener bytes.",
+  "physical_object": "rank-eight linear autoencoder of binaural CIPIC spectra",
+  "mirror_coordinate": "eight signed int8 scores from standardized head and ear features",
+  "logical_multiplicity": "35 complete-case measured listeners",
+  "prior_art_refs": [
+    "PA293"
+  ],
+  "controls": [
+    "mean",
+    "nearest anthropometry",
+    "float latent",
+    "half latent",
+    "ordinary int8 latent",
+    "oracle projection"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      135,
+      137,
+      147,
+      148,
+      152
+    ],
+    "selection_metric": "Smoke only. First 24 complete X and D subjects sorted by ID train."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      153,
+      154,
+      155,
+      156,
+      162,
+      163
+    ],
+    "locked_before_access": true,
+    "selection": "CIPIC complete X and D listeners, sorted by ID. First 24 train, next 5 development, last 6 held. Predict PCA scores by ridge with penalty 33 on standardized 33 features. Per-axis symmetric int8 ranges from training scores. 256-point FFT bins 2 to 100 step 2, all 1250 directions. Mean per-ear direction RMS dB. Spectral nearest-direction match using every 25th direction as queries, report great-circle degrees."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte controller header",
+      "float32 encoder preprocessing, predictor and shared decoder",
+      "16 byte listener header and latent"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean LSD within .05 dB of float and >.1 dB better than mean, angle within one degree of float, private bytes less than half precision.",
+  "failure_gate": "FAIL if no LSD improvement over mean or >.15 dB behind float. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "CIPIC measured complete cases, linear autoencoder proxy. Spectral matching is not perceptual localization. No unique advantage over identical quantization."
+  ]
+}
