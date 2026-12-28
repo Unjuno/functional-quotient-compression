@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-1104",
+  "title": "Global TT with structured address rotations",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "fb9a26b40d4939b43989ab341708953e1df21941",
+  "hypothesis": "Rotating the rank-four TT address per task, block and matrix improves NLL against equal-byte gain, ordinary TT and conditional hypernetwork.",
+  "physical_object": "One parity-pretrained two-block vision transformer, global TT over task, layer, Q/V, output and input",
+  "mirror_coordinate": "Two adjacent rotations on the rank-four hidden vector after matrix lookup per task-layer-matrix",
+  "logical_multiplicity": "Four digit-pair binary tasks across two blocks and Q/V",
+  "prior_art_refs": [
+    "PA355",
+    "PA368"
+  ],
+  "controls": [
+    "fixed rank4 TT",
+    "TT plus matched gain",
+    "rank5 TT",
+    "HyperLoader-style conditional rank1 generator",
+    "independent rank1"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1104
+    ],
+    "selection_metric": "No tuning, verify decode and serialization"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      110401,
+      110402,
+      110403
+    ],
+    "locked_before_access": true,
+    "selection": "UCI digits /16 stratified 70/30. Four 4x4 patches, width16 two pre-norm single-head blocks, FFN32 GELU and mean pool. Train parity 100 steps then freeze. Adapt Q,V only for four tasks on digits 0-7 grouped into pairs (0,1)...(6,7), one versus remaining digits including 8,9. Balanced BCE Adam .003, 100 updates, batch 64 same per-seed batches, float32 CPU. Mean balanced NLL and accuracy over tasks then seeds."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base and all layer state",
+      "TT cores and address state or generator",
+      "metadata and task definitions"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if View NLL .01 better than rank4 and gain, within .02 of hypernetwork and independent, cheaper than rank5 and within .02 of rank5.",
+  "failure_gate": "NOT ESTABLISHED if independent mean balanced accuracy below .70 or reload mismatch. Otherwise FAIL if gate missed.",
+  "boundaries": [
+    "Tiny transformer. Fixed rank analogue without adaptive rank selection. No inference of independent capacity from addresses."
+  ]
+}
