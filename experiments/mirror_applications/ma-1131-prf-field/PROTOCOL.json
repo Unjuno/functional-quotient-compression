@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-1131",
+  "title": "Position-conditioned camera response",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7be574c7bc8ce7445b5ea113ee62e57a8f6eac1f",
+  "hypothesis": "Affine position codes over four shared residual response modes improve held-camera PRF and restoration over constant codes and direct low rank.",
+  "physical_object": "Source mean 5x5 PRF field and four residual PCs",
+  "mirror_coordinate": "Three coefficients per PC for intercept and normalized detector row and column",
+  "logical_multiplicity": "25 positions per camera",
+  "prior_art_refs": [
+    "PA397",
+    "PA399"
+  ],
+  "controls": [
+    "source field",
+    "constant residual PCA",
+    "direct rank four PCA with affine codes",
+    "bilinear interpolation of target anchors",
+    "oracle full target grid"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1131
+    ],
+    "selection_metric": "Train cameras 1,2. Validate camera 3. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      113101,
+      113102,
+      113103
+    ],
+    "locked_before_access": true,
+    "selection": "TESS sector 4 calibration CCD1. Train cameras 1,2,3. Hold camera 4. Extract central phase 13x13, clamp negative and normalize. Nine target anchors at even grid indices. Test other 16 positions. Least squares on anchor PC weights. Per seed 16 independent 64x64 random binary rectangle scenes with Gaussian noise .01 under periodic blur. Wiener inverse .003. Measure mean normalized L2 PRF error and clipped reconstruction PSNR."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all float32 basis and mean kernels",
+      "coefficients or calibration anchors",
+      "grid and inverse metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING requires lower PRF error and +.1 dB over all nonoracle controls, fewer bytes than oracle and native OmniLens++ replication.",
+  "failure_gate": "FAIL screen if a no-larger nonoracle control is better on both metrics or payload exceeds oracle. Otherwise NOT ESTABLISHED if promotion unmet.",
+  "boundaries": [
+    "TESS calibrated pixel response includes detector effects. Synthetic scenes and noise. One held camera. Not pure optical PSF or native restoration."
+  ]
+}
