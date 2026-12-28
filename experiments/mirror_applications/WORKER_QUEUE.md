@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1101
+## Current handoff — 2026-12-28, MA-1102
+
+MA-1102 FAIL. Strict source separation. View loses to principal span and independent rank one. Digits, fixed Adam budget, no asymptotic capacity claim.
+
+Proceed to MA-1103 (PA354). Include sparse selector costs.
+
+## Previous handoff — 2026-12-28, MA-1101
 
 MA-1101 NOT ESTABLISHED. Averaging digit updates fails composition floor. CtM4 cheaper and more accurate than diagonal retrieval. Small parity MLP. No learned merge weights.
 

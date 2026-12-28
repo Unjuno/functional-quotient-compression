@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1102 · FAIL · 2026-12-28
+
+MA-1102 FAIL. Strict source separation. View loses to principal span and independent rank one.
+
+Digits, fixed Adam budget, no asymptotic capacity claim. [Report](../../experiments/mirror_applications/ma-1102-cold-start/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1102-cold-start/VERIFICATION.json)
+
 ### MA-1101 · NOT ESTABLISHED · 2026-12-28
 
 MA-1101 NOT ESTABLISHED. Averaging digit updates fails composition floor. CtM4 cheaper and more accurate than diagonal retrieval.
