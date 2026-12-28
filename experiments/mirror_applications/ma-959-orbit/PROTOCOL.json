@@ -1,0 +1,53 @@
+{
+  "experiment_id": "MA-959",
+  "title": "Orbit information falsification",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "588954c712e9310a9ecee7556128f3d48320c578",
+  "hypothesis": "A C4 address alone recovers independent equivariant score maps beyond an optimally shared head after undoing geometry.",
+  "physical_object": "C4 lift of a linear 4x4 filter",
+  "mirror_coordinate": "quarter turn per task",
+  "logical_multiplicity": "four addressed outputs tested against four independent filters",
+  "prior_art_refs": [
+    "PA275",
+    "PA241"
+  ],
+  "controls": [
+    "shared",
+    "internal rotation with inverse readout",
+    "private residual",
+    "independent"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      959
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      95901,
+      95902,
+      95903
+    ],
+    "locked_before_access": true,
+    "selection": "Four iid normal filters on common iid Gaussian patches, 128 train 1024 held. Secondary positive control uses exact filter orbit. Least squares fit full four-channel score maps, fixed addresses 0..3. Compare held relative RMS, channel sign accuracy, invariant RMS discrepancy across tasks, raw and inverse-aligned task spread and counterfactual covariance."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "64 byte header, explicit uint8 addresses where used, float64 arrays"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if independent primary mean relative RMS <.05 and aligned pair spread >.1 without residual, beating shared by .1 RMS. Require positive orbit and private errors <1e-9.",
+  "failure_gate": "FAIL if valid controls and primary orbit aligned spread <1e-9 or primary RMS >.2 with valid controls. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic exact C4 linear lift. Counterfactual tests apply to this representation only."
+  ]
+}
