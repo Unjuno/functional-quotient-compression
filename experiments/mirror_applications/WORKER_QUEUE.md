@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1128
+## Current handoff — 2026-12-28, MA-1129
+
+MA-1129 FAIL screen. Rare exception worse than plain rank two. Rank four saves transient bits but costs 184 more model bytes. CPU proxy only. Mandatory mobile and native evidence outstanding.
+
+Proceed to MA-1130 (PA395, PA393). Editable staged ISP.
+
+## Previous handoff — 2026-12-28, MA-1128
 
 MA-1128 FAIL. Global offset lower CIE76 and cost in both directions. Two devices and pooled JPEG subset. No native MetaISP claim.
 
