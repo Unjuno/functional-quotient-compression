@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-986",
+  "title": "Delayed adaptive beam updates",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f0a5518616fb8ac84a23f9c0592af31a59d82ff8",
+  "hypothesis": "Neural prediction with short differential messages improves net rate over linear prediction and delayed absolute feedback at lower traffic.",
+  "physical_object": "8 antenna ULA with 64 analytic beams",
+  "mirror_coordinate": "predicted beam delta or absolute escape",
+  "logical_multiplicity": "64 beam states per slot",
+  "prior_art_refs": [
+    "PA288",
+    "PA289"
+  ],
+  "controls": [
+    "delayed absolute",
+    "linear predictor delta",
+    "last observation delta",
+    "neural predictor absolute"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      986
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      98601,
+      98602,
+      98603
+    ],
+    "locked_before_access": true,
+    "selection": "128 training and 64 held tracks, 256 slots. Angular velocity AR(1) with coefficient exp(-1/C), C=16 primary or 2, stationary SD 1.2 beam bins. Handover probability .025 resets angle and velocity. Noisy observed angle SD .3. Predict from four past differences via 4-16-1 tanh Adam .01 150 updates or least squares. Delay 2 primary or 5 slots. Send 3 bits for differences -3..3 or 9 for escape. Absolute 6 bits. Charge one symbol per bit in 128-symbol slots at 10dB. Measure first recovery to half gain within ten slots of handover."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte controller header",
+      "float32 predictor",
+      "history, last index and delay queue"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if primary neural delta beats linear delta and delayed absolute by >1% each, uses <5 bits and recovers within one slot of linear.",
+  "failure_gate": "FAIL if no gain over linear or delayed absolute or >=6 bits. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic angle observations, error-free ordered feedback and known reset flags. No field throughput claim."
+  ]
+}
