@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-957",
+  "title": "C4 action by semantic task",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "0d7edc767a2c2d704ea9ccda52bd923ff3622ae7",
+  "hypothesis": "Task-specific paired rotations of a learned canonical filter plus exact C4 steering recover held combinations more cheaply than private filters and more accurately than rank-eight embeddings.",
+  "physical_object": "one 4x4 filter",
+  "mirror_coordinate": "eight angles per task and known quarter turn",
+  "logical_multiplicity": "32 semantic filters x 4 actions",
+  "prior_art_refs": [
+    "PA275",
+    "PA276",
+    "PA280"
+  ],
+  "controls": [
+    "private canonical steerable filters",
+    "rank eight embedding",
+    "matched pair gains",
+    "shared steerable",
+    "unsteered private"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      957
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      95701,
+      95702,
+      95703
+    ],
+    "locked_before_access": true,
+    "selection": "32 independent standard Gaussian 4x4 canonical filters, secondary paired unit norms, primary unrestricted. Hold action task mod 4 out per task. Fit noiseless responses on 32 Gaussian patches per seen pair with Adam .04 400 steps. Test sign accuracy on 256 new patches per held pair."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fixed header, float32 filters and all task parameters"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if primary mean accuracy within 2pp of private at smaller bytes and >1pp above both rank eight and gains.",
+  "failure_gate": "FAIL if >5pp behind private or no gain over either rank eight or gains. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known C4 action is free and contributes zero independent tasks. Single receptive field synthetic mechanism."
+  ]
+}
