@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1146
+## Current handoff — 2026-12-28, MA-1148
+
+MA-1148 FAIL. Explicit envelope recovers decay. Room-only beats source and channel factors on LSD. Two measured configurations, angular IDs and channels.
+
+Proceed to MA-1149 (PA410). Calibrated room geometry.
+
+## Previous handoff — 2026-12-28, MA-1146
 
 MA-1146 FAIL. Spectral-only codes fail to reproduce decay in two screens. Redesign for time structure. One held RWCP room, channel IDs only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1148 · FAIL · 2026-12-28
+
+MA-1148 FAIL. Explicit envelope recovers decay. Room-only beats source and channel factors on LSD.
+
+Two measured configurations, angular IDs and channels. [Report](../../experiments/mirror_applications/ma-1148-grid/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1148-grid/VERIFICATION.json)
+
 ### MA-1146 · FAIL · 2026-12-28
 
 MA-1146 FAIL. Spectral-only codes fail to reproduce decay in two screens. Redesign for time structure.
