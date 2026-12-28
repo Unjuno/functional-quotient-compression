@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1107 · NOT ESTABLISHED · 2026-12-28
+
+MA-1107 NOT ESTABLISHED. Five gauge trials per seed stable. Unicast erases shared storage savings.
+
+Weak local fit. Single simulated round. [Report](../../experiments/mirror_applications/ma-1107-federated/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1107-federated/VERIFICATION.json)
+
 ### MA-1106 · NOT ESTABLISHED · 2026-12-28
 
 MA-1106 NOT ESTABLISHED. The parity base opposes the signed contrasts. Raw logit subtraction wins.

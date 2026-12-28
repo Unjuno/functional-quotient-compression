@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1106
+## Current handoff — 2026-12-28, MA-1107
+
+MA-1107 NOT ESTABLISHED. Five gauge trials per seed stable. Unicast erases shared storage savings. Weak local fit. Single simulated round.
+
+Proceed to MA-1108 (PA360, PA359). Held adapter routing.
+
+## Previous handoff — 2026-12-28, MA-1106
 
 MA-1106 NOT ESTABLISHED. The parity base opposes the signed contrasts. Raw logit subtraction wins. Fixed even-positive orientation. Post-hoc checks separate.
 
