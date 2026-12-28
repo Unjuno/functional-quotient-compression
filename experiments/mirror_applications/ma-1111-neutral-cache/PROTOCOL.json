@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-1111",
+  "title": "Neutral reconstruction with private low-rank corrections",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "49bea5d8a205aeb755ed24f6fcda0dc47f206888",
+  "hypothesis": "Rank-four corrections to neutral layer-two inputs retain native logits at lower serialized bytes and first output time than full correction or replay.",
+  "physical_object": "MA1110 decoder and one physical neutral layer-one KV pair, neutral layer-two input, per-agent SVD residuals",
+  "mirror_coordinate": "Rank-limited specialist trajectory residual before layer-two projection",
+  "logical_multiplicity": "Four alternating agents, identical prefix token IDs",
+  "prior_art_refs": [
+    "PA365",
+    "PA364"
+  ],
+  "controls": [
+    "native private",
+    "hybrid MA1110",
+    "full hidden residual",
+    "replay from shared layer-one projections",
+    "rank0,2,8,16,32"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1111
+    ],
+    "selection_metric": "Check exact endpoints and shared aliases"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      111101,
+      111102,
+      111103
+    ],
+    "locked_before_access": true,
+    "selection": "MA1110 recipe. Fresh 128-token prefix per seed. 64 independent probes alternating four agents. SVD of agent minus neutral layer-two input. Rank4 primary. Replay reconstructs embeddings from paid IDs and attention from shared layer-one KV. Include precomputation, cold first probe, warm switch p95 including reconstruction, random NLL and max logit error."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "common model",
+      "token IDs",
+      "shared first KV",
+      "neutral state and residuals where used",
+      "metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING CPU mechanism only if rank4 max absolute error <=.01 and smaller and lower mean warm p95 than full residual and lower mean warm p95 than replay.",
+  "failure_gate": "NOT ESTABLISHED on exact endpoint error over 1e-9 or reload failure, otherwise FAIL if missed.",
+  "boundaries": [
+    "Synthetic CPU, PA365 inspired analogues. No QA, GPU or general TTFT claim."
+  ]
+}
