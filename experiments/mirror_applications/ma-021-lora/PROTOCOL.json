@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-021",
+  "title": "LoRA A view",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "dc30964e5966f1077ed81329ae4511c0b0d41428",
+  "hypothesis": "Rotating A coordinates retains task-specific corrections more accurately per byte than generic linear generation.",
+  "physical_object": "32x32 frozen projection with shared rank four LoRA",
+  "mirror_coordinate": "one angle per task acting on A adjacent pairs",
+  "logical_multiplicity": "eight task adapters",
+  "prior_art_refs": [
+    "PA04",
+    "PA05",
+    "PA06"
+  ],
+  "controls": [
+    "independent LoRA bank",
+    "hard tie",
+    "scalar gate",
+    "linear hypernetwork with two coefficients",
+    "unconstrained sine cosine basis"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      21000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      21011,
+      21012,
+      21013
+    ],
+    "locked_before_access": true,
+    "selection": "Eight aligned corrections with shared known A,B rotated on A, negative independent rank four corrections. Observe noisy target adapter deltas SD .01. Fit independent truncated SVD, rank two PCA hypernetwork, analytic projection onto shared rotation basis, scalar and normalized angle. 512 iid test inputs per task. Report MSE and worst task MSE."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base projection, fp32 factors and coefficients, header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned MSE >10% lower than hypernetwork, no worse than unconstrained by 5%, adapter bytes <25% independent.",
+  "failure_gate": "FAIL if aligned MSE >= hypernetwork or >1.1x unconstrained. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known template and supervised noisy weight deltas. No LM or sequential retention claim."
+  ]
+}
