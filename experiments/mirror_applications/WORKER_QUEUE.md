@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-033
+## Current handoff — 2026-12-28, MA-034
+
+MA-034 PROMISING for matched learned prompts only. Single-head synthetic attention. No LM inference.
+
+Proceed to MA-035 DoRA direction.
+
+## Previous handoff — 2026-12-28, MA-033
 
 MA-033 NOT ESTABLISHED. Two coefficients win on error. Learned synthetic templates, fixed budget.
 

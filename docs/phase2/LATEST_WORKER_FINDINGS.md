@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-034 · PROMISING · 2026-12-28
+
+MA-034 PROMISING for matched learned prompts only.
+
+Single-head synthetic attention. No LM inference. [Report](../../experiments/mirror_applications/ma-034-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-034-mix/VERIFICATION.json)
+
 ### MA-033 · NOT ESTABLISHED · 2026-12-28
 
 MA-033 NOT ESTABLISHED. Two coefficients win on error.
