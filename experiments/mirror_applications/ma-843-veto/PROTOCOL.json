@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-843",
+  "title": "Reversible suppression by conditional score reflection",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f2d0f5b9a363fa0f315641f76f520becfdac1a80",
+  "hypothesis": "Conditionally reflecting target recall scores around a null threshold removes noisy target recall and preserves unrelated responses better than rank-one edits and matched threshold gating.",
+  "physical_object": "Frozen 64-key associative memory in dimension 32",
+  "mirror_coordinate": "Signed target mask applying an involutive reflection s to 2t-s on selected keys when query-key cosine exceeds .6",
+  "logical_multiplicity": "Eight selected facts suppressed and restored, remaining facts audited",
+  "prior_art_refs": [
+    "PA227",
+    "PA135",
+    "PA136"
+  ],
+  "controls": [
+    "ROME-style independent rank-one subtraction",
+    "MEMIT-style simultaneous minimum-norm edit",
+    "rank-four SVD update",
+    "Fisher-weighted minimum-norm edit",
+    "native threshold clamp",
+    "unconditional target mask"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      843
+    ],
+    "selection_metric": "Sanity only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      84301,
+      84302,
+      84303
+    ],
+    "locked_before_access": true,
+    "selection": "64 unit Gaussian keys paired at cosine .75. Target first eight, neighbors next corresponding paired keys. 32 queries per key normalized after noise .06 and .12. Scores are dot products plus fixed null .35. Reflect selected scores about .35 when original cosine >.6. Ten suppress/restore cycles. Conditional target recall after suppression among initially correct queries, collateral mean squared score displacement and accuracy change on neighbors and distant facts. All weights and restore state paid."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base keys, indices, thresholds, mode, cycle flag and all update factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if both residual recalls <.05, max restoration <1e-5, and neighbor displacement 10% below best successful matrix and clamp control at no larger payload.",
+  "failure_gate": "FAIL if either recall >.1, restoration >1e-4 or clamp matches recall with no more collateral and bytes. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic reversible output suppression, not deletion or certified unlearning. Original scores available to compute gates. No pretrained edit claim."
+  ]
+}
