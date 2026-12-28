@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-1044",
+  "title": "PGM window correction",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a3201711a1ae6713cc0182eb63d48ddbfb9e37ba",
+  "hypothesis": "A per-window mean key displacement and sparse exceptions support exact updates faster and more compactly than DynamicPGM.",
+  "physical_object": "shared immutable PGM",
+  "mirror_coordinate": "mean signed shift for replaced key window",
+  "logical_multiplicity": "eight successive dictionary versions",
+  "prior_art_refs": [
+    "PA325",
+    "PA323"
+  ],
+  "controls": [
+    "native dynamic PGM",
+    "full rebuild",
+    "ordinary offset plus exceptions using first displacement",
+    "explicit replacement table"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1044
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      104401,
+      104402,
+      104403
+    ],
+    "locked_before_access": true,
+    "selection": "32768 integer keys spaced 256 plus jitter. Eight nonoverlapping 512-key delete/insert windows with random shifts 30 to 69 plus 10 percent positive outliers 1 to 50. Exact membership for all old and new keys plus adjacent negatives each version. Include correction bytes, time updates separately."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base or updated keys",
+      "header",
+      "window offsets and exceptions. Deterministic index rebuilt from payload"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if exact, update wall and final bytes below dynamic and both correction metrics no worse than first displacement, one >5% better.",
+  "failure_gate": "FAIL on error or if first displacement dominates bytes and time or if final bytes >= explicit table. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic ordered replacement, membership only. No ANN or SSD claim."
+  ]
+}
