@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1131
+## Current handoff — 2026-12-28, MA-1128
+
+MA-1128 FAIL. Global offset lower CIE76 and cost in both directions. Two devices and pooled JPEG subset. No native MetaISP claim.
+
+Proceed to MA-1129 (PA394). Spatially controlled nonlinear ISP.
+
+## Previous handoff — 2026-12-28, MA-1131
 
 MA-1131 FAIL. Nine local anchors beat affine residual codes in both errors and total bytes. One held TESS camera with detector response. Synthetic restoration only.
 

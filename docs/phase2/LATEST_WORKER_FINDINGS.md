@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1128 · FAIL · 2026-12-28
+
+MA-1128 FAIL. Global offset lower CIE76 and cost in both directions.
+
+Two devices and pooled JPEG subset. No native MetaISP claim. [Report](../../experiments/mirror_applications/ma-1128-style-code/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1128-style-code/VERIFICATION.json)
+
 ### MA-1131 · FAIL · 2026-12-28
 
 MA-1131 FAIL. Nine local anchors beat affine residual codes in both errors and total bytes.
