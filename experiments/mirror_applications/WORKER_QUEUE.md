@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-773
+## Current handoff — 2026-12-28, MA-776
+
+MA-776 FAIL. Shared and per-behavior maps collapse to effectively constant translations. Paired final hidden states only. Not native benchmark replication.
+
+Proceed to MA-777 (PA201, PA101). Center states before testing conditional steering.
+
+## Previous handoff — 2026-12-28, MA-773
 
 MA-773 FAIL. Exact inverse cancellation saves work but native simplification matches it. Synthetic signed schedules, no density claim.
 

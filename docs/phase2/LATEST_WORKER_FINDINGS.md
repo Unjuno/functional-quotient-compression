@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-776 · FAIL · 2026-12-28
+
+MA-776 FAIL. Shared and per-behavior maps collapse to effectively constant translations.
+
+Paired final hidden states only. Not native benchmark replication. [Report](../../experiments/mirror_applications/ma-776-chart/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-776-chart/VERIFICATION.json)
+
 ### MA-773 · FAIL · 2026-12-28
 
 MA-773 FAIL. Exact inverse cancellation saves work but native simplification matches it.
