@@ -1,0 +1,5 @@
+# MA-992 | PA293 measured anthropometry screen
+
+CIPIC HRTF Database, complete X and D rows. The public mirror URL is in source/fetch.py. Input SHA256s are recorded in runs/*.json. No raw subject files included. With NumPy, SciPy and curl set PYTHONPATH=source and OPENBLAS_NUM_THREADS=1. Run `python source/fetch.py development`, `python -m unittest discover -s tests`, `python source/shape.py development`, then `python source/shape.py fresh` in a scratch copy.
+
+Fit a rank-eight linear autoencoder by training-set PCA. Regress its scores on 33 standardized measurements. Quantization ranges come from maximum absolute training scores. The 128-byte shared header records method and shapes. The 16-byte listener header selects code precision. Shared bytes include the shape encoder and spectral decoder. The 1250 directions use the fixed CIPIC interaural polar grid. Query 50 measured binaural spectra per subject against all predicted directions and report mean angular mismatch. No waveform or human localization test. Fit time records common preparation including PCA for all methods. Nearest and mean return array views.
