@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-777 · FAIL · 2026-12-28
+
+MA-777 FAIL. Centered charts miss gated additive transfer despite reduced saturation.
+
+Pythia template holdout, no generation claim. Pause chart-only variants. [Report](../../experiments/mirror_applications/ma-777-conditional/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-777-conditional/VERIFICATION.json)
+
 ### MA-776 · FAIL · 2026-12-28
 
 MA-776 FAIL. Shared and per-behavior maps collapse to effectively constant translations.

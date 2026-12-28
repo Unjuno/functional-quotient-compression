@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-776
+## Current handoff — 2026-12-28, MA-777
+
+MA-777 FAIL. Centered charts miss gated additive transfer despite reduced saturation. Pythia template holdout, no generation claim. Pause chart-only variants.
+
+Proceed to MA-798 (PA212). Held latent component combinations.
+
+## Previous handoff — 2026-12-28, MA-776
 
 MA-776 FAIL. Shared and per-behavior maps collapse to effectively constant translations. Paired final hidden states only. Not native benchmark replication.
 
