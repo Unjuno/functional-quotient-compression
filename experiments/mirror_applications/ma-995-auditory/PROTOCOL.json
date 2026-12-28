@@ -1,0 +1,66 @@
+{
+  "experiment_id": "MA-995",
+  "title": "Quantized directional residual benchmark",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4be082bb082719d3ae09327b63dfb4d7b218d248",
+  "hypothesis": "Combining MA-993 angular rank 32 with per-listener int8 quantization preserves held spectral and spatial matching while reducing total storage at 100 listeners versus float and dense controls.",
+  "physical_object": "measured SONICOM directional mean plus residual basis",
+  "mirror_coordinate": "quantized listener by angular coefficients",
+  "logical_multiplicity": "listener-specific spectral maps",
+  "prior_art_refs": [
+    "PA292",
+    "PA293"
+  ],
+  "controls": [
+    "mean",
+    "four-listener retrieval",
+    "nearest calibration grid",
+    "dense kernel",
+    "rank16 float",
+    "rank32 float",
+    "dense kernel int8",
+    "rank16 int8"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "selection_metric": "Smoke only. Train P0001-30."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66
+    ],
+    "locked_before_access": true,
+    "selection": "P0061-66 FreeFieldCompMinPhase 48kHz. MA-993 anchor and spectral metrics at 32 anchors. Per listener symmetric max int8 scale on fitted weights. Great-circle nearest spectral direction error across held directions only. Measure decoded field time. Compute nondominance over LSD, angle, bytes at 100 listeners and latency."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header plus actual float32 fields, bases and directions",
+      "32 byte private header, indices or weights and scale"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if rank32 int8 is nondominated, beats mean and retrieval LSD by .15 dB, within .05 dB and 1 degree of float rank32, and smaller total at 100 than float rank32 and dense int8.",
+  "failure_gate": "FAIL if LSD exceeds float rank32 by .15 or no LSD improvement vs retrieval or dominated. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Spectral matching proxy, no human localization test. No anthropometry in these files. Compare to MA-992 separately, no cross-corpus ranking."
+  ]
+}
