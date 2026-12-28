@@ -1,0 +1,7 @@
+# MA-1002 | PA297, PA300, PA301 cross-functional readout
+
+Use Python 3.12, PyTorch 2.6 CPU, mace-torch 0.3.17, e3nn 0.4.4, ASE 3.30.0, PySCF 2.15.1 and NumPy. Obtain the official [MACE-MP small model](https://github.com/ACEsuit/mace-mp/releases/download/mace_mp_0/2023-12-10-mace-128-L0_energy_epoch-249.model) as /dev/shm/mp.model. The runner checks its SHA256 before loading. Use one thread for OMP, MKL and OpenBLAS. Set PYTHONPATH=source in a scratch checkout and run `python -m unittest discover -s tests`, `python source/xc.py development`, `python source/xc.py fresh`.
+
+At each H2 distance, use the frozen total energy and force and sum every sixteenth invariant descriptor across atoms. The correction is linear in this vector. Its force uses symmetric finite differences of descriptors at ±.0001 angstrom. Charge one ASE energy/force evaluation and three descriptor evaluations per geometry. Timings include these separately from readout reconstruction. Reference labels are restricted Kohn-Sham calculations and analytic gradients, STO-3G, grid level 1. Each reference has its own training-only energy intercept. No test offsets are fitted.
+
+NPZ archives contain distances, reference tensors [geometry,energy or force,functional], frozen outputs and descriptor features. Checkpoint bytes are charged once plus raw readout serialization. The sparse method selects four coordinates per functional and refits. The rank methods use centered truncated SVD of independent readouts. All use identical reference budgets. No reduction of reference calls is implied.
