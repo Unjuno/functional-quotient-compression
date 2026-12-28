@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1113 · FAIL · 2026-12-28
+
+MA-1113 FAIL. Group masks halve binary adapter bytes at high quality cost.
+
+Post-training conversion. Energy unavailable. [Report](../../experiments/mirror_applications/ma-1113-binary-carrier/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1113-binary-carrier/VERIFICATION.json)
+
 ### MA-1112 · NOT ESTABLISHED · 2026-12-28
 
 MA-1112 NOT ESTABLISHED. CPU alias verified. Long-context GPU controls missing.

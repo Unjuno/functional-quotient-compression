@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1112
+## Current handoff — 2026-12-28, MA-1113
+
+MA-1113 FAIL. Group masks halve binary adapter bytes at high quality cost. Post-training conversion. Energy unavailable.
+
+Proceed to MA-1114 (PA351, PA352, PA355, PA357). Adapter count break-even.
+
+## Previous handoff — 2026-12-28, MA-1112
 
 MA-1112 NOT ESTABLISHED. CPU alias verified. Long-context GPU controls missing. Synthetic prefixes, array counts only.
 
