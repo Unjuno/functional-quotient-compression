@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-038",
+  "title": "Task factorized LoRA",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "28c2afc172d18b5d1b1485005ebfac639566cc3b",
+  "hypothesis": "Row and column phases predict held-out task combinations better than additive and low rank generators.",
+  "physical_object": "Shared rank four template",
+  "mirror_coordinate": "Task factorized LoRA",
+  "logical_multiplicity": "16 cells",
+  "prior_art_refs": [
+    "PA04",
+    "PA05",
+    "PA06"
+  ],
+  "controls": [
+    "bank",
+    "hyper",
+    "additive",
+    "complex",
+    "tie"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      38000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      38011,
+      38012,
+      38013
+    ],
+    "locked_before_access": true,
+    "selection": "Sixteen tasks. Gaussian delta noise .01, 512 test inputs per task, independent private negative. MA023 known rank basis, 4x4 task grid. Teacher sums row and column angles uniform [-.7,.7]. Hold diagonal out, fit on 12 off-diagonal deltas only. Independent bank and hyper use global fallback. Compare ordinary normalized complex multiplication."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "task factors",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if held MSE beats additive, hyper and complex by >10% and smaller than bank.",
+  "failure_gate": "FAIL if complex within 1e-8 or better. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic, all models fit IO only."
+  ]
+}
