@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1153",
+  "title": "Causal contractive FIR fields",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "395d23f262686c30bcb69ef3c86d5f8f73f4d2a2",
+  "hypothesis": "An eight-mode shared causal FIR code preserves waveform error and continuity of private aligned regression while enforcing contractive gain.",
+  "physical_object": "SVD basis learned on measured onset-relative FIRs",
+  "mirror_coordinate": "Room affine spatial coefficients on eight modes",
+  "logical_multiplicity": "Receiver-dependent FIRs with geometric propagation delay",
+  "prior_art_refs": [
+    "PA407",
+    "PA411"
+  ],
+  "controls": [
+    "direct impulse",
+    "aligned mean",
+    "private affine",
+    "unconstrained eight modes",
+    "contractive private",
+    "contractive nearest"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1153
+    ],
+    "selection_metric": "L207 D105 E112 train, L212 development."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      115301,
+      115302,
+      115303
+    ],
+    "locked_before_access": true,
+    "selection": "BUT L227 Q301 L212 respectively. L212 development first 12 only, fresh remaining. Lexical first source, unique receivers. Permute each pool, first ten fit, rest test. 4096 samples from t0, unit l1 target. Align at ceil(distance*16000/343), 2048 taps. Ridge .1 with intercept and normalized receiver coordinates. Project to unit l1 ball by radial scaling, zero before arrival. Continuity RMS waveform change relative to output norm for +1mm depth."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 shared modes",
+      "affine coefficients or retrieval state",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if no prearrival or gain violations, relative squared waveform error within .02 private contractive, lower than direct, continuity no worse than private contractive by .01 and smaller than private.",
+  "failure_gate": "FAIL for violations, error >.05 worse than private contractive, or no storage saving. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Normalized FIR sufficient scalar gain bound only. No physical calibration, native NAF or NAMS claim. L212 receiver holdout, rooms overlap previous studies."
+  ]
+}
