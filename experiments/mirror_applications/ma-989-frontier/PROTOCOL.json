@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-989",
+  "title": "Matched antenna and RIS feedback frontier",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "cdb169897ef7d4b8f817438bdf8c41f7dd656a32",
+  "hypothesis": "A per-block family selector improves net spectral efficiency and modeled bits/J over the strongest fixed policy at the same hardware.",
+  "physical_object": "8 antenna downlink with eight binary RIS elements",
+  "mirror_coordinate": "two-bit policy plus control payload",
+  "logical_multiplicity": "four causal feedback policies",
+  "prior_art_refs": [
+    "PA288",
+    "PA289",
+    "PA290",
+    "PA291"
+  ],
+  "controls": [
+    "DFT beam codebook",
+    "rank two complex PCA feedback",
+    "neural CSI autoencoder",
+    "binary RIS and DFT joint search",
+    "best fixed policy by fresh mean per condition, plus development winner"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      989
+    ],
+    "selection_metric": "Smoke and report primary best fixed policy."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      98901,
+      98902,
+      98903
+    ],
+    "locked_before_access": true,
+    "selection": "Synthetic ULA single path and iid complex channels. 1024 train 256 held per world, 0/10/20 dB, block 128 primary or 512 symbols. Estimate direct and eight cascaded vectors with noise SD .03. Charge 16 pilot symbols, one symbol per feedback bit plus 8 wired programming slots on RIS policy. DFT 16 beams, PCA and tanh autoencoder four real latent values quantized to 4 bits each. Joint search 256 RIS masks x 16 beams. Selector maximizes estimated net rate without future observations. Energy assumptions 1us slots, 100mW constant plus 20nJ/feedback bit and 1nJ per RIS setting."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte controller header",
+      "float32 neural maps and PCA basis",
+      "resident control registers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if net rate and modeled bits/J >1% above best fixed on both channel types at 10dB and 128 symbols.",
+  "failure_gate": "FAIL if either primary net rate does not beat best fixed. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Mechanism proxies, not paper reproductions. Fixed energy budget omits baseband compute and RF nonidealities, report search work separately."
+  ]
+}
