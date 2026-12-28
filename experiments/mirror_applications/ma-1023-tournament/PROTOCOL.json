@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1023",
+  "title": "Fixed-budget observable task tournament",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9635f107aa3767f43ec472988319924007f4de04",
+  "hypothesis": "Joint parity readout of one learned two-qubit state solves three related tasks at fewer gates and bytes with accuracy near independent reupload circuits and above a matched angle generator.",
+  "physical_object": "two-qubit line with two data uploads and two CNOTs",
+  "mirror_coordinate": "commuting ZI IZ ZZ parity masks including nonlinear product readout",
+  "logical_multiplicity": "three sign classification tasks",
+  "prior_art_refs": [
+    "PA308",
+    "PA309",
+    "PA310",
+    "PA311"
+  ],
+  "controls": [
+    "independent reupload",
+    "rank-one task-angle generator",
+    "native grouped measurement",
+    "uniform four-branch postselection"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1023
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      102301,
+      102302,
+      102303
+    ],
+    "locked_before_access": true,
+    "selection": "Train 256 uniform 2D inputs, 512 held. Targets sign of each coordinate and their product. Adam .04 160 steps exact expectation MSE. Evaluate 192 attempts per input across tasks. Joint arm reuses all, independent and rank-one allocate 64/task, postselect requested branch per 64 attempts at probability .25. Global survival .999 per rotation and .99 per CNOT primary, ideal secondary. Postselection on two address qubits uses uniform controlled rotations and shared entanglers."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte controller",
+      "fp32 weights and three observable masks",
+      "postselection branch words"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING for task sharing if primary joint mean accuracy within .02 of independent and >.02 above rank-one and postselection, fewer bytes than independent. Native grouping tie limits specificity.",
+  "failure_gate": "FAIL if primary accuracy >.05 behind independent or no gain over rank one. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Ideal and synthetic global noise. Native grouped arm can use identical readout. No independent capacity or hardware inference."
+  ]
+}
