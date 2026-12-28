@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-1148",
+  "title": "Factorized time and frequency room grid",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9af0dd9abb0a7396b802ba1e38a42c558bf0c4d6",
+  "hypothesis": "Combining room, source and receiver log spectrum and decay factors improves held intersections beyond a room average and coordinate regression.",
+  "physical_object": "Shared FFT decoder with 64 spectral bands and 64 temporal energy blocks",
+  "mirror_coordinate": "Additive room, source and receiver effects on log amplitude and envelope",
+  "logical_multiplicity": "Held grid intersections of three directions and three microphone channels per room",
+  "prior_art_refs": [
+    "PA407",
+    "PA410"
+  ],
+  "controls": [
+    "room only",
+    "coordinate ridge with interaction",
+    "spectral only ablation",
+    "nearest same channel waveform",
+    "full additive fit with shared low rank projection"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1148
+    ],
+    "selection_metric": "RWCP e2a and ofc development only. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      114801,
+      114802,
+      114803
+    ],
+    "locked_before_access": true,
+    "selection": "RWCP e2b and jr2. First eight channels. Each seed sample three source azimuths and three channels, withhold all nine intersections per room. MA1147 preprocessing. Least squares log effects per room, reference phase per room from first observed cell. Inverse FFT then scale nonoverlapping 128 sample blocks to predicted RMS. Coordinate ridge uses normalized indices degree two. Rank four shared SVD on fitted effects. Equal weighting per room."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 factor tables and phase",
+      "source angles, channel indexing, metadata",
+      "retained waveform controls"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if .15 dB lower LSD than room and ridge, within .05 s RT60 nearest, smaller than nearest and native replication.",
+  "failure_gate": "FAIL screen if LSD no better than room or ridge or RT60 more than .1 s worse than nearest. Otherwise NOT ESTABLISHED without native confirmation.",
+  "boundaries": [
+    "Measured angular and channel IDs, no Cartesian geometry, known room calibration, no native NAF claim."
+  ]
+}
