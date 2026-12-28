@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-1124",
+  "title": "Gauge validity on frozen knowledge graphs",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6986409b8d75e0d76f94a088c569fd57d1c554dd",
+  "hypothesis": "Joint per-axis phase rotations alter entity coordinates but preserve every score and filtered rank for both models.",
+  "physical_object": "Frozen RotatE or ComplEx",
+  "mirror_coordinate": "Eight shared angles",
+  "logical_multiplicity": "Predict zero additional functions",
+  "prior_art_refs": [
+    "PA382",
+    "PA383",
+    "PA241"
+  ],
+  "controls": [
+    "identity",
+    "independent entity phases",
+    "shuffled relation labels"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1124
+    ],
+    "selection_metric": "Check reload only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      112401,
+      112402,
+      112403
+    ],
+    "locked_before_access": true,
+    "selection": "Nations official test after validation development. 8 complex axes float32. Adam .03 150 updates BCE on 256 sampled train positives and 256 random train nonedges per step with .001 mean square penalty on both tables. Uniform phases over full circle. Exhaustive score comparisons and filtered head/tail MRR."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "entity and relation tables",
+      "metadata and labels",
+      "phase or shuffle codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PASS gauge diagnostic only if each shared shift changes entity norm-relative coordinates by >.1, max absolute score drift <1e-4 and zero rank changes.",
+  "failure_gate": "NOT ESTABLISHED if either destructive control changes fewer than 10% scores by >.001 in any trial or reload fails. Otherwise FAIL if missed.",
+  "boundaries": [
+    "Nations only. Fixed training budget. No new capacity or compression."
+  ]
+}
