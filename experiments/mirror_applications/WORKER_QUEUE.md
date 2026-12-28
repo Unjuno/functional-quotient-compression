@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1152
+## Current handoff — 2026-12-28, MA-1153
+
+MA-1153 NOT ESTABLISHED. Contractive code fails to beat direct or silence. Normalized scalar FIRs and three rooms. Projection inactive.
+
+Proceed to MA-1154 (PA407, PA409, PA411). Private echo residuals.
+
+## Previous handoff — 2026-12-28, MA-1152
 
 MA-1152 FAIL. Fixed scale room code saturates under shift at eight NFE. Two rooms, normalized envelopes, CPU. No native audiovisual claim.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1153 · NOT ESTABLISHED · 2026-12-28
+
+MA-1153 NOT ESTABLISHED. Contractive code fails to beat direct or silence.
+
+Normalized scalar FIRs and three rooms. Projection inactive. [Report](../../experiments/mirror_applications/ma-1153-causal/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1153-causal/VERIFICATION.json)
+
 ### MA-1152 · FAIL · 2026-12-28
 
 MA-1152 FAIL. Fixed scale room code saturates under shift at eight NFE.
