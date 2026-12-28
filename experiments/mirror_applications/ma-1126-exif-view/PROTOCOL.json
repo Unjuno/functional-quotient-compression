@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-1126",
+  "title": "EXIF conditional residual",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "deebfe39d95a74df73fe563699df3cf74aaa3edd",
+  "hypothesis": "EXIF residual rotations beyond a shared metadata MLP improve both directions on unseen camera and ISO.",
+  "physical_object": "Shared 16-hidden joint pointwise forward/inverse MLP on Bayer cell averages and paired RGB",
+  "mirror_coordinate": "Eight EXIF generated angles after additive conditioning",
+  "logical_multiplicity": "Zero shot camera transfer under varying exposures",
+  "prior_art_refs": [
+    "PA391"
+  ],
+  "controls": [
+    "metadata additive only",
+    "extra paired additive",
+    "extra paired gain",
+    "zero residual input at evaluation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1126
+    ],
+    "selection_metric": "D40 validation only. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      112601,
+      112602,
+      112603
+    ],
+    "locked_before_access": true,
+    "selection": "ParamISP samples. RAISE train only. Hold entire S7 out. Test ISO64 unique timestamps excluding exposure times seen in train. Use farthest fully contained patch from center for all, different from MA1127. Subtract black and normalize by white minus black. Reuse MA1127 pooling. Two log2 EXIF features to 8 tanh units to additive hidden bias and optional 8 residuals. Adam .01 400 joint MSE updates 512 cells."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "network weights",
+      "preprocessing metadata",
+      "two float32 EXIF inputs per query separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING requires .2 dB both directions over every control and native ParamISP replication.",
+  "failure_gate": "FAIL screen if lower mean PSNR on either direction than gain or additive. Otherwise NOT ESTABLISHED absent native replication.",
+  "boundaries": [
+    "New patch positions and seeds on previously used captures. Small pointwise proxy only. No native ParamISP claim."
+  ]
+}
