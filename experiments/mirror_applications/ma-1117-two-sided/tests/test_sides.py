@@ -29,3 +29,21 @@ class Model(unittest.TestCase):
                     .abs()
                     .sum(1),
                 )
+
+
+class Audit(unittest.TestCase):
+    def test_table(self):
+        a = json.loads(Path("runs/fresh.json").read_text())
+        assert len(a) == 21 and {r["seed"] for r in a} == {111701, 111702, 111703}
+        assert list(
+            csv.DictReader(Path("RESULTS_CORE.csv").read_text().splitlines())
+        ) == [{k: "" if v is None else str(v) for k, v in r.items()} for r in a]
+        for r in a:
+            keys = ["one", "one_many", "many_one", "many"]
+            assert sum(r[k + "_n"] for k in keys) == 2 * r["test"]
+            assert r["train"] + r["test"] == 1592
+            self.assertAlmostEqual(
+                sum((r[k] or 0) * r[k + "_n"] for k in keys) / (2 * r["test"]),
+                r["mrr"],
+                places=6,
+            )
