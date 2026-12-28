@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-022 · PROMISING · 2026-12-28
+
+MA-022 PROMISING for known aligned B factor only.
+
+Synthetic noisy weights. No real model task. [Report](../../experiments/mirror_applications/ma-022-lora/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-022-lora/VERIFICATION.json)
+
 ### MA-021 · PROMISING · 2026-12-28
 
 MA-021 PROMISING only with aligned known template.

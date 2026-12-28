@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-021
+## Current handoff — 2026-12-28, MA-022
+
+MA-022 PROMISING for known aligned B factor only. Synthetic noisy weights. No real model task.
+
+Proceed to MA-023 rank-space rotation.
+
+## Previous handoff — 2026-12-28, MA-021
 
 MA-021 PROMISING only with aligned known template. Synthetic supervised denoising. Independent adapters need private state.
 
