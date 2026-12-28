@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-954 · FAIL · 2026-12-28
+
+MA-954 FAIL. Paired mixing beats gain but misses dense coupling fidelity.
+
+Synthetic e3nn products only. [Report](../../experiments/mirror_applications/ma-954-tensor/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-954-tensor/VERIFICATION.json)
+
 ### MA-953 · FAIL · 2026-12-28
 
 MA-953 FAIL. Equivariance preserved but hidden pair rotation misses gain accuracy.

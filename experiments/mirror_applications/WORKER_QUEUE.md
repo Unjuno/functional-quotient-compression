@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-953
+## Current handoff — 2026-12-28, MA-954
+
+MA-954 FAIL. Paired mixing beats gain but misses dense coupling fidelity. Synthetic e3nn products only.
+
+Proceed to MA-955 (PA279). Replace pair rotations with dense stochastic mixing.
+
+## Previous handoff — 2026-12-28, MA-953
 
 MA-953 FAIL. Equivariance preserved but hidden pair rotation misses gain accuracy. Synthetic two-body force kernels, no molecular claim.
 
