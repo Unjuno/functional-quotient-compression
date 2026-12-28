@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-1129",
+  "title": "Spatial nonlinear tone control",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "38e899e6942795f1013f66640dd6577a84dd5bbe",
+  "hypothesis": "Rank two local tone coefficients plus one rare tile exception preserve full local quality with fewer transient control bits.",
+  "physical_object": "16 hidden controller on global and tile RGB means plus tile position predicts 3x3 color and RGB quadratic curve",
+  "mirror_coordinate": "Two control coefficients per 8x8 tile and one full correction at largest local vs global brightness difference",
+  "logical_multiplicity": "16 tiles per image",
+  "prior_art_refs": [
+    "PA394"
+  ],
+  "controls": [
+    "full local",
+    "global",
+    "rank two",
+    "rank four",
+    "rank two plus random position exception"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1129
+    ],
+    "selection_metric": "D7000 train D40 validation, pipeline checks only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      112901,
+      112902,
+      112903
+    ],
+    "locked_before_access": true,
+    "selection": "RAISE ParamISP new second nearest fully contained patch distinct from MA1126/1127. D7000+D40 train D90 test. Pool to 32 square. Adam .01 400 steps 4 random images joint RGB MSE. Evaluate PSNR clean and synthetic radial attenuation to .4 at corners times .5 or 2 with original RGB target. Serialize transient float32 controls including exception index."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "controller and basis",
+      "preprocessing",
+      "transient tile controls separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING requires <=.1 dB deficit vs full clean and stress, >.1 above rank two and random both, fewer transient bytes than full plus native mobile confirmation.",
+  "failure_gate": "FAIL screen if >.1 below full clean or stress or no improvement vs rank two in both. Otherwise NOT ESTABLISHED without native mobile confirmation.",
+  "boundaries": [
+    "CPU only. Proxy nonlinear control. Different patches of prior captures. No mobile, LPIPS or native PQDynamicISP conclusion."
+  ]
+}
