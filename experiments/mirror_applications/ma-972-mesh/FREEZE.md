@@ -1,0 +1,1 @@
+Development correction before fresh. Initial half-angle rotation omitted the common exp(i theta/2) on each pair and violated 2pi periodicity. Retained initial outputs as invalid. Periodicity and unitarity tested after correction.
