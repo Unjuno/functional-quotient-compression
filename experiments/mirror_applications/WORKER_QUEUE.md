@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1020
+## Current handoff — 2026-12-28, MA-1021
+
+MA-1021 PROMISING under matched current probes. Total-shot matching removes accuracy advantage. Simulated low-rank angle drift. Ordinary PCA calibration.
+
+Proceed to MA-1022. Audit shot reuse for incompatible and compatible observables.
+
+## Previous handoff — 2026-12-28, MA-1020
 
 MA-1020 FAIL. Topology search helps but native layout portfolio reproduces the gain. Qiskit compilation and synthetic depolarizing errors only.
 
