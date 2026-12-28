@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1060 · FAIL · 2026-12-28
+
+MA-1060 FAIL. Confidence temperature wins at equal bytes.
+
+Synthetic one-step. CPU inversion. [Report](../../experiments/mirror_applications/ma-1060-ensemble/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1060-ensemble/VERIFICATION.json)
+
 ### MA-1034 · NOT ESTABLISHED · 2026-12-28
 
 MA-1034 NOT ESTABLISHED. No meaningful rotation advantage. Dev selector chose direct twice.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1034
+## Current handoff — 2026-12-28, MA-1060
+
+MA-1060 FAIL. Confidence temperature wins at equal bytes. Synthetic one-step. CPU inversion.
+
+Check MA-1068 and MA-1069 prerequisites then MA-1074. MA-1061 and 1066 need GPU.
+
+## Previous handoff — 2026-12-28, MA-1034
 
 MA-1034 NOT ESTABLISHED. No meaningful rotation advantage. Dev selector chose direct twice. Three sparse DAVIS tracks. CIFAR novel floor. Concurrent CPU load.
 
