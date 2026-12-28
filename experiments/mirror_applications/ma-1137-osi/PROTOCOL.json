@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-1137",
+  "title": "Factorized policy conditioning with online identification",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ab1cd8f287ce3b244b5efc40728d04ffc08d6c88",
+  "hypothesis": "A rank two physics-to-hidden map reduces persistent bytes with return within .005 of dense UP-OSI and beats rank one and constant.",
+  "physical_object": "Frozen 16 tanh unit universal force and torque actor, separate eight-step observer",
+  "mirror_coordinate": "Two projected coordinates from estimated mass inertia and friction",
+  "logical_multiplicity": "Held joint dynamics and mid-episode switches",
+  "prior_art_refs": [
+    "PA400"
+  ],
+  "controls": [
+    "dense estimated",
+    "SVD rank one",
+    "constant mean physics",
+    "magnitude sparse 24 entries",
+    "privileged true parameters separately for dense and rank two"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1137
+    ],
+    "selection_metric": "Off-grid development only. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      113701,
+      113702,
+      113703
+    ],
+    "locked_before_access": true,
+    "selection": "Independent forward and yaw rates, dt .05, mass and inertia 1/2/3, friction .3/1.2/2.1. Train grid triples where sum of zero-based indices mod 3 !=0. Test nine remaining triples switching cyclically at step 80 of 160. 144 episodes per seed, random command signs, sinusoidal disturbance, zero/one step action delay. Adam .005 800 updates batch 256 each for supervised force imitation and 24 hidden unit observer on random feedback rollouts. Factor centered physics weight after training. Return negative mean absolute tracking error. Failure any rate above 2.5 absolute, success final 20 mean error below .1, recovery first five consecutive steps mean axis error below .1."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all actor and observer weights, sparse indices and header",
+      "history separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if rank two smaller and within .005 dense return and beats rank one, constant and sparse and native replication.",
+  "failure_gate": "FAIL screen if size not smaller or return more than .005 below dense or any smaller nonprivileged control matches or beats return. Otherwise NOT ESTABLISHED without replication.",
+  "boundaries": [
+    "Planar speed simulation. No hardware or native UP-OSI claim. Oracle excluded from deployment."
+  ]
+}
