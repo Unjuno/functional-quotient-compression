@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-031
+## Current handoff — 2026-12-28, MA-032
+
+MA-032 PROMISING with supplied nonlinear template. Synthetic Gaussian IO, no base LM.
+
+Proceed to MA-033 prefix adapters.
+
+## Previous handoff — 2026-12-28, MA-031
 
 MA-031 PROMISING for prescribed sinusoidal gates only. Synthetic amplitude and frequency known.
 
