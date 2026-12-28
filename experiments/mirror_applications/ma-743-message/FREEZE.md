@@ -1,0 +1,1 @@
+No tuning. Gain, shifted ReLU and linear reflection are matched controls. Multiply entity and relation before folding. Include training graph only if used at inference. Shared MA-1123 codec and filtered ranking.
