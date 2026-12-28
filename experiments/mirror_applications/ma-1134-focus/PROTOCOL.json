@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-1134",
+  "title": "Defocus response compression",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "43f577673fad7f5e6266e73a55c1a83227bbbed6",
+  "hypothesis": "Radial profiles plus sparse private residuals preserve held defocus restoration and response at lower cost than PCA.",
+  "physical_object": "Shared radial lookup decoder",
+  "mirror_coordinate": "Interpolated radial bins plus 64 signed residuals per anchor",
+  "logical_multiplicity": "Axial response at interleaved focal planes",
+  "prior_art_refs": [
+    "PA398",
+    "PA397"
+  ],
+  "controls": [
+    "radial only",
+    "linear full anchor interpolation",
+    "PCA rank 1 and 4",
+    "constant mean",
+    "oracle"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1134
+    ],
+    "selection_metric": "pyOTF 520nm stack. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      113401,
+      113402,
+      113403
+    ],
+    "locked_before_access": true,
+    "selection": "pyOTF BIL113 560nm excitation. Even zero-based planes train odd held. Center 63 square around brightest pixel of average training plane constrained to fit. Subtract border median per plane, clamp and normalize. Rounded Euclidean bins. Interpolate decoded neighbors. Mean relative L2 and clipped PSNR on synthetic periodic 96 square random rectangle scenes noise .005 Wiener .003."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 arrays",
+      "uint16 residual indices",
+      "calibration and method header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if cheaper than both PCA, lower L2 than both and within .1 dB of full interpolation plus native confirmation.",
+  "failure_gate": "FAIL screen if >.1 dB behind interpolation or no L2 improvement vs radial only or dominated in bytes and both metrics. Otherwise NOT ESTABLISHED absent native replication.",
+  "boundaries": [
+    "Measured microscope axial calibration only. No zoom, off-axis, native lens network or real restoration claim."
+  ]
+}
