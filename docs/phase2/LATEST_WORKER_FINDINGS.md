@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-028 · FAIL · 2026-12-28
+
+MA-028 FAIL. Ordinary fused indexing matches.
+
+Finite rank dictionary. Composition only. [Report](../../experiments/mirror_applications/ma-028-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-028-mix/VERIFICATION.json)
+
 ### MA-027 · NOT ESTABLISHED · 2026-12-28
 
 MA-027 NOT ESTABLISHED. 2.98% gain misses 5% gate.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-027
+## Current handoff — 2026-12-28, MA-028
+
+MA-028 FAIL. Ordinary fused indexing matches. Finite rank dictionary. Composition only.
+
+Proceed to MA-029 private residual.
+
+## Previous handoff — 2026-12-28, MA-027
 
 MA-027 NOT ESTABLISHED. 2.98% gain misses 5% gate. Known exact norm and signed generator.
 
