@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1154 · FAIL · 2026-12-28
+
+MA-1154 FAIL. Template storage buys fewer useful corrections than private taps.
+
+Observed measured RIR codec only. No geometry interpolation. [Report](../../experiments/mirror_applications/ma-1154-echo/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1154-echo/VERIFICATION.json)
+
 ### MA-1153 · NOT ESTABLISHED · 2026-12-28
 
 MA-1153 NOT ESTABLISHED. Contractive code fails to beat direct or silence.

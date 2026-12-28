@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1153
+## Current handoff — 2026-12-28, MA-1154
+
+MA-1154 FAIL. Template storage buys fewer useful corrections than private taps. Observed measured RIR codec only. No geometry interpolation.
+
+Proceed to MA-1155 (PA407–412). Room rate-quality benchmark.
+
+## Previous handoff — 2026-12-28, MA-1153
 
 MA-1153 NOT ESTABLISHED. Contractive code fails to beat direct or silence. Normalized scalar FIRs and three rooms. Projection inactive.
 
