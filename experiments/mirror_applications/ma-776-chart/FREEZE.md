@@ -1,0 +1,1 @@
+No tuning. Normalize transfer error by target displacement and unrelated change by unrelated state norm. Time mapper only on four simultaneous directions. Frozen model files paid at disk precision. Arithmetic prompts share operand pairs. Per-behavior mapper and shared mapper use identical coupling width.
