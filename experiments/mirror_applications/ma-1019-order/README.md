@@ -1,0 +1,7 @@
+# MA-1019 | PA310 address and order costs
+
+In a scratch checkout with NumPy and PYTHONPATH=source run
+`python -m unittest discover -s tests`, `python source/order.py development`, `python source/order.py fresh`.
+Changing XY to YX reverses the quaternion cross term. A fixed XY quaternion reshaped in scalar, Y, X, minus Z order has rank one. Projecting onto its leading singular vectors supplies the closest fixed-order pair up to global sign. The held pair of orders is selected analytically. No training is used. Independent and coherent tables contain all four branches per pair. The byte-near fixed control stores only the two evaluated branches per pair.
+
+A three-qubit block diagonal unitary acts on a uniform address and one input. Extracting a particular address succeeds with probability .25. The simulation samples independent geometric attempt counts and conditional binomial measurement counts. Rejected branches are discarded in this request-specific model. The 2304-bit program load excludes the fixed 96-byte header. No physical qRAM implementation is assumed. Each attempt budgets two address Hadamards, eight doubly controlled rotations decomposed into 32 CNOTs and 32 axis rotations. Classical dispatch uses two axis rotations. Input and measurement basis operations common to each attempted setting are excluded. CPU microseconds cover matrix decoding and exact expectations per held circuit including coherent normalization checks. No hardware latency claim.
