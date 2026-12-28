@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1032",
+  "title": "CLIP and SAM2 object bridge",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9e5dae8fbd35623d748853d0d2af99cd8cb3cb49",
+  "hypothesis": "An eight-dimensional shared object code from CLIP predicts SAM2 object pointers and shape labels with lower connector bytes than dense affine stitching and better J&F than zero pointers.",
+  "physical_object": "frozen CLIP ViT-B/32 and SAM2.1 Hiera tiny",
+  "mirror_coordinate": "rank-eight joint ridge output basis for pointer and label logits",
+  "logical_multiplicity": "four objects tracked over six frames",
+  "prior_art_refs": [
+    "PA315",
+    "PA314",
+    "PA242"
+  ],
+  "controls": [
+    "native mask and CLIP label ridge",
+    "zero first-frame pointer",
+    "dense joint affine",
+    "rank two joint",
+    "mean pointer with CLIP labels"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1032
+    ],
+    "selection_metric": "Smoke only. Fit on 8 worlds 103200 through 103207."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      1032011,
+      1032012,
+      1032013
+    ],
+    "locked_before_access": true,
+    "selection": "Synthetic MA-1031 crossing videos. Four shape labels. Exact first frame masks. Frozen CLIP masked crops, normalized features, centered ridge penalty .1 to SAM2 first-frame object pointer concatenated with one-hot class. Truncate fitted matrix by SVD. Replace only first-frame pointer before propagation. Score frames 1-5 mean IoU and boundary F at 2 pixels, first-frame label accuracy."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "checkpoint files and configs",
+      "128 byte connector header and float32 coefficients",
+      "serialized first-frame mask, memory and pointers or codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if J&F within .01 native, >.005 above zero and mean, labels within .05 dense, connector bytes below dense.",
+  "failure_gate": "FAIL if J&F no better than zero or mean or >.03 below native or labels >.1 below dense. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic shape diagnostics only. Keep SAM2 spatial memory intact. No semantic equivalence or long video claim."
+  ]
+}
