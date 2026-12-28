@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-030",
+  "title": "Adaptive residual LoRA",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a41002e852851c5df2713c2d90bb1a4cb6c13ce0",
+  "hypothesis": "Energy allocation across tasks improves noisy recovery at the same bytes as fixed rank one.",
+  "physical_object": "32x32 frozen projection with shared rank four LoRA",
+  "mirror_coordinate": "Adaptive residual LoRA",
+  "logical_multiplicity": "eight task adapters",
+  "prior_art_refs": [
+    "PA04",
+    "PA05",
+    "PA06"
+  ],
+  "controls": [
+    "bank",
+    "hyper",
+    "rank1",
+    "rank2",
+    "hyperadapt",
+    "permuted"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      30000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      30011,
+      30012,
+      30013
+    ],
+    "locked_before_access": true,
+    "selection": "MA023 rank rotation. Eight tasks. Gaussian delta noise .01, 512 test inputs per task, independent private negative. MA029 teacher with shuffled private ranks 0 0 0 1 1 1 2 3. Allocate eight residual components by singular value globally, cap three per task. Compare equal uniform rank one and hypernetwork with identical allocator."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base projection, fp32 factors and coefficients, header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned MSE improves >10% vs uniform and hyperadapt and beats bank with equal bytes to rank1.",
+  "failure_gate": "FAIL if aligned MSE no better than uniform or hyperadapt. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known template and supervised noisy weight deltas. No LM or sequential retention claim."
+  ]
+}
