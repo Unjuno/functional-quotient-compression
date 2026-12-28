@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1154
+## Current handoff — 2026-12-28, MA-1155
+
+MA-1155 FAIL. DCT room offsets miss rank one spectral quality. Two measured rooms. Fixed carrier, no native benchmark claim.
+
+Return to P0 MA-594 (PA118) with a distinct nonlinear insertion and matched control after family review.
+
+## Previous handoff — 2026-12-28, MA-1154
 
 MA-1154 FAIL. Template storage buys fewer useful corrections than private taps. Observed measured RIR codec only. No geometry interpolation.
 

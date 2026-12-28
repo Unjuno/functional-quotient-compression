@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1155 · FAIL · 2026-12-28
+
+MA-1155 FAIL. DCT room offsets miss rank one spectral quality.
+
+Two measured rooms. Fixed carrier, no native benchmark claim. [Report](../../experiments/mirror_applications/ma-1155-benchmark/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1155-benchmark/VERIFICATION.json)
+
 ### MA-1154 · FAIL · 2026-12-28
 
 MA-1154 FAIL. Template storage buys fewer useful corrections than private taps.
