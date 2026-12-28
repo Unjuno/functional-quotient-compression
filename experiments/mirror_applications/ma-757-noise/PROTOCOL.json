@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-757",
+  "title": "Time-dependent nonlinear control phases",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "baab4cdef688a32c83fb40cc22e39bdf49ffc896",
+  "hypothesis": "A control-specific phase slope modulated by noisy state improves held noise-control combinations over Cartesian, static and linear time gains.",
+  "physical_object": "Frozen digit MLP with shared control projections",
+  "mirror_coordinate": "Control phase intercept and slope times noise level and noisy state",
+  "logical_multiplicity": "Four controls by four noise levels",
+  "prior_art_refs": [
+    "PA190",
+    "PA191"
+  ],
+  "controls": [
+    "static gains",
+    "linear time gains",
+    "Cartesian phase",
+    "phase without state",
+    "state phase without time",
+    "independent bank"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      757
+    ],
+    "selection_metric": "MA756 validation. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      75701,
+      75702,
+      75703
+    ],
+    "locked_before_access": true,
+    "selection": "MA756 digits, split and optimizer. Noise .2 .4 .6 .8 cyclic batches. Mask matching control index at each noise during adapter updates. Hold diagonal pairs for primary evaluation. Also evaluate shifted levels +.1 with true noise provided. Report pixel and condition MSE and moment distance."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 frozen denoiser and all adapter weights including random matrices, codes, schema"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if held MSE 2% below best shared alternative, lower condition MSE than static gains and smaller than Cartesian.",
+  "failure_gate": "FAIL if held MSE no better than best shared alternative or shifted MSE >.003 worse than static gains. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Single-step denoising indexed by noise, no native ControlNet, true FID or sampling claim."
+  ]
+}
