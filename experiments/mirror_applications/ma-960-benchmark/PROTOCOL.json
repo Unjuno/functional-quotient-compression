@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-960",
+  "title": "Cross-family non-orbit task retention",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a5d451da98561d7c2df2111168695a59c276a018",
+  "hypothesis": "A shared three-dimensional semantic basis with quantized task coordinates retains non-orbit utility beyond orbit-only and simpler compressed controls on both modalities.",
+  "physical_object": "16 equivariant feature channels and shared semantic basis",
+  "mirror_coordinate": "three int8 semantic coefficients per task and shared scale per axis",
+  "logical_multiplicity": "16 distinct target maps per modality",
+  "prior_art_refs": [
+    "PA275",
+    "PA277",
+    "PA278",
+    "PA279",
+    "PA280"
+  ],
+  "controls": [
+    "exact shared zero semantic capacity",
+    "private float32",
+    "private int8",
+    "rank two and rank three float32",
+    "rank three half",
+    "exact C4 steering and radial scalar times vector coupling in every arm"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      960
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      96001,
+      96002,
+      96003
+    ],
+    "locked_before_access": true,
+    "selection": "C4 4x4 patch lift and two-node radial vector messages with 16 Gaussian radial channels. Each modality uses independent Gaussian rank-three teacher plus iid .1 drift primary, secondary iid full rank. Fit least squares on 256 examples, truncate coefficient SVD. Test 1024 unseen scale 1.25 inputs plus quarter-turn counterfactuals. Retained if per-task relative RMS <.15."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "96 byte header, float32 radial centers and width, weights, scales, task codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if primary means on each modality retain >=12 tasks, match rank three float within one task, beat rank two by >=4 tasks, cheaper than private int8, covariance error <1e-5.",
+  "failure_gate": "FAIL if either primary mean retains <8 or does not exceed rank two or covariance error >=1e-5. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Restricted group convolution and EGNN-style message with analytic scalar-vector coupling. Known actions, no symmetry discovery or full e3nn/SEMoLA comparison. Quantized SVD is a conventional shared basis."
+  ]
+}
