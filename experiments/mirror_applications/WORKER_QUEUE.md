@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1136
+## Current handoff — 2026-12-28, MA-1137
+
+MA-1137 FAIL. Compression loss persists with perfect identification. Retire global rank truncation for contact tests. Two-rate simulated tracking only.
+
+Proceed to MA-1138 (PA402, PA401). Causal contact adaptation.
+
+## Previous handoff — 2026-12-28, MA-1136
 
 MA-1136 FAIL screen. Scalar adaptation slower to recover than explicit system ID. One-axis simulation only. No native legged evidence.
 

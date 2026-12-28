@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1137 · FAIL · 2026-12-28
+
+MA-1137 FAIL. Compression loss persists with perfect identification. Retire global rank truncation for contact tests.
+
+Two-rate simulated tracking only. [Report](../../experiments/mirror_applications/ma-1137-osi/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1137-osi/VERIFICATION.json)
+
 ### MA-1136 · FAIL · 2026-12-28
 
 MA-1136 FAIL screen. Scalar adaptation slower to recover than explicit system ID.
