@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-756",
+  "title": "Noisy-state phase in a shared control adapter",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4736b0c06dcf495810b627116f2a75b3577ea676",
+  "hypothesis": "A condition phase driven by noisy hidden state beats linear shared gains and matched nonlinear gates at similar storage while approaching independent LoRA quality.",
+  "physical_object": "Frozen 64-wide denoising MLP with rank-eight control injection",
+  "mirror_coordinate": "Four control angles multiplied by noisy hidden pair coordinates before rotating projected controls",
+  "logical_multiplicity": "Horizontal and vertical differences, block averages and alternating rows",
+  "prior_art_refs": [
+    "PA194",
+    "PA04"
+  ],
+  "controls": [
+    "no control",
+    "independent LoRA bank",
+    "shared gains",
+    "frozen random VeRA-style scaling",
+    "state-dependent sigmoid",
+    "state-dependent linear shear"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      756
+    ],
+    "selection_metric": "Digits 0:1200 training, 1200:1400 development. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      75601,
+      75602,
+      75603
+    ],
+    "locked_before_access": true,
+    "selection": "sklearn digits normalized by 16. Held indices 1400:end. Gaussian additive noise .6. Train denoiser on clean targets 400 steps then freeze. Fit controls jointly 400 steps batch 64 Adam .005. Evaluate all four controls with paired noise. Mean pixel MSE and condition reapplication MSE, worst condition excess vs independent."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 frozen denoiser and all adapter weights including random matrices, codes, schema"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if pixel MSE within .002 of independent and 2% below best shared control, condition error no worse than shared gains and smaller than independent.",
+  "failure_gate": "FAIL if pixel MSE no better than best shared control or >.005 worse than independent. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Single-step digit denoising only. No pretrained CtrLoRA, diffusion sampling or perceptual quality claim. Noisy state changes rotation at fixed condition, unlike static shared basis."
+  ]
+}
