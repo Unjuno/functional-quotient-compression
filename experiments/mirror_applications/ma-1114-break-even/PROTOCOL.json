@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-1114",
+  "title": "Quality constrained adapter break-even",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "567ac267610f9d892e110725eea4041017df26f1",
+  "hypothesis": "Shared diagonal gains with optional private rank one cross below the cheapest quality-matched control by ten roles.",
+  "physical_object": "Frozen parity MLP plus prefix banks of independently fitted rank-four adapters",
+  "mirror_coordinate": "Paired singular coefficients and private residual",
+  "logical_multiplicity": "1,2,4,6,8,10 tasks",
+  "prior_art_refs": [
+    "PA351",
+    "PA352",
+    "PA355",
+    "PA357"
+  ],
+  "controls": [
+    "native rank4",
+    "independent truncated ranks 1,2",
+    "joint dense core",
+    "TT-SVD task-output-input"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1114
+    ],
+    "selection_metric": "Codec and count checks"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      111401,
+      111402,
+      111403
+    ],
+    "locked_before_access": true,
+    "selection": "MA1098 parity split, 100 Adam .01 full batch float64 steps per stage. Two banks of ten one-vs-rest digit updates and ten cyclic adjacent digit unions. Same seeded permutation, nested K. Fit dictionaries only within K. Mean update paired singular gain, with and without rank-one SVD residual. Dense joint SVD and TT-SVD controls. Sweep k=2,4,8,16. Balanced held NLL and accuracy per role then seed. Eligible within .02 NLL and .01 accuracy of native. Report first eligible storage crossing and later reversals per family."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "ordered task metadata",
+      "all bases and coefficients",
+      "private factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if either structured variant beats all eligible controls in total bytes at K10 in both families with eligible quality.",
+  "failure_gate": "NOT ESTABLISHED if either native K10 accuracy below .70 or reload failure. Otherwise FAIL if missed.",
+  "boundaries": [
+    "CPU screen, no GPU QPS. Descriptive frontier over fixed grid. No extrapolation past ten tasks."
+  ]
+}
