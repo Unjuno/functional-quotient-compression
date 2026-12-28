@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-956",
+  "title": "Compile learned reflection augmentation policies",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "55d7ae4bedef49cdb608bd781cb376f9d44d41d1",
+  "hypothesis": "Four shared learned reflection axes and task addresses preserve OOD accuracy of native learned policies while beating uniform angular quantization and direct low precision storage.",
+  "physical_object": "shared linear readout averaged over identity and a reflection",
+  "mirror_coordinate": "index of a clustered learned axis",
+  "logical_multiplicity": "64 domain policies",
+  "prior_art_refs": [
+    "PA280"
+  ],
+  "controls": [
+    "native learned angle",
+    "fp16 angle",
+    "uint8 uniform",
+    "two bit uniform",
+    "shared axis",
+    "oracle axis"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      956
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      95601,
+      95602,
+      95603
+    ],
+    "locked_before_access": true,
+    "selection": "64 domains sampled from four axis clusters centered at -.85,-.35,.2,.9 radians with .04 Gaussian jitter. Inputs combine independent Gaussian axial signal and nuisance scaled .5 train or 3 OOD, regress signal times cosine of axis plus .05 train noise using paired reflection averaging with fixed first coordinate readout. Fit per-domain angle via 200 Adam .03 updates, 8 and 64 examples (8 primary), 512 OOD per domain classify signal sign. Compile by 20 scalar Lloyd iterations initialized by quartile midpoints."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 shared readout",
+      "fixed header",
+      "axis values, packed indices and codebook"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean 8-shot accuracy within 1pp of native and >1pp above every deployed control at equal or fewer bytes and cheaper than fp16.",
+  "failure_gate": "FAIL if >2pp below native or dominated on bytes and quality by a deployed control. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "PA280 restricted learnable C2 augmentation proxy. Known family, fixed backbone, no general group discovery. Oracle excluded from deployment."
+  ]
+}
