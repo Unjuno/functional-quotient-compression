@@ -1,0 +1,1 @@
+Development 1113 completed. No tuning. Balance via square-root SVD with fixed largest right sign, then cast factors and base to float32. Majority ties positive. Correlation signs over 64 or 8 entries. Pack most significant sign bit first and first int4 in low nibble. Header 256 bytes. Cold time includes parsing and unpacking. Warm mean of 30 unmerged calls. Single CPU thread.
