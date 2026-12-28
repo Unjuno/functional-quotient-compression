@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1114 · NOT ESTABLISHED · 2026-12-28
+
+MA-1114 NOT ESTABLISHED. Dense joint cores lead at intermediate counts only. Independent rank two leads at ten.
+
+Nested digit tasks and CPU only. [Report](../../experiments/mirror_applications/ma-1114-break-even/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1114-break-even/VERIFICATION.json)
+
 ### MA-1113 · FAIL · 2026-12-28
 
 MA-1113 FAIL. Group masks halve binary adapter bytes at high quality cost.
