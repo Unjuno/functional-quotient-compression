@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-977",
+  "title": "Dwell and switch sensitivity",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "11a5b3018a65dbc22a1c1b17a55760132f60f14d",
+  "hypothesis": "Sparse task addressing cuts switching energy and improves throughput over change-aware full tables at equal transfer error.",
+  "physical_object": "8-port MZI mesh with 64 phase controls",
+  "mirror_coordinate": "shared support and per-task phase words",
+  "logical_multiplicity": "32 task settings",
+  "prior_art_refs": [
+    "PA286",
+    "PA295"
+  ],
+  "controls": [
+    "full write",
+    "change-aware full",
+    "ordinary sparse delta"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      977
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      97701,
+      97702,
+      97703
+    ],
+    "locked_before_access": true,
+    "selection": "32 random uniform phase maps sharing all but 8 sites (primary) or 32. Random permutation cycle including return. Twelve-bit DAC. Dwell 1,64,1024,65536 vectors. Simulate serial 10ns and 50pJ per written phase plus parallel 1 or 100 us settling per switch, active 10ns/vector, 8 ADC at 5pJ and 8 DAC at 2pJ per vector, 10mW constant. Primary dwell 64, settling 1us. Compute dwell to 90% ideal throughput."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "96 byte header",
+      "32 byte schedule",
+      "uint16 control words",
+      "support and indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "Requires measured physical speed and energy gains >5% vs change-aware full and sparse delta with error <.01.",
+  "failure_gate": "FAIL for simulated switching hypothesis if no energy reduction against change-aware full at matched accuracy. Otherwise NOT ESTABLISHED pending hardware.",
+  "boundaries": [
+    "Sensitivity model only. Control data resident. No bus fetch or decoding in assumed device cost. Host decoding separately timed."
+  ]
+}
