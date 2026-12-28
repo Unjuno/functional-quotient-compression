@@ -31,7 +31,7 @@
       110603
     ],
     "locked_before_access": true,
-    "selection": "MA1098 split and parity recipe, ten rank-two one-vs-rest adapters. No pair training. Test all 25 even vs odd digit pairs on disjoint images from that pair. Compare positive-minus-negative half delta evaluated at base, balanced NLL then pair and seed means. Shared top 8 eigenvectors of average canonical column projectors. Calibration divides coefficients by 1+projector eigenvalue. View zeros direction if signed contributions oppose by negative row dot product. TIES trim top 20 percent per calibrated signed delta, elect sum sign, average agreeing entries. Test GL(2) transformation of factors, individual NLL and sign changes versus independent logit differences."
+    "selection": "MA1098 split and parity recipe, ten rank-two one-vs-rest adapters. No pair training. Test all 25 even vs odd digit pairs on disjoint images from that pair. Compare positive-minus-negative half delta evaluated at base, balanced NLL then pair and seed means. Shared top 2 eigenvectors of average canonical column projectors. Calibration divides coefficients by 1+projector eigenvalue. View zeros direction if signed contributions oppose by negative row dot product. TIES trim top 20 percent per calibrated signed delta, elect sum sign, average agreeing entries. Test GL(2) transformation of factors, individual NLL and sign changes versus independent logit differences."
   },
   "storage": {
     "authority": "actual serialized inference payload bytes",
@@ -51,5 +51,6 @@
   "failure_gate": "NOT ESTABLISHED if direct pair accuracy below .60, gauge projector drift above 1e-7 or reload mismatch. Otherwise FAIL if missed.",
   "boundaries": [
     "Pico-inspired projector control. No exact replication. Known component tasks, held combinations."
-  ]
+  ],
+  "amendment": "Before implementation and development. Eight shared directions require 5632 scalars against 2560 native, making the cost gate impossible. Use two shared directions with 1408 scalars. Retain original protocol in 5d3fb4a1."
 }
