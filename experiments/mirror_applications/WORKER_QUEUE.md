@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-975
+## Current handoff — 2026-12-28, MA-976
+
+MA-976 FAIL. Sparse codes compress settings but dispersed exceptions need 58 of 64 sites. Simulation only. No physical power measurement.
+
+Proceed to MA-977. Separate storage savings from changed-word costs in switch schedules.
+
+## Previous handoff — 2026-12-28, MA-975
 
 MA-975 FAIL. Simple quantization retains accuracy with fewer bytes and phase changes. FFT propagation proxy, no physical switching measurements.
 

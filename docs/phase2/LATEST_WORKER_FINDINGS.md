@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-976 · FAIL · 2026-12-28
+
+MA-976 FAIL. Sparse codes compress settings but dispersed exceptions need 58 of 64 sites.
+
+Simulation only. No physical power measurement. [Report](../../experiments/mirror_applications/ma-976-private/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-976-private/VERIFICATION.json)
+
 ### MA-975 · FAIL · 2026-12-28
 
 MA-975 FAIL. Simple quantization retains accuracy with fewer bytes and phase changes.
