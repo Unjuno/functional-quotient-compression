@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1146 · FAIL · 2026-12-28
+
+MA-1146 FAIL. Spectral-only codes fail to reproduce decay in two screens. Redesign for time structure.
+
+One held RWCP room, channel IDs only. [Report](../../experiments/mirror_applications/ma-1146-field/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1146-field/VERIFICATION.json)
+
 ### MA-1147 · FAIL · 2026-12-28
 
 MA-1147 FAIL. Sparse spectral correction misses dense and retrieval selects anechoic source for office.

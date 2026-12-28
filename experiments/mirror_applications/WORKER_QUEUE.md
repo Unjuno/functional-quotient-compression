@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1147
+## Current handoff — 2026-12-28, MA-1146
+
+MA-1146 FAIL. Spectral-only codes fail to reproduce decay in two screens. Redesign for time structure. One held RWCP room, channel IDs only.
+
+Proceed to MA-1148 (PA407, PA410). Source and receiver factors with explicit decay.
+
+## Previous handoff — 2026-12-28, MA-1147
 
 MA-1147 FAIL. Sparse spectral correction misses dense and retrieval selects anechoic source for office. One held RWCP office. Angular transfer proxy.
 
