@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-1034",
+  "title": "Visual code placement suite",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f616ae907848d509882dbc74ab4a958861f8c8fa",
+  "hypothesis": "Pairwise orthogonal views before four-bit packing preserve CLIP base/novel and SAM2 tracking quality better than direct packing at equal bytes.",
+  "physical_object": "CLIP B32 and SAM2.1 tiny",
+  "mirror_coordinate": "task selects identity or fixed sum/difference pair rotation",
+  "logical_multiplicity": "10 CIFAR labels and 3 DAVIS object tracks",
+  "prior_art_refs": [
+    "PA313",
+    "PA314",
+    "PA315",
+    "PA317"
+  ],
+  "controls": [
+    "native",
+    "direct int8",
+    "direct int4",
+    "independent best placement by task on development including identity"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1034
+    ],
+    "selection_metric": "goat object 1. Select rotation per task iff strictly better than direct int4 on H or JF."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      103401,
+      103402,
+      103403
+    ],
+    "locked_before_access": true,
+    "selection": "cows parkour soapbox object 1 in order. Every fifth frame from 0 through video plus last, prompt first mask. Recode each maskmem_features before future access, preserve pointers and positional encoding. MA1032 JF and last third. CIFAR10 disjoint 20 test images/class/world in shuffled order seed 1034. First five labels base mix 50% normalized five-shot image centroid from separate test subset with text, rest novel text only. Score harmonic mean. Zero gradient steps. Per vector symmetric scale fp32. Compare taskwise and joint totals once per model."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "MA1032 fixed files",
+      "classification vectors",
+      "serialized SAM2 retained outputs for all sampled frames including positional encodings",
+      "format headers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING when fresh means both within .01 native, at least one >.005 above direct int4 and neither worse, total variable bytes <=75% native and combined wall <=1.25x native.",
+  "failure_gate": "FAIL if both means <= direct int4 or either >.03 below native or variable bytes >90% native. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Sparse temporal sampling, single object, paired test subsets, no official benchmark reproduction. Archive bytes exclude input pixels, runtime workspace and raw prompts."
+  ]
+}
