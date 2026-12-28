@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-594",
+  "title": "Context rotations inside nonlinear adapters",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "030ef0c14c7ccb3c0bbef4713ef7ae0a83484fe5",
+  "hypothesis": "Pair rotations before GELU and inverse rotations afterwards improve both seen and withheld task-layer-site adapter responses versus same-size FiLM and a factor generator at fewer bytes than full generation.",
+  "physical_object": "Shared 8x8 down and up projections around GELU",
+  "mirror_coordinate": "Four task plus layer plus position angles acting on hidden activations",
+  "logical_multiplicity": "8 tasks by 4 layers by 2 sites",
+  "prior_art_refs": [
+    "PA118"
+  ],
+  "controls": [
+    "tied",
+    "matched four-code FiLM",
+    "eight-code FiLM",
+    "two-atom weight generator",
+    "MLP full hypernetwork",
+    "private matrices",
+    "nonorthogonal paired mixing"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      594
+    ],
+    "selection_metric": "Smoke only. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      59401,
+      59402,
+      59403
+    ],
+    "locked_before_access": true,
+    "selection": "Synthetic teachers with full additive task, layer and site perturbations to both matrices. Hold layer (task+site) mod 4. 32 Gaussian training inputs per seen context and 64 independent test per context. Full batch Adam .02 500 updates each. Mean world relative RMS errors seen and held."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all float32 parameters including embeddings and bases",
+      "mode and version"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if both errors within .02 of MLP, both 5% lower than best FiLM, paired mixing and two-atom, with smaller payload than MLP.",
+  "failure_gate": "FAIL if either error >.05 above MLP or no held improvement over best FiLM or paired mixing. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Reopen ab20b8d5 via activation insertion and matched mixing. Fixed-budget synthetic mechanism only, no language, native HyperFormer++ or capacity claims."
+  ]
+}
