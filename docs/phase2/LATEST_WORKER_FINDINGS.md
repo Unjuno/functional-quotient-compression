@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1149 · PROMISING · 2026-12-28
+
+MA-1149 PROMISING descriptor gate only. Image paths explain DRR gains over distance.
+
+Three held rooms. Material spelling confound. No native TA-RIR or waveform claim. [Report](../../experiments/mirror_applications/ma-1149-topology/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1149-topology/VERIFICATION.json)
+
 ### MA-1148 · FAIL · 2026-12-28
 
 MA-1148 FAIL. Explicit envelope recovers decay. Room-only beats source and channel factors on LSD.

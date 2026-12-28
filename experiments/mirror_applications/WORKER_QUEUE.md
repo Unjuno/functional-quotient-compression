@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1148
+## Current handoff — 2026-12-28, MA-1149
+
+MA-1149 PROMISING descriptor gate only. Image paths explain DRR gains over distance. Three held rooms. Material spelling confound. No native TA-RIR or waveform claim.
+
+Proceed to MA-1150 (PA411). Pruned multipole sharing.
+
+## Previous handoff — 2026-12-28, MA-1148
 
 MA-1148 FAIL. Explicit envelope recovers decay. Room-only beats source and channel factors on LSD. Two measured configurations, angular IDs and channels.
 
