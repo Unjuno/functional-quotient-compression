@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-1005",
+  "title": "Held metal family conservative transfer",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "8735f6df687c4572da267d96d118f925ac5ba96d",
+  "hypothesis": "A coordination-length conditioned correction beats frozen and fixed radial corrections in held metal force MAE without destabilizing short NVE rollouts.",
+  "physical_object": "MACE-MP small plus conservative radial correction",
+  "mirror_coordinate": "nearest neighbor length from the element FCC reference lattice",
+  "logical_multiplicity": "different elemental cluster potentials",
+  "prior_art_refs": [
+    "PA296",
+    "PA297",
+    "PA298",
+    "PA299",
+    "PA300",
+    "PA301"
+  ],
+  "controls": [
+    "frozen",
+    "fixed radial ridge",
+    "sparse four-term radial refit",
+    "global force and energy rescaling"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1005
+    ],
+    "selection_metric": "Smoke only on Cu Ag Al. No held elements."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      100501,
+      100502,
+      100503
+    ],
+    "locked_before_access": true,
+    "selection": "ASE 3.30.0 LGPL EMT-generated four-atom tetrahedra, 8 Gaussian displacements std .06 A per element. Fit Cu Ag Al. Hold Ni Pd Pt (entire group 10) out of adaptation. Compare forces and relative energies vs ideal tetrahedron, 12 Gaussian radial terms on 1.8\u20134 A width .25 A, Mirror rescales by 2.7/reference distance. Ridge 1e-4 on force components. Run 20 velocity Verlet steps .5 fs on first held geometry per element with identical initial momenta across methods at 100K."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "MACE-MP checkpoint once",
+      "128 byte header",
+      "float64 weights, sparse indices and element reference lengths"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if group 10 mean force MAE improves by 10% vs frozen and fixed ridge with peak absolute NVE drift <.001 eV/atom across all runs.",
+  "failure_gate": "FAIL if force MAE no better than frozen or fixed radial, or peak NVE drift >.01 eV/atom. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Generated EMT benchmark, not experimental or DFT ground truth. Holdout applies only to adaptation. Restricted MACE-MP screen without NequIP or MatterSim comparison."
+  ]
+}
