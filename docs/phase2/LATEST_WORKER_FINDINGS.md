@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1133 · FAIL · 2026-12-28
+
+MA-1133 FAIL screen. No profile gain over local noise conditioning. Simple mean wins on two smoother crops.
+
+Four ISO400 crops from three scenes. No native replication. [Report](../../experiments/mirror_applications/ma-1133-raw-noise/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1133-raw-noise/VERIFICATION.json)
+
 ### MA-1132 · FAIL · 2026-12-28
 
 MA-1132 FAIL. Reduced round-trip error does not ensure paired reconstruction. Separate codes improve inverse for 48 B.

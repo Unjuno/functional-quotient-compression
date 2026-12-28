@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1132
+## Current handoff — 2026-12-28, MA-1133
+
+MA-1133 FAIL screen. No profile gain over local noise conditioning. Simple mean wins on two smoother crops. Four ISO400 crops from three scenes. No native replication.
+
+Proceed to MA-1134 (PA398, PA397). Measured lens calibration.
+
+## Previous handoff — 2026-12-28, MA-1132
 
 MA-1132 FAIL. Reduced round-trip error does not ensure paired reconstruction. Separate codes improve inverse for 48 B. Three cameras, pooled patches and CPU proxy.
 
