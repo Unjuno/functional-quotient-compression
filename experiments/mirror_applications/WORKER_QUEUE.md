@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1135
+## Current handoff — 2026-12-28, MA-1136
+
+MA-1136 FAIL screen. Scalar adaptation slower to recover than explicit system ID. One-axis simulation only. No native legged evidence.
+
+Proceed to MA-1137 (PA400). Estimated dynamics and universal policy.
+
+## Previous handoff — 2026-12-28, MA-1135
 
 MA-1135 NOT ESTABLISHED. Two-coordinate code dominates full on mean quality and storage only. Fixed basis loses. One enrolled phone, reused captures and no native comparison.
 

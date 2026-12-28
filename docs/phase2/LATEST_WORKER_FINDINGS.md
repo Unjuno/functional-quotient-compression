@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1136 · FAIL · 2026-12-28
+
+MA-1136 FAIL screen. Scalar adaptation slower to recover than explicit system ID.
+
+One-axis simulation only. No native legged evidence. [Report](../../experiments/mirror_applications/ma-1136-history/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1136-history/VERIFICATION.json)
+
 ### MA-1135 · NOT ESTABLISHED · 2026-12-28
 
 MA-1135 NOT ESTABLISHED. Two-coordinate code dominates full on mean quality and storage only. Fixed basis loses.
