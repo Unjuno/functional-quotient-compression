@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1100 · NOT ESTABLISHED · 2026-12-28
+
+MA-1100 NOT ESTABLISHED. Clustered dense restores synthetic residuals, diagonal View error exceeds .92.
+
+Oracle family IDs. No GPU or language TTFT. [Report](../../experiments/mirror_applications/ma-1100-adapter-serving/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1100-adapter-serving/VERIFICATION.json)
+
 ### MA-1099 · FAIL · 2026-12-28
 
 MA-1099 FAIL. G24 loses held digit accuracy to the dense core despite saving 2560 bytes per ten tasks.
