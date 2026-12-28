@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1124 · PROMISING · 2026-12-28
+
+MA-1124 PASS for invariance only. No new functions in either model.
+
+Frozen Nations embeddings. Joint diagonal phase group. [Report](../../experiments/mirror_applications/ma-1124-gauge/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1124-gauge/VERIFICATION.json)
+
 ### MA-1122 · FAIL · 2026-12-28
 
 MA-1122 FAIL. Product composition beats rotations at lower cost. No-message beats View in all three splits.
