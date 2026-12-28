@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-749
+## Current handoff — 2026-12-28, MA-756
+
+MA-756 FAIL. State phase loses to static gains on pixel error. Single-step digit denoising, no native diffusion claim.
+
+Proceed to MA-757 (PA190, PA191). Hold out noise and control pairs.
+
+## Previous handoff — 2026-12-28, MA-749
 
 MA-749 FAIL. Private diagonal outperforms gated rank two for rare relations. 13 rare test links and three model seeds.
 

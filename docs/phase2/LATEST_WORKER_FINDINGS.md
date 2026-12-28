@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-756 · FAIL · 2026-12-28
+
+MA-756 FAIL. State phase loses to static gains on pixel error.
+
+Single-step digit denoising, no native diffusion claim. [Report](../../experiments/mirror_applications/ma-756-control/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-756-control/VERIFICATION.json)
+
 ### MA-749 · FAIL · 2026-12-28
 
 MA-749 FAIL. Private diagonal outperforms gated rank two for rare relations.
