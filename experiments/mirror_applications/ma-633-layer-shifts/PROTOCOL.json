@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-633",
+  "title": "Layer transport by discrete cyclic addresses",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "3abd76851a0584283b03cbe2e17f09a3c9421ee0",
+  "hypothesis": "Registering layers by learned cyclic shifts before coding preserves per-fact update efficacy more cheaply than joint SVD and a transported full table even under off-orbit drift.",
+  "physical_object": "One canonical edit table represented by a rank-six basis across four layer frames",
+  "mirror_coordinate": "Discrete layer shifts estimated on twelve keys, plus fact coefficients",
+  "logical_multiplicity": "16 one-hot edit keys at four layers",
+  "prior_art_refs": [
+    "PA136"
+  ],
+  "controls": [
+    "direct",
+    "joint SVD rank 6 and 12",
+    "separate SVD rank 6",
+    "cyclic shifted full table",
+    "shared mean",
+    "shifted mean plus sparse private residual"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      633
+    ],
+    "selection_metric": "Smoke only, no tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      63301,
+      63302,
+      63303
+    ],
+    "locked_before_access": true,
+    "selection": "Reuse MA632 parent generator and diagonal holdout, private ranks 0/2/4/8/16. Four paid bases. Roll parent updates by random layer shifts and add independent Gaussian drift at 0 or .15 relative norm. Fit shifts on off-diagonal keys vs layer zero. Average aligned layers and project onto top six training modes. All target codes paid. Sparse control top two residual taps per layer/key. Mean diagonal relative error, normalized one-hot locality. Primary private rank four, both drifts."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "MA632 compressed NPZ float32 bases, updates, codes and modes",
+      "uint8 addresses and edit ids, schema"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if both primary errors <=.10, zero leakage, cheaper full payload than direct, separate and shifted full table and better error than joint rank six.",
+  "failure_gate": "FAIL if either primary error >.12, any leakage, no saving against shifted full or no improvement over joint rank six. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic update compression only. Shift-aligned positive control, no pretrained MEMIT, no unseen-fact inference. Diagnostic 2026-11-03 reopened via non-linear discrete registration."
+  ]
+}
