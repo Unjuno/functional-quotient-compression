@@ -1,0 +1,1 @@
+Pre-freeze development correction. A false trigger must apply the requested condition translation, not the true template translation. Updated route and reran development. No tuning. All controls use the same packed slots including unused zero shifts.
