@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-758
+## Current handoff — 2026-12-28, MA-773
+
+MA-773 FAIL. Exact inverse cancellation saves work but native simplification matches it. Synthetic signed schedules, no density claim.
+
+Review MA-776 (PA201, PA96, PA97). Compare shared and per-behavior invertible steering.
+
+## Previous handoff — 2026-12-28, MA-758
 
 MA-758 FAIL. Early fusion saves matrix operations but misses independent quality. Single-step digit proxy. Native output fusion matches unfused predictions.
 

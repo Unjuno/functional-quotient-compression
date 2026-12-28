@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-773 · FAIL · 2026-12-28
+
+MA-773 FAIL. Exact inverse cancellation saves work but native simplification matches it.
+
+Synthetic signed schedules, no density claim. [Report](../../experiments/mirror_applications/ma-773-inverse/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-773-inverse/VERIFICATION.json)
+
 ### MA-758 · FAIL · 2026-12-28
 
 MA-758 FAIL. Early fusion saves matrix operations but misses independent quality.
