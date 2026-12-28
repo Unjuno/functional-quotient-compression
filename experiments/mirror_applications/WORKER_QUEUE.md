@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-992
+## Current handoff — 2026-12-28, MA-993
+
+MA-993 PROMISING. Angular interpolation with spectral PCA compresses measured listener fields. Log spectra only, no perceptual test. Standard factorization.
+
+Proceed to MA-994. Evaluate dynamic head pose and phase continuity.
+
+## Previous handoff — 2026-12-28, MA-992
 
 MA-992 FAIL. Latent precision is adequate but shape prediction misses the population baseline. Measured complete cases, linear autoencoder, spectral direction matching only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-993 · PROMISING · 2026-12-28
+
+MA-993 PROMISING. Angular interpolation with spectral PCA compresses measured listener fields.
+
+Log spectra only, no perceptual test. Standard factorization. [Report](../../experiments/mirror_applications/ma-993-direction/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-993-direction/VERIFICATION.json)
+
 ### MA-992 · FAIL · 2026-12-28
 
 MA-992 FAIL. Latent precision is adequate but shape prediction misses the population baseline.
