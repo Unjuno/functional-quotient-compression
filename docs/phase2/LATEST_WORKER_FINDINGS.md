@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1077 · FAIL · 2026-12-28
+
+MA-1077 FAIL. Ephemeral addition outperforms persistent user and rotation.
+
+Sampled ranking only. No privacy guarantee or native HSTU. [Report](../../experiments/mirror_applications/ma-1077-session/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1077-session/VERIFICATION.json)
+
 ### MA-1074 · FAIL · 2026-12-28
 
 MA-1074 FAIL. Low optimizer state does not preserve AUC.

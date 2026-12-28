@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1074
+## Current handoff — 2026-12-28, MA-1077
+
+MA-1077 FAIL. Ephemeral addition outperforms persistent user and rotation. Sampled ranking only. No privacy guarantee or native HSTU.
+
+Proceed to MA-016 role composition.
+
+## Previous handoff — 2026-12-28, MA-1074
 
 MA-1074 FAIL. Low optimizer state does not preserve AUC. Same timeline, three seeds. Dense raw ID controls.
 
