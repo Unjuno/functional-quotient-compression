@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1002",
+  "title": "Cross-functional frozen MACE-MP readout",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a3dc3080b2254ee2b36323f74bd4b3dfa65a4bcf",
+  "hypothesis": "Rank-one centered calibration of a frozen MACE-MP descriptor readout retains independent functional energy and force accuracy at smaller serialized bytes.",
+  "physical_object": "MACE-MP small 2023-12-10 frozen 128-L0 plus 16 uniformly spaced invariant channels",
+  "mirror_coordinate": "one residual coefficient per functional",
+  "logical_multiplicity": "PBE, BLYP, PBE0, B3LYP H2 reference potentials",
+  "prior_art_refs": [
+    "PA297",
+    "PA300",
+    "PA301"
+  ],
+  "controls": [
+    "frozen MACE offset only",
+    "shared correction",
+    "independent ridge readout",
+    "sparse four-channel refit per functional",
+    "rank two"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1002
+    ],
+    "selection_metric": "Smoke only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      100201,
+      100202,
+      100203
+    ],
+    "locked_before_access": true,
+    "selection": "Gas phase H2, PySCF restricted DFT STO-3G grid level 1. Per seed 10 train 10 held uniform distances .65 to 1.35 angstrom. Subtract separate training means per functional and backbone before fitting. Joint energy and bond force ridge penalty 1e-6, multiply derivative rows by .1 angstrom, central descriptor derivative step .0001. SVD centered independent corrections. Sparse control four largest coefficient magnitudes then refit."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "official serialized checkpoint once",
+      "128 byte header",
+      "float64 calibration offsets, readouts, bases, codes and sparse indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if rank one mean held MAE within .002 eV and .02 eV/A of independent, beats shared and sparse force MAE by 10%, and smaller total than independent.",
+  "failure_gate": "FAIL if rank one >.01 eV or .1 eV/A worse than independent, no force gain vs shared or no byte reduction. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Small basis H2 interpolation only. No XC transfer outside this interval. Sparse readout refit, no backbone fine-tuning."
+  ]
+}
