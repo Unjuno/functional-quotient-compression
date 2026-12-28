@@ -1,0 +1,1 @@
+No tuning. Unit l1 radial scaling is sufficient for scalar contractivity. Compare against zero output NMSE 1 to diagnose collapse. All controls execute common fit preprocessing. MAC counts cover learned matrix products only.
