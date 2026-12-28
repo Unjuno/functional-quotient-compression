@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1110
+## Current handoff — 2026-12-28, MA-1111
+
+MA-1111 FAIL. Full residual and replay exact, rank16 still misses error bound. Synthetic CPU attention only.
+
+Proceed to MA-1112 (PA364, PA365, PA155, PA154). Physical alias audit.
+
+## Previous handoff — 2026-12-28, MA-1110
 
 MA-1110 NOT ESTABLISHED. First-layer lazy hybrid matches native to 1.34e-15. Full neutral reuse error .350. Synthetic two-layer CPU screen only.
 

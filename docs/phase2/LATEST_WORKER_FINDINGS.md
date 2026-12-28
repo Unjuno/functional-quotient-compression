@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1111 · FAIL · 2026-12-28
+
+MA-1111 FAIL. Full residual and replay exact, rank16 still misses error bound.
+
+Synthetic CPU attention only. [Report](../../experiments/mirror_applications/ma-1111-neutral-cache/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1111-neutral-cache/VERIFICATION.json)
+
 ### MA-1110 · NOT ESTABLISHED · 2026-12-28
 
 MA-1110 NOT ESTABLISHED. First-layer lazy hybrid matches native to 1.34e-15. Full neutral reuse error .350.
