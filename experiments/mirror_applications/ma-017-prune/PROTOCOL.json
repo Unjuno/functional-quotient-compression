@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-017",
+  "title": "Learn many then prune role experts",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ec701736ce391243b9e23ca789634f0f7df0d9a5",
+  "hypothesis": "Learning nine role views then pruning to three by calibration MSE beats direct three views at equal update count.",
+  "physical_object": "four GELU 16-32-16 FFNs",
+  "mirror_coordinate": "three retained output angles and paid nearest-view dispatch",
+  "logical_multiplicity": "nine role pairs times four routes",
+  "prior_art_refs": [
+    "PA01",
+    "PA02",
+    "PA03"
+  ],
+  "controls": [
+    "full independent top1",
+    "hard tie",
+    "direct three row views",
+    "nine unpruned views",
+    "fixed first three retained",
+    "nine scalar gates"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      17000
+    ],
+    "selection_metric": "Smoke only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      17011,
+      17012,
+      17013
+    ],
+    "locked_before_access": true,
+    "selection": "MA016 fixed router and aligned/private teachers. All nine pairs observed. Adam .003 600 updates, 128 examples each. After 400 updates choose three of nine angles minimizing calibration MSE over 2304 new examples with best per-role dispatch. Fine tune survivors 200 steps with Adam reset for all. Test MSE over 4608."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "serialized FFNs, fixed router, retained views and dispatch, method"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean MSE >10% better than row and fixed pruning and tie, within 10% unpruned and smaller than unpruned.",
+  "failure_gate": "FAIL if aligned MSE no better than direct row or fixed prune or bytes >= unpruned. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic fixed router, no learned routing, fixed budget, no capacity claim."
+  ]
+}
