@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-040",
+  "title": "Continual growth",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e9fbc8cf80d7c2343ca587002e2c536309848671",
+  "hypothesis": "A residual threshold chooses when to append a private adapter while retaining prior tasks and saving bytes.",
+  "physical_object": "Frozen projection and rank four template",
+  "mirror_coordinate": "Continual growth",
+  "logical_multiplicity": "Eight sequential tasks",
+  "prior_art_refs": [
+    "PA04",
+    "PA05",
+    "PA06"
+  ],
+  "controls": [
+    "bank",
+    "hyper",
+    "angle",
+    "fixed",
+    "linear"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      40000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      40011,
+      40012,
+      40013
+    ],
+    "locked_before_access": true,
+    "selection": " Eight tasks. Gaussian delta noise .01, 512 test inputs per task, independent private negative. MA023 known rotation template. Sequential tasks alternating aligned and independent. Append angle if noisy residual RMSE <=.025 else independent rank four factors. Compare fixed four private slots assigned to first four, all-angle and all-bank, online rank-two coefficient hypernetwork with fixed harmonic basis and analogous linear coefficient fallback. Score every prefix for retention and cumulative bytes."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "template",
+      "flags",
+      "task codes and private factors",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mixed final MSE within 10% bank or better and below linear, fixed and angle, bytes <75% bank, zero forgetting.",
+  "failure_gate": "FAIL if mixed MSE worse than 1.2x bank or no gain over fixed or forgetting. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Append-only, no retraining, synthetic noisy deltas."
+  ]
+}
