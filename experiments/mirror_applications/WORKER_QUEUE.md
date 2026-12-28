@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-037
+## Current handoff — 2026-12-28, MA-038
+
+MA-038 FAIL. Ordinary phase products match. Known rank template, limited angular range.
+
+Proceed to MA-039 redundancy pruning.
+
+## Previous handoff — 2026-12-28, MA-037
 
 MA-037 PROMISING for matched layer rotations. Known A B, synthetic noisy weights.
 

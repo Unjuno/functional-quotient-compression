@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-038 · FAIL · 2026-12-28
+
+MA-038 FAIL. Ordinary phase products match.
+
+Known rank template, limited angular range. [Report](../../experiments/mirror_applications/ma-038-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-038-mix/VERIFICATION.json)
+
 ### MA-037 · PROMISING · 2026-12-28
 
 MA-037 PROMISING for matched layer rotations.
