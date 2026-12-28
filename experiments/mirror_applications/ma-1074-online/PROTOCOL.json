@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-1074",
+  "title": "Online hashed embedding drift",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "cf95ad50119a33e0e2d682b10e7e63eeb1ddc8e8",
+  "hypothesis": "A window-specific diagonal item embedding scale improves prequential AUC over frozen and item bias controls at lower optimizer bytes than incremental lookup.",
+  "physical_object": "DHE-style deterministic 64-feature hash MLPs, user and item, 16D output",
+  "mirror_coordinate": "online 16D item scale",
+  "logical_multiplicity": "successive time window rating classifiers",
+  "prior_art_refs": [
+    "PA338",
+    "PA340",
+    "PA342"
+  ],
+  "controls": [
+    "frozen",
+    "per-item bias",
+    "incremental item lookup residual",
+    "full DHE tuning",
+    "ordinary diagonal interaction weights"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1074
+    ],
+    "selection_metric": "Smoke on first 60% only. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      107401,
+      107402,
+      107403
+    ],
+    "locked_before_access": true,
+    "selection": "MovieLens latest-small ratings chronological. Train first 50% then score before updating each 10% window, timestamp ties kept together. Rating >=4. Adam .003 batch512, pretrain 5 epochs then one per online window. Mean within-window AUC and lag until exceeding frozen AUC. Three initialization seeds same timeline."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "serialized inference weights, hash coefficients, ID metadata",
+      "optimizer measured separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean AUC >.003 above frozen, bias and ordinary diagonal, within .003 of incremental lookup, smaller optimizer.",
+  "failure_gate": "FAIL if no gain over frozen or ordinary diagonal matches within .001 or wins. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Explicit ratings only. No causal drift attribution. No MovieLens 1M confirmation."
+  ]
+}
