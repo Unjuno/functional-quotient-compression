@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-1118",
+  "title": "Tensor core and context transfer",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4d90e84f605d143bf6624a4549aba8196c79033c",
+  "hypothesis": "A two-dimensional relation code lifted into four Tucker coefficients by regional rotation preserves native MRR on held family-entity blocks at lower total bytes.",
+  "physical_object": "Nations width16 entities and four-slice Tucker core",
+  "mirror_coordinate": "Head region angles rotation of two-coordinate relation codes into paired planes",
+  "logical_multiplicity": "Family-context operators over 55 relations",
+  "prior_art_refs": [
+    "PA384",
+    "PA383"
+  ],
+  "controls": [
+    "TuckER width4",
+    "TuckER width2",
+    "regional gain",
+    "regional additive coefficients",
+    "ComplEx"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1118
+    ],
+    "selection_metric": "Mask, rotation and rank checks only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      111801,
+      111802,
+      111803
+    ],
+    "locked_before_access": true,
+    "selection": "Nations training positives. Group relation names by removing leading rel and trailing digits. Seeded shuffle families then assign round-robin to four folds. Random permutation of entities into four groups. Withhold all facts with either endpoint in corresponding group for each family. Remove both directions from all training loss. Evaluate these positives, both directions filtered by all known facts. MA1116 geography for candidate head context. Float32 Adam .03 200 full steps balanced BCE. View expands two coefficients to concat(code*cos(angle),code*sin(angle)), two angles per geography. Gain concatenates code and code*gain. Additive concatenates code and region bias."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "mappings",
+      "entity table",
+      "all core slices",
+      "relation codes",
+      "context lookup and parameters"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if View within .01 of Tucker4 and beats gain, additive and Tucker2 by .01 overall MRR at fewer bytes than Tucker4.",
+  "failure_gate": "NOT ESTABLISHED for native Tucker4 below .25 MRR or reload mismatch. Otherwise FAIL if missed.",
+  "boundaries": [
+    "Crossed family-entity holdout, entities and families may each be seen separately. Names proxy families. Same Nations corpus."
+  ]
+}
