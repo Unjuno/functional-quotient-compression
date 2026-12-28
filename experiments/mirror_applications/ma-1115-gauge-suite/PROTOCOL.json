@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-1115",
+  "title": "Gauge sensitivity across numerical ranks",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "68e73ab2ffe4de33b8238dd7039d2214b94b711b",
+  "hypothesis": "Product-derived SVD descriptors and common basis decisions remain invariant to GL(4) changes even for masked factors.",
+  "physical_object": "Eight synthetic 32x32 task updates with four-column factors",
+  "mirror_coordinate": "Two common left directions with per-task coefficients",
+  "logical_multiplicity": "Eight updates with effective ranks 0 through 4",
+  "prior_art_refs": [
+    "PA358",
+    "PA359",
+    "PA360",
+    "PA367"
+  ],
+  "controls": [
+    "raw factor averaging",
+    "projector consensus",
+    "product joint SVD",
+    "independent factors",
+    "oracle per-task SVD2"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1115
+    ],
+    "selection_metric": "Codec and identity checks"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      111501,
+      111502,
+      111503
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian factors. First two left columns common plus .05 noise, remaining left columns scaled .15. Mask both factors to ranks 0,1,2,3,4,4,3,2. Haar QR rotations times geometric singular values times independent rotation, conditions 1,1e2,1e4,1e6,1e8. Three independent draws per condition and seed. Float64 main and float32 stress. Product SVD numerical cutoff 1e-8 of bank largest singular value. Evaluate maximum absolute drift in individual and shared projectors, output on 64 Gaussian vectors, reconstruction and storage verdict versus identity. Verdict requires relative bank Frobenius error <=.25 and fewer serialized bytes than independent."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "dtype, method, task IDs and shapes",
+      "all factors or basis and coefficients"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING diagnostic if both product methods preserve verdicts and ranks, projector and output absolute errors <=1e-6 in float64 through 1e6.",
+  "failure_gate": "NOT ESTABLISHED for identity or reload failure. FAIL if primary missed. Float32 and condition 1e8 stress separate.",
+  "boundaries": [
+    "Synthetic numerical falsification, no neural capacity or optimizer claim."
+  ]
+}
