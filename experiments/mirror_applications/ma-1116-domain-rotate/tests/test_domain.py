@@ -18,3 +18,17 @@ class Model(unittest.TestCase):
         a = scores("phase", [e, r, d], reg)
         for i in range(5):
             t.testing.assert_close(a[:, i], scores("native", [e, r + d[reg[i]]])[:, i])
+
+
+class Audit(unittest.TestCase):
+    def test_table(self):
+        a = json.loads(Path("runs/fresh.json").read_text())
+        assert len(a) == 18 and {r["seed"] for r in a} == {111601, 111602, 111603}
+        assert list(
+            csv.DictReader(Path("RESULTS_CORE.csv").read_text().splitlines())
+        ) == [{k: str(v) for k, v in r.items()} for r in a]
+        for r in a:
+            assert r["train"] + r["test"] == 1592
+            self.assertAlmostEqual((r["head"] + r["tail"]) / 2, r["mrr"], places=6)
+            if r["method"] == "view":
+                assert r["bytes"] == 4704 + 14 + 128 + 10 * r["seen"]
