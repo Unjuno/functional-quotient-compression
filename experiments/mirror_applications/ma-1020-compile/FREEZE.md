@@ -1,0 +1,1 @@
+No tuning. Qiskit 2.6.3, single Rayon thread. Ideal output validation for every layout. Report analytical 1024-shot variance rather than hardware samples. Native portfolio and Mirror share the search routine.
