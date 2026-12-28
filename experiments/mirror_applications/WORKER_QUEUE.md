@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-633
+## Current handoff — 2026-12-28, MA-634
+
+MA-634 FAIL. Alternating median prototypes miss clean additive structure. Synthetic edit coding, not a rejection of sparse correction.
+
+Review MA-660 (PA129, PA144) for a distinct test-time context mechanism.
+
+## Previous handoff — 2026-12-28, MA-633
 
 MA-633 FAIL. Discrete layer registration loses fidelity under dense drift. Synthetic edits with known one-hot keys. No pretrained MEMIT claim.
 

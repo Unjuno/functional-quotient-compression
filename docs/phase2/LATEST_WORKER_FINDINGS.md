@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-634 · FAIL · 2026-12-28
+
+MA-634 FAIL. Alternating median prototypes miss clean additive structure.
+
+Synthetic edit coding, not a rejection of sparse correction. [Report](../../experiments/mirror_applications/ma-634-exceptions/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-634-exceptions/VERIFICATION.json)
+
 ### MA-633 · FAIL · 2026-12-28
 
 MA-633 FAIL. Discrete layer registration loses fidelity under dense drift.
