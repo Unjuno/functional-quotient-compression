@@ -1,0 +1,1 @@
+No tuning. Training positions are distinct source-receiver pairs. Evaluation deduplicates receivers. Add the condition as a translation after residual flow sampling. Energy score uses the empirical distribution including diagonal terms.
