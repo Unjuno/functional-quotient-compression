@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-681",
+  "title": "Causal shared prefix schedule with phase offsets",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ce60aa49c8dbe0511dba63fb0e7de3ef85583bd4",
+  "hypothesis": "Evaluate identical causal recurrent prefixes once, branch states at divergence, and reuse phase offsets to improve throughput over both dense parallel and native prefix caching.",
+  "physical_object": "Shared tanh recurrence with 64 channels and 32 streams",
+  "mirror_coordinate": "Stream-specific phase offset into periodic bias after prefix fork",
+  "logical_multiplicity": "32 independent causal continuations with distinct clocks",
+  "prior_art_refs": [
+    "PA153",
+    "PA10"
+  ],
+  "controls": [
+    "dense role and time table",
+    "dense periodic offsets",
+    "native prefix cache with table",
+    "native prefix cache with dynamic offsets",
+    "serial streams"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      681
+    ],
+    "selection_metric": "Check schedule on development, no tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      68101,
+      68102,
+      68103
+    ],
+    "locked_before_access": true,
+    "selection": "256 steps, identical inputs for first 0/128/224 and independent tails. Shared phases until fork, period 8. Compare precomputed offset indices to per-step native indexing and full table. Time median of seven rotating-order CPU batches including prefix processing and index construction. Check relative RMS vs serial and perturb last stream suffix to check causality. Primary 224."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 recurrent weights and bias tables or periodic basis, uint8 offsets and schema",
+      "temporary schedule and recurrent states separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if max relative RMS <1e-5 and zero leakage, primary throughput 10% above fastest native at fewer bytes than table.",
+  "failure_gate": "FAIL if leakage or error >=1e-5 or no primary throughput gain over fastest native. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic common prefixes explicitly known, CPU only. No trained multi-stream LLM claim."
+  ]
+}
