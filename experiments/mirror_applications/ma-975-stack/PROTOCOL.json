@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-975",
+  "title": "Fixed diffractive stack programming",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a6e572ec6933d17cc19e601fde67c8ef9c496101",
+  "hypothesis": "A low-rank control table retains optical classification within two points and reduces total bytes and physical switching energy vs native independent programming.",
+  "physical_object": "two fixed 8x8 phase layers with one programmable 8x8 plane between them",
+  "mirror_coordinate": "four task coefficients on a learned control basis",
+  "logical_multiplicity": "16 detector permutations",
+  "prior_art_refs": [
+    "PA287"
+  ],
+  "controls": [
+    "native float32",
+    "native 8-bit",
+    "native 4-bit",
+    "shared program",
+    "rank eight"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      975
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      97501,
+      97502,
+      97503
+    ],
+    "locked_before_access": true,
+    "selection": "Four Gaussian spots with iid .08 input amplitude noise. 16 random distinct class permutations. Fixed random phase plates, unitary FFT propagation, quadrant intensity readout. Optimize independent programmable phases via Adam .08 120 steps on 8 inputs/class. Compile centered SVD and uniform quantization. Test 128 new inputs/class. Count phase changes >.01 rad wrapped."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "two float32 plates",
+      "phase programs or basis, mean and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "Physical success requires measured energy reduction, accuracy within .02 of native and smaller total bytes than uint8.",
+  "failure_gate": "FAIL if mean accuracy falls >.05 below native or bytes >= uint8. Otherwise NOT ESTABLISHED without energy measurement.",
+  "boundaries": [
+    "PA287 mechanism proxy. No physical switching measurement. Two fixed layers, one electronic phase plane, no physical repositioning."
+  ]
+}
