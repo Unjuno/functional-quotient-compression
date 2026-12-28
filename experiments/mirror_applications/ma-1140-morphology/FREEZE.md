@@ -1,0 +1,1 @@
+Corrected incomplete tree before development. No tuning. Added diagnostic before fresh using the known two-dimensional operator span, fitted from the same measured estimates, with the same paid layout. No gate changes.
