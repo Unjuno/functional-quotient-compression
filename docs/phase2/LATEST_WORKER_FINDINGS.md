@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-957 · FAIL · 2026-12-28
+
+MA-957 FAIL. Steering transfers, paired angles cannot express task-specific radii.
+
+Synthetic C4 patch scores. Unit pairs favor Mirror. [Report](../../experiments/mirror_applications/ma-957-cross/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-957-cross/VERIFICATION.json)
+
 ### MA-956 · PROMISING · 2026-12-28
 
 MA-956 PROMISING. Four-axis codebook helps versus uniform quantization at 72 bytes.

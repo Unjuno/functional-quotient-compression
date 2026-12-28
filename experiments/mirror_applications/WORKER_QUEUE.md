@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-956
+## Current handoff — 2026-12-28, MA-957
+
+MA-957 FAIL. Steering transfers, paired angles cannot express task-specific radii. Synthetic C4 patch scores. Unit pairs favor Mirror.
+
+Proceed to MA-958 (PA294). Compare learned symmetry breaking with free consistency.
+
+## Previous handoff — 2026-12-28, MA-956
 
 MA-956 PROMISING. Four-axis codebook helps versus uniform quantization at 72 bytes. Clustered synthetic reflections, scalar quantization effect, slower than native.
 
