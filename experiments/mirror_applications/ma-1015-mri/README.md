@@ -1,0 +1,5 @@
+# MA-1015 | Multicoil calibration benchmark
+
+PA302–305 and PA307 motivate a restricted learned prior with explicit measurement projection and self-supervised site fitting. The phantom, sensitivity generator and CNN are adapted from MA-1012. Masks sample 8 of 32 columns with the low frequencies at unshifted FFT indices 0,1,30,31. One acquired outer line supplies calibration loss. Each adaptation sees 128 example presentations per site. Scoring uses all eight lines on different examples. The learned arms use 516096 convolution MACs plus coil transforms. Rotation adds two feature-pair rotations at each pixel. Three complex64 sensitivity maps cost 49152 bytes. The input includes the measurement and sampling mask. The serialized method header fixes architecture and placement. Calibration time covers all three sites. PSNR uses unit peak and SSIM uses 7 by 7 uniform valid windows on magnitude.
+
+Use CPU PyTorch and NumPy in a scratch checkout with PYTHONPATH=source. Run `python -m unittest discover -s tests`, `python source/mri.py development`, then `python source/mri.py fresh`. Synthetic phantoms only. No patient data or clinical validation.
