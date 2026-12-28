@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-677",
+  "title": "Private correction on the negative branch",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "18a08cf42077a78a275b746c494c5d7e0c4da8da",
+  "hypothesis": "Routing private rank-one updates only on the rejected side of a task threshold recovers held quality beyond unconditional private LoRA, input gates and rectifiers.",
+  "physical_object": "Eight shifted folded atoms with optional task-private projection pairs",
+  "mirror_coordinate": "Task-selected negative half-space from the strongest folded response and a private signed residual",
+  "logical_multiplicity": "12 tasks with conditional private corrections",
+  "prior_art_refs": [
+    "PA148",
+    "PA18"
+  ],
+  "controls": [
+    "fold only",
+    "rectifier only",
+    "rectifier with private LoRA",
+    "fold plus unconditional LoRA",
+    "fold with learned sigmoid gate",
+    "private only rank eight",
+    "fold plus random gate"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      677
+    ],
+    "selection_metric": "Sanity only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      67701,
+      67702,
+      67703
+    ],
+    "locked_before_access": true,
+    "selection": "MA676 GELU worlds with new seeds. Train eight atoms 500 full batch Adam .02 steps without pruning. Private ranks 1,2,4. Gate on sign of pre-fold scalar with largest absolute scaled response. Random gate sign of input coordinate zero. Learned gate one vector per task. Evaluate relative RMS, gate fraction and payload. Primary rank two."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 shared projections, task parameters, private matrices and gates, header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if rank two 5% lower error than unconditional, random and learned gates and beats private rectifier at fewer bytes than private-only rank eight.",
+  "failure_gate": "FAIL if no improvement over unconditional or random or worse than private rectifier by .05. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic GELU teacher, fixed updates. Hard gate has no gradient through selection. No LoRAHub or VeRA replication."
+  ]
+}
