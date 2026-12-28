@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-991
+## Current handoff — 2026-12-28, MA-992
+
+MA-992 FAIL. Latent precision is adequate but shape prediction misses the population baseline. Measured complete cases, linear autoencoder, spectral direction matching only.
+
+Proceed to MA-993. Redesign around observed acoustic anchors and explicit angular interpolation.
+
+## Previous handoff — 2026-12-28, MA-991
 
 MA-991 FAIL. Sparse listener offsets miss both nearest and averaged retrieval. Spectral retrieval screen only. No neural RANF reproduction.
 

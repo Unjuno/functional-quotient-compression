@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-992 · FAIL · 2026-12-28
+
+MA-992 FAIL. Latent precision is adequate but shape prediction misses the population baseline.
+
+Measured complete cases, linear autoencoder, spectral direction matching only. [Report](../../experiments/mirror_applications/ma-992-shape/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-992-shape/VERIFICATION.json)
+
 ### MA-991 · FAIL · 2026-12-28
 
 MA-991 FAIL. Sparse listener offsets miss both nearest and averaged retrieval.
