@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-1103",
+  "title": "Sparse vector bank with rotation after composition",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "699a16232cd80885944797cbfc252639c57ef5db",
+  "hypothesis": "One angle per 16-vector chunk after sparse bank composition beats matched scalar gains and native VB-LoRA at lower total bytes than rank one.",
+  "physical_object": "Frozen digits parity MLP and 32 shared trainable vectors of length 16",
+  "mirror_coordinate": "Adjacent pairs rotated by a learned angle per chunk",
+  "logical_multiplicity": "Ten binary task adapters",
+  "prior_art_refs": [
+    "PA354"
+  ],
+  "controls": [
+    "VB-LoRA top2 softmax shared bank",
+    "same bank plus gain",
+    "VeRA rank8",
+    "rank1",
+    "rank2"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1103
+    ],
+    "selection_metric": "Only check sparse codec and identity"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      110301,
+      110302,
+      110303
+    ],
+    "locked_before_access": true,
+    "selection": "MA1098 parity and stratified split recipe, 100 Adam full batch steps per stage .01 float64 balanced BCE. Ten tasks train jointly with independent selectors over shared bank. Rank two 64 by 2 factors in 16-vector chunks. Same initial bank and logits for VB, rotation, gain. Evaluate all ten tasks on disjoint images. Mean class-balanced NLL then seed."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "shape and method metadata",
+      "shared vectors",
+      "uint8 top2 selector IDs and float64 weights",
+      "angles or gain",
+      "VeRA seed"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING CPU signal if View NLL .01 below both gate and VB, within .02 rank one and smaller than rank one. GPU timing needed for serving claims.",
+  "failure_gate": "NOT ESTABLISHED on rank2 accuracy below .75, reload mismatch or invalid native selector. Else FAIL on miss.",
+  "boundaries": [
+    "Small CPU mechanism screen. No GPU deployment claim."
+  ]
+}
