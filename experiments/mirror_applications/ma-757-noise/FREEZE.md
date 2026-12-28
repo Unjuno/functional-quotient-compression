@@ -1,0 +1,1 @@
+No tuning. Primary averages over four withheld diagonal cells. Shift stress keeps each Cartesian index and offsets continuous sigma by .1. Linear gains share each gain across channel pairs. Moment diagnostic is diagonal pixel Gaussian distance per coordinate.
