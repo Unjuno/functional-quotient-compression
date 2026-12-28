@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-660",
+  "title": "Phase-only writable predictor for online drift",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "990bfb8c06c1e0cbf0131224295a2c363706837c",
+  "hypothesis": "Updating only eight spectral phases via projection tracks rotating sequence dynamics at lower prequential error than equal-state diagonal and linearized context and fewer bytes than complex spectral adaptation.",
+  "physical_object": "Fixed real Fourier transform with per-stream writable transfer response",
+  "mirror_coordinate": "Continuous circular phase per frequency with projected complex gradient",
+  "logical_multiplicity": "Successive one-step transition functions for changing streams",
+  "prior_art_refs": [
+    "PA129",
+    "PA144"
+  ],
+  "controls": [
+    "identity",
+    "diagonal LMS",
+    "linearized imaginary context",
+    "full spectral LMS",
+    "full matrix LMS",
+    "rank-one last update",
+    "phase angle gradient",
+    "analytic phase of cross spectrum"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      660
+    ],
+    "selection_metric": "Sanity only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      66001,
+      66002,
+      66003
+    ],
+    "locked_before_access": true,
+    "selection": "Odd length 17 real states, 16 streams of 128 transitions. Four regimes of 32 steps with uniform phases \u00b11.5 radians. Aligned, spectral magnitude .7\u20131.3 and random orthogonal conjugation stress. Normalize next state to norm sqrt(17) after Gaussian noise .05. Score before each update and first eight after changes. Normalized LMS step .5, DC fixed. Cross spectrum uses one-step observed phase."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 state, version mode dimensions and step",
+      "no mode labels or retained observations between updates"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned NMSE 10% below linearized context and diagonal, below cross spectrum and angle gradient, within .02 of full spectral on both spectral worlds and smaller state than full spectral.",
+  "failure_gate": "FAIL if no aligned gain vs cross spectrum or angle gradient or >.05 worse than full spectral on either spectral world. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic online next observation adaptation, no learned CAVIA initialization or native TTT language task. Closed-loop data generation, teacher-forced evaluation."
+  ]
+}
