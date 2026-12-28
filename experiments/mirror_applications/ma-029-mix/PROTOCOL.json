@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-029",
+  "title": "Shared template plus private residual",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "fc7d8900be67b08896105faa5ff0a67f5e65ca41",
+  "hypothesis": "A shared rotation plus rank one private residual recovers departures from the shared orbit at lower bytes than independent rank four.",
+  "physical_object": "32x32 frozen projection with shared rank four LoRA",
+  "mirror_coordinate": "Shared template plus private residual",
+  "logical_multiplicity": "eight task adapters",
+  "prior_art_refs": [
+    "PA04",
+    "PA05",
+    "PA06"
+  ],
+  "controls": [
+    "bank",
+    "hyper",
+    "mirror",
+    "rank2",
+    "tied1",
+    "hyper1",
+    "bank5"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      29000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      29011,
+      29012,
+      29013
+    ],
+    "locked_before_access": true,
+    "selection": "MA023 rank rotation. Eight tasks. Gaussian delta noise .01, 512 test inputs per task, independent private negative. Use MA023 rotation instead of cyclic selection. Add independent rank one correction of equal factor scale .15. Estimate angle as MA023 then truncate residual SVD at ranks one and two. Compare hard shared template plus rank one and linear generator plus rank one."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base projection, fp32 factors and coefficients, header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned MSE less than both rank four and five banks and hyper1 and tied1 with adapter bytes below 50% bank.",
+  "failure_gate": "FAIL if aligned MSE >= bank or hyper1 or tied1. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known template and supervised noisy weight deltas. No LM or sequential retention claim."
+  ]
+}
