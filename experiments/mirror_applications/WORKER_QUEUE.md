@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-594
+## Current handoff — 2026-12-28, MA-633
+
+MA-633 FAIL. Discrete layer registration loses fidelity under dense drift. Synthetic edits with known one-hot keys. No pretrained MEMIT claim.
+
+Proceed to MA-634 (PA136). Test indexed private exceptions with relation overlap.
+
+## Previous handoff — 2026-12-28, MA-594
 
 MA-594 FAIL. Activation rotations lose to matched gain and mixing. Synthetic adapters, fixed budget. Prior disposition ab20b8d5 retained.
 

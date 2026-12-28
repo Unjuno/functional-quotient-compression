@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-633 · FAIL · 2026-12-28
+
+MA-633 FAIL. Discrete layer registration loses fidelity under dense drift.
+
+Synthetic edits with known one-hot keys. No pretrained MEMIT claim. [Report](../../experiments/mirror_applications/ma-633-layer-shifts/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-633-layer-shifts/VERIFICATION.json)
+
 ### MA-594 · FAIL · 2026-12-28
 
 MA-594 FAIL. Activation rotations lose to matched gain and mixing.
