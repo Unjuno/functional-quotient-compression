@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-032",
+  "title": "Bottleneck rotation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "26c5bf83a416d90f7bea31859526cf727333717d",
+  "hypothesis": "Rotating hidden activations after GELU beats diagonal gates and a learned linear generator.",
+  "physical_object": "Shared nonlinear 32-4-32 adapter",
+  "mirror_coordinate": "Bottleneck rotation",
+  "logical_multiplicity": "eight task adapters",
+  "prior_art_refs": [
+    "PA04",
+    "PA05",
+    "PA06"
+  ],
+  "controls": [
+    "bank",
+    "hyper",
+    "gate",
+    "free",
+    "independent"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      32000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      32011,
+      32012,
+      32013
+    ],
+    "locked_before_access": true,
+    "selection": "Frozen bottleneck. Eight tasks. Output noise .01, 512 test inputs per task, independent private negative. Eight tasks, known shared 32 to 4 GELU encoder and shared 4 to 32 decoder. Insert rank rotation after GELU. Fit on 128 Gaussian inputs per task with .01 output noise. Private negative independent decoders."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "encoder",
+      "decoder",
+      "128 byte metadata",
+      "fp32 task factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if beats gate, independent and hyper by 10%, within 5% free and smaller than independent.",
+  "failure_gate": "FAIL if no gain over gate or hyper. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known template and supervised noisy weight deltas. No LM or sequential retention claim."
+  ]
+}
