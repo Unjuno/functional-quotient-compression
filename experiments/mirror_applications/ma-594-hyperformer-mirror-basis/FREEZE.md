@@ -1,0 +1,1 @@
+No tuning. Four-code control is pairwise gain only. Eight-code FiLM adds pairwise bias. Mixing replaces cos by 1 and sin by the raw code with transpose after GELU. Private held matrices receive no training. Both application and generation measured per batch without caching.
