@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-1130",
+  "title": "Editable stage codes",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1a320ee4fac46e5a6c6e4af4f8381553d4c262d6",
+  "hypothesis": "Rank one camera by stage residuals preserve held edit quality with smaller serialized pipeline than independent stage tables.",
+  "physical_object": "Three sequential residual MLPs plus explicit exposure, contrast and saturation knobs",
+  "mirror_coordinate": "One scalar per camera times one 3-vector per stage",
+  "logical_multiplicity": "Four devices times three edits",
+  "prior_art_refs": [
+    "PA395",
+    "PA393"
+  ],
+  "controls": [
+    "independent camera stage vectors",
+    "single camera vector reused across stages",
+    "shared only",
+    "rank two"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1130
+    ],
+    "selection_metric": "First 50 percent train next 20 percent validate by camera. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      113001,
+      113002,
+      113003
+    ],
+    "locked_before_access": true,
+    "selection": "ParamISP MA1127 center crops, four devices. First floor(70 percent) train rest test sorted per camera. Hold stage camera index mod 3 out of edits. Train neutral and other edits +/- .2. Targets are explicit edit applied to pooled sRGB. Each MLP 3 to 12 tanh to 3 residual. Adam .01 500 updates 512 pixels. Mean D65 CIE76 neutral, held edit and RGB edit response MAE."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "float32 weights",
+      "codes",
+      "camera preprocessing metadata",
+      "three float32 runtime knobs separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING requires smaller than independent, within .25 neutral and edited CIE76 and .002 response MAE, beats cheaper controls and native GPU replication.",
+  "failure_gate": "FAIL screen if misses size or independent tolerances or cheaper control beats both CIE76 metrics. Otherwise NOT ESTABLISHED without native replication.",
+  "boundaries": [
+    "Previously seen scenes across MA experiments. New split seeds and edit task. CPU proxy, synthetic edit targets only."
+  ]
+}
