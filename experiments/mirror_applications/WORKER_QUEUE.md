@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-032
+## Current handoff — 2026-12-28, MA-033
+
+MA-033 NOT ESTABLISHED. Two coefficients win on error. Learned synthetic templates, fixed budget.
+
+Finalize MA-034 soft prompts.
+
+## Previous handoff — 2026-12-28, MA-032
 
 MA-032 PROMISING with supplied nonlinear template. Synthetic Gaussian IO, no base LM.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-033 · NOT ESTABLISHED · 2026-12-28
+
+MA-033 NOT ESTABLISHED. Two coefficients win on error.
+
+Learned synthetic templates, fixed budget. [Report](../../experiments/mirror_applications/ma-033-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-033-mix/VERIFICATION.json)
+
 ### MA-032 · PROMISING · 2026-12-28
 
 MA-032 PROMISING with supplied nonlinear template.
