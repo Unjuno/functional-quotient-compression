@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1110 · NOT ESTABLISHED · 2026-12-28
+
+MA-1110 NOT ESTABLISHED. First-layer lazy hybrid matches native to 1.34e-15. Full neutral reuse error .350.
+
+Synthetic two-layer CPU screen only. [Report](../../experiments/mirror_applications/ma-1110-kv-provenance/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1110-kv-provenance/VERIFICATION.json)
+
 ### MA-1109 · NOT ESTABLISHED · 2026-12-28
 
 MA-1109 NOT ESTABLISHED. Held-pair View NLL .678 versus .616 dense and .800 wrong prompt.

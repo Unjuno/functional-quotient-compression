@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-1109
+## Current handoff — 2026-12-28, MA-1110
+
+MA-1110 NOT ESTABLISHED. First-layer lazy hybrid matches native to 1.34e-15. Full neutral reuse error .350. Synthetic two-layer CPU screen only.
+
+Proceed to MA-1111 (PA365, PA364). Neutral cache reconstruction costs.
+
+## Previous handoff — 2026-12-28, MA-1109
 
 MA-1109 NOT ESTABLISHED. Held-pair View NLL .678 versus .616 dense and .800 wrong prompt. Fixed English template. No language-model transfer.
 
