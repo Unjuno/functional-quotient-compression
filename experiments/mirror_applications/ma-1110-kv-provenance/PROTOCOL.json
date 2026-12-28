@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-1110",
+  "title": "Multi-adapter KV provenance",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "571647a1775a777da17f77d30b7db88951a42a28",
+  "hypothesis": "Query/output-side low rank View shares canonical KV across multiple layers with exact specialist outputs and lower latency than shared low rank readout.",
+  "physical_object": "Two-layer single-head causal decoder width32 and four rank-two KV adapters",
+  "mirror_coordinate": "Move low-rank key correction to query and value correction to output",
+  "logical_multiplicity": "Four alternating agents, identical prefix token IDs",
+  "prior_art_refs": [
+    "PA364",
+    "PA365",
+    "PA156"
+  ],
+  "controls": [
+    "native per-agent cache",
+    "base KV plus low rank latent read",
+    "lazy View all layers",
+    "lazy first layer plus private second",
+    "wrong prefix"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1110
+    ],
+    "selection_metric": "Exactness and codec only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      111001,
+      111002,
+      111003
+    ],
+    "locked_before_access": true,
+    "selection": "Synthetic 32-token vocabulary, length 128 common random prefix. Float64 CPU. Gaussian token embedding, independent QR orthogonal Q K V O per layer and Gaussian head /sqrt(32). Residual causal attention. Four independent per-layer right transforms K(I+AB) and V(I+CD) with rank2 factors normal /sqrt(32). Score 64 held single-step probes with shared prefix and uniform random next target, alternating agents. Compare native logit max error, NLL, per-layer relative hidden divergence, cache and model bytes, p95 switch time. Wrong prefix rotates token IDs by one position."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base",
+      "all adapters",
+      "KV and latent state",
+      "token IDs and method metadata"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING requires exact logits within 1e-9, smaller payload and faster switch than shared latent control plus GPU comparison against fused LRAgent.",
+  "failure_gate": "NOT ESTABLISHED without fused GPU controls. Reject any CPU exactness claim exceeding tolerance.",
+  "boundaries": [
+    "Synthetic attention diagnostic, no training. Random target NLL descriptive only. No GPU extrapolation."
+  ]
+}
