@@ -1,0 +1,1 @@
+Development copper only, no tuning. Identical initial momenta with center-of-mass velocity removed. ASE reference lattice lengths paid for all six elements. Drift reported as maximum absolute total energy change per atom.
