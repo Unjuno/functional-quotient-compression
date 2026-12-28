@@ -1,0 +1,2 @@
+# MA-037
+Use numpy, OPENBLAS_NUM_THREADS=1 and PYTHONPATH=source. Run python -m unittest discover -s tests then python source/lora.py development and fresh. See MA-023 for noisy projection and paired direction controls. Eight distinct base layers with shared rank rotation. Stack MSE uses 512 inputs, 8192 dense MACs per example plus tanh and residual additions. Timing includes decode and merge. Local and worst errors use 512 fresh Gaussian probes per layer. Charge 32768 B base plus adapter header and fp32 parameters.
