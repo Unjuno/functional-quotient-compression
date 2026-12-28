@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-027",
+  "title": "Signed mixture",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "96c976c2f8fdbaacd82926a62b43ac4fdbf3560b",
+  "hypothesis": "Unit L1 signed mixtures outperform unrestricted linear mixtures at lower bytes.",
+  "physical_object": "32x32 frozen projection with shared rank four LoRA",
+  "mirror_coordinate": "Signed mixture",
+  "logical_multiplicity": "eight task adapters",
+  "prior_art_refs": [
+    "PA04",
+    "PA05",
+    "PA06"
+  ],
+  "controls": [
+    "bank",
+    "hyper",
+    "dense",
+    "top2",
+    "simplex",
+    "ball"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      27000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      27011,
+      27012,
+      27013
+    ],
+    "locked_before_access": true,
+    "selection": "Eight MA025 rank maps. Eight tasks. Gaussian delta noise .01, 512 test inputs per task, independent private negative. Dirichlet .5 magnitudes with independent signs. 200 projected steps onto unit L1 sphere, store seven coefficients and last sign per task. Compare ordinary L1 ball projection."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base projection, fp32 factors and coefficients, header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned MSE beats dense and ball by 5% and lower bytes than both.",
+  "failure_gate": "FAIL if no gain over ball or dense. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known template and supervised noisy weight deltas. No LM or sequential retention claim."
+  ]
+}
