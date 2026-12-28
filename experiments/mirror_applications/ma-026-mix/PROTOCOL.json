@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-026",
+  "title": "Soft mixture",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "185ae0fdd6196fa88f881f4dd5ea99b4a7234eca",
+  "hypothesis": "Convex mixtures denoise better than dense least squares and top two at fewer bytes.",
+  "physical_object": "32x32 frozen projection with shared rank four LoRA",
+  "mirror_coordinate": "Soft mixture",
+  "logical_multiplicity": "eight task adapters",
+  "prior_art_refs": [
+    "PA04",
+    "PA05",
+    "PA06"
+  ],
+  "controls": [
+    "bank",
+    "hyper",
+    "dense",
+    "top2",
+    "simplex",
+    "affine"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      26000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      26011,
+      26012,
+      26013
+    ],
+    "locked_before_access": true,
+    "selection": "Eight MA025 rank maps. Eight tasks. Gaussian delta noise .01, 512 test inputs per task, independent private negative. Dirichlet concentration .5. Simplex projected gradient 200 iterations. Store seven weights and infer eighth. Compare native full simplex and seven-parameter affine LS."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "base projection, fp32 factors and coefficients, header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned MSE beats dense, top2 and hyper by 10%, within 1% simplex and smaller than simplex, beats affine by 5%.",
+  "failure_gate": "FAIL if worse than dense or affine or no bytes saved vs simplex. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known template and supervised noisy weight deltas. No LM or sequential retention claim."
+  ]
+}
