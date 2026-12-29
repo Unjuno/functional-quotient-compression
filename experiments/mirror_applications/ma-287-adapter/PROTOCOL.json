@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-287",
+  "title": "cyclic",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "188c93de626738e62a9ee785703d03e372904ef5",
+  "hypothesis": "At four phases a shared cyclic template plus output rotations cuts aligned NMSE >=10% vs phase only and gain and stays within .05 of ordinary c3LA at <=40% bytes.",
+  "physical_object": "16x16 residual matrix, rank four contiguous input column updates",
+  "mirror_coordinate": "task offset modulo four and eight output pair angles per task",
+  "logical_multiplicity": "four adapters",
+  "prior_art_refs": [
+    "PA29"
+  ],
+  "controls": [
+    "ordinary task-private c3LA",
+    "hard tied chain",
+    "cyclic offset only",
+    "offset plus pair gains",
+    "offset plus rotation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      287000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      287011,
+      287012,
+      287013
+    ],
+    "locked_before_access": true,
+    "selection": "Teacher shared fan-in Gaussian matrix rolled by task times four input columns and postmixed by exp(.06 Gaussian skew), stress independent Gaussian matrices. Matrix MSE Adam .05 80 updates per phase freeze earlier blocks and reset optimizer. Shared views train codes in phase one then freeze. Record 1,2,4 phases. 256 Gaussian examples per task. Median 21 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 blocks and codes",
+      "uint8 offsets for cyclic arms"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and beats both on >=2 paired seeds",
+  "failure_gate": "FAIL if no improvement over best cyclic control or exceeds byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic residual regression. No LM claims."
+  ]
+}
