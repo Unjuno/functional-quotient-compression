@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-287
+## Current handoff — 2026-12-29, MA-289
+
+MA-289 FAIL delta memory screen. Synthetic regression only.
+
+MA-290 fast-weight logical expert state.
+
+## Previous handoff — 2026-12-29, MA-287
 
 MA-287 NOT ESTABLISHED cyclic adapter screen. Synthetic regression only.
 

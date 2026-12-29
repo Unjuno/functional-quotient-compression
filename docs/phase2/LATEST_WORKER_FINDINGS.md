@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-289 · FAIL · 2026-12-29
+
+MA-289 FAIL delta memory screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-289-memory/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-289-memory/VERIFICATION.json)
+
 ### MA-287 · NOT ESTABLISHED · 2026-12-29
 
 MA-287 NOT ESTABLISHED cyclic adapter screen.
