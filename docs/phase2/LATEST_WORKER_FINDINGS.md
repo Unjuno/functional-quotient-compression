@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-154 · FAIL · 2026-12-29
+
+MA-154 FAIL head-reuse retrieval screen.
+
+Synthetic retrieval only. [Report](../../experiments/mirror_applications/ma-154-memory/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-154-memory/VERIFICATION.json)
+
 ### MA-153 · PROMISING · 2026-12-29
 
 MA-153 PROMISING slot-roles retrieval screen.

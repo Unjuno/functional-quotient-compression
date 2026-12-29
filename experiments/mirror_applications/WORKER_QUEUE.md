@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-153
+## Current handoff — 2026-12-29, MA-154
+
+MA-154 FAIL head-reuse retrieval screen. Synthetic retrieval only.
+
+MA-155 Mirror memory continual allocation.
+
+## Previous handoff — 2026-12-29, MA-153
 
 MA-153 PROMISING slot-roles retrieval screen. Synthetic retrieval only.
 
