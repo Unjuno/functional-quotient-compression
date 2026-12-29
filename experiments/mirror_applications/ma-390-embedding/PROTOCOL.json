@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-390",
+  "title": "Hash collision rotations",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "187d4f7047ebc20ba61ce314bddb1076613e4f8b",
+  "hypothesis": "Two token angles on two halves of bucket embedding cut aligned mean NLL by .01 vs two gains and ordinary two-hash, within .02 of untied, <=50% full bytes. Improvement vs gains at degree eight.",
+  "physical_object": "240 tokens, 64 buckets (16 each degree 1/2/4/8), 16D embedding and frozen 16x16 readout",
+  "mirror_coordinate": "two planar rotations repeated across four pairs each",
+  "logical_multiplicity": "240 token predictions",
+  "prior_art_refs": [
+    "PA58"
+  ],
+  "controls": [
+    "hard bucket",
+    "two gains",
+    "two-hash learned weights with same pool",
+    "rank two additive residual",
+    "full",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      390000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      390011,
+      390012,
+      390013
+    ],
+    "locked_before_access": true,
+    "selection": "Teacher standard Gaussian bucket embeddings rotated by iid angles uniform [-1,1] plus .05 noise, stress independent tokens. Standard Gaussian readout SD .25. Adam .04 250 full vocabulary steps on exact soft targets. Report population NLL by primary degree and median of 31 warm forwards. Second hash (37*ID+11) mod 64."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with deterministic bucket rule",
+      "FP32 tables, readout, any codes and bases"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and wins against gains and two-hash on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement over better of gains and two-hash or above cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic in-vocabulary compression. No generalization or LM claims."
+  ]
+}
