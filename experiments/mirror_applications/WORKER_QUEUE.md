@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-362
+## Current handoff — 2026-12-29, MA-363
+
+MA-363 PROMISING Sparse residual routing budget screen. Synthetic budget predictions only.
+
+MA-365 Mirror continuation confidence head.
+
+## Previous handoff — 2026-12-29, MA-362
 
 MA-362 FAIL Budget-conditioned Transformer budget screen. Synthetic budget predictions only.
 

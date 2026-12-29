@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-363 · PROMISING · 2026-12-29
+
+MA-363 PROMISING Sparse residual routing budget screen.
+
+Synthetic budget predictions only. [Report](../../experiments/mirror_applications/ma-363-budget/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-363-budget/VERIFICATION.json)
+
 ### MA-362 · FAIL · 2026-12-29
 
 MA-362 FAIL Budget-conditioned Transformer budget screen.
