@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-270 · NOT ESTABLISHED · 2026-12-29
+
+MA-270 NOT ESTABLISHED IA3 MoE screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-270-moe/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-270-moe/VERIFICATION.json)
+
 ### MA-269 · FAIL · 2026-12-29
 
 MA-269 FAIL IA3 attention screen.

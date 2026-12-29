@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-269
+## Current handoff — 2026-12-29, MA-270
+
+MA-270 NOT ESTABLISHED IA3 MoE screen. Synthetic regression only.
+
+MA-275 BOFT logical attention heads.
+
+## Previous handoff — 2026-12-29, MA-269
 
 MA-269 FAIL IA3 attention screen. Synthetic soft targets only.
 
