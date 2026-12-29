@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-070 · FAIL · 2026-12-29
+
+MA-070 FAIL Hadamard wins pooled int4 comparison.
+
+Synthetic analytic export. No GPU bandwidth claim. [Report](../../experiments/mirror_applications/ma-070-kv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-070-kv/VERIFICATION.json)
+
 ### MA-069 · FAIL · 2026-12-29
 
 MA-069 FAIL static folding matches KV.

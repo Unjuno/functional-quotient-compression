@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-069
+## Current handoff — 2026-12-29, MA-070
+
+MA-070 FAIL Hadamard wins pooled int4 comparison. Synthetic analytic export. No GPU bandwidth claim.
+
+MA-071 centroid views for shared KV.
+
+## Previous handoff — 2026-12-29, MA-069
 
 MA-069 FAIL static folding matches KV. Synthetic analytic export. No GPU bandwidth claim.
 
