@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-150
+## Current handoff — 2026-12-29, MA-151
+
+MA-151 PROMISING working-memory retrieval screen. Synthetic retrieval only.
+
+MA-152 Mirror memory compression.
+
+## Previous handoff — 2026-12-29, MA-150
 
 MA-150 NOT ESTABLISHED temporal retrieval screen. Synthetic retrieval only.
 
