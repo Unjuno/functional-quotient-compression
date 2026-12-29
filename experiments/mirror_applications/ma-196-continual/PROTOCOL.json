@@ -1,0 +1,67 @@
+{
+  "experiment_id": "MA-196",
+  "title": "birth-death",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e54f01754dbe95d2c684517cb99fd30e03ea96b0",
+  "hypothesis": "Pruning oldest least-used slot saves 64 B vs fresh at aligned excess <=.001 and forgetting <=.001.",
+  "physical_object": "32x32 shared linear map",
+  "mirror_coordinate": "16 output angles per task",
+  "logical_multiplicity": "four sequential domains",
+  "prior_art_refs": [
+    "PA05",
+    "PA06",
+    "arXiv:2106.09685"
+  ],
+  "controls": [
+    "full Adam reset",
+    "full Adam carry",
+    "full replay",
+    "private full",
+    "private rank2 LoRA",
+    "seeded generated rank2 diagonal",
+    "joint backbone and current angles",
+    "joint replay",
+    "lock backbone after task one",
+    "fresh angles per task",
+    "one overwritten slot",
+    "reuse below .01 first batch NMSE",
+    "closest pair circular midpoint",
+    "closest pair keep older",
+    "drop least used with oldest tie break"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      196000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      196011,
+      196012,
+      196013
+    ],
+    "locked_before_access": true,
+    "selection": "Four Gaussian tasks with lognormal channel std log sigma .5. Aligned teacher common Gaussian backbone plus independent uniform [-1,1] output pair rotations. Private iid Gaussian teachers. Starting backbone teacher base plus .2 scaled independent noise. Gaussian weights std 1/sqrt(32). 80 Adam .03 steps per task batch64 MSE, reset except carry. Replay replaces last 32 examples with uniform samples from first 64 pairs per previous task. Past angles frozen. Lock freezes backbone after first. Test 512 per task. Final mean NMSE and signed final minus acquisition NMSE over first three tasks, 50 warm inference calls. Aligned task three is first teacher rotated further by random independent +/- .06 radians per pair. Slot methods lock backbone after first. Split reuses if best first batch NMSE <=.01 and skips training. Posthoc methods train four fresh slots then compress to three. Merge closest mean squared chord pair by circular midpoint or retain older. Prune least used (one access each, oldest first) and redirect to nearest remaining by chord. Charge task route inside header."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with seeded basis metadata",
+      "fp32 weights and task codes",
+      "optimizer tensor and training replay bytes separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if no saving or excess >.003 or forgetting >.003. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known task ID. Fixed updates only. Synthetic."
+  ]
+}
