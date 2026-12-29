@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-235
+## Current handoff — 2026-12-29, MA-236
+
+MA-236 PROMISING simd state space screen. Synthetic operators only.
+
+MA-237 tensor-core block Mirror.
+
+## Previous handoff — 2026-12-29, MA-235
 
 MA-235 FAIL grouping state space screen. Synthetic operators only.
 

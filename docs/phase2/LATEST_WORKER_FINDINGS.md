@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-236 · PROMISING · 2026-12-29
+
+MA-236 PROMISING simd state space screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-236-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-236-ssm/VERIFICATION.json)
+
 ### MA-235 · FAIL · 2026-12-29
 
 MA-235 FAIL grouping state space screen.
