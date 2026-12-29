@@ -1,0 +1,3 @@
+# Query calibration
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/memory.py development and python source/memory.py fresh with NumPy, SciPy and one BLAS thread.
+PA11 motivates MAP and Walsh signs, PA12 superposition and PA13 role-conditioned retrieval. All methods pay the common key bank. Calibration uses separate paired queries and clean keys. The role is supplied. Full uses four correction vectors, Mirror fits rank one. VSA binds and sums corrections and unbinds by role. Timing includes correction and retrieval, excludes calibration. MACs count dot products. Synthetic drift only.
