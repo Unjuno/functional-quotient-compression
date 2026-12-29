@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-159 · PROMISING · 2026-12-29
+
+MA-159 PROMISING codebook-view quantization screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-159-quant/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-159-quant/VERIFICATION.json)
+
 ### MA-158 · PROMISING · 2026-12-29
 
 MA-158 PROMISING pair-vq quantization screen.
