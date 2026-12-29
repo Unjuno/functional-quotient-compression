@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-326 · NOT ESTABLISHED · 2026-12-29
+
+MA-326 NOT ESTABLISHED TT output heads output screen.
+
+Synthetic soft targets only. [Report](../../experiments/mirror_applications/ma-326-output/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-326-output/VERIFICATION.json)
+
 ### MA-324 · FAIL · 2026-12-29
 
 MA-324 FAIL TT attention screen.

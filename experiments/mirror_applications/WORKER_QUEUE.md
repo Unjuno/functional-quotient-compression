@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-324
+## Current handoff — 2026-12-29, MA-326
+
+MA-326 NOT ESTABLISHED TT output heads output screen. Synthetic soft targets only.
+
+MA-328 adaptive TT-rank Mirror allocation.
+
+## Previous handoff — 2026-12-29, MA-324
 
 MA-324 FAIL TT attention screen. Synthetic soft targets only.
 
