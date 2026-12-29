@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-143 · PROMISING · 2026-12-29
+
+MA-143 PROMISING fact-episode retrieval screen.
+
+Synthetic retrieval only. [Report](../../experiments/mirror_applications/ma-143-memory/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-143-memory/VERIFICATION.json)
+
 ### MA-142 · PROMISING · 2026-12-29
 
 MA-142 PROMISING addressing retrieval screen.
