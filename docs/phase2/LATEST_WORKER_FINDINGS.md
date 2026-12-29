@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-219 · FAIL · 2026-12-29
+
+MA-219 FAIL adaptive distillation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-219-distill/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-219-distill/VERIFICATION.json)
+
 ### MA-218 · PROMISING · 2026-12-29
 
 MA-218 PROMISING calibration distillation screen.

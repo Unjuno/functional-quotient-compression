@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-218
+## Current handoff — 2026-12-29, MA-219
+
+MA-219 FAIL adaptive distillation screen. Synthetic operators only.
+
+MA-220 early stop when Mirrors agree.
+
+## Previous handoff — 2026-12-29, MA-218
 
 MA-218 PROMISING calibration distillation screen. Synthetic operators only.
 
