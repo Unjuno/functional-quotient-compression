@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-119
+## Current handoff — 2026-12-29, MA-120
+
+MA-120 FAIL document-boundary positional attention screen. Synthetic attention only.
+
+MA-122 macro-token Mirror.
+
+## Previous handoff — 2026-12-29, MA-119
 
 MA-119 FAIL local-global positional attention screen. Synthetic attention only.
 
