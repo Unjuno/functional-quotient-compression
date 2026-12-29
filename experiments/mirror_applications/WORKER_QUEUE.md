@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-148
+## Current handoff — 2026-12-29, MA-149
+
+MA-149 FAIL top-two retrieval screen. Synthetic retrieval only.
+
+MA-150 temporal retrieval Mirror.
+
+## Previous handoff — 2026-12-29, MA-148
 
 MA-148 FAIL paired-rotation retrieval screen. Synthetic retrieval only.
 
