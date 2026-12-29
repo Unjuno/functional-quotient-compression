@@ -1,0 +1,3 @@
+# Candidate pruning
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/packet.py development and python source/packet.py fresh with NumPy and SciPy, one CPU thread.
+PA09 motivates marginal heads and PA10 shared randomness. AR uses the first token to index its suffix. PTP samples a path. Pruning renormalizes four probabilities per context. Retained mass counts original probability on surviving paths. For pruned distributions this equals one minus TV. Validity alone cannot see dropped paths. Smoothed NLL is for scoring only, raw NLL is infinite for pruning. Timing includes indexing and sampling. Comparisons count CDF entries. Synthetic categorical laws only.
