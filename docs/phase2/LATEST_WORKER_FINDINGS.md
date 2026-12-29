@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-100 · NOT ESTABLISHED · 2026-12-29
+
+MA-100 NOT ESTABLISHED sparse FFN projection screen.
+
+Synthetic fixed-update mechanism only. [Report](../../experiments/mirror_applications/ma-100-ffn/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-100-ffn/VERIFICATION.json)
+
 ### MA-099 · NOT ESTABLISHED · 2026-12-29
 
 MA-099 NOT ESTABLISHED blocks FFN projection screen.
