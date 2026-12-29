@@ -1,0 +1,1 @@
+Post-hoc sweep on five additional seeds. Each nonreference domain has 32 replaced rows. Saving 0, 16, 31, 32 and 40 private rows per domain yields 1.04%, 50.10%, 94.43%, 97.03% and 97.03% recall on replaced rows. This measures one residual selection rule and does not bound all codecs.
