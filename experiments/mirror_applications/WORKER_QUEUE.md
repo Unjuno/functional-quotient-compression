@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-328
+## Current handoff — 2026-12-29, MA-329
+
+MA-329 FAIL TT prune output screen. Synthetic soft targets only.
+
+MA-334 canonical-orbit storage and Mirror address.
+
+## Previous handoff — 2026-12-29, MA-328
 
 MA-328 NOT ESTABLISHED Adaptive TT ranks output screen. Synthetic soft targets only.
 

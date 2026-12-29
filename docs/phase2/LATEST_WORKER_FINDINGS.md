@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-329 · FAIL · 2026-12-29
+
+MA-329 FAIL TT prune output screen.
+
+Synthetic soft targets only. [Report](../../experiments/mirror_applications/ma-329-output/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-329-output/VERIFICATION.json)
+
 ### MA-328 · NOT ESTABLISHED · 2026-12-29
 
 MA-328 NOT ESTABLISHED Adaptive TT ranks output screen.
