@@ -1,0 +1,1 @@
+Post-hoc FP16 independent centroids with identical indices, matched original full payload hashes before casting. 8448 B vs 8464 B for shared FP32 factors. Mean activation NMSE 1.86597e-5 aligned and 1.68187e-5 private. The preregistered decision applies only against FP32 tables. No general storage advantage over precision reduction. No FP16 factor sweep.
