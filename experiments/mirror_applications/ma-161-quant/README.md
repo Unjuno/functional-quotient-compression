@@ -1,0 +1,3 @@
+# Bitplane split
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/quant.py development and python source/quant.py fresh with NumPy and one BLAS thread.
+Targeted abstract review covered low-bit representations (BitNet b1.58, 2402.17764), sparse corrections (2306.03078) and additive coding (2401.06118). PA11 and PA12 provide binding context. No reproduction or novelty claim. Unit grid fixed by decoder mode. Plane zero is least significant. All modes use packed bytes and identical unpacking. Timings include plane assembly and unpacking, exclude fitting and header parsing. Forward MACs exclude decoding, rank-one reconstruction adds 16384 products. Synthetic matrices only.
