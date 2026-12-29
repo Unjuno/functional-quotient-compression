@@ -1,0 +1,60 @@
+{
+  "experiment_id": "MA-159",
+  "title": "codebook-view",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e340362ed2efda387a05b7c486ee3e4392b57c70",
+  "hypothesis": "Rank one centroid bias preserves independent NMSE within .001 at fewer bytes and improves equal-byte quadratic role calibration by .001.",
+  "physical_object": "shared 16 scalar centroids with independent packed role indices",
+  "mirror_coordinate": "rank one centroid residual",
+  "logical_multiplicity": "four role tables",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA91",
+    "PA92",
+    "arXiv:2409.17066",
+    "arXiv:2401.06118"
+  ],
+  "controls": [
+    "independent scalar Lloyd",
+    "shared mean table",
+    "equal-byte quadratic plus two hinges",
+    "joint scalar Lloyd",
+    "shared mean plus rank one matrix residual"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      159000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      159011,
+      159012,
+      159013
+    ],
+    "locked_before_access": true,
+    "selection": "Four 64x64 independent index arrays uniform 0..15. Aligned sorted centers j-7.5 plus role coefficient [-1,-.4,.4,1] times .4 alternating signs. Private sorted Gaussian centers std 5. Add iid Gaussian noise std .02. Lloyd quantile initialization 20 steps, independent indices except joint. Mean table plus leading SVD of residual. Equal-rate role least squares on [1,x,x\u00b2,relu(x+3),relu(x-3)]. Primary aligned mean per-role activation NMSE over 512 Gaussian inputs. Time 100 decode and 100 decode plus forward calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "packed nibble indices",
+      "fp32 centroids and factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess <=.001 vs independent, smaller and gain >=.001 vs equal-byte polynomial.",
+  "failure_gate": "FAIL if excess >.01 or no saving or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied weights. Ordinary SVD equivalent."
+  ]
+}
