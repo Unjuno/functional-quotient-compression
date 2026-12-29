@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-071 · FAIL · 2026-12-29
+
+MA-071 FAIL product VQ wins pooled centroid comparison.
+
+Synthetic analytic export. No GPU bandwidth claim. [Report](../../experiments/mirror_applications/ma-071-kv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-071-kv/VERIFICATION.json)
+
 ### MA-070 · FAIL · 2026-12-29
 
 MA-070 FAIL Hadamard wins pooled int4 comparison.

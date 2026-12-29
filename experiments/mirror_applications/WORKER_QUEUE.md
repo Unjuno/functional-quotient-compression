@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-070
+## Current handoff — 2026-12-29, MA-071
+
+MA-071 FAIL product VQ wins pooled centroid comparison. Synthetic analytic export. No GPU bandwidth claim.
+
+MA-072 key-space rotation.
+
+## Previous handoff — 2026-12-29, MA-070
 
 MA-070 FAIL Hadamard wins pooled int4 comparison. Synthetic analytic export. No GPU bandwidth claim.
 
