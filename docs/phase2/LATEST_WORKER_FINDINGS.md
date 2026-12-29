@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-157 · PROMISING · 2026-12-29
+
+MA-157 PROMISING shared-codebook quantization screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-157-quant/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-157-quant/VERIFICATION.json)
+
 ### MA-155 · PROMISING · 2026-12-29
 
 MA-155 PROMISING continual retrieval screen.

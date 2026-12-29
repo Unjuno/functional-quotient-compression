@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-155
+## Current handoff — 2026-12-29, MA-157
+
+MA-157 PROMISING shared-codebook quantization screen. Synthetic operators only.
+
+MA-158 Mirror vector quantizer.
+
+## Previous handoff — 2026-12-29, MA-155
 
 MA-155 PROMISING continual retrieval screen. Synthetic retrieval only.
 
