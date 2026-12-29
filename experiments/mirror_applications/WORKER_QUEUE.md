@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-103
+## Current handoff — 2026-12-29, MA-104
+
+MA-104 PROMISING before fixed-update screen. Synthetic fixed-update mechanism only.
+
+MA-105 post-activation Mirror residual.
+
+## Previous handoff — 2026-12-29, MA-103
 
 MA-103 PROMISING mixture fixed-update screen. Synthetic fixed-update mechanism only.
 
