@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-060",
+  "title": "QKV",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f3df9cfc0e8d3e25fa79e7ab85289e5aae66c829",
+  "hypothesis": "Incremental rotation preserves past projections and beats hard tying within 20% of bank excess NLL.",
+  "physical_object": "MA041 style 4-head attention",
+  "mirror_coordinate": "QKV",
+  "logical_multiplicity": "Four head roles",
+  "prior_art_refs": [
+    "PA04",
+    "PA07"
+  ],
+  "controls": [
+    "bank",
+    "tie",
+    "gain",
+    "free"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      60000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      60011,
+      60012,
+      60013
+    ],
+    "locked_before_access": true,
+    "selection": "MA042 data layout with shared QKV angles or independent QKV. Noise .03. Reveal four heads sequentially. Freeze first noisy projection and fit each new head by adjacent pair dot and cross angle. Test after four on 512 sequences. Check old projections to 1e-6 after each insertion."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 projections",
+      "head parameters",
+      "128 byte header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if excess <=1.2x bank and lower than tie and gain, smaller than bank, retention passes.",
+  "failure_gate": "FAIL if >2x bank or no improvement over tie. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic noisy projection fitting only, no LM."
+  ]
+}
