@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-224 · PROMISING · 2026-12-29
+
+MA-224 PROMISING kernel-rotation state space screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-224-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-224-ssm/VERIFICATION.json)
+
 ### MA-223 · PROMISING · 2026-12-29
 
 MA-223 PROMISING state-channels state space screen.

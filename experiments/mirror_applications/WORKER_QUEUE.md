@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-223
+## Current handoff — 2026-12-29, MA-224
+
+MA-224 PROMISING kernel-rotation state space screen. Synthetic operators only.
+
+MA-225 one transition matrix to multiple logical transitions.
+
+## Previous handoff — 2026-12-29, MA-223
 
 MA-223 PROMISING state-channels state space screen. Synthetic operators only.
 
