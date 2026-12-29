@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-085
+## Current handoff — 2026-12-29, MA-087
+
+MA-087 PROMISING scalar skip beats binary at equal fp32 layout. Synthetic frozen-base mechanism only.
+
+MA-088 depth expansion after training.
+
+## Previous handoff — 2026-12-29, MA-085
 
 MA-085 PROMISING block recurrent depth screen. Synthetic fixed-update mechanism only.
 

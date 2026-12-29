@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-087 · PROMISING · 2026-12-29
+
+MA-087 PROMISING scalar skip beats binary at equal fp32 layout.
+
+Synthetic frozen-base mechanism only. [Report](../../experiments/mirror_applications/ma-087-depth/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-087-depth/VERIFICATION.json)
+
 ### MA-085 · PROMISING · 2026-12-29
 
 MA-085 PROMISING block recurrent depth screen.
