@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-28, MA-042
+## Current handoff — 2026-12-29, MA-043
+
+MA-043 PROMISING on aligned noisy K. Synthetic known readout. No exact same-byte claim.
+
+Proceed to MA-044 V-only heads.
+
+## Previous handoff — 2026-12-28, MA-042
 
 MA-042 PROMISING under matched noisy Q. Synthetic known KV. MHA bytes bracketed.
 
