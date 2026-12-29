@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-096
+## Current handoff — 2026-12-29, MA-097
+
+MA-097 PROMISING SwiGLU_value FFN projection screen. Synthetic fixed-update mechanism only.
+
+MA-098 Mirror neuron groups.
+
+## Previous handoff — 2026-12-29, MA-096
 
 MA-096 FAIL SwiGLU_gate FFN projection screen. Synthetic fixed-update mechanism only.
 
