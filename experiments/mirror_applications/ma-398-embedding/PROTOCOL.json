@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-398",
+  "title": "Functional embedding compaction",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "26fe851223e772d8a8118e4fa058523361fb3032",
+  "hypothesis": "Cluster validation functions after private code fitting to reduce audit NLL by .01 vs fixed hash and random groups and stay within .02 of private at <=40% bytes. Compare ordinary code clustering separately.",
+  "physical_object": "256 token codes of width 8 with 8x16 shared projection",
+  "mirror_coordinate": "16 centroids and uint8 assignment per ID from validation functional signatures",
+  "logical_multiplicity": "16 compact roles",
+  "prior_art_refs": [
+    "PA58",
+    "PA60"
+  ],
+  "controls": [
+    "private",
+    "fixed hash from start",
+    "random groups from start",
+    "ordinary code kmeans",
+    "validation function kmeans"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      398000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      398011,
+      398012,
+      398013
+    ],
+    "locked_before_access": true,
+    "selection": "Shuffled balanced 16 Gaussian prototypes with .05 noise or stress independent codes. Known Gaussian projection SD 1/sqrt8. Multiply codes by Gaussian context before projection. Fit soft targets Adam .05 200 steps one fresh context/token per step. At step 150 cluster centered logits on 32 disjoint validation contexts only or cluster codes directly. Lloyd 20 iterations deterministic farthest initialization. Compact by averaging codes. Restart optimizer for all at step 150. Audit 64 new contexts after 50 recovery steps."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 codes and projection",
+      "uint8 assignments except deterministic hash or full"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both static controls on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement over best static or above cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known tokens. No capacity claim."
+  ]
+}
