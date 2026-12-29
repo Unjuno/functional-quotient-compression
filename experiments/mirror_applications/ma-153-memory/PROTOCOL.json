@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-153",
+  "title": "slot-roles",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e2586cb1d16fde67524365a69e3c19e2a0423a79",
+  "hypothesis": "Shared slot values and role masks preserve joint row and exact value recall within .01 of packed lookup, save bytes and beat tied or binding by .02.",
+  "physical_object": "shared 128 by 64 keys and 64-bit values",
+  "mirror_coordinate": "one packed sign mask per role",
+  "logical_multiplicity": "four role-specific values per slot",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent banks",
+    "packed value lookup",
+    "tied first values",
+    "MAP value superposition",
+    "Walsh value superposition"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      153000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      153011,
+      153012,
+      153013
+    ],
+    "locked_before_access": true,
+    "selection": "128 Gaussian keys width 64. Four roles. Aligned random 64-bit slot codes XOR global random role masks. Private independent random codes. Fit majority bit differences from role zero. VSA sums bound bipolar values into int8 and decodes sign, zero positive. Dot argmax, role supplied, four queries per slot role Gaussian noise std 1.5. Primary aligned mean joint recall. Time 30 batches 2048 including packed value return."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys",
+      "packed values masks or Walsh IDs",
+      "int8 sums"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned deficit <=.01 vs lookup, smaller than lookup and gain >=.02 vs best tied or binding.",
+  "failure_gate": "FAIL if deficit >.05 or no savings or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic binary values. Ordinary XOR delta coding is identical."
+  ]
+}
