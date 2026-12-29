@@ -19,3 +19,11 @@ class Check(unittest.TestCase):
         self.assertEqual(
             forward(np.ones((4, 3, 16, 4)), np.ones((4, 4, 16)), x).sum(), 0
         )
+
+    def test_recovery(self):
+        g = np.random.default_rng(60001)
+        y = rotate(
+            np.repeat(g.normal(size=(1, 3, 16, 4)), 4, 0), g.uniform(-1, 1, (4, 8))
+        )
+        a, t = fit("mirror", y)
+        np.testing.assert_allclose(rotate(np.repeat(a, 4, 0), t), y, atol=1e-7)

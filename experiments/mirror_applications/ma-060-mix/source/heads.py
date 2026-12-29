@@ -29,7 +29,7 @@ def fit(m, y):
     b = np.repeat(a, len(y), 0)
 
     def dot(q):
-        return (y * q).reshape(len(y), 8, -1).sum(2)
+        return (y * q).reshape(len(y), 3, 8, -1).sum((1, 3))
 
     cross = dot(rotate(b, np.full((len(y), 8), np.pi / 2)))
     t = np.arctan2(cross, dot(b))
@@ -39,7 +39,7 @@ def fit(m, y):
 
 
 def dotnorm(b):
-    return (b * b).reshape(len(b), 8, -1).sum(2, keepdims=True)
+    return (b * b).reshape(len(b), 3, 8, -1).sum((1, 3))[:, :, None]
 
 
 def pack(m, p):
