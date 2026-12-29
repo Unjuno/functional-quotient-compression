@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-100
+## Current handoff — 2026-12-29, MA-101
+
+MA-101 FAIL soft_threshold fixed-update screen. Synthetic fixed-update mechanism only.
+
+MA-102 activation temperature Mirror.
+
+## Previous handoff — 2026-12-29, MA-100
 
 MA-100 NOT ESTABLISHED sparse FFN projection screen. Synthetic fixed-update mechanism only.
 
