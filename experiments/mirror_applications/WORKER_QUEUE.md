@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-305
+## Current handoff — 2026-12-29, MA-306
+
+MA-306 FAIL holographic mask screen. Synthetic regression only.
+
+MA-308 Mirror-routed sparse subnetwork MoE.
+
+## Previous handoff — 2026-12-29, MA-305
 
 MA-305 FAIL soft mask screen. Synthetic regression only.
 
