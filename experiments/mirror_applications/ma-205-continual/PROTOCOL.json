@@ -1,0 +1,66 @@
+{
+  "experiment_id": "MA-205",
+  "title": "orthogonal-gradient",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f7766cafb5f6ec8df8d84d9c7c9cc4aa2bb65924",
+  "hypothesis": "orthogonal reduces aligned forgetting by .05 vs joint with final NMSE within .005 of extra replay at equal model bytes.",
+  "physical_object": "32x32 shared linear map",
+  "mirror_coordinate": "16 output angles per task",
+  "logical_multiplicity": "four sequential domains",
+  "prior_art_refs": [
+    "PA05",
+    "PA06",
+    "arXiv:2106.09685",
+    "arXiv:1812.00420",
+    "arXiv:1910.07104"
+  ],
+  "controls": [
+    "full Adam reset",
+    "full Adam carry",
+    "full replay",
+    "private full",
+    "private rank2 LoRA",
+    "seeded generated rank2 diagonal",
+    "joint backbone and current angles",
+    "joint replay",
+    "lock backbone after task one",
+    "project conflicting Adam displacement",
+    "project all Adam displacements orthogonal to old gradient span",
+    "ordinary replay with same extra old examples"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      205000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      205011,
+      205012,
+      205013
+    ],
+    "locked_before_access": true,
+    "selection": "Four Gaussian tasks with lognormal channel std log sigma .5. Aligned teacher common Gaussian backbone plus independent uniform [-1,1] output pair rotations. Private iid Gaussian teachers. Starting backbone teacher base plus .2 scaled independent noise. Gaussian weights std 1/sqrt(32). 80 Adam .03 steps per task batch64 MSE, reset except carry. Replay replaces last 32 examples with uniform samples from first 64 pairs per previous task. Past angles frozen. Lock freezes backbone after first. Test 512 per task. Final mean NMSE and signed final minus acquisition NMSE over first three tasks, 50 warm inference calls. Extra methods retain first 64 examples per previous task, compute one old backbone gradient per task per step using frozen old angles. Conflict projects actual Adam descent displacement off mean old gradient only if inner product negative. Orthogonal projects off row span via pseudoinverse rtol 1e-6. Preserve Adam state. Extra replay control optimizes half current loss plus half mean old loss using all 64 examples per task. Count training forward MACs separately. Report signed forgetting."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with seeded basis metadata",
+      "fp32 weights and task codes",
+      "optimizer tensor and training replay bytes separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if no forgetting gain or excess >.02 or more model bytes. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known task ID. Fixed updates only. Synthetic."
+  ]
+}
