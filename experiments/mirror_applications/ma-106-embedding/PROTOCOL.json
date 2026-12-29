@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-106",
+  "title": "domain",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "0a18d2bb8a3c1e853e5c8904ceba8eb9364aee9f",
+  "hypothesis": "Paired rotations transfer to held-out domain token pairs as well as full orthogonal maps at lower storage.",
+  "physical_object": "tied 128 by 16 embedding",
+  "mirror_coordinate": "eight paired rotation angles per domain",
+  "logical_multiplicity": "four domain roles",
+  "prior_art_refs": [
+    "PA13",
+    "https://arxiv.org/abs/1608.05859",
+    "https://arxiv.org/abs/1702.03859"
+  ],
+  "controls": [
+    "tied identity",
+    "additive role vector",
+    "diagonal gain",
+    "rank2 residual",
+    "full orthogonal Procrustes",
+    "dense least squares",
+    "private table with tied fallback"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      106000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      106011,
+      106012,
+      106013
+    ],
+    "locked_before_access": true,
+    "selection": "Four roles, 128 shared tokens, 16 channels. Supplied Gaussian base E, tied output E transpose scaled by 1/4. Hold out token i for role i mod 4. Fit observed target vectors analytically. Aligned target E rotated in adjacent planes by uniform [-1,1] angles per role. Negative independent Gaussian vectors. Score held-out teacher distribution excess NLL and seen excess. Time complete 512 pair evaluation. Rank2 truncated residual map."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 base once",
+      "maps or angles or tables",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned heldout mean excess <=.001 plus best full map and beats best identity, bias, gain, rank2 by .001 using fewer bytes than orthogonal.",
+  "failure_gate": "FAIL if worse than orthogonal by >.005 or no gain over cheap controls. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic known token correspondence. No novelty or real transfer claim."
+  ]
+}
