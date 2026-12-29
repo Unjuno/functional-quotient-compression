@@ -1,0 +1,4 @@
+# Four-role gated FFN
+Run PYTHONPATH=source python -m unittest discover -s tests and python source/ffn.py development then fresh with one CPU PyTorch thread.
+The protocol title identifies the fitted branch. GLU_gate rotates adjacent channels before sigmoid, SwiGLU_gate before SiLU, and SwiGLU_value rotates only the linear value. The opposite branch and down projection come from the teacher and count in the fp32 payload. All four roles see the same inputs. Hidden variance is measured after multiplying branches. The generated control applies a bounded input-dependent gain with role offsets. General 2x2 maps contain the rotations by construction, checked by explicit conversion.
+Dense MACs are per role without reuse and exclude nonlinearities and pointwise gates. Timings average 40 batches of 512 inputs across all roles with shared products reused. Different experiments use different seeds. These synthetic fixed-update screens do not measure language model capacity.
