@@ -1,0 +1,62 @@
+{
+  "experiment_id": "MA-198",
+  "title": "optimizer-state",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7fff0a8f664d3cdd4a59d96f7fcb3b4eb4645af7",
+  "hypothesis": "Streaming second moment halves retained Adam tensor bytes vs bank at aligned final NMSE excess <=.001 and forgetting <=.001.",
+  "physical_object": "32x32 shared linear map",
+  "mirror_coordinate": "16 output angles per task",
+  "logical_multiplicity": "four sequential domains",
+  "prior_art_refs": [
+    "PA05",
+    "PA06",
+    "arXiv:2106.09685"
+  ],
+  "controls": [
+    "reset",
+    "carry",
+    "full",
+    "lora",
+    "generated",
+    "pair",
+    "mirror autograd",
+    "project explicit chain rule",
+    "stream reuse second moment",
+    "bank independent saved Adam states"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      198000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      198011,
+      198012,
+      198013
+    ],
+    "locked_before_access": true,
+    "selection": "Four sequential Gaussian tasks lognormal input std log sigma .5. Common supplied 32x32 Gaussian map std 1/sqrt(32) with uniform [-1,1] pair angles aligned or iid Gaussian maps private. Adam .03, MSE 80 updates/task batch64 same draws, 512 test each. Frozen base for all task codes. Explicit project contracts dense weight gradient against current rotation tangent. Stream retains one bias-corrected second moment across tasks (continue second clock, reset first); bank retains all task moments. Compare raw tensor state including clocks for custom Adam. Mean final NMSE, signed final minus acquisition over first three, 50 warm inference calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte inference header",
+      "fp32 parameters and seeded basis metadata",
+      "optimizer tensors separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if excess >.01 or no state saving or forgetting >.01. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known task ID. Fixed updates only. Synthetic."
+  ]
+}
