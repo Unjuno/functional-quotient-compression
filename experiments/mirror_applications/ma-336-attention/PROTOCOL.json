@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-336",
+  "title": "SO2",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ffa637fc46812ef8e2f7104d2ecd1f786749862e",
+  "hypothesis": "SO2 angles improve aligned NMSE by .02 vs tied and gains within .03 of independent equivariant heads and free complex multipliers, at <=40% independent equivariant bytes, max relative equivariance error <1e-5. Best single head costs .02.",
+  "physical_object": "Causal SO2 attention length six, four planar input channels to two output channels per head",
+  "mirror_coordinate": "one angle per head for Q and one for V",
+  "logical_multiplicity": "four heads",
+  "prior_art_refs": [
+    "PA46"
+  ],
+  "controls": [
+    "full dense",
+    "independent SO2 complex linear QKV",
+    "shared SO2",
+    "shared plus real gains",
+    "shared plus complex multipliers",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      336000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      336011,
+      336012,
+      336013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs. Shared equivariant teacher with independent uniform [-1,1] Q,V angles and .05 Gaussian weight noise in complex coefficients per head. Stress independent dense. Adam .025 240 updates batch 16, 128 held out. Median 21 warm forwards. Relative L2 equivariance at .73 and -1.8 radians."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 weights and codes",
+      "expanded KV separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats tied and gains on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement vs best simple, above byte or error cap or collapse no worse else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "SO2 mechanism only. No full LieTransformer replication or LM claims."
+  ]
+}
