@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-143
+## Current handoff — 2026-12-29, MA-144
+
+MA-144 PROMISING domain-memory retrieval screen. Synthetic retrieval only.
+
+MA-145 one retriever to multiple Mirror retrievers.
+
+## Previous handoff — 2026-12-29, MA-143
 
 MA-143 PROMISING fact-episode retrieval screen. Synthetic retrieval only.
 
