@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-326
+## Current handoff — 2026-12-29, MA-328
+
+MA-328 NOT ESTABLISHED Adaptive TT ranks output screen. Synthetic soft targets only.
+
+MA-329 learn-many TT cores then Mirror prune.
+
+## Previous handoff — 2026-12-29, MA-326
 
 MA-326 NOT ESTABLISHED TT output heads output screen. Synthetic soft targets only.
 
