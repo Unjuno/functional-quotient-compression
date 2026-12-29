@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-067
+## Current handoff — 2026-12-29, MA-068
+
+MA-068 FAIL gated scoring matches K. Synthetic analytic export. No GPU bandwidth claim.
+
+MA-069 quantized physical cache expansion.
+
+## Previous handoff — 2026-12-29, MA-067
 
 MA-067 FAIL gated pooling matches V. Synthetic analytic export. No GPU bandwidth claim.
 

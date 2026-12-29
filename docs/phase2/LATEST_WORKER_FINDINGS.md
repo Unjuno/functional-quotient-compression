@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-068 · FAIL · 2026-12-29
+
+MA-068 FAIL gated scoring matches K.
+
+Synthetic analytic export. No GPU bandwidth claim. [Report](../../experiments/mirror_applications/ma-068-kv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-068-kv/VERIFICATION.json)
+
 ### MA-067 · FAIL · 2026-12-29
 
 MA-067 FAIL gated pooling matches V.
