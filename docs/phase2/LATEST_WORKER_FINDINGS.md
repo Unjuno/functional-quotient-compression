@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-058 · FAIL · 2026-12-29
+
+MA-058 FAIL on aligned noisy Q.
+
+Synthetic known readout. No exact same-byte claim. [Report](../../experiments/mirror_applications/ma-058-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-058-mix/VERIFICATION.json)
+
 ### MA-057 · PROMISING · 2026-12-29
 
 MA-057 PROMISING on aligned noisy O.

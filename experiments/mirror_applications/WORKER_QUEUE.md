@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-057
+## Current handoff — 2026-12-29, MA-058
+
+MA-058 FAIL on aligned noisy Q. Synthetic known readout. No exact same-byte claim.
+
+Proceed to MA-059 sparsity patterns.
+
+## Previous handoff — 2026-12-29, MA-057
 
 MA-057 PROMISING on aligned noisy O. Synthetic known QKV. No exact same-byte claim.
 
