@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-106
+## Current handoff — 2026-12-29, MA-107
+
+MA-107 PROMISING language held-out transfer screen. Synthetic lookup transfer only.
+
+MA-108 shared embedding to modality views.
+
+## Previous handoff — 2026-12-29, MA-106
 
 MA-106 PROMISING domain held-out transfer screen. Synthetic lookup transfer only.
 
