@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-270",
+  "title": "IA3",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ec51b86b872ba903bdadf00d2ce52f268cf8691a",
+  "hypothesis": "Pair scale plus rotation reduces aligned residual NMSE >=5% vs all shared controls, within 10% of full at <=40% bytes and improves over collapsed role by >=5%.",
+  "physical_object": "12x24x12 ReLU FFN, four top1 routes",
+  "mirror_coordinate": "12 pair gains and angles per expert after ReLU",
+  "logical_multiplicity": "four logical experts",
+  "prior_art_refs": [
+    "PA19"
+  ],
+  "controls": [
+    "full standard MoE",
+    "hard tied",
+    "pair gain",
+    "IA3 channel scales",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      270000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      270011,
+      270012,
+      270013
+    ],
+    "locked_before_access": true,
+    "selection": "Teacher full shared base plus .25 independent fan-in Gaussian noise, stress independent. Standard Gaussian inputs. Train top1 confidence router and experts Adam .01 240 updates batch 96, 1024 held out. Median 21 warm forwards. Collapse to best single role keeping router confidence."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "all float32 parameters including router"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats all shared controls on >=2 paired seeds",
+  "failure_gate": "FAIL if mean no better than best shared control or above byte cap or no collapse penalty else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Fixed budget synthetic regression. No LM or capacity claims."
+  ]
+}
