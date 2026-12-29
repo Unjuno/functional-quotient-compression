@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-049",
+  "title": "QKV",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "cbae0ac95c7eb4bd2dfcd86222c4c5f4734b8b7b",
+  "hypothesis": "Calibration pruning saves one logical head with excess NLL penalty below .01 versus unpruned views.",
+  "physical_object": "MA041 style 4-head attention",
+  "mirror_coordinate": "QKV",
+  "logical_multiplicity": "Four head roles",
+  "prior_art_refs": [
+    "PA04",
+    "PA07"
+  ],
+  "controls": [
+    "bank",
+    "three",
+    "fullprune",
+    "tie",
+    "hyper",
+    "first",
+    "all"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      49000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      49011,
+      49012,
+      49013
+    ],
+    "locked_before_access": true,
+    "selection": "Four QKV views as MA042 with shared angles across QKV. Choose one head to remove by soft NLL on 64 independent calibration sequences. Compare bank with identical selection and fixed last removal for both. Score 512 disjoint sequences. Independent negative teacher. Projection noise SD .03. 150 alternating updates."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 projections",
+      "head parameters",
+      "128 byte header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean excess <= all + .01, lower than first and fullprune and fewer bytes than all.",
+  "failure_gate": "FAIL if excess > all + .02 or no gain over first. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic noisy projection fitting only, no LM."
+  ]
+}
