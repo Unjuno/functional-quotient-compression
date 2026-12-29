@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-137",
+  "title": "early-exit",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "3031f7ba1afcea469512c8c1140a6754b0b80943",
+  "hypothesis": "Early exit limits mean TV to .01 and improves parallel throughput by 5% with lower bytes.",
+  "physical_object": "four-token additive chain with early exit",
+  "mirror_coordinate": "per-context exit after two tokens when both tail modes exceed .99",
+  "logical_multiplicity": "early and full packet paths",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR",
+    "independent MTP",
+    "parallel PTP",
+    "static half exit",
+    "always exit"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      137000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      137011,
+      137012,
+      137013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts 16 tokens, first and three additive increments Gaussian softmax. Aligned 32 random contexts with last two increment modes rescaled to .995 and remaining mass proportional. Private all stochastic. Exit replaces both final increments with modes. Static exits first 32 contexts. Exact joint NLL with 1e-8 scoring smoothing, TV, valid mass. 20 batches of 1024 balanced contexts including routing. Primary aligned means."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 probability rows",
+      "packed exit bits and uint8 offsets"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned TV <=.01, smaller and >=1.05x PTP throughput and TV improvement >=.02 over static.",
+  "failure_gate": "FAIL if TV >.02 or no savings or throughput <= PTP or no TV gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied laws. Early exit drops support."
+  ]
+}
