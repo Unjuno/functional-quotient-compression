@@ -1,0 +1,3 @@
+# Reflected centroid
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/quant.py development and python source/quant.py fresh with NumPy and one BLAS thread.
+Targeted abstracts VPTQ (2409.17066) and QuIP# (2402.04396) motivate lookup quantization and symmetric codebooks. PA11 and PA12 supply binding context. Four coordinate signs are a nibble, low nibble first. Sign patterns are deterministic from nibble IDs. Explicit stores 16 four-vectors, Mirror stores four fp32 magnitudes, binary stores eight fp16 signed means. Rank one corrects scalar binary. Decode time includes unpacking from loaded buffers. Forward MACs exclude reconstruction. Synthetic sign clusters only.
