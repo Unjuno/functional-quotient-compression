@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-205 · FAIL · 2026-12-29
+
+MA-205 FAIL orthogonal-gradient continual adaptation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-205-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-205-continual/VERIFICATION.json)
+
 ### MA-204 · FAIL · 2026-12-29
 
 MA-204 FAIL conflict-avoidance continual adaptation screen.

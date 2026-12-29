@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-204
+## Current handoff — 2026-12-29, MA-205
+
+MA-205 FAIL orthogonal-gradient continual adaptation screen. Synthetic operators only.
+
+MA-206 one teacher to multiple Mirror students.
+
+## Previous handoff — 2026-12-29, MA-204
 
 MA-204 FAIL conflict-avoidance continual adaptation screen. Synthetic operators only.
 
