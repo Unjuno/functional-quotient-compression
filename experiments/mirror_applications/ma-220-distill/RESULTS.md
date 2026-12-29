@@ -1,0 +1,6 @@
+# MA-220
+H Argmax agreement saves >=15 percent dense MACs with KL excess <=.02 and lower warm time vs four.
+T [220011, 220012, 220013]. agree KL 0.40176, excess 0.0582 vs four. MAC saving 23.60%, time ratio 0.9252. Confidence KL 0.4161. Stress excess 0.5533. Aligned (member KL, ensemble KL, JS, expected ECE, inference microseconds) {'agree': (0.4018, 0.4018, 0.0, 0.09997, 3593.2), 'confidence': (0.4161, 0.4161, 0.0, 0.103, 3505.0), 'full': (1.307, 0.5103, 0.3506, 0.1409, 2934.2), 'gain': (1.436, 1.399, 0.00556, 0.3292, 2729.2), 'heads': (0.9907, 0.7232, 0.1134, 0.2208, 2853.5), 'js': (0.4061, 0.4061, 0.0, 0.09882, 5134.3), 'masked': (0.6474, 0.3424, 0.2031, 0.07012, 3378.3), 'maskedgain': (0.6853, 0.3554, 0.2088, 0.07031, 3379.2), 'maskedmirror': (0.654, 0.3436, 0.2055, 0.07053, 3883.8), 'mirror': (1.11, 1.099, 0.004873, 0.3007, 3442.0), 'pooled': (0.9571, 0.9571, 0.0, 0.2641, 785.8), 'rank': (1.198, 1.119, 0.02937, 0.3003, 2898.0), 'single': (0.6767, 0.6767, 0.0, 0.2065, 719.1), 'temp': (1.466, 1.427, 0.002044, 0.3405, 2984.4), 'threshold': (0.3528, 0.3528, 0.0, 0.07585, 4311.0), 'two': (0.4593, 0.4593, 0.0, 0.1105, 2540.5)}.
+D FAIL
+C Two agreeing views can share a blind spot. Dispatch and selection overhead can exceed savings.
+U Real labels, LM drafting and convergence.
