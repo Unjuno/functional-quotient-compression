@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-149",
+  "title": "top-two",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "30522ca51df7f7ed4f97446fc7c5aef16987847c",
+  "hypothesis": "Top-two mixture beats top-one by .02 on aligned recall and matches fused query accuracy at >=1.05x its throughput.",
+  "physical_object": "four retrieval views with top-two routing",
+  "mirror_coordinate": "two selected retrieval score mixtures",
+  "logical_multiplicity": "six view pairs",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent paired banks",
+    "top-one",
+    "fused query",
+    "MAP",
+    "Walsh"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      149000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      149011,
+      149012,
+      149013
+    ],
+    "locked_before_access": true,
+    "selection": "128 Gaussian keys width 64. Four random signed diagonal gates, six possible pairs. Each query supplied pair with equal weights. Prototype is average of two gated keys, private iid pair banks. Dot argmax with Gaussian noise std 1, four repeats per row per pair. Mirror computes both selected scores then averages. Fused query averages gates before dot. Primary aligned mean recall and throughput. Time 30 batches 3072 queries. Pair enumeration deterministic."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys",
+      "packed gate signs MAP signs or Walsh IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned gain >=.02 vs top-one, deficit <=.001 vs fused and >=1.05x fused throughput at equal bytes.",
+  "failure_gate": "FAIL if no gain or deficit >.01 or throughput <= fused at equal bytes. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic oracle routing. Linear scores."
+  ]
+}
