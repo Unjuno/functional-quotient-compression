@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-081",
+  "title": "depth",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "bb452b6dfc582de8d3c2d669567983eef857d1e1",
+  "hypothesis": "Two conjugated blocks recover aligned eight-step teacher at lower NLL than simpler shared controls with <=60% untied payload.",
+  "physical_object": "two alternating 16x16 tanh residual maps",
+  "mirror_coordinate": "sixteen log scales per depth, conjugating base",
+  "logical_multiplicity": "eight sequential layers",
+  "prior_art_refs": [
+    "PA01",
+    "PA06"
+  ],
+  "controls": [
+    "untied",
+    "tied",
+    "rank1 static LoRA",
+    "generated input-conditioned diagonal gains",
+    "static diagonal gains",
+    "independent input and output log gains",
+    "reciprocal gate with softplus parameterization"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      81000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      81011,
+      81012,
+      81013
+    ],
+    "locked_before_access": true,
+    "selection": "Three aligned and three independent teachers. x + .4 tanh(xW), iid N(0,.25) weights, aligned log scales uniform [-.5,.5]. Fit teacher-forced layer MSE on 256 16D Gaussian inputs full batch 300 Adam steps lr .02. Evaluate composed final teacher excess NLL and drop-last utility on independent 512 inputs. Same first two initial matrices. Generated gain uses shared 16x16 map and layer biases on layer input. Report dense MACs per example and wall."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors including modulation",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess at least .001 better than best shared with <=60% untied bytes.",
+  "failure_gate": "FAIL if aligned excess within .0001 of reciprocal gate at equal bytes or worse. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic block mechanism only, fixed updates, no LM or capacity claim."
+  ]
+}
