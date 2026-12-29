@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-050 · PROMISING · 2026-12-29
+
+MA-050 PROMISING on aligned noisy top.
+
+Synthetic known readout. No exact same-byte claim. [Report](../../experiments/mirror_applications/ma-050-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-050-mix/VERIFICATION.json)
+
 ### MA-049 · FAIL · 2026-12-29
 
 MA-049 FAIL on aligned noisy QKV.

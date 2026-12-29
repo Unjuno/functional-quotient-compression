@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-049
+## Current handoff — 2026-12-29, MA-050
+
+MA-050 PROMISING on aligned noisy top. Synthetic known readout. No exact same-byte claim.
+
+Proceed to MA-051 soft routing.
+
+## Previous handoff — 2026-12-29, MA-049
 
 MA-049 FAIL on aligned noisy QKV. Synthetic known readout. No exact same-byte claim.
 
