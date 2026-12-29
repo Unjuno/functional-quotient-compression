@@ -1,0 +1,1 @@
+Post-hoc 36 alternating-order trials on the same hashed aligned worlds. Median adaptive throughput 1.424x PTP but 0.919x ordinary packed deterministic mask. Mask stores 9480 B vs 9520 B with matching sampled output. The original screen is positive only against dense parallel sampling.
