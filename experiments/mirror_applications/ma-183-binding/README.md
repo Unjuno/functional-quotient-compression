@@ -1,0 +1,3 @@
+# Joint HRR decoding
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/bind.py development and python source/bind.py fresh with one BLAS thread, NumPy and SciPy.
+PA11 MAP and Hadamard, PA12 HRR, PA13 role queries. Compare separate reads with a seeded joint inverse. Width 16 per role exactly saturates the bundle. Compact slots already store these values directly. Setup excluded. Joint encoders and decoder regenerate 81920 bytes of fp32 matrices from paid seed. MACs include dense encoding and joint decoding. Private denotes full-width inputs. All weights shared by construction.
