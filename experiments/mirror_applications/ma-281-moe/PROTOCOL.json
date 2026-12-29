@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-281",
+  "title": "kron",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a10f369b3756e2c347ce308f315e793b23068507",
+  "hypothesis": "Pair scale plus rotation reduces aligned residual NMSE >=5% vs both tied and gain, within 10% of full and independent Kronecker at <=40% bytes and improves over collapsed role by >=5%.",
+  "physical_object": "16x16x16 ReLU FFN, four top1 routes",
+  "mirror_coordinate": "two scales and two angles on right factor rows per projection per expert",
+  "logical_multiplicity": "four logical experts",
+  "prior_art_refs": [
+    "PA23"
+  ],
+  "controls": [
+    "full standard MoE",
+    "hard tied",
+    "right factor row gains",
+    "independent Kronecker experts",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      281000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      281011,
+      281012,
+      281013
+    ],
+    "locked_before_access": true,
+    "selection": "Teacher Kronecker shared 4x4 left and right factors plus .25 independent fan-in Gaussian noise on right factors, stress independent dense. Standard Gaussian inputs. Train top1 confidence router and experts Adam .01 240 updates batch 96, 1024 held out. Median 21 warm forwards. Collapse to best single role keeping router confidence."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "all float32 parameters including router"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both tied and gain on >=2 paired seeds",
+  "failure_gate": "FAIL if mean no better than best of tied and gain or above byte cap or no collapse penalty else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Fixed budget synthetic regression. No LM or capacity claims."
+  ]
+}
