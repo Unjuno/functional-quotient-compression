@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-087
+## Current handoff — 2026-12-29, MA-088
+
+MA-088 FAIL linear depth extrapolation matches generated gate. Synthetic frozen-base mechanism only.
+
+MA-089 Mirror depth pruning.
+
+## Previous handoff — 2026-12-29, MA-087
 
 MA-087 PROMISING scalar skip beats binary at equal fp32 layout. Synthetic frozen-base mechanism only.
 

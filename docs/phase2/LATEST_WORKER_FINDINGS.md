@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-088 · FAIL · 2026-12-29
+
+MA-088 FAIL linear depth extrapolation matches generated gate.
+
+Synthetic frozen-base mechanism only. [Report](../../experiments/mirror_applications/ma-088-depth/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-088-depth/VERIFICATION.json)
+
 ### MA-087 · PROMISING · 2026-12-29
 
 MA-087 PROMISING scalar skip beats binary at equal fp32 layout.
