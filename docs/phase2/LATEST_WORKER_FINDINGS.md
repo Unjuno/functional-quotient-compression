@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-281 · FAIL · 2026-12-29
+
+MA-281 FAIL kron MoE screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-281-moe/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-281-moe/VERIFICATION.json)
+
 ### MA-280 · NOT ESTABLISHED · 2026-12-29
 
 MA-280 NOT ESTABLISHED kronecker adapter screen.

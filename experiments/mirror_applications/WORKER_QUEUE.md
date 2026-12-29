@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-280
+## Current handoff — 2026-12-29, MA-281
+
+MA-281 FAIL kron MoE screen. Synthetic regression only.
+
+MA-283 Monarch Mirror attention replacement views.
+
+## Previous handoff — 2026-12-29, MA-280
 
 MA-280 NOT ESTABLISHED kronecker adapter screen. Synthetic regression only.
 
