@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-064",
+  "title": "K",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "73cfc16b57c920af03929b6fa654ad873049ffa0",
+  "hypothesis": "Rotated K cache views improve teacher NLL or cache bytes over ordinary absorbed projection controls.",
+  "physical_object": "Grouped fp32 KV projection and cache",
+  "mirror_coordinate": "K per-head output rotations",
+  "logical_multiplicity": "four query roles",
+  "prior_art_refs": [
+    "PA07",
+    "PA08"
+  ],
+  "controls": [
+    "MHA",
+    "GQA2",
+    "MQA",
+    "absorbed"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      64000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      64011,
+      64012,
+      64013
+    ],
+    "locked_before_access": true,
+    "selection": "Four query heads width four, 16 input channels. Score 128 independent final-token queries with 64 cached tokens. Known projection template with paired channel rotations in selected heads. Two groups for KV, one for K or V. Independent selected projections negative. Absorb K into Q and V into O at export. Native MQA and GQA average teacher KV per group. Measure model and one cache, latency and useful cache bytes per second."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 projection tensors",
+      "angles",
+      "cache",
+      "headers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if excess NLL beats absorbed by .001 at no more total bytes with smaller cache than MHA.",
+  "failure_gate": "FAIL if absorbed matches within 1e-7 at equal or lower bytes or wins. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Frozen synthetic teacher, analytic export. Effective cache bandwidth is not hardware traffic."
+  ]
+}
