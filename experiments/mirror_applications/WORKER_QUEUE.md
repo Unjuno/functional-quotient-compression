@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-281
+## Current handoff — 2026-12-29, MA-283
+
+MA-283 FAIL mixer Monarch screen. Synthetic soft targets only.
+
+MA-284 Monarch logical expert transform.
+
+## Previous handoff — 2026-12-29, MA-281
 
 MA-281 FAIL kron MoE screen. Synthetic regression only.
 

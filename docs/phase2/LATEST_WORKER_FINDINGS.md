@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-283 · FAIL · 2026-12-29
+
+MA-283 FAIL mixer Monarch screen.
+
+Synthetic soft targets only. [Report](../../experiments/mirror_applications/ma-283-monarch/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-283-monarch/VERIFICATION.json)
+
 ### MA-281 · FAIL · 2026-12-29
 
 MA-281 FAIL kron MoE screen.
