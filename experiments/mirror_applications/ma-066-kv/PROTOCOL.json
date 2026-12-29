@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-066",
+  "title": "KV",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "85b4fc0cbe7b299fe29eeb90396b67fe95ca0838",
+  "hypothesis": "Rotated KV cache views improve teacher NLL or cache bytes over ordinary absorbed projection controls.",
+  "physical_object": "Grouped fp32 KV projection and cache",
+  "mirror_coordinate": "one KV angle pair per layer",
+  "logical_multiplicity": "four consecutive residual cross-attention layers",
+  "prior_art_refs": [
+    "PA07",
+    "PA08"
+  ],
+  "controls": [
+    "MHA",
+    "GQA2",
+    "MQA",
+    "absorbed"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      66000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      66011,
+      66012,
+      66013
+    ],
+    "locked_before_access": true,
+    "selection": "128 final queries, width16, four serial single-head layers width4 with residual scale .3 reading identical 64 source tokens. Single shared KV template rotated per layer or independent negative. Compare independent MHA, adjacent sharing GQA2, universal MLKV (MQA) averaging and absorbed Q/O export. Measure one cache and model."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 projection tensors",
+      "angles",
+      "cache",
+      "headers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if excess NLL beats absorbed by .001 at no more total bytes with smaller cache than MHA.",
+  "failure_gate": "FAIL if absorbed matches within 1e-7 at equal or lower bytes or wins. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Frozen synthetic teacher, analytic export. Effective cache bandwidth is not hardware traffic."
+  ]
+}
