@@ -1,0 +1,3 @@
+# Cluster remapping
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/quant.py development and python source/quant.py fresh with NumPy and one BLAS thread.
+Targeted review of Deep Compression (1510.00149) and AQLM (2401.06118) motivates clustered weights and learned dictionaries. PA11 and PA12 provide binding context. Ordinary Lloyd proxy. Each reference cluster receives a role-specific nearest centroid ID. Both assignments and remaps use packed nibbles, low first. Timing includes lookup and unpacking from loaded buffers. Forward MACs omit reconstruction. Rank-one decoding adds 16384 products. Synthetic balanced clusters only.
