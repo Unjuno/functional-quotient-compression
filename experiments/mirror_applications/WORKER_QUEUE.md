@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-163
+## Current handoff — 2026-12-29, MA-164
+
+MA-164 FAIL centroid-reflections quantization screen. Synthetic operators only.
+
+MA-165 compressed base + sparse Mirror exceptions.
+
+## Previous handoff — 2026-12-29, MA-163
 
 MA-163 PROMISING cluster-remap quantization screen. Synthetic operators only.
 

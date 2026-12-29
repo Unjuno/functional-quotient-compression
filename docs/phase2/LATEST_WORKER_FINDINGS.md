@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-164 · FAIL · 2026-12-29
+
+MA-164 FAIL centroid-reflections quantization screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-164-quant/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-164-quant/VERIFICATION.json)
+
 ### MA-163 · PROMISING · 2026-12-29
 
 MA-163 PROMISING cluster-remap quantization screen.
