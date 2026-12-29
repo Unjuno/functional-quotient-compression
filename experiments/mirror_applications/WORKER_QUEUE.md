@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-169
+## Current handoff — 2026-12-29, MA-170
+
+MA-170 FAIL entropy-context quantization screen. Synthetic operators only.
+
+MA-172 circular correlation Mirror.
+
+## Previous handoff — 2026-12-29, MA-169
 
 MA-169 PROMISING product-quantization quantization screen. Synthetic operators only.
 
