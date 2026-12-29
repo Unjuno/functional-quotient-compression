@@ -1,0 +1,3 @@
+# Entity and episode retrieval
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/memory.py development and python source/memory.py fresh with NumPy, SciPy and one BLAS thread.
+PA11 motivates MAP and Walsh signs, PA12 superposition and PA13 role-specific memory. Fact versus episodic query type is supplied. Episode ID is hidden. Tied breaks ties at episode zero. Superposition decodes all four roles. Mirror reconstructs the four banks. Factorized control exploits separability of the dot product to maximize entity and episode independently. Timings include reconstruction and both query types. MAC counts cover dot products. Only row IDs are returned. No real factual benchmark.
