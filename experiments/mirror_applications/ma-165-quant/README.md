@@ -1,0 +1,3 @@
+# Sparse private replacements
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/quant.py development and python source/quant.py fresh with NumPy and one BLAS thread.
+Targeted abstract review included SpQR (2306.03078) and SqueezeLLM (2306.07629) for sparse exceptions. PA11 and PA12 give binding context. Synthetic shared reference with three private operators. Low nibble first. Each replacement costs two bytes for location and two for value. Independent weights have their own scales, so outliers can affect whole rows. Timing excludes fitting and header parsing. Forward MACs exclude reconstruction. Rank-one adds 12288 products. No novelty claim.
