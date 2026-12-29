@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-144",
+  "title": "domain-memory",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "222e8f06eaa1dd0af35c1a7a5ead1aa4a669c2fe",
+  "hypothesis": "Domain permutation preserves recall within .01 at half independent bytes and beats tied, diagonal signs and VSA by .02.",
+  "physical_object": "four domain key banks 128 by 64",
+  "mirror_coordinate": "signed channel permutation from paired rows",
+  "logical_multiplicity": "four domain views",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent banks",
+    "hard tied first bank",
+    "diagonal signs",
+    "MAP random sign superposition",
+    "Walsh sign superposition"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      144000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      144011,
+      144012,
+      144013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian reference. Three other domains apply random signed channel permutations. Private replaces random 32 rows in each other domain with iid Gaussian keys. Fit Hungarian maximum absolute cross products with signs. Additional hybrid stores top 32 residual rows per nonreference domain with IDs. Dot retrieval, supplied domain. Four noisy queries per key Gaussian std 1.5. Primary aligned mean recall@1, secondary changed rows and hybrid. Time 30 batches 2048 queries including decoding."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys and replacement rows",
+      "packed signs",
+      "uint8 permutations indices or Walsh IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned deficit <=.01 vs full, at most half bytes and gain >=.02 vs best tied diagonal or VSA.",
+  "failure_gate": "FAIL if deficit >.05 or exceeds half bytes or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic paired keys only. Ordinary signed permutation matching equivalent."
+  ]
+}
