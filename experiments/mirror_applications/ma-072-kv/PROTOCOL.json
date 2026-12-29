@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-072",
+  "title": "KV",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f43f4aacba01ce92927eeac55e79d966b0c5e748",
+  "hypothesis": "Adaptive full-width key rotation lowers average excess NLL by 10% over best fixed baseline and adaptive clipping at matched cache budget.",
+  "physical_object": "two fp32 GQA banks, packed symmetric int4 keys fp32 values",
+  "mirror_coordinate": "per sequence per bank full-width key rotation index",
+  "logical_multiplicity": "four query roles",
+  "prior_art_refs": [
+    "PA07",
+    "PA08"
+  ],
+  "controls": [
+    "identity",
+    "Hadamard",
+    "adaptive clipping",
+    "fp32 GQA2 teacher",
+    "MHA and MQA int4"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      72000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      72011,
+      72012,
+      72013
+    ],
+    "locked_before_access": true,
+    "selection": "128 queries 64 tokens four heads width4 input16. Exact paired GQA2 teacher, iid or first projected channel times 5. Compare int4 absmax, normalized Hadamard, 8 clipping fractions .65 to 1, 8 sign patterns on first three channels before normalized Hadamard. Only K changes. Minimize K squared error separately per sequence and bank. Include inverse in decode timing. MHA repeats GQA weights, MQA averages banks. Equal weight worlds and conditions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 model",
+      "packed codes",
+      "fp32 scales",
+      "uint8 selectors",
+      "headers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean excess NLL at least 10% lower than best identity/Hadamard/adaptive clipping and bytes <= adaptive clipping.",
+  "failure_gate": "FAIL if no gain over best or more bytes than adaptive clipping. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Frozen synthetic teacher, analytic export. Effective cache bandwidth is not hardware traffic."
+  ]
+}
