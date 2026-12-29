@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-343",
+  "title": "Product-space aggregation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f2ca0cb66c3243c36b87309c1f4a77f5f8fefac7",
+  "hypothesis": "Mean shared 4x4 product code reduces aligned relative squared update error by .05 vs factor averaging and projected factor averaging, within .01 of rank-four product SVD. Prediction NMSE <.01 and uplink <=35% of factor averaging.",
+  "physical_object": "32x32 global linear model and shared orthonormal 32x4 frames",
+  "mirror_coordinate": "client projected update matrix in shared frames",
+  "logical_multiplicity": "16 client contributions to one global update",
+  "prior_art_refs": [
+    "PA38"
+  ],
+  "controls": [
+    "full product mean",
+    "rank four product SVD",
+    "factor averaging",
+    "projected factor averaging",
+    "projected factors then multiply on server",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      343000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      343011,
+      343012,
+      343013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian base SD .05, Gaussian QR frames. Each client factors 32x2 from frames times common Gaussian 4x2 coefficients plus .4 iid coefficient noise, independently random common column signs per client on both factors. Stress independent Gaussian factors SD .35. Uniform clients. 1024 Gaussian inputs, target base plus exact average of products. Median 21 warm forwards and aggregation. No training."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header and fp32 base plus all deployed factors or dense update",
+      "uplink 16 byte headers and fp32 messages",
+      "frame broadcast separately per client excluding common base"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both factor averages on >=2 seeds",
+  "failure_gate": "FAIL if no error improvement vs best factor average or uplink cap exceeded else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known frames. No learned federated convergence, privacy or HyperLoRA replication claims."
+  ]
+}
