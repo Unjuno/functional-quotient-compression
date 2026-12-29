@@ -1,0 +1,6 @@
+# MA-210
+H snapshot improves aligned ensemble KL by .001 over unregularized Mirror with expected ECE increase <=.005 and member KL excess <=.02.
+T [210011, 210012, 210013]. mirror_snapshot ensemble KL 0.043255, gain -0.006943, ECE change 0.002172, member excess 0.04113. 1728 B. Stress KL 0.056139. Aligned (member KL, ensemble KL, JS, expected ECE, inference microseconds) {'full': (0.04784, 0.02774, 0.1201, 0.008279, 2599.0), 'gain': (0.09752, 0.04307, 0.06486, 0.01219, 2498.5), 'heads': (0.04842, 0.03615, 0.1091, 0.007074, 2359.8), 'heads_snapshot': (0.08599, 0.04244, 0.02564, 0.008939, 2470.3), 'mirror': (0.04805, 0.03631, 0.1076, 0.007301, 2938.9), 'mirror_agree': (0.06119, 0.03786, 0.05204, 0.007379, 2823.7), 'mirror_disagree': (0.08022, 0.04257, 0.2197, 0.01124, 3006.2), 'mirror_snapshot': (0.08918, 0.04325, 0.02431, 0.009474, 3084.3), 'rank': (0.06876, 0.03644, 0.08607, 0.003749, 2539.8), 'single': (0.1566, 0.03767, 0.0, 0.008173, 643.0), 'single_snapshot': (0.1619, 0.04303, 0.0, 0.009977, 716.5), 'temp': (0.1512, 0.03964, 0.006405, 0.006849, 2486.5)}.
+D FAIL
+C Matching a mean can erase teacher-specific signal. Increased diversity can also move the mean away from calibrated probabilities.
+U Real labels, LM drafting and convergence.
