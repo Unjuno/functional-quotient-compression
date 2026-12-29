@@ -1,0 +1,4 @@
+# Four-role residual screen
+Run PYTHONPATH=source python -m unittest discover -s tests and python source/ffn.py development then fresh with one CPU PyTorch thread.
+The protocol title specifies placement relative to GELU. Both projections are supplied, frozen and serialized. The shared residual uses four rank-one directions with role-specific diagonal coefficients. Generated adds input-dependent coefficients. The static rank-one and rank-four controls learn private factors. Untied keeps full private residual matrices for a common representation. Before GELU those can also be folded into four up projections (2688 B including header and down weights). Tied uses zero updates.
+Hidden variance is measured after GELU and any residual. Dense MACs count standalone roles, omitting pointwise costs. Timings average forty batches, each computing four roles with shared products reused. The aligned teacher is in the shared-basis family. No unique mechanism or convergence claim.
