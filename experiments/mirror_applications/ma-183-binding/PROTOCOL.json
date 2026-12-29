@@ -1,0 +1,62 @@
+{
+  "experiment_id": "MA-183",
+  "title": "joint-HRR",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6f7ea6ee044564d16121c3387565d2b89ec8215a",
+  "hypothesis": "Joint inversion of HRR bundle recovers four width-16 fillers below .001 output NMSE in quarter bundle bytes and beats independent correlation by .1.",
+  "physical_object": "shared expert plus width 64 bundle",
+  "mirror_coordinate": "joint HRR",
+  "logical_multiplicity": "four simultaneous fillers",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "slots",
+    "compact first 16 slots",
+    "untied",
+    "rank1",
+    "map",
+    "hadamard",
+    "correlation",
+    "joint MAP",
+    "joint Hadamard",
+    "joint HRR"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      183000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      183011,
+      183012,
+      183013
+    ],
+    "locked_before_access": true,
+    "selection": "256 groups of four Gaussian width 64 fillers with only first 16 active aligned, all active private. Common Gaussian 64x32 projection. Orthogonal role matrices as MA-180. Joint methods flatten first 16 rows per role of encoding matrices and pseudoinvert stacked 64x64 matrix at rcond 1e-6, zero pad. Encode full fillers even on private. Independent inverse divided by four. Compact slots truncate and pad. Time 50 warm calls. Primary mean aligned activation NMSE."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including key seed",
+      "fp32 weights and factors",
+      "bundle bytes separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if aligned error >.01 or no gain over independent. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known support. Compact slots equivalent or stronger."
+  ]
+}
