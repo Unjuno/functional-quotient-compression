@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-294",
+  "title": "ties",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "91faf0ed5622ce977f5722b2f36a3d2b1762fc66",
+  "hypothesis": "TIES on recovered angle codes reduces aligned mean task NMSE >=5% vs dense TIES, sum and mean at <=30% dense reusable bank bytes.",
+  "physical_object": "16 square QR base and six noisy single-task maps",
+  "mirror_coordinate": "eight output pair angles per task",
+  "logical_multiplicity": "all 20 triples",
+  "prior_art_refs": [
+    "PA27"
+  ],
+  "controls": [
+    "sum",
+    "mean",
+    "dense TIES",
+    "angle mean",
+    "angle TIES"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      294000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      294011,
+      294012,
+      294013
+    ],
+    "locked_before_access": true,
+    "selection": "Aligned shared .45 Gaussian angles plus .15 task noise and 25% independent sign flips, stress shared .08 Gaussian dense deltas plus .04 task noise and 25% flips. Observe singletons with .02 Gaussian weight noise. Score each merged triple against each clean member on 256 Gaussian inputs. TIES retains top 50% absolute entries per task, sign of sum with global majority tie fallback, disjoint mean scale 1. Median 21 warm all-triple forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with triple rule",
+      "fp32 base and six codes or deltas"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and beats angle mean and wins vs all on >=2 seeds",
+  "failure_gate": "FAIL if no improvement over best dense control or angle mean or exceeds cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear tasks. Reusable bank bytes only."
+  ]
+}
