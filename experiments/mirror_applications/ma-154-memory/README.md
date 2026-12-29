@@ -1,0 +1,3 @@
+# Retrieval head reuse
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/memory.py development and python source/memory.py fresh with NumPy, SciPy and one BLAS thread.
+PA11 motivates MAP and Walsh binding, PA12 superposition and PA13 role-conditioned retrieval. Query head ID supplied. Projection matrices available at export. Output column scales estimated by projection onto reference columns. Full is an exact operator control, not an accuracy ceiling. MACs include projection and search, exclude elementwise gates. Timing includes decoding and retrieval. Synthetic queries only.
