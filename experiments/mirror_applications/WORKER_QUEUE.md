@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-259
+## Current handoff — 2026-12-29, MA-262
+
+MA-262 FAIL heads attention screen. Synthetic soft targets only.
+
+MA-263 BatchEnsemble continual skill slots + Mirror composition.
+
+## Previous handoff — 2026-12-29, MA-259
 
 MA-259 FAIL unbind context screen. Synthetic linear maps only.
 

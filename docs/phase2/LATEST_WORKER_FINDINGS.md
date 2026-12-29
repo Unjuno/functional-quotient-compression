@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-262 · FAIL · 2026-12-29
+
+MA-262 FAIL heads attention screen.
+
+Synthetic soft targets only. [Report](../../experiments/mirror_applications/ma-262-attention/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-262-attention/VERIFICATION.json)
+
 ### MA-259 · FAIL · 2026-12-29
 
 MA-259 FAIL unbind context screen.
