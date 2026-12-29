@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-130",
+  "title": "rejection-proposals",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "47e69ca3526324b39ac49952096e4c3a543eeac0",
+  "hypothesis": "Shifted proposals match explicit within .01 acceptance at smaller bytes and beat pooled and independent by .05.",
+  "physical_object": "cached two-token verifier and proposal",
+  "mirror_coordinate": "context shift of shared conditional noise distribution",
+  "logical_multiplicity": "64 proposals",
+  "prior_art_refs": [
+    "PA09",
+    "PA10",
+    "arXiv:2211.17192"
+  ],
+  "controls": [
+    "cached AR direct",
+    "MTP independent second marginal",
+    "PTP direct shared noise",
+    "explicit proposal",
+    "pooled proposal"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      130000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      130011,
+      130012,
+      130013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts vocab 16 Gaussian softmax first, second adds modulo 16 noise. Noise probabilities Gaussian softmax with std 1.5, common randomly shifted per context aligned, private iid. Estimate shifts by argmax and average aligned rows. Propose noise, accept min(1,p/q), sample normalized positive residual on rejection. MTP proposes second marginal. Charge target first and noise and any extra proposal. AR uses dense conditionals. 30 batches 4096 balanced contexts. Exact acceptance and output joint NLL plus observed acceptance, throughput. Primary aligned means."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 distributions",
+      "uint8 shifts"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned acceptance within .01 of explicit and >=.05 above best pooled or independent at lower bytes than explicit.",
+  "failure_gate": "FAIL if deficit >.05 or no savings or no gain vs best simple. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Explicit proposal is separately materialized. Direct PTP can reuse target without proposal. Synthetic only."
+  ]
+}
