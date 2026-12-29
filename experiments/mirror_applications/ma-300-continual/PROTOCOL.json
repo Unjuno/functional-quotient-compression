@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-300",
+  "title": "router",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1338cfdd8dc69a703a5cd5d8ddb1a7ad6dc2794b",
+  "hypothesis": "Cyclic centroid codebook retains >=99% old predictions and routing accuracy within .01 of dense at <=25% router bytes and smaller router than int8.",
+  "physical_object": "16 sparse 8x8 expert blocks on selected 32-input rows and centroid router",
+  "mirror_coordinate": "four templates with four cyclic offsets of eight features",
+  "logical_multiplicity": "16 task-agnostic routes",
+  "prior_art_refs": [
+    "PA30"
+  ],
+  "controls": [
+    "dense centroid",
+    "int8 centroid",
+    "rank four SVD",
+    "four unshifted group means",
+    "cyclic"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      300000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      300011,
+      300012,
+      300013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian prototypes shared by groups of four with cyclic offsets plus .08 Gaussian noise, stress independent. Estimate centroids from 128 unit noise observations each, 256 held out. Nearest centroid. Compare first 12 task predictions before and after last four are added, relative to dense 12-task baseline. Median 21 warm forwards including reconstruction."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte router header",
+      "fp32 or int8 router parameters, scales and uint8 addresses",
+      "fp32 expert weights and uint8 row IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and within .005 of int8 routing accuracy",
+  "failure_gate": "FAIL if retention <.95 or accuracy gap >.03 vs dense or above byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic task-agnostic routing proxy only."
+  ]
+}
