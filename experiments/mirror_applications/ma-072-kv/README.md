@@ -1,0 +1,3 @@
+# MA-072 full-width sign-Hadamard int4 keys
+Run PYTHONPATH=source python -m unittest discover -s tests and python source/cache.py development then fresh. NumPy, SciPy and one BLAS thread.
+GQA2 uses identity. MHA duplicates its projections. MQA averages banks. Only keys are quantized with one fp32 scale per bank. V remains fp32. Eight sign variants include equivalent bases under signed column permutations. Adaptive selectors consume a byte each even for clipping where the scale suffices. Prep includes eight-way search for adaptive modes. Evaluation includes unpacking nibbles and inverse rotation, excluding header parsing. Dense MACs exclude elementwise operations. No real hardware bandwidth inference.
