@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-362 · FAIL · 2026-12-29
+
+MA-362 FAIL Budget-conditioned Transformer budget screen.
+
+Synthetic budget predictions only. [Report](../../experiments/mirror_applications/ma-362-budget/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-362-budget/VERIFICATION.json)
+
 ### MA-358 · FAIL · 2026-12-29
 
 MA-358 FAIL Iterative key retrieval memory screen.

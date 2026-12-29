@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-358
+## Current handoff — 2026-12-29, MA-362
+
+MA-362 FAIL Budget-conditioned Transformer budget screen. Synthetic budget predictions only.
+
+MA-363 Mirror-routed null-vs-compute branch.
+
+## Previous handoff — 2026-12-29, MA-358
 
 MA-358 FAIL Iterative key retrieval memory screen. Synthetic memory predictions only.
 
