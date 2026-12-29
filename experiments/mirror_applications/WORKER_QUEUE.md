@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-084
+## Current handoff — 2026-12-29, MA-085
+
+MA-085 PROMISING block recurrent depth screen. Synthetic fixed-update mechanism only.
+
+MA-087 Mirror layer skip role.
+
+## Previous handoff — 2026-12-29, MA-084
 
 MA-084 FAIL Q depth-conditioned projection screen. Synthetic fixed-update mechanism only.
 
