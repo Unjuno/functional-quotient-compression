@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-382",
+  "title": "Signed adapter arithmetic",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "c52786a6517ad6abc4dd8b81de0401d754e0b402",
+  "hypothesis": "Signed code synthesis has NMSE within .01 of signed full product mixture, improves by .05 vs nonnegative and factor arithmetic, <=40% full factor bank bytes. Composition relative error <1e-5 versus mixing decoded sources.",
+  "physical_object": "Eight 16x16 rank four LoRA updates and 16 target tasks",
+  "mirror_coordinate": "Four signed scores in common orthonormal left and right frames taken from first adapter",
+  "logical_multiplicity": "16 composed target functions",
+  "prior_art_refs": [
+    "PA55"
+  ],
+  "controls": [
+    "full product signed",
+    "full product nonnegative",
+    "separately mixed factors",
+    "signed projected scores",
+    "compiled dense targets"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      382000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      382011,
+      382012,
+      382013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian QR frames shared across sources or independent stress. Gaussian diagonal scores, random paired factor signs. Each target adds two and subtracts two distinct sources. Fit signed coefficients via minimum norm least squares or NNLS on 8 Gaussian support samples/task, audit 256 distinct queries/task. Factor arithmetic uses full signed fitted weights. Compiled targets use full fit. Median 31 warm forwards including assembly."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 source factors or shared frames and source codes plus task coefficients, or compiled targets"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats nonnegative and factor on >=2 seeds",
+  "failure_gate": "FAIL if no aligned improvement vs better of factor and nonnegative or composition or storage gate violated else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear composition. Few-shot fitting. No language transfer claims."
+  ]
+}
