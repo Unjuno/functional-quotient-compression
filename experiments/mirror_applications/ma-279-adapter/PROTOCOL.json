@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-279",
+  "title": "composition",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9504421b34bae68b46c83153751202b67bf271bb",
+  "hypothesis": "Rotated fast factors achieve aligned diagonal NMSE <=.05 and within .01 of direct split at <=90% split and <=50% independent bytes.",
+  "physical_object": "two shared 4x4 slow matrices times rank one 4x4 fast factors",
+  "mirror_coordinate": "two angles per fast vector per axis value and term",
+  "logical_multiplicity": "4x4 adapter grid",
+  "prior_art_refs": [
+    "PA23"
+  ],
+  "controls": [
+    "independent fast factors with row/column mean matrix fallback",
+    "shared",
+    "direct split left and right vectors",
+    "matched pair gains",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      279000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      279011,
+      279012,
+      279013
+    ],
+    "locked_before_access": true,
+    "selection": "Teacher two Gaussian slow factors and Gaussian fast vectors perturbed by .35 independent noise by axis (left by row, right by column). Stress independent by cell. Fit 12 off-diagonal matrices Adam .04 300 steps. Evaluate Gaussian 128 examples per cell. Median 21 warm forwards including reconstruction."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including grid rule",
+      "all fp32 factors and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and beats gain on >=2 paired seeds",
+  "failure_gate": "FAIL if mean worse than split by >.03 or no gain improvement or exceeds either byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic residual regression. No LM or capacity claims."
+  ]
+}
