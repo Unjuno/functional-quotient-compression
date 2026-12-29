@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-123",
+  "title": "MTP-permutation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6de9a7718676e21b058da9b19f17ace2624b9170",
+  "hypothesis": "Permuted independent heads retain aligned MTP NLL within .001 at lower bytes and joint validity within .01 of shared draw.",
+  "physical_object": "one-hot context linear probability heads",
+  "mirror_coordinate": "global output permutation for second head",
+  "logical_multiplicity": "two MTP heads",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR dense",
+    "MTP independent",
+    "PTP shared draw lookup",
+    "hard tied",
+    "coupled permutation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      123000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      123011,
+      123012,
+      123013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts vocab 16 Gaussian softmax first marginal, second deterministic uniform random global permutation aligned or random per-context permutation private. Hungarian maximum count assignment. Mirror independently samples base twice and permutes second. Coupled reuses first. Exact mean joint NLL with 1e-8 uniform smoothing only for scoring. Valid mass unsmoothed. Primary aligned. Time 30 batches 4096 balanced contexts including RNG. Count categorical comparisons."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte mode and dimensions",
+      "fp32 probabilities",
+      "uint8 indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess vs MTP <=.001, smaller and valid within .01 of coupled.",
+  "failure_gate": "FAIL if aligned validity deficit >.05 or excess >.01 or no saving. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic exact export only."
+  ]
+}
