@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-211
+## Current handoff — 2026-12-29, MA-212
+
+MA-212 FAIL disagree distillation screen. Synthetic operators only.
+
+MA-213 one weight set Mirror ensemble.
+
+## Previous handoff — 2026-12-29, MA-211
 
 MA-211 FAIL agree distillation screen. Synthetic operators only.
 
