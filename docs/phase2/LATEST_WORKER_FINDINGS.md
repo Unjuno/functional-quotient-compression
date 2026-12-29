@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-377 · FAIL · 2026-12-29
+
+MA-377 FAIL Matched architecture generators budget screen.
+
+Synthetic nested FFNs only. [Report](../../experiments/mirror_applications/ma-377-budget/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-377-budget/VERIFICATION.json)
+
 ### MA-376 · FAIL · 2026-12-29
 
 MA-376 FAIL Continuous width coordinate budget screen.

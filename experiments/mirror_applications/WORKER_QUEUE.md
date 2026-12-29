@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-376
+## Current handoff — 2026-12-29, MA-377
+
+MA-377 FAIL Matched architecture generators budget screen. Synthetic nested FFNs only.
+
+MA-378 elastic submodel plus sparse private Mirror residual.
+
+## Previous handoff — 2026-12-29, MA-376
 
 MA-376 FAIL Continuous width coordinate budget screen. Synthetic nested FFNs only.
 
