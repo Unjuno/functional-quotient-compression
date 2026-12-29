@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-221
+## Current handoff — 2026-12-29, MA-222
+
+MA-222 PROMISING selective state space screen. Synthetic operators only.
+
+MA-223 multiple logical state channels.
+
+## Previous handoff — 2026-12-29, MA-221
 
 MA-221 PROMISING static state space screen. Synthetic operators only.
 
