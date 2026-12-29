@@ -1,0 +1,3 @@
+# Quantized signed memory views
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/memory.py development and python source/memory.py fresh with NumPy, SciPy and one BLAS thread.
+PA11 motivates MAP and Walsh binding, PA12 superposition and PA13 role-conditioned search. Role supplied. Signed views estimated from column correlations. Symmetric row scaling uses max absolute value and fp32 scales. Two biased int4 codes per byte, low nibble first. Timing includes query sign application, unpack and dot argmax. MACs exclude unpacking. Paired ratios use independent int4 elapsed time as numerator. Synthetic row IDs only.
