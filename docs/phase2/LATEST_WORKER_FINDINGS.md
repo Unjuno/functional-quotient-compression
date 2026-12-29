@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-308 · FAIL · 2026-12-29
+
+MA-308 FAIL sparse mask screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-308-mask/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-308-mask/VERIFICATION.json)
+
 ### MA-306 · FAIL · 2026-12-29
 
 MA-306 FAIL holographic mask screen.

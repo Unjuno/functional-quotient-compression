@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-306
+## Current handoff — 2026-12-29, MA-308
+
+MA-308 FAIL sparse mask screen. Synthetic regression only.
+
+MA-310 Mirror-shared MIMO output/input adapters.
+
+## Previous handoff — 2026-12-29, MA-306
 
 MA-306 FAIL holographic mask screen. Synthetic regression only.
 
