@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-044
+## Current handoff — 2026-12-29, MA-045
+
+MA-045 PROMISING on aligned noisy QK. Synthetic known readout. No exact same-byte claim.
+
+Proceed to MA-046 V-output.
+
+## Previous handoff — 2026-12-29, MA-044
 
 MA-044 PROMISING on aligned noisy V. Synthetic known readout. No exact same-byte claim.
 
