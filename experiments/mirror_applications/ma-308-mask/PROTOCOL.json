@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-308",
+  "title": "sparse",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "d06a41924424db19f5fad662b0283ae0195c5013",
+  "hypothesis": "Cyclic subnetwork routing reduces aligned NMSE 10% vs tied and stays within .02 of independent sparse MoE and explicit masks at <=70% private bytes and smaller than packed masks.",
+  "physical_object": "32x16 linear weights plus centroid router",
+  "mirror_coordinate": "one cyclic row address for each of eight experts",
+  "logical_multiplicity": "eight top-one subnetworks each using 16 rows",
+  "prior_art_refs": [
+    "PA31",
+    "PA02"
+  ],
+  "controls": [
+    "private sparse MoE",
+    "explicit packed masks",
+    "tied mask",
+    "cyclic",
+    "cyclic plus private exceptions"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      308000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      308011,
+      308012,
+      308013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian centers, 128 training and 256 test examples per route with unit Gaussian noise. Estimate centroid router, no task IDs at test. Frozen weight and support compression. Aligned shared fan-in weights, shifted common top16 mask with one swapped row per expert. Stress independent weights and supports. Estimate shared weights by active average. Fit offsets against first mask. Median 21 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 router and weights",
+      "packed masks or uint8 shifts and XOR corrections"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and routing accuracy >=.95 and wins vs tied on >=2 seeds",
+  "failure_gate": "FAIL if gap vs private or explicit >.05 or no improvement vs tied or above private byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic post-discovery compression, no learned mask claim."
+  ]
+}
