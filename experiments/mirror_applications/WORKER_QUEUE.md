@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-345
+## Current handoff — 2026-12-29, MA-347
+
+MA-347 FAIL Signed client bank federated screen. Synthetic client codes only.
+
+MA-348 federated logical expert bank from client Mirror codes.
+
+## Previous handoff — 2026-12-29, MA-345
 
 MA-345 PROMISING Circular client interpolation federated screen. Synthetic client interpolation only.
 

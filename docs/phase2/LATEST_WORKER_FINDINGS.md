@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-347 · FAIL · 2026-12-29
+
+MA-347 FAIL Signed client bank federated screen.
+
+Synthetic client codes only. [Report](../../experiments/mirror_applications/ma-347-fed/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-347-fed/VERIFICATION.json)
+
 ### MA-345 · PROMISING · 2026-12-29
 
 MA-345 PROMISING Circular client interpolation federated screen.
