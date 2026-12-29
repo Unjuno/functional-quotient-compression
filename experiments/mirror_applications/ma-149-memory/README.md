@@ -1,0 +1,3 @@
+# Top-two retrieval mixture
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/memory.py development and python source/memory.py fresh with NumPy, SciPy and one BLAS thread.
+PA11 motivates MAP and Walsh signs, PA12 superposition and PA13 role-conditioned retrieval. The pair is supplied in canonical order. Top one breaks ties by first index. Full stores six banks. VSA binds the six effective banks. Mirror averages two scores. Fused averages gate vectors before scoring. MAC counts exclude gating. Timing includes transforms and argmax. Private banks have higher expected norm, so compare modes within each condition.
