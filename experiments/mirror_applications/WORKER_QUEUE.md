@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-058
+## Current handoff — 2026-12-29, MA-059
+
+MA-059 PROMISING for storage vs explicit FP32 masks only on QKV. Synthetic known readout. No exact same-byte claim.
+
+Proceed to MA-060 continual head allocation.
+
+## Previous handoff — 2026-12-29, MA-058
 
 MA-058 FAIL on aligned noisy Q. Synthetic known readout. No exact same-byte claim.
 
