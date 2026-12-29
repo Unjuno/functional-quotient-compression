@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-305",
+  "title": "soft",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b88cb0af640fabfa206738f3989134920b82dcbc",
+  "hypothesis": "Pair-angle logit interpolation cuts mean aligned interior NMSE and first difference error >=10% vs mask and logit interpolation at <=75% logit bytes.",
+  "physical_object": "fixed 32 square backbone, sigmoid soft masks",
+  "mirror_coordinate": "16 column-pair angles recovered from endpoints",
+  "logical_multiplicity": "15 unseen interior queries",
+  "prior_art_refs": [
+    "PA31",
+    "PA28"
+  ],
+  "controls": [
+    "mask average",
+    "effective weight average",
+    "logit average",
+    "angle interpolation",
+    "nearest mask"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      305000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      305011,
+      305012,
+      305013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian fan-in backbone, Gaussian logits sd 2, aligned path pair rotations uniform [-1,1] radians plus linear .1 Gaussian drift. Stress linear mask interpolation between independent endpoints. Evaluate 17 equally spaced points on same 256 Gaussian examples. Interior NMSE, normalized first difference MSE, RMS second difference. Median 21 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 backbone plus soft masks or logits and codes, or two effective matrices only"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and beats both on interior error on >=2 seeds",
+  "failure_gate": "FAIL if no mean NMSE improvement or byte cap exceeded else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic endpoint compression, no trained supermask claims."
+  ]
+}
