@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-238",
+  "title": "prefix",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7abb4ea8c185426c08c24850a642e14bf8c1e748",
+  "hypothesis": "Reuse of a common prefix across eight rotation views cuts mean aligned latency >=10% vs repeated prefix at identical bytes and NMSE <1e-10 against expanded heads.",
+  "physical_object": "three 128 square float32 matrices",
+  "mirror_coordinate": "64 pair angles per role before second ReLU",
+  "logical_multiplicity": "eight simultaneous outputs",
+  "prior_art_refs": [
+    "PA11",
+    "arXiv:2205.14135",
+    "arXiv:2002.06715"
+  ],
+  "controls": [
+    "expanded second matrices with shared first layer",
+    "repeat compact network",
+    "share first two GEMMs then rotate",
+    "pack rotated activations for last GEMM"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      238000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      238011,
+      238012,
+      238013
+    ],
+    "locked_before_access": true,
+    "selection": "256 rows stress 1. Gaussian fan-in weights and normal inputs. Uniform angles [-1,1]. Median 51 randomized rounds after 5 warmups per world. Primary share vs repeat."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 matrices and angles when compact"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis holds",
+  "failure_gate": "FAIL if ratio >=1 or max NMSE >1e-8 else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Common subexpression reuse is generic. No training."
+  ]
+}
