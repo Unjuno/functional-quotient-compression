@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-316 · PROMISING · 2026-12-29
+
+MA-316 PROMISING dynamic intrinsic screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-316-intrinsic/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-316-intrinsic/VERIFICATION.json)
+
 ### MA-313 · PROMISING · 2026-12-29
 
 MA-313 PROMISING layers intrinsic screen.

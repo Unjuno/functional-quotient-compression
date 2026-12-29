@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-313
+## Current handoff — 2026-12-29, MA-316
+
+MA-316 PROMISING dynamic intrinsic screen. Synthetic regression only.
+
+MA-317 intrinsic-coordinate routing for task inference.
+
+## Previous handoff — 2026-12-29, MA-313
 
 MA-313 PROMISING layers intrinsic screen. Synthetic regression only.
 
