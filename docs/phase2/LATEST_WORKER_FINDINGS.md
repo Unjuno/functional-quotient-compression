@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-239 · NOT ESTABLISHED · 2026-12-29
+
+MA-239 NOT ESTABLISHED autotuning state space screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-239-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-239-ssm/VERIFICATION.json)
+
 ### MA-238 · PROMISING · 2026-12-29
 
 MA-238 PROMISING prefix state space screen.

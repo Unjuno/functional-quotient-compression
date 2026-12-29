@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-238
+## Current handoff — 2026-12-29, MA-239
+
+MA-239 NOT ESTABLISHED autotuning state space screen. Synthetic operators only.
+
+MA-240 Mirror-aware memory layout.
+
+## Previous handoff — 2026-12-29, MA-238
 
 MA-238 PROMISING prefix state space screen. Synthetic operators only.
 
