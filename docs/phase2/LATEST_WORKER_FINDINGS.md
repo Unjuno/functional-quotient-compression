@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-187 · PROMISING · 2026-12-29
+
+MA-187 PROMISING new-domain continual adaptation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-187-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-187-continual/VERIFICATION.json)
+
 ### MA-185 · PROMISING · 2026-12-29
 
 MA-185 PROMISING superposed-expert-codes binding screen.

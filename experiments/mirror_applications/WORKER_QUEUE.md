@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-185
+## Current handoff — 2026-12-29, MA-187
+
+MA-187 PROMISING new-domain continual adaptation screen. Synthetic operators only.
+
+MA-188 new skill Mirror.
+
+## Previous handoff — 2026-12-29, MA-185
 
 MA-185 PROMISING superposed-expert-codes binding screen. Synthetic operators only.
 
