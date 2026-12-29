@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-402",
+  "title": "Selective off-diagonal FiLM",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "dce92386c96587f8eb7d4b83225f1351fd44dc8a",
+  "hypothesis": "Selective pair mixing reduces aligned NMSE by .01 vs FiLM and residual alone, within .002 of always-on at <=85% bytes and <=25% use. Compare rank one at same selected IDs.",
+  "physical_object": "32 conditions, 16D shared frozen feature block",
+  "mirror_coordinate": "per-condition diagonal scale and shift plus optional 16 directed adjacent pair coefficients",
+  "logical_multiplicity": "32 affine roles",
+  "prior_art_refs": [
+    "PA63"
+  ],
+  "controls": [
+    "FiLM",
+    "residual only",
+    "always pair",
+    "FiLM plus rank one",
+    "full affine",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      402000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      402011,
+      402012,
+      402013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian features. Teacher scales 1 plus Gaussian SD .3 and biases SD .2. Eight random conditions add swapped neighbor times Gaussian SD .5 or stress dense Gaussian SD .125. Fit least squares 128 examples per condition, select up to eight highest relative energy normalized squared error reductions >.005 on 64 validation examples, audit 512. Rank one via SVD of full minus diagonal. Median 31 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including selected IDs",
+      "fp32 fitted parameters; input features supplied"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both ablations on >=2 seeds",
+  "failure_gate": "FAIL if no aligned improvement over better ablation or above storage or use cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic feature modulation only. No backbone compression."
+  ]
+}
