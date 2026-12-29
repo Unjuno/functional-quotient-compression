@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-120",
+  "title": "document-boundary",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5ee3c30cb261f365415a8b4de0b17340c0f11c00",
+  "hypothesis": "Document phase isolates final document within .001 excess and .001 leaked attention at no higher bytes than hard mask.",
+  "physical_object": "RoPE positional module width 16",
+  "mirror_coordinate": "document-local position reset plus pi phase per document",
+  "logical_multiplicity": "four heads",
+  "prior_art_refs": [
+    "PA13",
+    "arXiv:2104.09864",
+    "arXiv:2306.15595",
+    "arXiv:2402.13753"
+  ],
+  "controls": [
+    "standard",
+    "reset only",
+    "phase only",
+    "hard mask"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      120000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      120011,
+      120012,
+      120013
+    ],
+    "locked_before_access": true,
+    "selection": "Four heads eight pairs. Two documents split midpoint aligned or random quarter to three-quarter private. One shared split per batch. Phase adds pi after split. Reset subtracts split after split. Target standard RoPE with previous document masked. 64 Gaussian final queries and keys at lengths 64 and 512. Primary aligned mean excess attention NLL and previous document mass at 512."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128-byte header base and mode",
+      "uint16 split except standard"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess and leak both <=.001 at no higher bytes than mask.",
+  "failure_gate": "FAIL if aligned excess or leak >.01. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic documents. Position module only. Dense logits even with mask."
+  ]
+}
