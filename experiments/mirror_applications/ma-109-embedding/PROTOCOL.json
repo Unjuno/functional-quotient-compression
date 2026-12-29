@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-109",
+  "title": "inverse",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f3aa7aceb76ff19765c15be0d5ae455e535c814e",
+  "hypothesis": "Inverse head rotation improves excess by .001 over ordinary tying and equivalent tied embedding implementation at no more bytes.",
+  "physical_object": "128x16 tied embedding plus fixed linear block",
+  "mirror_coordinate": "paired input and inverse output rotations",
+  "logical_multiplicity": "four inverse roles",
+  "prior_art_refs": [
+    "PA13",
+    "https://arxiv.org/abs/1608.05859",
+    "https://arxiv.org/abs/1702.03859"
+  ],
+  "controls": [
+    "ordinary tied",
+    "input only",
+    "role rotated table tied both ways",
+    "folded role-specific block",
+    "untied materialized input and output"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      109000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      109011,
+      109012,
+      109013
+    ],
+    "locked_before_access": true,
+    "selection": "Four roles on 128 tokens. Supplied Gaussian E. Known uniform [-1,1] pair angles. Teacher logits E R W inverse(R) E transpose /4. Random Gaussian W sd .25 vs identity cancellation control. Score all tokens. Compare explicit inverse with using same rotated table as input and output. Charge E,W,angles where used. Time full logits."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if random W excess beats ordinary and rotated tying by .001 at no more bytes than rotated tying.",
+  "failure_gate": "FAIL if rotated tying matches within 1e-7 at no more bytes or wins. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic analytic export, known rotations. No language modeling claim."
+  ]
+}
