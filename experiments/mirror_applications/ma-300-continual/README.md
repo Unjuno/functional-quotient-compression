@@ -1,0 +1,4 @@
+# Shared routing codebook
+PA30 motivates retaining old sparse expert predictions without supplying task labels at inference. This centroid proxy has known cyclic group assignments at compression. Align training centroids by inverse shifts, average each group, and store a byte address per task. Expert rows correspond to the largest absolute training centroid coordinates. The same experts serve all arms. Old retention compares predictions to the 12-task dense router on old examples. Times include reconstruction and sparse application. MACs cover query products.
+
+Run OPENBLAS_NUM_THREADS=1 PYTHONPATH=source python source/bench.py development then fresh with NumPy. The extra source/audit.py checks packed int4 on the aligned fresh worlds after the primary run. AUDIT.txt reports router bytes and accuracy only. No change to frozen settings. No full SETA replication.
