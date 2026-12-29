@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-170",
+  "title": "entropy-context",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "39f7cfd9a9b0ad17d50a640e1c75a160c939e7d8",
+  "hypothesis": "XOR context saves 5 percent vs best exact ordinary encoding on aligned weights.",
+  "physical_object": "packed INT4 first matrix and compressed residuals",
+  "mirror_coordinate": "first-role XOR context",
+  "logical_multiplicity": "four matrices",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "arXiv:1809.02736",
+    "arXiv:1703.00395"
+  ],
+  "controls": [
+    "full raw",
+    "joint zlib",
+    "modular delta zlib",
+    "tied",
+    "rank1",
+    "mirror XOR zlib"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      170000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      170011,
+      170012,
+      170013
+    ],
+    "locked_before_access": true,
+    "selection": "Four 64x64 uniform nibble matrices mapped to [-8,7]. Aligned extra roles copy first except 5 percent iid redraws per entry. Private iid. Pack adjacent nibbles, zlib level 9 on combined stream including first. Delta modulo 16 vs first. Rank1 SVD fp32 per extra role. Mean aligned bytes vs smallest mean raw, joint, delta at exact reconstruction. Score activation NMSE on 512 Gaussian inputs, 100 decode and 100 decode plus forward calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "packed stream including context",
+      "fp32 factors where applicable"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if exact and saves >=5 percent.",
+  "failure_gate": "FAIL if inexact or saves <=1 percent. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Lossless context test on synthetic already quantized weights."
+  ]
+}
