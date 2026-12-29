@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-191 · PROMISING · 2026-12-29
+
+MA-191 PROMISING old-rule-preserving continual adaptation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-191-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-191-continual/VERIFICATION.json)
+
 ### MA-190 · PROMISING · 2026-12-29
 
 MA-190 PROMISING mirror-rehearsal continual adaptation screen.
