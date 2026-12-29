@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-180
+## Current handoff — 2026-12-29, MA-182
+
+MA-182 PROMISING Kronecker binding screen. Synthetic operators only.
+
+MA-183 HRR role-filler Mirror.
+
+## Previous handoff — 2026-12-29, MA-180
 
 MA-180 FAIL tensor-product binding screen. Synthetic operators only.
 
