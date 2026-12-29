@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-343
+H Mean shared 4x4 product code reduces aligned relative squared update error by .05 vs factor averaging and projected factor averaging, within .01 of rank-four product SVD. Prediction NMSE <.01 and uplink <=35% of factor averaging.
+T [343011, 343012, 343013]. Update error 1.61e-14, factor 0.94590, server 1.61e-14, stress 0.97953. Uplink 1280 vs 8448 B, first exchange 19712 B. Means (aligned update error, stress update error, prediction NMSE, inference bytes, uplink, first exchange, aggregation and forward microseconds) {'factor': (0.945896, 0.957698, 0.861994, 4736.0, 8448.0, 8448.0, 32.537, 45.3027), 'full': (0.0, 0.0, 2.02166e-14, 8320.0, 8448.0, 8448.0, 40.0283, 56.9403), 'mirror': (1.61131e-14, 0.97953, 3.03548e-14, 5312.0, 1280.0, 19712.0, 38.5453, 48.534), 'projected': (0.945896, 0.997738, 0.861994, 4736.0, 1280.0, 19712.0, 45.236, 43.2413), 'server': (1.61131e-14, 0.97953, 3.03548e-14, 5312.0, 1280.0, 19712.0, 41.695, 50.945), 'svd': (7.96576e-15, 0.467274, 2.24138e-14, 5248.0, 8448.0, 8448.0, 213.888, 46.0003)}.
+D PROMISING on CPU.
+C Projected server multiplication is equivalent. Known frames are favorable and costly to distribute.
+U Learning frames, nonstationary clients and multi-round convergence.
