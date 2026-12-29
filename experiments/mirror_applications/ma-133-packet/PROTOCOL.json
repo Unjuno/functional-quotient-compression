@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-133",
+  "title": "branch-packet",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "18613c821363ee286b4a6cd6c3cec7283df681d4",
+  "hypothesis": "Dual factorization matches explicit joint NLL within .001 at fewer bytes than either lossless single factor.",
+  "physical_object": "four branch four-token decoder",
+  "mirror_coordinate": "independent binary branch factors and shared packet phase offsets",
+  "logical_multiplicity": "four paths",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR",
+    "independent MTP",
+    "PTP explicit patterns",
+    "branch factor only",
+    "packet factor only"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      133000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      133011,
+      133012,
+      133013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts 16 symbols. Aligned branch probabilities outer product of two independent Gaussian-softmax binary laws per context. Four distinct first symbols, next three add shared distinct nonzero shifts. Private iid four-way Gaussian softmax with independent random distinct symbols per slot. Branch export two marginal Bernoulli parameters. Packet export first column and first row differences. Exact joint NLL on four paths with 1e-8 uniform scoring smoothing, valid mass and TV. Primary aligned means. Time 30 batches 4096 balanced contexts including RNG and decoding."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 probabilities",
+      "uint8 patterns"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess <=.001 vs explicit and smaller than both single factors.",
+  "failure_gate": "FAIL if excess >.01 or no savings over best single. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied laws. Independent savings do not imply synergy."
+  ]
+}
