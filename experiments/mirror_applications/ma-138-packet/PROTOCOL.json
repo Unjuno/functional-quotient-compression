@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-138",
+  "title": "slot-specialization",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "58de1856cf4b1417e32a1c8abd607d0c65c9e0aa",
+  "hypothesis": "Rank-one slot bias retains explicit joint NLL within .001 and saves bytes vs unrestricted bias while beating tied by .01.",
+  "physical_object": "four future increment logits",
+  "mirror_coordinate": "slot-specific rank-one logit bias",
+  "logical_multiplicity": "four future slots",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR",
+    "independent MTP",
+    "parallel PTP",
+    "tied logits",
+    "full slot bias"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      138000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      138011,
+      138012,
+      138013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts vocabulary 16 four additive increments including first symbol. Aligned logits iid Gaussian context by symbol plus outer product of Gaussian slot and symbol vectors. Private iid logits. Fit centered log probability context mean and global slot residual, SVD rank one. Exact joint NLL with 1e-8 uniform scoring smoothing, TV, validity. 20 batches 1024 balanced contexts including reconstruction. Primary aligned means."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 logits factors and probability rows"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if excess <=.001 vs explicit, smaller than full bias and gain >=.01 vs tied.",
+  "failure_gate": "FAIL if excess >.01 or no savings or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied laws. Ordinary low rank is equivalent."
+  ]
+}
