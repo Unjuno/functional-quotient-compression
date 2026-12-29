@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-373
+## Current handoff — 2026-12-29, MA-376
+
+MA-376 FAIL Continuous width coordinate budget screen. Synthetic nested FFNs only.
+
+MA-377 architecture-code hypernetwork vs structured Mirror.
+
+## Previous handoff — 2026-12-29, MA-373
 
 MA-373 NOT ESTABLISHED Nested FFN gain placement budget screen. Synthetic nested FFNs only.
 

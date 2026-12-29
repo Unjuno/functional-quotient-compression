@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-376 · FAIL · 2026-12-29
+
+MA-376 FAIL Continuous width coordinate budget screen.
+
+Synthetic nested FFNs only. [Report](../../experiments/mirror_applications/ma-376-budget/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-376-budget/VERIFICATION.json)
+
 ### MA-373 · NOT ESTABLISHED · 2026-12-29
 
 MA-373 NOT ESTABLISHED Nested FFN gain placement budget screen.
