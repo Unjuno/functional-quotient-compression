@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-068",
+  "title": "K",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e5c8fc7b5c43da8da3167a163b6fc185902ff6b3",
+  "hypothesis": "Continuous token K decode improves NLL or bytes over two gated score channels.",
+  "physical_object": "Grouped fp32 KV projection and cache",
+  "mirror_coordinate": "head signs times tanh(first cached key channel) radians",
+  "logical_multiplicity": "four query roles",
+  "prior_art_refs": [
+    "PA07",
+    "PA08"
+  ],
+  "controls": [
+    "MHA materialized",
+    "GQA2 materialized",
+    "MQA",
+    "two gated pools"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      68000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      68011,
+      68012,
+      68013
+    ],
+    "locked_before_access": true,
+    "selection": "128 queries 64 tokens four heads width4 input16. Shared K,V. Signs ++-- aligned. Independent K negative. Compare ordinary materialization (average K per group for 2 groups), plain MQA and cosine/sine weighted QK scores using a signed inverse quarter turn on Q before softmax. One cache and model. Report dense MACs and wall."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 projection tensors",
+      "angles",
+      "cache",
+      "headers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned NLL beats gated by .001 at no more bytes.",
+  "failure_gate": "FAIL if gated matches within 1e-7 at equal or lower bytes or wins. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Frozen synthetic teacher, analytic export. Effective cache bandwidth is not hardware traffic."
+  ]
+}
