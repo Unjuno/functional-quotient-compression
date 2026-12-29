@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-088",
+  "title": "expansion",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1d05888f3ae0e7e046b8e622695ed85a26d772eb",
+  "hypothesis": "Extrapolation reduces aligned final excess NLL by .001 vs best prefix-only control at no more bytes than last-gain repetition.",
+  "physical_object": "frozen 8x8 tanh residual base",
+  "mirror_coordinate": "affine depth gain extrapolated from first three fitted scalar gains",
+  "logical_multiplicity": "three to six steps",
+  "prior_art_refs": [
+    "PA01",
+    "PA06"
+  ],
+  "controls": [
+    "untied six-step supervised reference",
+    "tied",
+    "repeat last gain",
+    "cycle three gains",
+    "rank1 LoRA repeat last",
+    "generated gate linear in depth and input"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      88000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      88011,
+      88012,
+      88013
+    ],
+    "locked_before_access": true,
+    "selection": "Six steps width8 x+.4*g*tanh(xW), Gaussian W sd 1/sqrt(8). Teacher gain .3+.25*i for zero-based i or same prefix then three independent private matrices unit gains. Frozen base supplied. Prefix scalar gains fitted via least squares on 128 Gaussian inputs, append fitted trend for steps 4-6 at decode. Generated gate and LoRA fit first three only, untied fits all six. 120 Adam updates lr .03 for gradient arms. Evaluate 512 fresh inputs final NLL and prefix retention. No suffix fitting except supervised reference."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 matrices and coefficients",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean excess beats best prefix-only by .001 at no more bytes than last.",
+  "failure_gate": "FAIL if aligned mean within .0001 of best prefix-only or worse. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Frozen synthetic base. Known depth trend family, no LM or capacity claims."
+  ]
+}
