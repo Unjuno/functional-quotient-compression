@@ -1,0 +1,3 @@
+# MA-101 signed soft threshold
+Run PYTHONPATH=source python -m unittest discover -s tests and python source/ffn.py development then fresh with CPU PyTorch, one thread.
+A positive threshold t removes the interval from -t to t and shrinks magnitudes outside it. This equals ReLU(u-t) minus ReLU(-u-t). The test compares both at fixed weights. Separate training runs can diverge through floating point gradients. The negative teacher uses independent input projections and the default fixed threshold. Down weights are supplied and paid. Dense MACs exclude pointwise operations. Timings cover 40 batches of 512 examples across four roles. Hidden variance is measured after thresholding.
