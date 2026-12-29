@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-370",
+  "title": "Latency FiLM",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9c65f7c821630f91af4a2df8bb8058fdfdcfceb0",
+  "hypothesis": "Affine log CPU latency conditioned output scale and shift lower mean NMSE by 2% vs plain and 1% vs width conditioning, within 5% of lookup corrections and independent models, <=50% independent bank bytes.",
+  "physical_object": "32 to 16 ReLU supernet, widths 16/32/64/128",
+  "mirror_coordinate": "log development latency standardized over widths, affine FiLM",
+  "logical_multiplicity": "four CPU latency targets",
+  "prior_art_refs": [
+    "PA52"
+  ],
+  "controls": [
+    "plain nested",
+    "log width FiLM",
+    "per-width FiLM",
+    "independent specialists",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      370000
+    ],
+    "selection_metric": "Freeze median of 101 warm bare forwards on 1024 inputs each width CPU single thread. Smoke only."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      370011,
+      370012,
+      370013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs. Frozen Gaussian fan-in scaled width 128 teacher, stress tanh of teacher. All widths jointly trained by Adam .01 250 steps batch 64. 1024 held out. Median 51 warm deployed forwards including correction per width."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 inference bank, correction parameters, measured log-latency codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats plain and width on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement over better of plain and width or above size cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "One Xeon CPU, synthetic regression, no cross-device claim."
+  ]
+}
