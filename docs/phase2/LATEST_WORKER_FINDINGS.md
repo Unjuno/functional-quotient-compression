@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-378 · FAIL · 2026-12-29
+
+MA-378 FAIL Selective private residuals budget screen.
+
+Synthetic nested FFNs only. [Report](../../experiments/mirror_applications/ma-378-budget/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-378-budget/VERIFICATION.json)
+
 ### MA-377 · FAIL · 2026-12-29
 
 MA-377 FAIL Matched architecture generators budget screen.

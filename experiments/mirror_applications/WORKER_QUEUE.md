@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-377
+## Current handoff — 2026-12-29, MA-378
+
+MA-378 FAIL Selective private residuals budget screen. Synthetic nested FFNs only.
+
+MA-380 Mirror fusion over adapter basis.
+
+## Previous handoff — 2026-12-29, MA-377
 
 MA-377 FAIL Matched architecture generators budget screen. Synthetic nested FFNs only.
 
