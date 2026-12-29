@@ -1,0 +1,1 @@
+Secondary diagnostic on ten new seeds, averaging only three nonreference heads. Add noise after inverse projection and signs win 98.55% vs 93.06%. Add the same noise before inversion and signs lose 89.08% vs 96.34%. Both reach 100% without noise. The reversal implicates noise geometry, not an inherent advantage of either gate. Primary FAIL unchanged.
