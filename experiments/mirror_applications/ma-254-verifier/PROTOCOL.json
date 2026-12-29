@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-254",
+  "title": "slim",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e5062271859097bd7eb5f62e49871f1430e48ac3",
+  "hypothesis": "Mirror slim verifier reduces aligned mean closed-loop greedy latency >=5% vs both routed slim and gain, beats direct full with exact sequences and lowers MACs vs routed slim.",
+  "physical_object": "64 states, 64x128 tanh hidden, 128x64 logits. draft first 16, slim first 64, full 128",
+  "mirror_coordinate": "32 angles on slim hidden pairs",
+  "logical_multiplicity": "draft slim full",
+  "prior_art_refs": [
+    "PA15"
+  ],
+  "controls": [
+    "full greedy",
+    "draft only proposals",
+    "routed slim",
+    "pair gain slim",
+    "mirror slim"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      254000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      254011,
+      254012,
+      254013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian weights with output rows beyond 64 scaled .25 aligned or 1 stress. Fit gain and mirror to full logits on all states, Adam .03 100 updates MSE. Route draft margin below 0.5 to slim. Four proposed tokens verified together, emit through first correction, no bonus. All 64 starts 32 generated tokens. Median 5 timed runs after warmup."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including threshold",
+      "fp32 weights and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and exact all conditions",
+  "failure_gate": "FAIL if any mismatch or no mean speedup over routed slim or direct full, else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Toy finite state greedy, exhaustive starts. No LM or stochastic sampling claims."
+  ]
+}
