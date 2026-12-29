@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-233 · PROMISING · 2026-12-29
+
+MA-233 PROMISING lazy state space screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-233-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-233-ssm/VERIFICATION.json)
+
 ### MA-232 · PROMISING · 2026-12-29
 
 MA-232 PROMISING hot state space screen.
