@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-316
+## Current handoff — 2026-12-29, MA-317
+
+MA-317 FAIL routing intrinsic screen. Synthetic regression only.
+
+MA-321 Tucker QKV roles + Mirror coefficients.
+
+## Previous handoff — 2026-12-29, MA-316
 
 MA-316 PROMISING dynamic intrinsic screen. Synthetic regression only.
 

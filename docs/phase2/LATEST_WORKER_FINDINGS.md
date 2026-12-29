@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-317 · FAIL · 2026-12-29
+
+MA-317 FAIL routing intrinsic screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-317-intrinsic/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-317-intrinsic/VERIFICATION.json)
+
 ### MA-316 · PROMISING · 2026-12-29
 
 MA-316 PROMISING dynamic intrinsic screen.
