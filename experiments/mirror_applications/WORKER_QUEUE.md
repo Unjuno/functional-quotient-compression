@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-347
+## Current handoff — 2026-12-29, MA-348
+
+MA-348 PROMISING Personalized expert mixture federated screen. Synthetic expert mixtures only.
+
+MA-354 uncertainty-gated Mirror compute.
+
+## Previous handoff — 2026-12-29, MA-347
 
 MA-347 FAIL Signed client bank federated screen. Synthetic client codes only.
 

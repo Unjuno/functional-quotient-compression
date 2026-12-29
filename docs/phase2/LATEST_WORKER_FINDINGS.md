@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-348 · PROMISING · 2026-12-29
+
+MA-348 PROMISING Personalized expert mixture federated screen.
+
+Synthetic expert mixtures only. [Report](../../experiments/mirror_applications/ma-348-fed/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-348-fed/VERIFICATION.json)
+
 ### MA-347 · FAIL · 2026-12-29
 
 MA-347 FAIL Signed client bank federated screen.
