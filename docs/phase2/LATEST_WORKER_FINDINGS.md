@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-197 · FAIL · 2026-12-29
+
+MA-197 FAIL gradient-space continual adaptation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-197-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-197-continual/VERIFICATION.json)
+
 ### MA-196 · NOT ESTABLISHED · 2026-12-29
 
 MA-196 NOT ESTABLISHED birth-death continual adaptation screen.
