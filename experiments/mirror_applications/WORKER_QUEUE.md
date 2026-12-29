@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-284
+## Current handoff — 2026-12-29, MA-285
+
+MA-285 PROMISING hybrid binding screen. Synthetic regression only.
+
+MA-287 c3LA chain-phase Mirror views.
+
+## Previous handoff — 2026-12-29, MA-284
 
 MA-284 FAIL monarch MoE screen. Synthetic regression only.
 
