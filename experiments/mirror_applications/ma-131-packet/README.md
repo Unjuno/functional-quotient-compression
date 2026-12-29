@@ -1,0 +1,3 @@
+# Latent packet and conditional rules
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/packet.py development and python source/packet.py fresh with NumPy and SciPy, one CPU thread.
+PA09 motivates marginal heads, PA10 shared randomness. AR stores dense conditionals. PTP samples a first token and latent given context, then adds the corresponding offset. Mirror stores one offset row plus context differences. Latent only discards context differences. Rule only discards stochastic branching. Exact enumeration with scoring-only smoothing penalizes collapse even when valid. Timings include RNG and offset reconstruction, exclude export and scoring. CDF counts exclude indexing and addition. Synthetic categorical proxies only.
