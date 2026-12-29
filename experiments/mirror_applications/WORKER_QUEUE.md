@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-154
+## Current handoff — 2026-12-29, MA-155
+
+MA-155 PROMISING continual retrieval screen. Synthetic retrieval only.
+
+MA-157 Mirror codebook.
+
+## Previous handoff — 2026-12-29, MA-154
 
 MA-154 FAIL head-reuse retrieval screen. Synthetic retrieval only.
 
