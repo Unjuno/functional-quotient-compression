@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-177
+## Current handoff — 2026-12-29, MA-178
+
+MA-178 PROMISING Hadamard binding screen. Synthetic operators only.
+
+MA-179 Walsh-Hadamard binding.
+
+## Previous handoff — 2026-12-29, MA-177
 
 MA-177 PROMISING sign-permutation binding screen. Synthetic operators only.
 

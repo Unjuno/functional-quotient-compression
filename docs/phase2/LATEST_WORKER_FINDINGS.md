@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-178 · PROMISING · 2026-12-29
+
+MA-178 PROMISING Hadamard binding screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-178-binding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-178-binding/VERIFICATION.json)
+
 ### MA-177 · PROMISING · 2026-12-29
 
 MA-177 PROMISING sign-permutation binding screen.
