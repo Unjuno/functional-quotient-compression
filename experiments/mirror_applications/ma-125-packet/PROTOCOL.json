@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-125",
+  "title": "speculative-streams",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "105e92992eaffe1dfa3cfa32b46bab900c495cdc",
+  "hypothesis": "Two shifted drafts retain top-two packet hit within .001 and improve verified throughput by 5% over on-demand top-two at smaller bytes than explicit pairs.",
+  "physical_object": "two-token draft and exact verifier",
+  "mirror_coordinate": "global modular displacement between ranked draft streams",
+  "logical_multiplicity": "two draft pairs",
+  "prior_art_refs": [
+    "PA09",
+    "PA10",
+    "arXiv:2211.17192"
+  ],
+  "controls": [
+    "cached AR",
+    "MTP marginal modes at ranks 1 and 2",
+    "PTP explicit top pairs",
+    "on-demand top two from verifier",
+    "single draft"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      125000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      125011,
+      125012,
+      125013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts 16 tokens. Target first probabilities sorted Gaussian softmax randomly assigned with top two separated by global nonzero shift aligned. Second deterministic permutation with corresponding outputs separated by another global nonzero shift. Private iid permutations. Mirror stores first ranked pair per context plus modal displacement vector. Verifier samples first once from target and checks two proposed pairs against its successor map, falling back to exact lookup. Analytical packet hit mass and valid draft fraction, exact output joint NLL. 50 batches of 4096 balanced contexts including RNG, proposals, verification and fallback. Primary aligned mean tokens/s. No training."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 target probabilities",
+      "uint8 successor map and drafts"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned hit within .001 of explicit, smaller payload and >=1.05x on-demand tokens/s.",
+  "failure_gate": "FAIL if hit deficit >.01 or throughput <= on-demand or no storage saving vs explicit. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic indexed verifier. No LM speedup inference."
+  ]
+}
