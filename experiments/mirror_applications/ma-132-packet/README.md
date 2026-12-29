@@ -1,0 +1,3 @@
+# Four phases by four views
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/packet.py development and python source/packet.py fresh with NumPy and SciPy, one CPU thread.
+PA09 motivates marginal heads, PA10 shared randomness. AR caches the first symbol and looks up its suffix. PTP samples a row. Mirror adds phase offsets to the first column. Phase only emits one row, view only repeats one symbol. Each of four rows gives one path, not sixteen independent functions. Exact path mass gives TV by one minus overlap and NLL with scoring-only smoothing. Timing includes RNG and reconstruction, excludes scoring and export. CDF comparisons omit indexing. Synthetic laws only.
