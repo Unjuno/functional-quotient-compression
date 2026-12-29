@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-075",
+  "title": "KV",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "af351ff73b9839ee7915ee28657a21f9562af184",
+  "hypothesis": "Frozen two-bank affine extension improves new-role excess NLL by .001 over nearest assignment without old-role logit drift or extra bytes.",
+  "physical_object": "Grouped fp32 KV projection and cache",
+  "mirror_coordinate": "append one scalar per new memory role",
+  "logical_multiplicity": "four query roles",
+  "prior_art_refs": [
+    "PA07",
+    "PA08"
+  ],
+  "controls": [
+    "MHA",
+    "MQA",
+    "offline GQA2",
+    "nearest frozen assignment",
+    "clipped interpolation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      75000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      75011,
+      75012,
+      75013
+    ],
+    "locked_before_access": true,
+    "selection": "128 queries width16, four independent single head roles width4 and 64 memory tokens. First two KV roles define frozen line. Append roles at .4 and 1.5 or independent. Project each new joint KV by least squares. Nearest rounds at .5, clipped restricts to unit interval. Evaluate mean excess NLL on new roles equally across conditions. Replay all prior roles after each append. Offline GQA and MQA average adjacent or all projections."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "model including coordinates and per-role Q/O",
+      "cache",
+      "headers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if pooled improvement >=.001 over nearest, drift <=1e-6 and equal total bytes. Compare clipping separately.",
+  "failure_gate": "FAIL if no gain, drift >1e-6 or larger budget. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Frozen synthetic teacher, analytic export. Effective cache bandwidth is not hardware traffic."
+  ]
+}
