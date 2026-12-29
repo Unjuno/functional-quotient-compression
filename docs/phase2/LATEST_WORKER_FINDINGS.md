@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-091 · PROMISING · 2026-12-29
+
+MA-091 PROMISING W_up FFN projection screen.
+
+Synthetic fixed-update mechanism only. [Report](../../experiments/mirror_applications/ma-091-ffn/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-091-ffn/VERIFICATION.json)
+
 ### MA-090 · PROMISING · 2026-12-29
 
 MA-090 PROMISING factorized depth-role rotation screen.

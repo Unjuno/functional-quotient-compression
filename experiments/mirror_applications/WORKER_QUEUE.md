@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-090
+## Current handoff — 2026-12-29, MA-091
+
+MA-091 PROMISING W_up FFN projection screen. Synthetic fixed-update mechanism only.
+
+MA-092 Mirror W_down.
+
+## Previous handoff — 2026-12-29, MA-090
 
 MA-090 PROMISING factorized depth-role rotation screen. Synthetic fixed-update mechanism only.
 
