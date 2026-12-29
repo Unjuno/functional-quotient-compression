@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-134",
+  "title": "rollback-resample",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4acc391f31be34f9287c372dc0661f0d830fdfe6",
+  "hypothesis": "Quantile reuse preserves exact joint law and speeds fresh residual sampling by 5% at equal bytes.",
+  "physical_object": "rollback decoder",
+  "mirror_coordinate": "recycle rejected acceptance uniform into residual quantile",
+  "logical_multiplicity": "accept and repair branches",
+  "prior_art_refs": [
+    "PA09",
+    "PA10",
+    "arXiv:2211.17192"
+  ],
+  "controls": [
+    "cached AR",
+    "direct PTP",
+    "MTP marginal proposal with correction",
+    "fresh residual",
+    "full rollback resampling prefix and residual"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      134000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      134011,
+      134012,
+      134013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts vocab 16 Gaussian softmax first, second adds modulo 16 Gaussian softmax noise std 1.5. Aligned shared shifted noise, private iid. Uniform offset draft except MTP. Accept if u<p/q. On rejection mirror uses (u-p/q)/(1-p/q) to sample positive residual. Full rollback redraws prefix independently since uniform noise rejection is prefix independent. Exact joint NLL, TV, acceptance and CDF comparisons. 30 batches of 4096 balanced contexts including RNG. Primary aligned means."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 laws"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if TV <=1e-7, equal bytes and >=1.05x fresh residual throughput.",
+  "failure_gate": "FAIL if TV >1e-7 or throughput <= fresh residual or larger. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied laws only. Continuous uniform analysis."
+  ]
+}
