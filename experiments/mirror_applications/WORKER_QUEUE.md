@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-128
+## Current handoff — 2026-12-29, MA-130
+
+MA-130 PROMISING rejection-proposals packet screen. Synthetic pairs only.
+
+MA-131 packet latent x Mirror rules.
+
+## Previous handoff — 2026-12-29, MA-128
 
 MA-128 FAIL self-consistency packet screen. Synthetic pairs only.
 

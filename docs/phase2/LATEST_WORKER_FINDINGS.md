@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-130 · PROMISING · 2026-12-29
+
+MA-130 PROMISING rejection-proposals packet screen.
+
+Synthetic pairs only. [Report](../../experiments/mirror_applications/ma-130-packet/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-130-packet/VERIFICATION.json)
+
 ### MA-128 · FAIL · 2026-12-29
 
 MA-128 FAIL self-consistency packet screen.
