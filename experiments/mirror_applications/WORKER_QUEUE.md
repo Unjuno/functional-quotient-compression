@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-294
+## Current handoff — 2026-12-29, MA-295
+
+MA-295 PROMISING soup merge screen. Synthetic regression only.
+
+MA-298 SETA unique experts compressed by Mirror.
+
+## Previous handoff — 2026-12-29, MA-294
 
 MA-294 FAIL ties merge screen. Synthetic regression only.
 
