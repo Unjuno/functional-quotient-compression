@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-104
+## Current handoff — 2026-12-29, MA-105
+
+MA-105 PROMISING after fixed-update screen. Synthetic fixed-update mechanism only.
+
+MA-106 shared embedding to domain views.
+
+## Previous handoff — 2026-12-29, MA-104
 
 MA-104 PROMISING before fixed-update screen. Synthetic fixed-update mechanism only.
 

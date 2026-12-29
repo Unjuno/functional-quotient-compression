@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-105 · PROMISING · 2026-12-29
+
+MA-105 PROMISING after fixed-update screen.
+
+Synthetic fixed-update mechanism only. [Report](../../experiments/mirror_applications/ma-105-ffn/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-105-ffn/VERIFICATION.json)
+
 ### MA-104 · PROMISING · 2026-12-29
 
 MA-104 PROMISING before fixed-update screen.
