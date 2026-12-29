@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-378
+## Current handoff — 2026-12-29, MA-380
+
+MA-380 PROMISING Adapter basis fusion adapter screen. Synthetic adapter mixtures only.
+
+MA-382 Mirror-coordinate arithmetic for LoRAHub.
+
+## Previous handoff — 2026-12-29, MA-378
 
 MA-378 FAIL Selective private residuals budget screen. Synthetic nested FFNs only.
 
