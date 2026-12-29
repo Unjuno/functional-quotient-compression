@@ -1,0 +1,60 @@
+{
+  "experiment_id": "MA-107",
+  "title": "language",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7b9aa52aa71cdf5d2ef55f365b9a6eb11ec9a5df",
+  "hypothesis": "Paired rotations transfer to held-out language token pairs as well as full orthogonal maps at lower storage.",
+  "physical_object": "tied 128 by 16 embedding",
+  "mirror_coordinate": "eight paired rotation angles per language",
+  "logical_multiplicity": "four language roles",
+  "prior_art_refs": [
+    "PA13",
+    "https://arxiv.org/abs/1608.05859",
+    "https://arxiv.org/abs/1702.03859"
+  ],
+  "controls": [
+    "tied identity",
+    "additive role vector",
+    "diagonal gain",
+    "rank2 residual",
+    "full orthogonal Procrustes",
+    "dense least squares",
+    "private table with tied fallback"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      107000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      107011,
+      107012,
+      107013
+    ],
+    "locked_before_access": true,
+    "selection": "Four synthetic languages, 128 local IDs each, known random permutation to shared concepts charged as uint8 per language. Base Gaussian 128 by 16 and tied output scaled by 1/4. First 32 local IDs as alignment dictionary per language, remaining 96 held out. Aligned uniform [-1,1] paired rotations versus independent dense QR orthogonal transforms. Fit analytically. Score heldout and seen excess NLL. Timing covers all 512 lookups."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 base once",
+      "maps or angles or tables",
+      "header",
+      "four uint8 dictionaries"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned heldout mean excess <=.001 plus best full map and beats best identity, bias, gain, rank2 by .001 using fewer bytes than orthogonal.",
+  "failure_gate": "FAIL if worse than orthogonal by >.005 or no gain over cheap controls. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic known token correspondence. No novelty or real transfer claim."
+  ]
+}
