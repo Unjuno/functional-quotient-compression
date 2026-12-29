@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-169",
+  "title": "product-quantization",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "096aaab3ee53ef09d82aeebf2db91e52eb319194",
+  "hypothesis": "Centroid gains preserve aligned NMSE within .005 of independent PQ and beat equal-byte scalar offsets by .01 at fewer bytes.",
+  "physical_object": "product quantized matrix",
+  "mirror_coordinate": "scalar per subspace centroid per extra role",
+  "logical_multiplicity": "four weight maps",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "arXiv:1907.05686",
+    "arXiv:2401.06118"
+  ],
+  "controls": [
+    "full independent PQ",
+    "tied first",
+    "offset",
+    "refit shared labels with private centroids",
+    "rank1 residual",
+    "mirror gains"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      169000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      169011,
+      169012,
+      169013
+    ],
+    "locked_before_access": true,
+    "selection": "Four 64x64 matrices as 512 vectors of width 8 split into two alternating subspaces. 16 Gaussian centers per subspace sampled with replacement, noise .03. Aligned same labels and centers with independent lognormal gains log std .5 on centers in roles 2-4, private iid labels and centers. Lloyd 12 iterations from deterministic farthest-first initialization starting at first sample. Fit extra roles by LS against decoded first. Primary aligned mean activation NMSE on 512 Gaussian inputs. Time 100 decode and 100 decode plus forward calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "packed 4 bit labels",
+      "fp32 centers factors and coordinates"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess <=.005 vs independent, smaller and gain >=.01 vs offset.",
+  "failure_gate": "FAIL if excess >.02 or no saving or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic PQ clusters. Shared labels and scalar codebook modulation are ordinary controls in interpretation."
+  ]
+}
