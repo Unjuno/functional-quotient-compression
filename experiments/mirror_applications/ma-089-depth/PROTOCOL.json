@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-089",
+  "title": "pruning",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "3df2800283e6015189afc1e609289ffbceec8118",
+  "hypothesis": "Three recalibrated gains recover six steps within .005 aligned excess and beat merged gains by .001.",
+  "physical_object": "shared 8x8 tanh residual matrix",
+  "mirror_coordinate": "three refitted residual gains",
+  "logical_multiplicity": "six steps pruned to three",
+  "prior_art_refs": [
+    "PA01",
+    "PA06"
+  ],
+  "controls": [
+    "full six",
+    "three tied unit gains",
+    "pairwise summed gains",
+    "three untied",
+    "rank1 per step",
+    "input generated scalar"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      89000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      89011,
+      89012,
+      89013
+    ],
+    "locked_before_access": true,
+    "selection": "Six steps width8 x+.4*g*tanh(xW). Gaussian base sd 1/sqrt(8). Aligned shared weights and random gains U[.25,1], or private independent weights and same gains. Retain even indices 0,2,4. Fit three transitions to every second teacher state on 128 Gaussian inputs. Start merged gains. Mirror fits gain only, generated adds shared input linear term, LoRA and untied fit matrices with merged gains fixed. 120 full batch Adam updates lr .03. Score final teacher excess on 512 fresh inputs. Serialize retained banks only."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 matrices and coefficients",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess <=.005, beats merged by .001, within .001 of generated at no more bytes than merged and lower MACs than full.",
+  "failure_gate": "FAIL if aligned no gain over merged or exceeds .01. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic calibration, no capacity claim."
+  ]
+}
