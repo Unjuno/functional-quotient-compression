@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-132",
+  "title": "phases-views",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "60d596b508654154a9cc0df5c11e574f6676b85a",
+  "hypothesis": "Factor offsets retain aligned joint NLL within .001 of explicit PTP at fewer bytes and improve each ablation by .01.",
+  "physical_object": "four-slot categorical packet",
+  "mirror_coordinate": "four view shifts and shared phase pattern",
+  "logical_multiplicity": "four views of four phases",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR first token then deterministic suffix",
+    "independent MTP",
+    "PTP explicit patterns",
+    "phase only",
+    "view only"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      132000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      132011,
+      132012,
+      132013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts, four latent views with Gaussian softmax probabilities. Four slots vocabulary 16. Aligned first tokens four distinct uniform symbols and next three add shared distinct nonzero offsets. Private independent random distinct symbols by view per slot. Export first column and first row differences. Phase only repeats first row, view only repeats first column. Exact joint NLL on four paths with 1e-8 uniform scoring smoothing, valid mass and TV. Primary aligned means. Time 30 batches 4096 balanced contexts including RNG."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 probabilities",
+      "uint8 patterns"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess <=.001 vs explicit, smaller and >=.01 gain vs both ablations.",
+  "failure_gate": "FAIL if excess >.01 or no savings or no gain vs best ablation. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied laws. Ordinary additive coding equivalent."
+  ]
+}
