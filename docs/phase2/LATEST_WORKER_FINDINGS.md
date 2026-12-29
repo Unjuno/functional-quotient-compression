@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-163 · PROMISING · 2026-12-29
+
+MA-163 PROMISING cluster-remap quantization screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-163-quant/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-163-quant/VERIFICATION.json)
+
 ### MA-162 · PROMISING · 2026-12-29
 
 MA-162 PROMISING block-scales quantization screen.

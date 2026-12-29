@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-162
+## Current handoff — 2026-12-29, MA-163
+
+MA-163 PROMISING cluster-remap quantization screen. Synthetic operators only.
+
+MA-164 one centroid to many logical centroids.
+
+## Previous handoff — 2026-12-29, MA-162
 
 MA-162 PROMISING block-scales quantization screen. Synthetic operators only.
 
