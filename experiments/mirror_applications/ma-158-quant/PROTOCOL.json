@@ -1,0 +1,61 @@
+{
+  "experiment_id": "MA-158",
+  "title": "pair-vq",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "198f57790997d2d2ec0e696a4683b0b6156dc104",
+  "hypothesis": "Rotation of shared pair codebook preserves aligned independent VQ activation NMSE within .005 at fewer bytes and beats equal-byte gain by .01.",
+  "physical_object": "16 centroid pair VQ, 64x64 matrices",
+  "mirror_coordinate": "one fitted plane rotation per role",
+  "logical_multiplicity": "four weight operators",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA91",
+    "PA92",
+    "arXiv:2409.17066",
+    "arXiv:2401.06118",
+    "arXiv:2402.04396"
+  ],
+  "controls": [
+    "independent pair Lloyd VQ",
+    "tied",
+    "equal-byte gain",
+    "shared indices independent centroids",
+    "shared VQ plus rank-one residual"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      158000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      158011,
+      158012,
+      158013
+    ],
+    "locked_before_access": true,
+    "selection": "Four Gaussian 64x64 weights. Aligned rotates adjacent pairs of reference by uniform role angles with first identity. Private iid. Lloyd 16 centers initialized first 16 pairs, 20 iterations. Estimate rotation by paired complex correlation of raw weights. Scalar gain least squares. Per-role tables conditional means on reference assignments. Rank one SVD residual per matrix. Primary aligned mean per-role activation NMSE on 512 Gaussian inputs. Time 100 decode and 100 decode plus forward calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "packed nibble indices",
+      "fp32 centroids angles gains or factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess <=.005 vs independent, smaller and gain >=.01 vs equal-byte gain.",
+  "failure_gate": "FAIL if excess >.02 or no saving or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied weights. Ordinary Procrustes rotation equivalent."
+  ]
+}
