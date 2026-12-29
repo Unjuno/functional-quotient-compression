@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-176 · PROMISING · 2026-12-29
+
+MA-176 PROMISING permutation binding screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-176-binding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-176-binding/VERIFICATION.json)
+
 ### MA-175 · PROMISING · 2026-12-29
 
 MA-175 PROMISING random-sign binding screen.

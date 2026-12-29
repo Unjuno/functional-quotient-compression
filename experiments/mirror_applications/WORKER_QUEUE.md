@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-175
+## Current handoff — 2026-12-29, MA-176
+
+MA-176 PROMISING permutation binding screen. Synthetic operators only.
+
+MA-177 sign-permutation binding.
+
+## Previous handoff — 2026-12-29, MA-175
 
 MA-175 PROMISING random-sign binding screen. Synthetic operators only.
 
