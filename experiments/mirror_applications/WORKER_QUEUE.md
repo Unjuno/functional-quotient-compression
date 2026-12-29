@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-179
+## Current handoff — 2026-12-29, MA-180
+
+MA-180 FAIL tensor-product binding screen. Synthetic operators only.
+
+MA-182 Kronecker Mirror.
+
+## Previous handoff — 2026-12-29, MA-179
 
 MA-179 PROMISING Walsh-Hadamard binding screen. Synthetic operators only.
 

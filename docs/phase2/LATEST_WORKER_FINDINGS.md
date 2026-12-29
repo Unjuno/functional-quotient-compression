@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-180 · FAIL · 2026-12-29
+
+MA-180 FAIL tensor-product binding screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-180-binding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-180-binding/VERIFICATION.json)
+
 ### MA-179 · PROMISING · 2026-12-29
 
 MA-179 PROMISING Walsh-Hadamard binding screen.
