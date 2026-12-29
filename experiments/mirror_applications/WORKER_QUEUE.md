@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-195
+## Current handoff — 2026-12-29, MA-196
+
+MA-196 NOT ESTABLISHED birth-death continual adaptation screen. Synthetic operators only.
+
+MA-197 gradient-space Mirror.
+
+## Previous handoff — 2026-12-29, MA-195
 
 MA-195 PROMISING merge-similar continual adaptation screen. Synthetic operators only.
 

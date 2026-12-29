@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-196 · NOT ESTABLISHED · 2026-12-29
+
+MA-196 NOT ESTABLISHED birth-death continual adaptation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-196-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-196-continual/VERIFICATION.json)
+
 ### MA-195 · PROMISING · 2026-12-29
 
 MA-195 PROMISING merge-similar continual adaptation screen.
