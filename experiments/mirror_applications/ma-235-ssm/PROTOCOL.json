@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-235",
+  "title": "grouping",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6534e53411888570e2512fce2f660c6848ae3d59",
+  "hypothesis": "group saves >=10 percent aligned time vs simd at equal model bytes and worst NMSE <1e-10.",
+  "physical_object": "128x128 fp32 matrix",
+  "mirror_coordinate": "32 sets of 64 logit pair angles",
+  "logical_multiplicity": "32 routed views",
+  "prior_art_refs": [
+    "PA11",
+    "arXiv:2211.15841",
+    "arXiv:2002.06715"
+  ],
+  "controls": [
+    "expanded grouped",
+    "SIMD grouped",
+    "one GEMM scalar",
+    "one GEMM AVX2",
+    "NumPy vectorized"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      235000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      235011,
+      235012,
+      235013
+    ],
+    "locked_before_access": true,
+    "selection": "1024 Gaussian rows width128. Roles iid uniform aligned, first four get 95 percent stress. Shared Gaussian fan-in matrix, uniform [-1,1] output pair rotations, ReLU. Group sorts roles and restores order including dispatch. Native scalar and explicit AVX2 epilogues indexed per row after GEMM. Compare expanded reference. 5 warmups then 51 randomized rounds, mean of per-seed median CPU times. Report useful output bandwidth and paid weights."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 weights angles",
+      "derived trig cache separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if no time gain or NMSE >1e-8 or more bytes. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "CPU single BLAS thread, warm execution."
+  ]
+}
