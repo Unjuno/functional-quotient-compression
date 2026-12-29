@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-394
+## Current handoff — 2026-12-29, MA-396
+
+MA-396 PROMISING Token class rotation embedding screen. Synthetic token prediction only.
+
+MA-398 learn-many embedding Views then cluster and compact.
+
+## Previous handoff — 2026-12-29, MA-394
 
 MA-394 PROMISING Adaptive embedding role tying embedding screen. Synthetic token prediction only.
 
