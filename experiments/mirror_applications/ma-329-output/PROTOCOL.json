@@ -1,0 +1,53 @@
+{
+  "experiment_id": "MA-329",
+  "title": "TT prune",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "512273a2090e9ecadd59cb33ae15502b236962cc",
+  "hypothesis": "After 100 updates compress rank four to nested ranks 1,1,2,3 by minimizing summed squared projection change over 24 tied bond permutations. After 100 recovery updates aligned NLL improves by .003 vs prefix and compact from start (with and without restart), within .01 of four at equal compact bytes.",
+  "physical_object": "TT output 2x2x4 square with shared outer factors",
+  "mirror_coordinate": "task prefix of TT ranks and private active middle block",
+  "logical_multiplicity": "four domains",
+  "prior_art_refs": [
+    "PA36"
+  ],
+  "controls": [
+    "compact from start with and without restart",
+    "prefix prune and unpruned four",
+    "independent dense",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      329000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      329011,
+      329012,
+      329013
+    ],
+    "locked_before_access": true,
+    "selection": "Frozen Gaussian embedding as MA326. Teacher nested TT ranks 1,1,2,3 with independent middle blocks, stress independent dense. Restart Adam at 100 for all except plain compact and dense. Record pre and post cut NLL and permutation. Adam .02 200 updates batch 32/domain, 512 held out per domain. Median 21 warm decode calls per domain contracting only selected task."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including ranks",
+      "fp32 active cores and input embedding"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats all three compact controls on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement vs best compact or bytes unequal else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Oracle allocation. Synthetic fixed budget only. No LM claims."
+  ]
+}
