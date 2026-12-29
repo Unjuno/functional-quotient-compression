@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-050",
+  "title": "top",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "da3219f9e5936643b7edbe8ded69ad35ac7e0d24",
+  "hypothesis": "Shared QKV rotations with top routing recover routed attention at lower storage than equally routed MHA.",
+  "physical_object": "MA041 style 4-head attention",
+  "mirror_coordinate": "top",
+  "logical_multiplicity": "Four head roles",
+  "prior_art_refs": [
+    "PA04",
+    "PA07"
+  ],
+  "controls": [
+    "bank",
+    "tie",
+    "rank1",
+    "hyper",
+    "dense",
+    "static",
+    "alternate"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      50000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      50011,
+      50012,
+      50013
+    ],
+    "locked_before_access": true,
+    "selection": "MA042 aligned rotations shared across QKV and private negative, projection noise .03, 150 alternating steps, 512 sequences. Known paid linear router from first token. Top two or softmax times two according to title. Alternate uses opposite mode. Static takes first two. Dense sums all."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 projections",
+      "head parameters",
+      "128 byte header",
+      "router"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean aligned excess beats tie, rank1, hyper, static and alternate by 10%, within 10% bank or better and smaller than bank, positive removal cost.",
+  "failure_gate": "FAIL if excess >= bank twice or >= tie or static or no utility. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic noisy projection fitting only, no LM."
+  ]
+}
