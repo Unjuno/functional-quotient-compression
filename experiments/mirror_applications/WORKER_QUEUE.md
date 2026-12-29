@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-222
+## Current handoff — 2026-12-29, MA-223
+
+MA-223 PROMISING state-channels state space screen. Synthetic operators only.
+
+MA-224 convolution-kernel Mirror.
+
+## Previous handoff — 2026-12-29, MA-222
 
 MA-222 PROMISING selective state space screen. Synthetic operators only.
 

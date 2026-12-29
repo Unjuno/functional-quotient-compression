@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-223 · PROMISING · 2026-12-29
+
+MA-223 PROMISING state-channels state space screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-223-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-223-ssm/VERIFICATION.json)
+
 ### MA-222 · PROMISING · 2026-12-29
 
 MA-222 PROMISING selective state space screen.
