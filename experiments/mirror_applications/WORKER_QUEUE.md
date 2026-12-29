@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-242
+## Current handoff — 2026-12-29, MA-243
+
+MA-243 NOT ESTABLISHED MoRE MoE screen. Synthetic regression only.
+
+MA-246 shared Mirror adapter code vs hypernetwork-generated LoRA.
+
+## Previous handoff — 2026-12-29, MA-242
 
 MA-242 FAIL PathMoE MoE screen. Synthetic regression only.
 
