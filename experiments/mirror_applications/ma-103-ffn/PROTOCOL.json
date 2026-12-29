@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-103",
+  "title": "mixture",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "330efb74acda91efac8b9814f3f48d6b80d4d1ce",
+  "hypothesis": "Factored activation mixing preserves aligned excess within .001 of full table and beats single-axis mixing by .001 with fewer bytes.",
+  "physical_object": "8-16-8 FFN",
+  "mirror_coordinate": "role plus channel logits mixing tanh and GELU",
+  "logical_multiplicity": "four roles",
+  "prior_art_refs": [
+    "PA04",
+    "PA06"
+  ],
+  "controls": [
+    "untied W_up and mix table",
+    "tied equal mixture",
+    "rank1 LoRA",
+    "generated input gain",
+    "static gain",
+    "role only mixture",
+    "channel only mixture",
+    "full role-channel mixture"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      103000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      103011,
+      103012,
+      103013
+    ],
+    "locked_before_access": true,
+    "selection": "Four roles. Gaussian fan-in matrices. Supply paid W_down. Mix sigmoid(a_role+b_channel)*tanh plus remaining weight GELU on W_up output. Aligned logits factors uniform [-2,2]. Private uses independent table logits uniform [-3,3]. All non-mixture controls use equal mixture. Fit MSE 200 Adam steps lr .03 on 128 Gaussian inputs, score teacher excess NLL and hidden variance on 512 new inputs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors including frozen projection",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean excess <= full+.001, beats best role or channel only and other shared controls excluding full by .001 with fewer bytes than full.",
+  "failure_gate": "FAIL if worse than full by >.005 or no improvement over single-axis. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic fixed updates. Ordinary additive logit factorization."
+  ]
+}
