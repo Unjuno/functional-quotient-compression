@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-151",
+  "title": "working-memory",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7d18b5dd1f1155c6649e6f4c63277ffa7314ec43",
+  "hypothesis": "Rank-four sparse overlay preserves changed-row recall within .01 of full with smaller payload than exact row replacement and improves rank one by .02.",
+  "physical_object": "long-term and working key banks",
+  "mirror_coordinate": "sparse rank-four working residual",
+  "logical_multiplicity": "two memory states",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent banks",
+    "long only",
+    "exact replacements",
+    "rank one",
+    "MAP",
+    "Walsh"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      151000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      151011,
+      151012,
+      151013
+    ],
+    "locked_before_access": true,
+    "selection": "128 Gaussian long-term keys width 64. Working changes 32 random rows by Gaussian product 32x4 times 4x64 divided by two aligned, iid Gaussian residual private. Fit SVD on changed rows. Cosine ranking. Eight repeats per key per state Gaussian query noise std .18 added to normalized keys. Primary aligned changed working recall@1. Report original state and overall. Time ten alternating rounds five batches 2048 including reconstruction."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys and residual factors",
+      "uint8 row IDs or Walsh indices",
+      "packed MAP signs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned changed deficit <=.01 vs full, smaller than exact replacements and gain >=.02 vs rank one.",
+  "failure_gate": "FAIL if deficit >.05 or no savings or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic key-only states. Ordinary truncated SVD equivalent."
+  ]
+}
