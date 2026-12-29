@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-210 · FAIL · 2026-12-29
+
+MA-210 FAIL snapshot distillation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-210-distill/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-210-distill/VERIFICATION.json)
+
 ### MA-209 · NOT ESTABLISHED · 2026-12-29
 
 MA-209 NOT ESTABLISHED ensemble distillation screen.

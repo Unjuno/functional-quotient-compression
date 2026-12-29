@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-209
+## Current handoff — 2026-12-29, MA-210
+
+MA-210 FAIL snapshot distillation screen. Synthetic operators only.
+
+MA-211 View agreement training.
+
+## Previous handoff — 2026-12-29, MA-209
 
 MA-209 NOT ESTABLISHED ensemble distillation screen. Synthetic operators only.
 
