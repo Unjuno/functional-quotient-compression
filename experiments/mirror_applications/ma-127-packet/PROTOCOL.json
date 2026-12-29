@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-127",
+  "title": "latent-branches",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "65395cbf98273398ea4f7c98b6319afaec5f276c",
+  "hypothesis": "Scalar interpolation preserves aligned joint NLL within .001 at fewer bytes than explicit branch law and beats pooled and hard two-prototype by .001.",
+  "physical_object": "latent four-branch packet decoder",
+  "mirror_coordinate": "scalar per context interpolating two branch laws",
+  "logical_multiplicity": "four latent candidates",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR",
+    "independent MTP",
+    "PTP explicit branch probabilities",
+    "pooled",
+    "nearest of two endpoints"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      127000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      127011,
+      127012,
+      127013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts vocab 16 Gaussian softmax first token. Second adds one of four distinct global offsets modulo 16. Two Dirichlet(1) endpoints with uniform scalar mixing, include both endpoints. Private iid Dirichlet(1). From supplied laws find farthest Euclidean pair and clipped projection or nearest. Score exact joint cross entropy with 1e-8 uniform scoring smoothing, valid mass and TV. Primary aligned means. 30 batches of 4096 balanced contexts including RNG and reconstruction."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 probability state",
+      "uint8 offsets and prototype IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess vs PTP <=.001, smaller and >=.001 gain vs best pooled or hard.",
+  "failure_gate": "FAIL if excess >.01 or no savings or no gain vs best simple. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied distributions only. Ordinary convex interpolation is identical."
+  ]
+}
