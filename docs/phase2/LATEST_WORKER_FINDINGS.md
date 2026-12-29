@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-402 · PROMISING · 2026-12-29
+
+MA-402 PROMISING Selective off-diagonal FiLM modulation screen.
+
+Synthetic feature modulation only. [Report](../../experiments/mirror_applications/ma-402-modulation/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-402-modulation/VERIFICATION.json)
+
 ### MA-400 · PROMISING · 2026-12-29
 
 MA-400 PROMISING Factorized execution roles composition screen.

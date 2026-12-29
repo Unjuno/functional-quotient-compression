@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-400
+## Current handoff — 2026-12-29, MA-402
+
+MA-402 PROMISING Selective off-diagonal FiLM modulation screen. Synthetic feature modulation only.
+
+MA-404 sequence-adaptive Mirror normalization.
+
+## Previous handoff — 2026-12-29, MA-400
 
 MA-400 PROMISING Factorized execution roles composition screen. Synthetic execution settings only.
 
