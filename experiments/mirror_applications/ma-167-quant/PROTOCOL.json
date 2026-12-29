@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-167",
+  "title": "quantized-moe",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ecaa384f9a42644ddbcab90c4d2db88cb9c31dc0",
+  "hypothesis": "Row signs preserve aligned routed NMSE within .005 of independent at fewer bytes and beat equal-byte output signs by .01.",
+  "physical_object": "shared int4 ReLU expert",
+  "mirror_coordinate": "packed row signs on down projection",
+  "logical_multiplicity": "four routed experts",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "arXiv:2312.17238"
+  ],
+  "controls": [
+    "independent int4",
+    "shared first",
+    "output signs",
+    "hidden gate",
+    "row signs",
+    "rank-one residual on down"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      167000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      167011,
+      167012,
+      167013
+    ],
+    "locked_before_access": true,
+    "selection": "Four Gaussian two-matrix 64-wide ReLU experts. Common first expert with random row signs on down matrix aligned or iid private. Fit signs by correlation with first. Rank one SVD vs decoded first down. Row max abs /7. Top one Gaussian linear router on 512 Gaussian inputs. Primary mean aligned routed NMSE. 100 calls decode and decode plus forward."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "256 byte header",
+      "packed nibbles",
+      "fp32 scales router and factors",
+      "packed signs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess <=.005 vs independent, smaller and gain >=.01 vs output signs.",
+  "failure_gate": "FAIL if excess >.02 or no saving or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied weights. Ordinary hidden sign gate equivalent."
+  ]
+}
