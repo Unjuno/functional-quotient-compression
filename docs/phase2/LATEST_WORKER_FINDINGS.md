@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-125 · NOT ESTABLISHED · 2026-12-29
+
+MA-125 NOT ESTABLISHED speculative-streams packet screen.
+
+Synthetic pairs only. [Report](../../experiments/mirror_applications/ma-125-packet/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-125-packet/VERIFICATION.json)
+
 ### MA-124 · PROMISING · 2026-12-29
 
 MA-124 PROMISING packet-branches packet screen.
