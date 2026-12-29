@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-224",
+  "title": "kernel-rotation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4e2e9b7bcbdbd525d26b366a7ceb584125aea07c",
+  "hypothesis": "Aligned NMSE <1e-6 at <=30% full bytes and .01 better than best global rotation and per-output sign.",
+  "physical_object": "3x3 kernel bank, 8 inputs and 16 outputs",
+  "mirror_coordinate": "one quarter turn per role and output",
+  "logical_multiplicity": "four spatial filters per output",
+  "prior_art_refs": [
+    "PA11",
+    "arXiv:1602.07576",
+    "arXiv:1612.08498"
+  ],
+  "controls": [
+    "full",
+    "hard tie first",
+    "ordinary C4 fixed by role",
+    "one best global turn per role",
+    "per-output sign",
+    "mirror",
+    "expanded cache"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      224000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      224011,
+      224012,
+      224013
+    ],
+    "locked_before_access": true,
+    "selection": "16 Gaussian images 8x32x32. Valid stride one conv2d. Four Gaussian kernel banks fan-in normalized, aligned independent uniform quarter turns per output from first bank, private iid. Fit discrete rotations and signs by minimum squared distance to target kernels. Pay uint8 indices including first. Time 30 warm all-role CPU forwards, including dynamic kernel transforms unless cached. Mean role output NMSE, cache bytes, dense MACs, useful output bandwidth."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 weights",
+      "uint8 codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if aligned NMSE >.01 or no savings or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic C4 symmetry. Ordinary indexed transforms equivalent."
+  ]
+}
