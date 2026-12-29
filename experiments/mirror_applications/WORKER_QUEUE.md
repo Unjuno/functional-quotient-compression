@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-263
+## Current handoff — 2026-12-29, MA-264
+
+MA-264 FAIL packet packet screen. Synthetic soft targets only.
+
+MA-267 VeRA shared basis + sparse private Mirror residual.
+
+## Previous handoff — 2026-12-29, MA-263
 
 MA-263 FAIL continual continual screen. Synthetic regression only.
 

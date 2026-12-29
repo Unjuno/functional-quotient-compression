@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-264 · FAIL · 2026-12-29
+
+MA-264 FAIL packet packet screen.
+
+Synthetic soft targets only. [Report](../../experiments/mirror_applications/ma-264-packet/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-264-packet/VERIFICATION.json)
+
 ### MA-263 · FAIL · 2026-12-29
 
 MA-263 FAIL continual continual screen.
