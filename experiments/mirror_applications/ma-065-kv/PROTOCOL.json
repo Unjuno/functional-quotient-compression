@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-065",
+  "title": "V",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "debaa7d9f4123bad0b9cc6dade369f999a591e2e",
+  "hypothesis": "Alternating V rotations improve over fixed projection folding at lower cost than grouped pooling.",
+  "physical_object": "Grouped fp32 KV projection and cache",
+  "mirror_coordinate": "V per-head output rotations",
+  "logical_multiplicity": "four query roles",
+  "prior_art_refs": [
+    "PA07",
+    "PA08"
+  ],
+  "controls": [
+    "MHA",
+    "GQA2",
+    "MQA",
+    "absorbed",
+    "segmented"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      65000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      65011,
+      65012,
+      65013
+    ],
+    "locked_before_access": true,
+    "selection": "Four query heads width four, 16 input channels. Score 128 independent final-token queries with 64 cached tokens. Known projection template with paired channel rotations in selected heads. Two groups for KV, one for K or V. Independent selected projections negative. Absorb K into Q and V into O at export. Native MQA and GQA average teacher KV per group. Measure model and one cache, latency and useful cache bytes per second. Aligned teacher alternates sign of V angle at odd positions. Private uses independent static V. Add segmented pooling control: aggregate even and odd contexts separately before rotating, identical angle bytes."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 projection tensors",
+      "angles",
+      "cache",
+      "headers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if excess beats static by .001 and segmented by .0001 at same cache.",
+  "failure_gate": "FAIL if segmented matches within 1e-7 or beats Mirror. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Frozen synthetic teacher, analytic export. Effective cache bandwidth is not hardware traffic."
+  ]
+}
