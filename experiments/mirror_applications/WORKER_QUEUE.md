@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-234
+## Current handoff — 2026-12-29, MA-235
+
+MA-235 FAIL grouping state space screen. Synthetic operators only.
+
+MA-236 SIMD Mirror application.
+
+## Previous handoff — 2026-12-29, MA-234
 
 MA-234 NOT ESTABLISHED int8 state space screen. Synthetic operators only.
 

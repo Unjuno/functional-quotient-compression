@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-235 · FAIL · 2026-12-29
+
+MA-235 FAIL grouping state space screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-235-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-235-ssm/VERIFICATION.json)
+
 ### MA-234 · NOT ESTABLISHED · 2026-12-29
 
 MA-234 NOT ESTABLISHED int8 state space screen.
