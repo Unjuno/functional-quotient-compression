@@ -1,0 +1,3 @@
+# Early exit after two draws
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/packet.py development and python source/packet.py fresh with NumPy and SciPy, one CPU thread.
+PA09 motivates independent marginal heads and PA10 shared randomness. AR stores dense transitions. PTP draws increments in parallel. Exit skips the final two random draws and uses stored modal offsets. The packed exit mask is paid. All 65536 paths per context scored, smoothing only for NLL. Raw cross entropy is infinite when any positive target path is excluded. Timing includes routing and reconstruction on 16 repeats of 64 contexts. CDF comparisons exclude indexing. Synthetic tail exit only, no Transformer layer skipping.
