@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-147
+## Current handoff — 2026-12-29, MA-148
+
+MA-148 FAIL paired-rotation retrieval screen. Synthetic retrieval only.
+
+MA-149 top-k retrieval View mixture.
+
+## Previous handoff — 2026-12-29, MA-147
 
 MA-147 PROMISING document-views retrieval screen. Synthetic retrieval only.
 
