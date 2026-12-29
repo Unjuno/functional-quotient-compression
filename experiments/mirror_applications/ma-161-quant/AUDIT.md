@@ -1,0 +1,1 @@
+Post-hoc sensitivity on five new seeds. For three nonreference roles perturb the high pair to one of the other three possibilities. Mean excess NMSE .00484 at 31/12288 mismatches and .00973 at 61/12288. The .005 tolerance is exceeded at the latter point. At 5% high-plane sharing loses to low-plane sharing. No universal threshold inferred.
