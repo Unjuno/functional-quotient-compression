@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-263",
+  "title": "continual",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "efddf93549254dc1ecd383833247fe13973fa25e",
+  "hypothesis": "Adding rotations to BatchEnsemble reduces aligned final mean NMSE >=5% vs both plain and matched bias slots while not increasing mean forgetting by >.01 vs plain at <=30% independent bytes.",
+  "physical_object": "16 square linear backbone updated sequentially without replay",
+  "mirror_coordinate": "8 input and 8 output pair rotations following rank one modulation",
+  "logical_multiplicity": "six tasks with known ID",
+  "prior_art_refs": [
+    "PA17",
+    "PA30"
+  ],
+  "controls": [
+    "independent",
+    "shared",
+    "batch",
+    "batch+bias",
+    "batch+mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      263000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      263011,
+      263012,
+      263013
+    ],
+    "locked_before_access": true,
+    "selection": "6 sequential Gaussian tasks shared fan-in Gaussian matrix plus .2 independent fan-in noise, stress independent matrices. Adam .04 reset per task 60 steps batch 32, 256 held out. Update backbone and current slot only. Forgetting and positive transfer are positive and negative parts of final minus immediate NMSE averaged separately over first five. Median 21 warm all-task forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 weights and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both on >=2 paired seeds",
+  "failure_gate": "FAIL if mean no better than best of plain and bias or above byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Fixed budget synthetic tasks, known IDs. No task discovery or capacity claims."
+  ]
+}
