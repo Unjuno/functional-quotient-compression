@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-132
+## Current handoff — 2026-12-29, MA-133
+
+MA-133 PROMISING branch-packet packet screen. Synthetic packets only.
+
+MA-134 Mirror rollback/resample branch.
+
+## Previous handoff — 2026-12-29, MA-132
 
 MA-132 PROMISING phases-views packet screen. Synthetic packets only.
 

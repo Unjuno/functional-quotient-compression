@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-133 · PROMISING · 2026-12-29
+
+MA-133 PROMISING branch-packet packet screen.
+
+Synthetic packets only. [Report](../../experiments/mirror_applications/ma-133-packet/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-133-packet/VERIFICATION.json)
+
 ### MA-132 · PROMISING · 2026-12-29
 
 MA-132 PROMISING phases-views packet screen.
