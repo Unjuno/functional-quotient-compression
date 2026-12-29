@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-069",
+  "title": "KV",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6b2a65bde18720f2304eee26c55db205238f0a04",
+  "hypothesis": "Rotated KV cache views improve teacher NLL or cache bytes over ordinary absorbed projection controls.",
+  "physical_object": "fp32 projection and symmetric int8 cache",
+  "mirror_coordinate": "KV per-head output rotations",
+  "logical_multiplicity": "four query roles",
+  "prior_art_refs": [
+    "PA07",
+    "PA08"
+  ],
+  "controls": [
+    "MHA",
+    "GQA2",
+    "MQA",
+    "absorbed"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      69000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      69011,
+      69012,
+      69013
+    ],
+    "locked_before_access": true,
+    "selection": "Four query heads width four, 16 input channels. Score 128 independent final-token queries with 64 cached tokens. Known projection template with paired channel rotations in selected heads. Two groups for KV, one for K or V. Independent selected projections negative. Absorb K into Q and V into O at export. Native MQA and GQA average teacher KV per group. Measure model and one cache, latency and useful cache bytes per second. All five exports use int8 symmetric per bank over 64x4 values. Decode before logical expansion. Include dequantization in timing. FP32 teacher. Gates on aligned fresh mean."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 projection tensors",
+      "angles",
+      "cache",
+      "headers",
+      "fp32 absmax scale per sequence, bank and K/V"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if excess NLL beats absorbed by .001 at no more total bytes with smaller cache than MHA.",
+  "failure_gate": "FAIL if absorbed matches within 1e-7 at equal or lower bytes or wins. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Frozen synthetic teacher, analytic export. Effective cache bandwidth is not hardware traffic."
+  ]
+}
