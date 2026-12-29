@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-324",
+  "title": "TT",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6b50f15470cf1b5598bcbc003765f5a1c2970e4d",
+  "hypothesis": "Middle pair rotations and scales improve aligned NLL by .003 vs both gains and tied, within .01 of independent TT and GQA at <=50% independent TT bytes. Best single head costs >=.003.",
+  "physical_object": "QKV rank two TT 2x2x4 to 2x2x2",
+  "mirror_coordinate": "four scales and angles per projection per head",
+  "logical_multiplicity": "four heads",
+  "prior_art_refs": [
+    "PA36"
+  ],
+  "controls": [
+    "full MHA",
+    "GQA two KV groups expanded",
+    "TT tied heads",
+    "TT gains",
+    "independent TT",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      324000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      324011,
+      324012,
+      324013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs length 6 width 16. Softmax over concatenated 32 logits. Teacher TT shared outer cores, shared middle plus .25 relative Gaussian noise, stress independent dense. Adam .02 200 updates batch 12, 128 held out. Median 21 warm forwards. Force all heads to best one."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 weights and codes",
+      "expanded KV cache separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both simple controls on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement vs best simple or above cap or collapse no worse else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic fixed budget only. No LM claims."
+  ]
+}
