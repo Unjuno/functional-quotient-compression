@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-140
+## Current handoff — 2026-12-29, MA-141
+
+MA-141 PROMISING memory-views retrieval screen. Synthetic retrieval only.
+
+MA-142 Mirror memory addressing.
+
+## Previous handoff — 2026-12-29, MA-140
 
 MA-140 PROMISING candidate-pruning packet screen. Synthetic packets only.
 
