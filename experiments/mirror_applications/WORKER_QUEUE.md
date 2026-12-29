@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-170
+## Current handoff — 2026-12-29, MA-172
+
+MA-172 PROMISING circular-correlation binding screen. Synthetic operators only.
+
+MA-174 complex unitary Mirror.
+
+## Previous handoff — 2026-12-29, MA-170
 
 MA-170 FAIL entropy-context quantization screen. Synthetic operators only.
 
