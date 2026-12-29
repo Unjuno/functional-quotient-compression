@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-239",
+  "title": "autotuning",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f4f9b4a73c526be05f67aac920d0af2a2f45fe77",
+  "hypothesis": "Shape autotuning lowers geometric mean warm latency across sizes >=10% vs development best fixed compact schedule at equal bytes, max NMSE <1e-10 vs expanded.",
+  "physical_object": "three 128 square float32 matrices",
+  "mirror_coordinate": "64 pair angles per role before second ReLU",
+  "logical_multiplicity": "eight simultaneous outputs",
+  "prior_art_refs": [
+    "PA11",
+    "arXiv:2205.14135",
+    "arXiv:2002.06715",
+    "arXiv:1805.08166"
+  ],
+  "controls": [
+    "expanded",
+    "share",
+    "pack",
+    "batched",
+    "tuned"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      239000
+    ],
+    "selection_metric": "min median per shape among share, pack, batched. Static min geometric mean. No schedule diversity implies FAIL for tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      239011,
+      239012,
+      239013
+    ],
+    "locked_before_access": true,
+    "selection": "256 rows stress 1. Gaussian fan-in weights and normal inputs. Uniform angles [-1,1]. Median 51 randomized rounds after 5 warmups per world. Primary share vs repeat."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header includes schedule",
+      "fp32 matrices and angles when compact"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis holds",
+  "failure_gate": "FAIL if no schedule diversity or geometric latency ratio >=1 or error >1e-8 else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Common subexpression reuse is generic. No training."
+  ]
+}
