@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-225 · PROMISING · 2026-12-29
+
+MA-225 PROMISING transition state space screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-225-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-225-ssm/VERIFICATION.json)
+
 ### MA-224 · PROMISING · 2026-12-29
 
 MA-224 PROMISING kernel-rotation state space screen.

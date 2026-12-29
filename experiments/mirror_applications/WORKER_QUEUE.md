@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-224
+## Current handoff — 2026-12-29, MA-225
+
+MA-225 PROMISING transition state space screen. Synthetic operators only.
+
+MA-226 time-scale Mirrors.
+
+## Previous handoff — 2026-12-29, MA-224
 
 MA-224 PROMISING kernel-rotation state space screen. Synthetic operators only.
 
