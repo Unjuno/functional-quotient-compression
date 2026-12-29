@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-386",
+  "title": "Task-free prompt mixing",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9d51cd0eacbd3ada7e37f26a62706a571171cfce",
+  "hypothesis": "Soft task-free prompt code mixtures lower aligned NMSE by .05 vs hard and uniform within .02 of full soft using <=65% full bytes. Dominant routing agreement >=.85.",
+  "physical_object": "16 frozen prompts of length 64 and learned 16x16 router",
+  "mirror_coordinate": "mix rank four scores before linear decode",
+  "logical_multiplicity": "continuous prompt mixtures",
+  "prior_art_refs": [
+    "PA56",
+    "PA57"
+  ],
+  "controls": [
+    "uniform codes",
+    "hard top1 codes",
+    "full soft",
+    "int8 soft",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      386000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      386011,
+      386012,
+      386013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian contexts. Prompt table Gaussian rank four plus .03 noise, stress iid Gaussian. Shared mean plus residual PCA. Teacher softmax of Gaussian router SD .4. Fit common router on observed prompt outputs only via Adam .03 300 steps batch 64 full bank. Audit 2048 contexts, report true-routing reconstruction and predicted-routing error. Median 31 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 router where required and prompt representation with any scales"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats hard and uniform on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement vs better of hard and uniform or above byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic frozen prompt pool, no language transfer claim."
+  ]
+}
