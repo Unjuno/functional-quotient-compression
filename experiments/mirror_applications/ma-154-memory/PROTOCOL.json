@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-154",
+  "title": "head-reuse",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "fa8f2b99e8b9793e78cb3e508088f2dfcacfb49e",
+  "hypothesis": "Float output gates preserve aligned full recall within .01 and beat packed signs by .02 with fewer bytes than independent heads.",
+  "physical_object": "shared keys and four retrieval projection heads",
+  "mirror_coordinate": "per-head output gates on common projection",
+  "logical_multiplicity": "four retrieval heads",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent heads",
+    "hard tied reference",
+    "packed sign gates",
+    "MAP superposed heads",
+    "Walsh superposed heads"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      154000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      154011,
+      154012,
+      154013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian keys 128 by 64. Reference random orthogonal projection. Three other heads multiply its columns by random signs and gains uniform .25 to 1.75 aligned. Private independent orthogonal. Fit gates via corresponding column inner products. Query each row times inverse projection plus Gaussian std 1.5 four times per head. Supplied head. Primary aligned mean dot recall@1. Time 30 batches 2048 queries including projection."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys matrices and gates",
+      "packed signs or Walsh IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned deficit <=.01 vs full, smaller and gain >=.02 vs packed signs.",
+  "failure_gate": "FAIL if deficit >.05 or no savings or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic query projection. Ordinary diagonal gating equivalent."
+  ]
+}
