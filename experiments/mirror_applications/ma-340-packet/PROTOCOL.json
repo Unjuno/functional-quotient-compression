@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-340",
+  "title": "C4 packet branches",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9727264308cabba9933369458e4f4e71b562183f",
+  "hypothesis": "C4 logit shifts cut aligned joint NLL by .05 vs learned embedding and untied heads, within .02 of explicit permutation tying, at <=35% untied bytes. Valid path and coverage >=.85.",
+  "physical_object": "8 context features to three four-way tokens",
+  "mirror_coordinate": "cyclic shift by branch",
+  "logical_multiplicity": "four uniform branches",
+  "prior_art_refs": [
+    "PA46",
+    "PA10"
+  ],
+  "controls": [
+    "tied",
+    "explicit permutation table",
+    "learned four dimensional branch embedding with 32 ReLU hidden",
+    "untied linear",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      340000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      340011,
+      340012,
+      340013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian features. Canonical token 0 always zero, next two argmax of random Gaussian linear maps. Add branch mod four to all tokens. Stress independent maps for later tokens per branch. Supervised branch labels Adam .03 250 updates batch 32 random branches. Uniform mixture joint NLL over four true paths on 1024 unseen contexts. Validity fraction of modal predictions in support and coverage fraction of true paths recovered. Median 21 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 parameters",
+      "explicit indices when used"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats embedding and untied on >=2 seeds",
+  "failure_gate": "FAIL if no improvement vs best of embedding and untied or above byte cap or coverage below .5 else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known C4 only. No LM claims."
+  ]
+}
