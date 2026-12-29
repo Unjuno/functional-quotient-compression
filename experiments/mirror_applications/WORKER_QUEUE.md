@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-141
+## Current handoff — 2026-12-29, MA-142
+
+MA-142 PROMISING addressing retrieval screen. Synthetic retrieval only.
+
+MA-143 factual vs episodic memory views.
+
+## Previous handoff — 2026-12-29, MA-141
 
 MA-141 PROMISING memory-views retrieval screen. Synthetic retrieval only.
 
