@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-169 · PROMISING · 2026-12-29
+
+MA-169 PROMISING product-quantization quantization screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-169-quant/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-169-quant/VERIFICATION.json)
+
 ### MA-168 · PROMISING · 2026-12-29
 
 MA-168 PROMISING dequantization-transform quantization screen.

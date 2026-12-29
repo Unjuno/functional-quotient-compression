@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-168
+## Current handoff — 2026-12-29, MA-169
+
+MA-169 PROMISING product-quantization quantization screen. Synthetic operators only.
+
+MA-170 Mirror entropy-code context.
+
+## Previous handoff — 2026-12-29, MA-168
 
 MA-168 PROMISING dequantization-transform quantization screen. Synthetic operators only.
 
