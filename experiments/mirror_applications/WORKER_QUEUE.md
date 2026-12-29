@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-217
+## Current handoff — 2026-12-29, MA-218
+
+MA-218 PROMISING calibration distillation screen. Synthetic operators only.
+
+MA-219 adaptive compute from View agreement.
+
+## Previous handoff — 2026-12-29, MA-217
 
 MA-217 NOT ESTABLISHED OOD distillation screen. Synthetic operators only.
 
