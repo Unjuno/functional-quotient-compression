@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-083
+## Current handoff — 2026-12-29, MA-084
+
+MA-084 FAIL Q depth-conditioned projection screen. Synthetic fixed-update mechanism only.
+
+MA-085 recurrent block with depth coordinate.
+
+## Previous handoff — 2026-12-29, MA-083
 
 MA-083 PROMISING FFN_in depth-conditioned projection screen. Synthetic fixed-update mechanism only.
 
