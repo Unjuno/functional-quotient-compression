@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-128",
+  "title": "self-consistency",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "18a283bd0dfb17a3acc0e622dd2e9fc8aa61d8c7",
+  "hypothesis": "Systematic votes improve majority accuracy by .01 over independent and stratified valid packet samples at equal payload.",
+  "physical_object": "five rationale-answer draws per vote",
+  "mirror_coordinate": "five equally spaced inverse-CDF coordinates from one uniform",
+  "logical_multiplicity": "five votes",
+  "prior_art_refs": [
+    "PA09",
+    "PA10",
+    "arXiv:2203.11171"
+  ],
+  "controls": [
+    "cached AR",
+    "independent MTP",
+    "PTP iid",
+    "stratified independent uniforms",
+    "repeated identical"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      128000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      128011,
+      128012,
+      128013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts, 16 rationale tokens mapping to binary answers by half split aligned or shuffled balanced assignment private. Uniform random ground truth. Correct answer probability uniform .51-.9 split within each answer via Dirichlet(1). Five draws. Mirror (u+j)/5, stratified independent u per j, repeat identical u. 40 batches 4096 balanced contexts. Primary aligned mean majority accuracy. Exact single random slot joint NLL and validity, vote disagreement and timed vote throughput. AR uses one-hot answer conditional. MTP independent marginal."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 probabilities",
+      "uint8 answer map"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned accuracy exceeds best iid PTP or stratified by .01 at equal bytes.",
+  "failure_gate": "FAIL if accuracy <= best iid or stratified. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic answer calibration. Ordinary systematic sampling is identical."
+  ]
+}
