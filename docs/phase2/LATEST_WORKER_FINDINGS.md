@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-138 · PROMISING · 2026-12-29
+
+MA-138 PROMISING slot-specialization packet screen.
+
+Synthetic packets only. [Report](../../experiments/mirror_applications/ma-138-packet/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-138-packet/VERIFICATION.json)
+
 ### MA-137 · FAIL · 2026-12-29
 
 MA-137 FAIL early-exit packet screen.

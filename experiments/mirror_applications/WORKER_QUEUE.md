@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-137
+## Current handoff — 2026-12-29, MA-138
+
+MA-138 PROMISING slot-specialization packet screen. Synthetic packets only.
+
+MA-139 Mirror packet shared-latent bank.
+
+## Previous handoff — 2026-12-29, MA-137
 
 MA-137 FAIL early-exit packet screen. Synthetic packets only.
 
