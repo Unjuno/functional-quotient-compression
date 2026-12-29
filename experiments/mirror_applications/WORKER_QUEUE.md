@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-054
+## Current handoff — 2026-12-29, MA-055
+
+MA-055 PROMISING on aligned noisy QKV. Synthetic known readout. No exact same-byte claim.
+
+Proceed to MA-056 causal self attention.
+
+## Previous handoff — 2026-12-29, MA-054
 
 MA-054 PROMISING on aligned noisy QKV. Synthetic known readout. No exact same-byte claim.
 
