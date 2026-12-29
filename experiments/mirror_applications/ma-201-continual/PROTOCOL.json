@@ -1,0 +1,66 @@
+{
+  "experiment_id": "MA-201",
+  "title": "momentum",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "fe90a0e156668465abfc28bfeb265f7b3061fadd",
+  "hypothesis": "momentum improves aligned step-eight acquisition NMSE by >=10 percent vs diag with final NMSE excess <=.001 and equal inference bytes.",
+  "physical_object": "32x32 shared linear map",
+  "mirror_coordinate": "16 output angles per task",
+  "logical_multiplicity": "four sequential domains",
+  "prior_art_refs": [
+    "PA05",
+    "PA06",
+    "arXiv:2106.09685"
+  ],
+  "controls": [
+    "reset",
+    "carry",
+    "full",
+    "lora",
+    "generated",
+    "pair",
+    "mirror autograd",
+    "project explicit chain rule",
+    "stream reuse second moment",
+    "bank independent saved Adam states",
+    "batch diagonal",
+    "batch scalar",
+    "initial diagonal",
+    "EMA momentum normalized by batch diagonal"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      201000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      201011,
+      201012,
+      201013
+    ],
+    "locked_before_access": true,
+    "selection": "Four sequential Gaussian tasks lognormal input std log sigma .5. Common supplied 32x32 Gaussian map std 1/sqrt(32) with uniform [-1,1] pair angles aligned or iid Gaussian maps private. Adam .03, MSE 80 updates/task batch64 same draws, 512 test each. Frozen base for all task codes. Explicit project contracts dense weight gradient against current rotation tangent. Stream retains one bias-corrected second moment across tasks (continue second clock, reset first); bank retains all task moments. Compare raw tensor state including clocks for custom Adam. Mean final NMSE, signed final minus acquisition over first three, 50 warm inference calls. Additional methods use SGD step .25 divided by 2 times batch mean pair energy of backbone outputs /32 (diagonal), its across-pair mean (scalar), or first batch diagonal fixed per task (initial). Momentum uses .9 EMA of normalized gradients with bias correction and reset each task. Clamp denominators >=1e-6. Also score after 8 updates on same test points, never for tuning."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte inference header",
+      "fp32 parameters and seeded basis metadata",
+      "optimizer tensors separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if no early gain or final excess >.01 or more bytes. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known task ID. Fixed updates only. Synthetic."
+  ]
+}
