@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-388",
+  "title": "Packet prompt planning",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "028aace2a8ac161e4bf1d98a231d45463b28c9dd",
+  "hypothesis": "Rank-two prompt shared across three positions improves joint NLL by .1 vs no latent, within .05 of explicit packet prompt and slot-specific prompts at smaller total bytes than both. Valid and covered >=.8.",
+  "physical_object": "Gaussian 8D input to 16 hidden ReLU and 12 logits",
+  "mirror_coordinate": "four 2D codes times shared 2x16 prompt basis before ReLU",
+  "logical_multiplicity": "four uniform three-token paths",
+  "prior_art_refs": [
+    "PA56",
+    "PA10"
+  ],
+  "controls": [
+    "no latent",
+    "explicit 4x16 packet prompt",
+    "independent 4x16 prompts per slot",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      388000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      388011,
+      388012,
+      388013
+    ],
+    "locked_before_access": true,
+    "selection": "Teacher Gaussian 8x16 input map scaled by inverse sqrt eight, rank-two Gaussian prompts with circle codes, stress iid prompts. ReLU then Gaussian projection to 2x4, argmax. Prefix branch ID. Adam .03 350 steps batch 64 random supervised branches. Uniform mixture joint NLL over all true paths on 1024 fresh contexts. Median 21 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 decoder, prompt bases and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and within .05 of explicit on >=2 seeds",
+  "failure_gate": "FAIL if no improvement over no latent or NLL gap >.15 to explicit or no storage savings vs explicit else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic supervised latent. No LM claims."
+  ]
+}
