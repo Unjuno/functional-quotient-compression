@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-396",
+  "title": "Token class rotation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "3f88533ce64d44dd82e13d3472def9752c9d16a8",
+  "hypothesis": "Class pair rotations reduce held-token NLL by .01 vs plain and equal-byte gains, within .02 of independent class projections, <=50% per-token adjustment bytes including shared state.",
+  "physical_object": "256 frozen 4D token codes projected to 16 logits",
+  "mirror_coordinate": "eight angles per class after projection",
+  "logical_multiplicity": "eight classes defined by token ID mod 8. Hold out IDs 192 to 255 from fitting.",
+  "prior_art_refs": [
+    "PA61",
+    "PA60"
+  ],
+  "controls": [
+    "plain",
+    "class gains per pair",
+    "class projection",
+    "per-token angles",
+    "wrong class (ID divided by 8 floor mod 8)",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      396000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      396011,
+      396012,
+      396013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian codes with known shared features for all tokens. Gaussian teacher projection SD .5 then uniform [-1,1] class angles, stress iid token angles. Adam .03 250 steps full 192 observed soft targets. Median 31 warm held-out forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with class rule",
+      "fp32 code bank, projections and all role parameters"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both on >=2 seeds",
+  "failure_gate": "FAIL if no improvement over best simple or exceeds cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic class transfer conditional on known codes, no unseen vocabulary claim."
+  ]
+}
