@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-136",
+  "title": "adaptive-width",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b0dbf30ffa35e2b6c8b91cb361739889c503d897",
+  "hypothesis": "Adaptive exact deterministic prefix expansion reduces bytes and beats direct parallel sampling by 5% at exact quality.",
+  "physical_object": "four-token additive Markov chain",
+  "mirror_coordinate": "per-context deterministic prefix length 1,2,4",
+  "logical_multiplicity": "three packet widths",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR",
+    "independent MTP",
+    "parallel PTP exact",
+    "fixed P2",
+    "fixed P4"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      136000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      136011,
+      136012,
+      136013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts 16 tokens, first and three additive increments iid Gaussian softmax. Aligned random context permutation assigns 32 P4, 16 P2, 16 P1 by making first P-1 increments deterministic at mode. Private all stochastic. Adaptive exports deterministic prefixes as offsets and samples remaining increments. Fixed lengths force modal offsets for prefix. Compare four-token joint NLL with scoring-only uniform 1e-8 smoothing, TV and support enumerated exactly. 20 batches of 1024 balanced contexts including reconstruction. Primary aligned means."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 probability rows",
+      "uint8 widths and offsets"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned TV <=1e-7, smaller and >=1.05x PTP throughput.",
+  "failure_gate": "FAIL if TV >1e-7 or no savings or throughput <= PTP. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied laws. Fixed packet prefixes may drop support."
+  ]
+}
