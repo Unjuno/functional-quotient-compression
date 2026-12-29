@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-172
+## Current handoff — 2026-12-29, MA-174
+
+MA-174 PROMISING complex-unitary binding screen. Synthetic operators only.
+
+MA-175 random sign binding.
+
+## Previous handoff — 2026-12-29, MA-172
 
 MA-172 PROMISING circular-correlation binding screen. Synthetic operators only.
 

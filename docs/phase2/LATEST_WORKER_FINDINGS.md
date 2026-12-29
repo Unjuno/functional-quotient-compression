@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-174 · PROMISING · 2026-12-29
+
+MA-174 PROMISING complex-unitary binding screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-174-binding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-174-binding/VERIFICATION.json)
+
 ### MA-172 · PROMISING · 2026-12-29
 
 MA-172 PROMISING circular-correlation binding screen.
