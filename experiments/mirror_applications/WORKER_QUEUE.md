@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-152
+## Current handoff — 2026-12-29, MA-153
+
+MA-153 PROMISING slot-roles retrieval screen. Synthetic retrieval only.
+
+MA-154 Mirror retrieval head reuse.
+
+## Previous handoff — 2026-12-29, MA-152
 
 MA-152 PROMISING memory-compression retrieval screen. Synthetic retrieval only.
 
