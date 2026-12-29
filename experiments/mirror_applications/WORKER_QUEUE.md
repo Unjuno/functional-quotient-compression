@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-384
+## Current handoff — 2026-12-29, MA-386
+
+MA-386 NOT ESTABLISHED Task-free prompt mixing prompt screen. Synthetic prompt retrieval only.
+
+MA-387 holographic prompt-bank superposition.
+
+## Previous handoff — 2026-12-29, MA-384
 
 MA-384 PROMISING Joint prompt retrieval prompt screen. Synthetic prompt retrieval only.
 

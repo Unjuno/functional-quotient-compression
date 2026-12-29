@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-386 · NOT ESTABLISHED · 2026-12-29
+
+MA-386 NOT ESTABLISHED Task-free prompt mixing prompt screen.
+
+Synthetic prompt retrieval only. [Report](../../experiments/mirror_applications/ma-386-prompt/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-386-prompt/VERIFICATION.json)
+
 ### MA-384 · PROMISING · 2026-12-29
 
 MA-384 PROMISING Joint prompt retrieval prompt screen.
