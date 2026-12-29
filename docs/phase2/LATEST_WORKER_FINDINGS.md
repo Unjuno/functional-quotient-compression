@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-184 · FAIL · 2026-12-29
+
+MA-184 FAIL holographic-address binding screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-184-binding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-184-binding/VERIFICATION.json)
+
 ### MA-183 · PROMISING · 2026-12-29
 
 MA-183 PROMISING joint-HRR binding screen.

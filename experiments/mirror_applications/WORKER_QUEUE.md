@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-183
+## Current handoff — 2026-12-29, MA-184
+
+MA-184 FAIL holographic-address binding screen. Synthetic operators only.
+
+MA-185 superposed expert codes.
+
+## Previous handoff — 2026-12-29, MA-183
 
 MA-183 PROMISING joint-HRR binding screen. Synthetic operators only.
 
