@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-358",
+  "title": "Iterative key retrieval",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f0aa7c875970994b99d8e5f18bdf756f8be48a4c",
+  "hypothesis": "Two Hopfield updates reduce aligned prediction NMSE by .01 vs best of hard, one step and noise-calibrated soft routing at equal payload.",
+  "physical_object": "32 normalized Gaussian 16D keys, Gaussian 8D codes, shared Gaussian 8x4 readout",
+  "mirror_coordinate": "two softmax key retrievals at inverse temperature 12 then weighted code",
+  "logical_multiplicity": "32 input gain roles",
+  "prior_art_refs": [
+    "PA44"
+  ],
+  "controls": [
+    "uniform",
+    "nearest",
+    "one step beta 12",
+    "Gaussian posterior",
+    "three steps",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      358000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      358011,
+      358012,
+      358013
+    ],
+    "locked_before_access": true,
+    "selection": "4096 uniform roles. Context is unit key plus Gaussian noise SD .25 aligned or .55 stress. Predict (x times selected code) times readout for Gaussian x. Posterior beta inverse variance. Median 21 warm forwards. No training."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with temperature and iteration count",
+      "fp32 keys when used, codes, readout"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats all three on >=2 seeds",
+  "failure_gate": "FAIL if no aligned improvement over best control of three or exceeds posterior bytes else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known-noise lookup. No learned-memory claims."
+  ]
+}
