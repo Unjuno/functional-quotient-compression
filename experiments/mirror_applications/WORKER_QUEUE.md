@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-348
+## Current handoff — 2026-12-29, MA-354
+
+MA-354 PROMISING Adaptive ensemble compute ensemble screen. Synthetic ensemble predictions only.
+
+MA-358 Hopfield-generated mixture of Mirror views.
+
+## Previous handoff — 2026-12-29, MA-348
 
 MA-348 PROMISING Personalized expert mixture federated screen. Synthetic expert mixtures only.
 

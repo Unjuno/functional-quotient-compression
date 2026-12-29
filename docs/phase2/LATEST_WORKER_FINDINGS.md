@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-354 · PROMISING · 2026-12-29
+
+MA-354 PROMISING Adaptive ensemble compute ensemble screen.
+
+Synthetic ensemble predictions only. [Report](../../experiments/mirror_applications/ma-354-ensemble/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-354-ensemble/VERIFICATION.json)
+
 ### MA-348 · PROMISING · 2026-12-29
 
 MA-348 PROMISING Personalized expert mixture federated screen.
