@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-365 · PROMISING · 2026-12-29
+
+MA-365 PROMISING Depth-calibrated continuation budget screen.
+
+Synthetic sequential classification only. [Report](../../experiments/mirror_applications/ma-365-budget/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-365-budget/VERIFICATION.json)
+
 ### MA-363 · PROMISING · 2026-12-29
 
 MA-363 PROMISING Sparse residual routing budget screen.

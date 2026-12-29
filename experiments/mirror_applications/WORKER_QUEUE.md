@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-363
+## Current handoff — 2026-12-29, MA-365
+
+MA-365 PROMISING Depth-calibrated continuation budget screen. Synthetic sequential classification only.
+
+MA-370 hardware-conditioned Mirror view over OFA.
+
+## Previous handoff — 2026-12-29, MA-363
 
 MA-363 PROMISING Sparse residual routing budget screen. Synthetic budget predictions only.
 
