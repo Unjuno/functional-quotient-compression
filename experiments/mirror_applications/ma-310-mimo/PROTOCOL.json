@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-310",
+  "title": "ensemble",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "99e7b94ce2675e7f7a4de0df73389650fad29017",
+  "hypothesis": "Rotated MIMO boundaries reduce aligned independent-input NMSE >=10% vs gain and tying while within .03 of separate heads at <=55% boundary bytes, retaining at least half separate-head replicated-input disagreement.",
+  "physical_object": "four independent 8D inputs summed after 8x32 projections, shared 32x32 ReLU trunk, four 32x8 outputs",
+  "mirror_coordinate": "16 pair angles per input and output head",
+  "logical_multiplicity": "four simultaneous regressors",
+  "prior_art_refs": [
+    "PA42"
+  ],
+  "controls": [
+    "separate MIMO",
+    "tied",
+    "pair gains",
+    "rotations",
+    "rank one boundary residual"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      310000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      310011,
+      310012,
+      310013
+    ],
+    "locked_before_access": true,
+    "selection": "Independent Gaussian inputs throughout training. Shared tanh Gaussian 8x8 teacher, stress independent teachers. Adam .01 300 steps batch 64, 1024 held out. Evaluate replicated input ensemble NMSE and mean squared deviation from member mean separately. Median 21 warm joint forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 trunk, boundaries and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and beats rank one on mean and both simple controls on >=2 paired seeds",
+  "failure_gate": "FAIL if no improvement over best simple or rank one or above cap or less than half disagreement else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic MIMO, disagreement alone is not utility."
+  ]
+}
