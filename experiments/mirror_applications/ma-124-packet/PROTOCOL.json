@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-124",
+  "title": "packet-branches",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "222d302104f661fd12ef12661c1760d3ba0b6535",
+  "hypothesis": "Shifted second branch preserves joint NLL within .001 and valid rate .999 at fewer bytes than two global permutations.",
+  "physical_object": "categorical packet decoder",
+  "mirror_coordinate": "shared permutation plus branch shift",
+  "logical_multiplicity": "two equiprobable branches",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR dense",
+    "MTP independent",
+    "PTP shared draw context lookup",
+    "two global permutations",
+    "one branch"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      124000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      124011,
+      124012,
+      124013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts vocab 16 Gaussian softmax first marginal. Draw fair branch. First branch random global permutation, second nonzero cyclic shift of its outputs aligned or independent random derangement of outputs private. Mirror uses modal shift. Exact mean joint NLL with 1e-8 uniform smoothing only for scoring. Valid mass unsmoothed. Primary aligned. Time 30 batches 4096 balanced contexts including RNG. Count categorical comparisons and branch draws."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte mode and dimensions",
+      "fp32 probabilities",
+      "uint8 indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess vs two global <=.001, valid >=.999 and smaller.",
+  "failure_gate": "FAIL if aligned excess >.01 or no saving. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic exact export only. Ordinary modular offset is equivalent."
+  ]
+}
