@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-229 · PROMISING · 2026-12-29
+
+MA-229 PROMISING packed state space screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-229-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-229-ssm/VERIFICATION.json)
+
 ### MA-228 · PROMISING · 2026-12-29
 
 MA-228 PROMISING mixed-traces state space screen.

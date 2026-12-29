@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-228
+## Current handoff — 2026-12-29, MA-229
+
+MA-229 PROMISING packed state space screen. Synthetic operators only.
+
+MA-230 fused Mirror kernel.
+
+## Previous handoff — 2026-12-29, MA-228
 
 MA-228 PROMISING mixed-traces state space screen. Synthetic operators only.
 
