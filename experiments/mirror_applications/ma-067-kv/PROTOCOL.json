@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-067",
+  "title": "V",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e8064214936dfa3892803876299303e71b43a243",
+  "hypothesis": "Continuous token V rotation improves NLL or bytes over two gated value pools.",
+  "physical_object": "Grouped fp32 KV projection and cache",
+  "mirror_coordinate": "head signs times tanh(first cached key channel) radians",
+  "logical_multiplicity": "four query roles",
+  "prior_art_refs": [
+    "PA07",
+    "PA08"
+  ],
+  "controls": [
+    "MHA materialized",
+    "GQA2 materialized",
+    "MQA",
+    "two gated pools"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      67000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      67011,
+      67012,
+      67013
+    ],
+    "locked_before_access": true,
+    "selection": "128 queries 64 tokens four heads width4 input16. Shared K,V. Signs ++-- aligned. Independent V negative. Compare ordinary materialization (average V per group for 2 groups), plain MQA and cosine/sine weighted V channels with postpool signed quarter turn. One cache and model. Report dense MACs and wall."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 projection tensors",
+      "angles",
+      "cache",
+      "headers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned NLL beats gated by .001 at no more bytes.",
+  "failure_gate": "FAIL if gated matches within 1e-7 at equal or lower bytes or wins. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Frozen synthetic teacher, analytic export. Effective cache bandwidth is not hardware traffic."
+  ]
+}
