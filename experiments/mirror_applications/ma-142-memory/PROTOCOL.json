@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-142",
+  "title": "addressing",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1dcc008948765b5b5b7e6f321405ccd12792e680",
+  "hypothesis": "Two bytes per role preserve recall within .01 of lookup at fewer bytes and beat shift-only and binding by .02.",
+  "physical_object": "128 row width 64 key memory",
+  "mirror_coordinate": "role-specific affine row address modulo 128",
+  "logical_multiplicity": "four address maps",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent reordered banks",
+    "explicit address table",
+    "shift only",
+    "MAP sign superposition",
+    "Walsh sign superposition"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      142000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      142011,
+      142012,
+      142013
+    ],
+    "locked_before_access": true,
+    "selection": "128 iid Gaussian keys width 64 shared among four roles. Each role assigns key i to address a*i+b modulo 128, a random odd 3..127 b uniform. Private random permutations. Export b from row zero and slope from row one. Shift uses modal difference. Queries four noisy copies per key role, noise std 1.5. Dot argmax. Primary aligned mean recall@1. Time 30 batches 2048 queries including addressing."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys",
+      "uint8 addresses parameters or Walsh indices",
+      "packed MAP signs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned deficit <=.01 vs lookup, smaller than lookup and gain >=.02 vs best shift or binding.",
+  "failure_gate": "FAIL if deficit >.05 or no savings or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied row labels. Ordinary affine indexing is equivalent."
+  ]
+}
