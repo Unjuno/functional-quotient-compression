@@ -1,0 +1,4 @@
+# Cyclic phase contexts
+PA16 motivates a complex diagonal context per task. Bind weights by multiplying each row by its phase and summing across tasks. Multiply inputs by the conjugate context before reading the real response. Task 1 composed with itself targets task 2 under cyclic addition. Walsh uses XOR instead, so that diagnostic tests cyclic compatibility only. Walsh signs permit a real float32 sum, a storage clarification to the generic complex protocol. Cache counts regenerated contexts. MAC proxy excludes input modulation. Run OPENBLAS_NUM_THREADS=1 PYTHONPATH=source python source/bench.py development then fresh with NumPy PCG64.
+
+Repeated weight rows alone do not ensure cancellation. For iid unit-variance input the expected squared output error equals the squared Frobenius norm of the real decoded weight error. Phase sums across rows can vanish even as those squared errors accumulate. The repeated-input unit test isolates the missing condition.
