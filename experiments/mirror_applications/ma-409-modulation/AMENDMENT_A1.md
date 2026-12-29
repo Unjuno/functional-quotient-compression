@@ -1,3 +1,5 @@
 # A1 | Exploratory unknown grouping
 
 After the primary decision, freeze new seeds 409101 through 409103. Permute the eight kernels before fitting. Compare fixed alternation with exhaustive search over 28 anchor pairs assigning by minimum pair-rotation reconstruction error using weights only. Keep the original router for both and score against the permuted full bank. Charge eight uint8 assignments. Report both original regimes plus independently shuffled output channels per kernel to isolate the pairing assumption. No change to primary gates.
+
+Run python source/grouping.py with single-threaded NumPy. Across three new worlds per regime, fixed versus searched output NMSE averaged 0.8180 vs 0.00151 for permuted aligned banks, 1.2448 vs 0.8916 with independent channel permutations, and 1.3008 vs 1.0804 on independent kernels. The searched payload was 2056 bytes. Timing includes parsing in this diagnostic so it should not be compared directly with primary timing. Search removes dependence on known group order in this synthetic setting. The shared output channel geometry remains critical. Primary decision unchanged.
