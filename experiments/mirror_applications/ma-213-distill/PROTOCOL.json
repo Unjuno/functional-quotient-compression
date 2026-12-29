@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-213",
+  "title": "bootstrap",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a35754efd6bbc2dc231ef762ee0806d96e1d6cb6",
+  "hypothesis": "Mean aligned KL within .005 of independent and .001 better than best single, gain or temperature at fewer bytes than independent.",
+  "physical_object": "16-16-8 ReLU classifier",
+  "mirror_coordinate": "four logit pair angles per member",
+  "logical_multiplicity": "four bootstrap students",
+  "prior_art_refs": [
+    "PA09",
+    "PA10",
+    "arXiv:1612.01474"
+  ],
+  "controls": [
+    "single pooled",
+    "single pooled same total examples",
+    "independent students",
+    "four heads",
+    "rank1",
+    "pair gains",
+    "temperature",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      213000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      213011,
+      213012,
+      213013
+    ],
+    "locked_before_access": true,
+    "selection": "16 Gaussian features. Fan-in Gaussian 16-32-8 ReLU teacher logits times two. 512 unique training inputs, sampled hard labels. Stress 128. Four fixed bootstrap pools, 200 shared Adam .02 steps batch64 per member. Pooled single draws from original pool at 64 or 256 per update. Test 2048 new inputs. Report ensemble KL vs teacher, expected ECE 10 bins, JS. Warm 50 calls. Uncertainty AUROC via per-example JS or entropy for detecting argmax disagreement with teacher."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header and all fp32 tensors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if excess >.02 or no saving or no gain over simple control. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Fixed-budget synthetic classification. No causal LM claim."
+  ],
+  "metric": "ensemble"
+}
