@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-136
+## Current handoff — 2026-12-29, MA-137
+
+MA-137 FAIL early-exit packet screen. Synthetic packets only.
+
+MA-138 Mirror future-slot specialization.
+
+## Previous handoff — 2026-12-29, MA-136
 
 MA-136 PROMISING adaptive-width packet screen. Synthetic packets only.
 

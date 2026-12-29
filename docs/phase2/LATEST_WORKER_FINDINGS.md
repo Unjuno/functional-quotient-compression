@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-137 · FAIL · 2026-12-29
+
+MA-137 FAIL early-exit packet screen.
+
+Synthetic packets only. [Report](../../experiments/mirror_applications/ma-137-packet/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-137-packet/VERIFICATION.json)
+
 ### MA-136 · PROMISING · 2026-12-29
 
 MA-136 PROMISING adaptive-width packet screen.
