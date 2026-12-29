@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-085",
+  "title": "block",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "56194d71f7b9cfd13697151430316618ee36f54a",
+  "hypothesis": "Conjugating block recovers aligned teachers within .001 of independent depth and beats simpler shared controls at <=80% independent bytes.",
+  "physical_object": "one width8 causal attention plus tanh FFN block",
+  "mirror_coordinate": "four paired rotations per layer on block",
+  "logical_multiplicity": "four steps",
+  "prior_art_refs": [
+    "PA01",
+    "PA06"
+  ],
+  "controls": [
+    "untied full block",
+    "tied",
+    "rank1 static LoRA",
+    "input-conditioned diagonal gains",
+    "static gains"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      85000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      85011,
+      85012,
+      85013
+    ],
+    "locked_before_access": true,
+    "selection": "Four layers. One causal head width8, 6 tokens. Residual scales .4 each. Train all six matrices from scratch. Mirror rotates the block input and inversely rotates the block output. LoRA, generated and static gains modify all six projections independently. Independent random or aligned via paired conjugation angles uniform [-1,1]. All teacher weights Gaussian sd 1/sqrt(8). Fit teacher-forced layer MSE on 32 Gaussian sequences 200 Adam steps lr .03. Evaluate composed final all-token excess NLL and drop-last utility on 128 new sequences. Shared initial block. Generated gain uses shared input map plus layer bias."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all fp32 tensors",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean excess <=.001 plus untied and <=80% of best shared control and bytes <=80% untied.",
+  "failure_gate": "FAIL if aligned mean >= best shared or exceeds byte limit, otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic fixed-update mechanism, no LM or capacity claim."
+  ]
+}
