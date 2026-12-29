@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-108",
+  "title": "modality",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "dc3bc7e109855fa99dff18d6dabad992d8a88479",
+  "hypothesis": "Scaled paired rotation transfers within .001 of dense alignment at lower storage and beats ordinary diagonal gains.",
+  "physical_object": "tied 128 by 16 embedding",
+  "mirror_coordinate": "eight complex scalar maps per modality",
+  "logical_multiplicity": "four modality roles",
+  "prior_art_refs": [
+    "PA13",
+    "https://arxiv.org/abs/1608.05859",
+    "https://arxiv.org/abs/1702.03859"
+  ],
+  "controls": [
+    "tied identity",
+    "additive role vector",
+    "diagonal gain",
+    "rank2 residual",
+    "full orthogonal Procrustes",
+    "dense least squares",
+    "private table with tied fallback"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      108000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      108011,
+      108012,
+      108013
+    ],
+    "locked_before_access": true,
+    "selection": "Four synthetic modalities, 128 matched concept IDs, shared Gaussian base and tied output E transpose /4. Fit on first 64 IDs only. Each modality applies paired rotations uniform [-1,1] and independent pair gains uniform [.5,1.5]. Negative adds independent Gaussian private detail sd .75. Fit complex least squares per pair, compare full dense, orthogonal and cheap controls. Measure held-out excess NLL, seen excess and inference time for 512 queries."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 base once",
+      "maps or angles or tables",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess <=dense+.001 and beats best cheap by .001 at fewer bytes than dense.",
+  "failure_gate": "FAIL if aligned excess >dense+.005 or no gain over cheap controls. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic known token correspondence. No novelty or real transfer claim."
+  ]
+}
