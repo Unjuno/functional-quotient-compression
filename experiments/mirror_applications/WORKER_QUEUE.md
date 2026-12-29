@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-131
+## Current handoff — 2026-12-29, MA-132
+
+MA-132 PROMISING phases-views packet screen. Synthetic packets only.
+
+MA-133 branch Mirror x packet Mirror.
+
+## Previous handoff — 2026-12-29, MA-131
 
 MA-131 PROMISING latent-rules packet screen. Synthetic pairs only.
 
