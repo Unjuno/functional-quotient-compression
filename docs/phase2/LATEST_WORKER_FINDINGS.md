@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-384 · PROMISING · 2026-12-29
+
+MA-384 PROMISING Joint prompt retrieval prompt screen.
+
+Synthetic prompt retrieval only. [Report](../../experiments/mirror_applications/ma-384-prompt/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-384-prompt/VERIFICATION.json)
+
 ### MA-382 · NOT ESTABLISHED · 2026-12-29
 
 MA-382 NOT ESTABLISHED Signed adapter arithmetic adapter screen.

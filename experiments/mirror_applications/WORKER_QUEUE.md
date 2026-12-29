@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-382
+## Current handoff — 2026-12-29, MA-384
+
+MA-384 PROMISING Joint prompt retrieval prompt screen. Synthetic prompt retrieval only.
+
+MA-386 Mirror prompt composition without task ID.
+
+## Previous handoff — 2026-12-29, MA-382
 
 MA-382 NOT ESTABLISHED Signed adapter arithmetic adapter screen. Synthetic adapter mixtures only.
 
