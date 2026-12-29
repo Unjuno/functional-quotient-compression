@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-106 · PROMISING · 2026-12-29
+
+MA-106 PROMISING domain held-out transfer screen.
+
+Synthetic lookup transfer only. [Report](../../experiments/mirror_applications/ma-106-embedding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-106-embedding/VERIFICATION.json)
+
 ### MA-105 · PROMISING · 2026-12-29
 
 MA-105 PROMISING after fixed-update screen.
