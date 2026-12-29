@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-302
+## Current handoff — 2026-12-29, MA-305
+
+MA-305 FAIL soft mask screen. Synthetic regression only.
+
+MA-306 holographically compressed supermask bank.
+
+## Previous handoff — 2026-12-29, MA-302
 
 MA-302 FAIL cyclic mask screen. Synthetic regression only.
 

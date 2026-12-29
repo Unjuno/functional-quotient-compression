@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-305 · FAIL · 2026-12-29
+
+MA-305 FAIL soft mask screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-305-mask/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-305-mask/VERIFICATION.json)
+
 ### MA-302 · FAIL · 2026-12-29
 
 MA-302 FAIL cyclic mask screen.
