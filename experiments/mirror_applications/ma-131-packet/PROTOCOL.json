@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-131",
+  "title": "latent-rules",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7d26fbc4e45823d8b8f7f64c6f014b314233b889",
+  "hypothesis": "Joint latent and factored rule export matches full within .001 joint NLL at smaller bytes and improves both one-factor ablations by .01.",
+  "physical_object": "packet latent and conditional rules",
+  "mirror_coordinate": "additive context and latent offsets",
+  "logical_multiplicity": "64 contexts times four rules",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR",
+    "MTP independent",
+    "PTP explicit",
+    "latent only global offsets",
+    "rule only single modal latent"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      131000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      131011,
+      131012,
+      131013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts 16 tokens Gaussian softmax first token and four Gaussian softmax latent probabilities per context. Second adds offset indexed by context and latent. Aligned four distinct offsets shifted per context. Private four distinct random offsets per context. Export first context offsets and first latent differences. Latent only uses first context offsets. Rule only stores modal offset per context. Exact mean joint NLL with 1e-8 scoring smoothing, valid mass and TV. Primary aligned. Time 30 batches 4096 balanced contexts including RNG."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 probabilities",
+      "uint8 offsets"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess <=.001 vs explicit, smaller and >=.01 gain vs both ablations.",
+  "failure_gate": "FAIL if excess >.01 or no savings or no gain vs best ablation. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied laws. Ordinary additive coding equivalent."
+  ]
+}
