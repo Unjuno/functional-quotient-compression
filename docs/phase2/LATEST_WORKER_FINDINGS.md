@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-203 · FAIL · 2026-12-29
+
+MA-203 FAIL natural-gradient continual adaptation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-203-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-203-continual/VERIFICATION.json)
+
 ### MA-202 · PROMISING · 2026-12-29
 
 MA-202 PROMISING learning-rate continual adaptation screen.
