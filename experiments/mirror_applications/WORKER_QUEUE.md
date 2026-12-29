@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-387
+## Current handoff — 2026-12-29, MA-388
+
+MA-388 NOT ESTABLISHED Packet prompt planning prompt screen. Synthetic prompt retrieval only.
+
+MA-390 Mirror collision resolver for hash embeddings.
+
+## Previous handoff — 2026-12-29, MA-387
 
 MA-387 FAIL Prompt superposition prompt screen. Synthetic prompt retrieval only.
 

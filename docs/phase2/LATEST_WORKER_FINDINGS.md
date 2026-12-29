@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-388 · NOT ESTABLISHED · 2026-12-29
+
+MA-388 NOT ESTABLISHED Packet prompt planning prompt screen.
+
+Synthetic prompt retrieval only. [Report](../../experiments/mirror_applications/ma-388-prompt/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-388-prompt/VERIFICATION.json)
+
 ### MA-387 · FAIL · 2026-12-29
 
 MA-387 FAIL Prompt superposition prompt screen.
