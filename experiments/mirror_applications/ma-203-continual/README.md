@@ -1,0 +1,8 @@
+# Sequential adaptation
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/train.py development and python source/train.py fresh with CPU PyTorch and NumPy.
+
+PA05 and PA06 motivate a generated diagonal on fixed seeded rank-two factors. Private LoRA learns both factors. Shared full reset and carry compare Adam persistence. The supplied backbone is frozen for coordinate methods. Project contracts the full matrix gradient against the derivative of the current rotated weight. Mirror uses autograd on rotated activations. Bank retains every angle optimizer. Stream resets first moments and carries the second moment with its own bias correction clock. Project resets both and discards inactive states.
+
+Full metric uses Gaussian output likelihood with variance one half. Training times omit QR basis setup. Basis MACs exclude the separately counted linear solves. The fixed 1024 B training basis is regenerated and never used at inference.
+See protocol for four normalized gradient variants. Early score averages acquisition after eight updates per task. Checkpoint evaluation is included in training time. Metric MACs count the extra dense projection separately. Optimizer bytes exclude temporary tensors.
+Inference bytes include seed and weights. Optimizer counts final raw tensors separately, including two int32 clocks per custom state. Dense forward MACs omit pointwise work. Extra projection MACs estimate matrix gradient and contraction only. Training time includes gradient and optimizer steps. Warm inference times four 512-example batches. Initial scores at acquisition. Forgetting is signed over tasks one to three. Task identity is given. No convergence or return-to-task claim.
