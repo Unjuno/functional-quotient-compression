@@ -1,0 +1,2 @@
+# A. Initialization sensitivity after MA-096
+Primary outcome remains FAIL. New aligned worlds 96101 through 96106. Repeat Mirror and pair controls with three initialization offsets (900000, 910000, 920000), all else identical. No selection or tuning. Flag seed sensitivity if a world has both <.001 and >.01 excess NLL over starts. Compare failure counts >.01 by parameterization. No inference about convergence.
