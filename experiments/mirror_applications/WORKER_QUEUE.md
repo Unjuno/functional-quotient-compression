@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-289
+## Current handoff — 2026-12-29, MA-290
+
+MA-290 FAIL transient memory screen. Synthetic regression only.
+
+MA-291 fast-weight packet-plan state.
+
+## Previous handoff — 2026-12-29, MA-289
 
 MA-289 FAIL delta memory screen. Synthetic regression only.
 

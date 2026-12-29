@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-290 · FAIL · 2026-12-29
+
+MA-290 FAIL transient memory screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-290-memory/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-290-memory/VERIFICATION.json)
+
 ### MA-289 · FAIL · 2026-12-29
 
 MA-289 FAIL delta memory screen.
