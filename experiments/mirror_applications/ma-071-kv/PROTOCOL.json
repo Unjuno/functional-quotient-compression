@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-071",
+  "title": "KV",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "2093bb1ae9ac5b4e07e9a4e72a6ec53b401e31a7",
+  "hypothesis": "Signed centroids beat ordinary and product quantization by 10% pooled excess NLL at equal bytes.",
+  "physical_object": "GQA2 cache with four fp32 centroids per K or V bank",
+  "mirror_coordinate": "one sign per token and bank",
+  "logical_multiplicity": "four query roles",
+  "prior_art_refs": [
+    "PA07",
+    "PA08"
+  ],
+  "controls": [
+    "MHA duplicate",
+    "GQA2 ordinary VQ",
+    "MQA averaged",
+    "product two 2D blocks",
+    "fp32 GQA teacher"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      71000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      71011,
+      71012,
+      71013
+    ],
+    "locked_before_access": true,
+    "selection": "128 queries 64 tokens four heads width4 input16. Paired GQA2 teacher. IID or first projected channel times five. Per sequence and bank fit four centers from first four tokens, eight Lloyd updates retaining empty centers. Signed assignment minimizes distance to +/- centers, product fits two pairs separately. Four-bit packed token index all methods. Equal weight conditions and seeds."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 model",
+      "packed nibbles",
+      "fp32 centroids",
+      "headers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean excess NLL at least 10% lower than best ordinary GQA2 or product with no more total bytes.",
+  "failure_gate": "FAIL if no gain or more bytes. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Frozen synthetic teacher, analytic export. Effective cache bandwidth is not hardware traffic."
+  ]
+}
