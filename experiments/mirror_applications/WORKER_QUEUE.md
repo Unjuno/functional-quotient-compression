@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-123
+## Current handoff — 2026-12-29, MA-124
+
+MA-124 PROMISING packet-branches packet screen. Synthetic pairs only.
+
+MA-125 Mirror speculative draft streams.
+
+## Previous handoff — 2026-12-29, MA-123
 
 MA-123 FAIL MTP-permutation packet screen. Synthetic pairs only.
 

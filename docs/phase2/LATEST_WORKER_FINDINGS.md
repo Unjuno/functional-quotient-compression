@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-124 · PROMISING · 2026-12-29
+
+MA-124 PROMISING packet-branches packet screen.
+
+Synthetic pairs only. [Report](../../experiments/mirror_applications/ma-124-packet/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-124-packet/VERIFICATION.json)
+
 ### MA-123 · FAIL · 2026-12-29
 
 MA-123 FAIL MTP-permutation packet screen.
