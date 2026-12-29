@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-246 · NOT ESTABLISHED · 2026-12-29
+
+MA-246 NOT ESTABLISHED generated-LoRA adapter screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-246-adapter/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-246-adapter/VERIFICATION.json)
+
 ### MA-243 · NOT ESTABLISHED · 2026-12-29
 
 MA-243 NOT ESTABLISHED MoRE MoE screen.

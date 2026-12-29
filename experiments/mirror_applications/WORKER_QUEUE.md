@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-243
+## Current handoff — 2026-12-29, MA-246
+
+MA-246 NOT ESTABLISHED generated-LoRA adapter screen. Synthetic regression only.
+
+MA-252 single shared projection + Mirror Q/K/V role views.
+
+## Previous handoff — 2026-12-29, MA-243
 
 MA-243 NOT ESTABLISHED MoRE MoE screen. Synthetic regression only.
 
