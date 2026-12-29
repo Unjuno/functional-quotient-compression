@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-078",
+  "title": "depth",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "fe8d712017d9d604b8d6db719309bdd82b1e3266",
+  "hypothesis": "Periodic rotation matches four-block tying within .001 aligned excess with at least 40% fewer bytes and beats ordinary two-base controls.",
+  "physical_object": "two alternating 16x16 tanh residual maps",
+  "mirror_coordinate": "four recurrent angle rows indexed by depth modulo four",
+  "logical_multiplicity": "eight sequential layers",
+  "prior_art_refs": [
+    "PA01",
+    "PA06"
+  ],
+  "controls": [
+    "untied",
+    "tied",
+    "rank1 static LoRA",
+    "generated input-conditioned diagonal gains",
+    "static diagonal gains",
+    "cycle4 ordinary periodic tying",
+    "free eight-row rotation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      78000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      78011,
+      78012,
+      78013
+    ],
+    "locked_before_access": true,
+    "selection": "Three aligned and three nonperiodic teachers using eight independent angle rows and same two bases. x + .4 tanh(xW), iid N(0,.25) weights, aligned conjugation angles uniform [-1,1]. Fit teacher-forced layer MSE on 256 16D Gaussian inputs full batch 300 Adam steps lr .02. Evaluate composed final teacher excess NLL and drop-last utility on independent 512 inputs. Same first two initial matrices. Generated gain uses shared 16x16 map and layer biases on layer input. Report dense MACs per example and wall. Aligned uses four rows repeated twice."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors including modulation",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean excess <= .001 plus cycle4 and free rotation, <=80% best of tied/LoRA/gain/generated and <=60% cycle4 bytes.",
+  "failure_gate": "FAIL if worse than cycle4 or free by >.001 or exceeds byte budget. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic block mechanism only, fixed updates, no LM or capacity claim."
+  ]
+}
