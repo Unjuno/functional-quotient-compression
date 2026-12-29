@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-406
+## Current handoff — 2026-12-29, MA-409
+
+MA-409 PROMISING CondConv kernel rotations modulation screen. Synthetic feature modulation only.
+
+MA-410 dynamic attention projection mixture.
+
+## Previous handoff — 2026-12-29, MA-406
 
 MA-406 NOT ESTABLISHED Modulated attention modulation screen. Synthetic feature modulation only.
 

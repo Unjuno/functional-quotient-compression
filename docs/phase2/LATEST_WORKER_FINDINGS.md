@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-409 · PROMISING · 2026-12-29
+
+MA-409 PROMISING CondConv kernel rotations modulation screen.
+
+Synthetic feature modulation only. [Report](../../experiments/mirror_applications/ma-409-modulation/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-409-modulation/VERIFICATION.json)
+
 ### MA-406 · NOT ESTABLISHED · 2026-12-29
 
 MA-406 NOT ESTABLISHED Modulated attention modulation screen.
