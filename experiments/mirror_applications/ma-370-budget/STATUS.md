@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-370
+H Affine log CPU latency conditioned output scale and shift lower mean NMSE by 2% vs plain and 1% vs width conditioning, within 5% of lookup corrections and independent models, <=50% independent bank bytes.
+T [370011, 370012, 370013]. NMSE latency 0.175653, width 0.174911, plain 0.183488, lookup 0.172670. 24976 vs private 46208 B (54.051%). Means by model and width (aligned NMSE, stress NMSE, bank bytes, MACs/example, us per 1024) {('lookup', 16): (0.2604064, 0.2837123, 25216, 768, 47.8659992), ('lookup', 32): (0.1863459, 0.2100651, 25216, 1536, 60.2026666), ('lookup', 64): (0.1381587, 0.1665376, 25216, 3072, 88.7079999), ('lookup', 128): (0.1057702, 0.1365719, 25216, 6144, 185.7103331), ('mirror', 16): (0.2627341, 0.2844685, 24976, 768, 54.1476657), ('mirror', 32): (0.188213, 0.2126356, 24976, 1536, 67.4306684), ('mirror', 64): (0.1420648, 0.1704036, 24976, 3072, 102.1306683), ('mirror', 128): (0.1095995, 0.1395717, 24976, 6144, 195.546334), ('plain', 16): (0.2747989, 0.3029476, 24704, 768, 27.6893322), ('plain', 32): (0.1893119, 0.2161538, 24704, 1536, 38.2113321), ('plain', 64): (0.1479885, 0.1792231, 24704, 3072, 73.1493334), ('plain', 128): (0.1218537, 0.1549254, 24704, 6144, 115.5196672), ('private', 16): (0.2615519, 0.2887173, 46208, 768, 26.8779998), ('private', 32): (0.178342, 0.2049929, 46208, 1536, 37.4013349), ('private', 64): (0.1231461, 0.1540177, 46208, 3072, 65.3356656), ('private', 128): (0.0842427, 0.1168563, 46208, 6144, 137.2029995), ('width', 16): (0.2618009, 0.2831444, 24960, 768, 55.8206678), ('width', 32): (0.1884518, 0.2129349, 24960, 1536, 64.7276671), ('width', 64): (0.1404767, 0.1689091, 24960, 3072, 89.2213332), ('width', 128): (0.1089154, 0.1390402, 24960, 6144, 178.0036667)}.
+D FAIL on CPU.
+C Even the bare shared bank exceeds the 50% gate by construction. Quality comparisons are separate. CPU latency covaries with width.
+U Other devices and actual deployment shifts.
