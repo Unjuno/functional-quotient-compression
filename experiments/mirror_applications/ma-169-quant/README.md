@@ -1,0 +1,3 @@
+# Product quantization with centroid gains
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/quant.py development and python source/quant.py fresh with NumPy and one BLAS thread.
+Following the output reconstruction concern of arXiv 1907.05686 we score activation distortion. Unlike additive quantization (2401.06118), each 16-wide block concatenates two 8-wide vectors. Role one supplies labels and base centers. Dense MACs exclude unpacking and codebook transforms, included in latency. No network optimizer updates. Lloyd iterations are offline. Synthetic gains intentionally favor the scalar model.
