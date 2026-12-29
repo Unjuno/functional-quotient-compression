@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-267
+## Current handoff — 2026-12-29, MA-269
+
+MA-269 FAIL IA3 attention screen. Synthetic soft targets only.
+
+MA-270 IA3-style logical experts.
+
+## Previous handoff — 2026-12-29, MA-267
 
 MA-267 NOT ESTABLISHED private adapter screen. Synthetic regression only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-269 · FAIL · 2026-12-29
+
+MA-269 FAIL IA3 attention screen.
+
+Synthetic soft targets only. [Report](../../experiments/mirror_applications/ma-269-attention/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-269-attention/VERIFICATION.json)
+
 ### MA-267 · NOT ESTABLISHED · 2026-12-29
 
 MA-267 NOT ESTABLISHED private adapter screen.
