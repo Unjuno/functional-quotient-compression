@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-203
+## Current handoff — 2026-12-29, MA-204
+
+MA-204 FAIL conflict-avoidance continual adaptation screen. Synthetic operators only.
+
+MA-205 orthogonal-gradient Mirror slots.
+
+## Previous handoff — 2026-12-29, MA-203
 
 MA-203 FAIL natural-gradient continual adaptation screen. Synthetic operators only.
 
