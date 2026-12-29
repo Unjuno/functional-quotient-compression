@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-345",
+  "title": "Circular client interpolation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "78eebf950795795d34d27232c2994fdff06ccfe7",
+  "hypothesis": "Normalized rank-two PCA midpoint lowers zero-step NMSE by .002 vs linear PCA and learned embedding hypernetwork, within .005 of Fourier fit, <=half dense interpolation bytes. After five steps within .005 of linear PCA.",
+  "physical_object": "16x8 linear map bank with known circular client ordering",
+  "mirror_coordinate": "normalize interpolated two-dimensional PCA score to mean anchor radius",
+  "logical_multiplicity": "eight unseen midpoint clients",
+  "prior_art_refs": [
+    "PA40"
+  ],
+  "controls": [
+    "nearest PCA",
+    "linear PCA",
+    "dense interpolation",
+    "Fourier regression",
+    "learned 2D embedding and 16-unit tanh hypernetwork",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      345000
+    ],
+    "selection_metric": "Smoke pipeline only. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      345011,
+      345012,
+      345013
+    ],
+    "locked_before_access": true,
+    "selection": "8 equally spaced observed clients with exact weight snapshots. Teacher base and two sin/cos directions iid Gaussian SD .2 plus iid .01 client noise. Stress independent Gaussian weights SD .3. Fit observed matrices only, hypernetwork Adam .03 400 steps. Audit 8 interleaved clients. Adapt decoded matrix by 0,1,5 SGD steps .5 on 8 support examples per audit client. Separate 512 queries each. Median 21 warm forwards including interpolation."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with grid",
+      "fp32 basis and codes or network",
+      "optional adapted dense snapshots separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both on >=2 seeds",
+  "failure_gate": "FAIL if no mean zero-step improvement over better of linear PCA and learned hypernetwork or exceeds byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known midpoint metadata. Synthetic regression only."
+  ]
+}
