@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-110 · PROMISING · 2026-12-29
+
+MA-110 PROMISING clusters held-out transfer screen.
+
+Synthetic lookup transfer only. [Report](../../experiments/mirror_applications/ma-110-embedding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-110-embedding/VERIFICATION.json)
+
 ### MA-109 · FAIL · 2026-12-29
 
 MA-109 FAIL inverse rotated tying equivalence.

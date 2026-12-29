@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-109
+## Current handoff — 2026-12-29, MA-110
+
+MA-110 PROMISING clusters held-out transfer screen. Synthetic lookup transfer only.
+
+MA-112 code math text Mirror embeddings.
+
+## Previous handoff — 2026-12-29, MA-109
 
 MA-109 FAIL inverse rotated tying equivalence. Synthetic lookup transfer only.
 
