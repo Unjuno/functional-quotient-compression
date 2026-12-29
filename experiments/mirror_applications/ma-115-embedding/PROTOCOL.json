@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-115",
+  "title": "joint",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "d4a370fe4f313531d49e5536133a229b6a597d7e",
+  "hypothesis": "Tying transformed input and output improves mean heldout NLL by .01 over one-sided and cheap shared adapters.",
+  "physical_object": "128 ASCII by 16 tied input/output table and 16 by 16 transition",
+  "mirror_coordinate": "eight angles per domain shared by input and output",
+  "logical_multiplicity": "three roles",
+  "prior_art_refs": [
+    "PA13",
+    "https://arxiv.org/abs/1608.05859"
+  ],
+  "controls": [
+    "tied",
+    "joint bias",
+    "joint gain",
+    "joint rank2",
+    "domain-specific tied tables",
+    "joint dense",
+    "input rotation",
+    "output rotation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      115000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      115011,
+      115012,
+      115013
+    ],
+    "locked_before_access": true,
+    "selection": "Generate unique arithmetic code, equation and English lines with shared numbers, operators +,-,* and variables. 384 train and 128 test per domain, disjoint ordered operand pairs. ASCII bigram counts. Logits from transformed input E then W then same transformed E transpose. Fit equal-domain cross entropy for 180 full batch Adam steps lr .04. Same initialization. Score equal mean heldout nats per character and individual domains. Time all three 128-row logits. Private pays three tables without an unused common table."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors once including role parameters",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if .01 better than best tied/bias/gain/rank2/input/output and within .01 of private and dense, fewer bytes than private.",
+  "failure_gate": "FAIL if no gain over best cheap including one-sided rotations. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Template-generated ASCII bigrams, not real corpus or semantic transfer."
+  ]
+}
