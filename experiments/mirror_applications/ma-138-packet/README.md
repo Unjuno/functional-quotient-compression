@@ -1,0 +1,3 @@
+# Future slot specialization
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/packet.py development and python source/packet.py fresh with NumPy and SciPy, one CPU thread.
+PA09 motivates independent marginal heads and PA10 shared randomness. AR stores dense transitions. PTP samples four increments independently then cumulatively adds them. Tied stores centered context logits, bias adds a slot table, Mirror adds its leading singular component. Timing includes reconstruction, RNG and cumulative sums. CDF comparisons exclude arithmetic. All 65536 paths per context scored with smoothing for NLL only. Synthetic supplied laws, full support makes validity trivial.
