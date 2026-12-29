@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-310 · FAIL · 2026-12-29
+
+MA-310 FAIL ensemble mimo screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-310-mimo/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-310-mimo/VERIFICATION.json)
+
 ### MA-308 · FAIL · 2026-12-29
 
 MA-308 FAIL sparse mask screen.

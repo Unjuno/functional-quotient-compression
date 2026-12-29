@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-308
+## Current handoff — 2026-12-29, MA-310
+
+MA-310 FAIL ensemble mimo screen. Synthetic regression only.
+
+MA-313 factorized intrinsic coordinate across layers.
+
+## Previous handoff — 2026-12-29, MA-308
 
 MA-308 FAIL sparse mask screen. Synthetic regression only.
 
