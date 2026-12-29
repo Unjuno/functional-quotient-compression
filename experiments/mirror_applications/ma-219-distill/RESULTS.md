@@ -1,0 +1,6 @@
+# MA-219
+H JS budget saves 25 percent dense MACs vs four with aligned KL excess <=.02 and beats equal-count confidence by .001.
+T [219011, 219012, 219013]. js KL 0.41337, excess 0.0519 vs four. MAC saving 25.00%, time ratio 1.17. Confidence KL 0.4194. Stress excess 0.6122. Aligned (member KL, ensemble KL, JS, expected ECE, inference microseconds) {'agree': (0.4089, 0.4089, 0.0, 0.1265, 3904.4), 'confidence': (0.4194, 0.4194, 0.0, 0.1284, 3831.2), 'full': (1.391, 0.5406, 0.3544, 0.1635, 2664.5), 'gain': (1.464, 1.428, 0.004139, 0.3333, 2651.2), 'heads': (1.039, 0.7743, 0.109, 0.2446, 2467.9), 'js': (0.4134, 0.4134, 0.0, 0.1255, 4175.9), 'masked': (0.6751, 0.3676, 0.1933, 0.1004, 3304.0), 'maskedgain': (0.6991, 0.372, 0.1992, 0.1008, 2814.3), 'maskedmirror': (0.6669, 0.3615, 0.1934, 0.09941, 3568.9), 'mirror': (1.138, 1.124, 0.006525, 0.3104, 3027.5), 'pooled': (0.8811, 0.8811, 0.0, 0.2617, 738.7), 'rank': (1.171, 1.111, 0.02245, 0.308, 2588.8), 'single': (0.66, 0.66, 0.0, 0.2199, 705.7), 'temp': (1.503, 1.471, 0.001668, 0.3488, 2517.6), 'threshold': (0.3706, 0.3706, 0.0, 0.1044, 4097.2), 'two': (0.4526, 0.4526, 0.0, 0.1315, 2007.7)}.
+D FAIL
+C Two agreeing views can share a blind spot. Dispatch and selection overhead can exceed savings.
+U Real labels, LM drafting and convergence.
