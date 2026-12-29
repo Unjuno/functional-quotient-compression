@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-295",
+  "title": "soup",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "0097f0ca11eab6081aa4cc73686cf6fe78fcee4d",
+  "hypothesis": "Angle interpolation cuts aligned NMSE >=10% vs dense interpolation and uniform soup at <=60% dense endpoint bytes and stays within .002 of projected linear interpolation on shifted inputs.",
+  "physical_object": "16 square Gaussian QR base and one adapted endpoint",
+  "mirror_coordinate": "eight estimated angles times scalar query",
+  "logical_multiplicity": "six interior queries",
+  "prior_art_refs": [
+    "PA28"
+  ],
+  "controls": [
+    "uniform soup",
+    "dense interpolation",
+    "polar interpolation",
+    "projected linear chord",
+    "angle interpolation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      295000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      295011,
+      295012,
+      295013
+    ],
+    "locked_before_access": true,
+    "selection": "Teacher QR base to uniform [-1,1] pair rotations on angle path. Stress additive .08 Gaussian linear path. Fit second endpoint by least squares from 128 Gaussian inputs and .05 Gaussian label noise. Evaluate .1,.25,.4,.5,.75,.9 on 256 Gaussian examples each, shifted first four features x4. Median 21 warm forwards including interpolation."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 base and delta or angle code, soup only stores mean"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and beats polar on average and beats dense on >=2 seeds",
+  "failure_gate": "FAIL if no improvement over dense or soup or cap exceeded else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear path. No pretrained model claims."
+  ]
+}
