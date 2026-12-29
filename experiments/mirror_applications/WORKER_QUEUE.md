@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-151
+## Current handoff — 2026-12-29, MA-152
+
+MA-152 PROMISING memory-compression retrieval screen. Synthetic retrieval only.
+
+MA-153 Mirror memory slot roles.
+
+## Previous handoff — 2026-12-29, MA-151
 
 MA-151 PROMISING working-memory retrieval screen. Synthetic retrieval only.
 

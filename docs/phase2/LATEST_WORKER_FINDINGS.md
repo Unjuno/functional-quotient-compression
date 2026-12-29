@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-152 · PROMISING · 2026-12-29
+
+MA-152 PROMISING memory-compression retrieval screen.
+
+Synthetic retrieval only. [Report](../../experiments/mirror_applications/ma-152-memory/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-152-memory/VERIFICATION.json)
+
 ### MA-151 · PROMISING · 2026-12-29
 
 MA-151 PROMISING working-memory retrieval screen.
