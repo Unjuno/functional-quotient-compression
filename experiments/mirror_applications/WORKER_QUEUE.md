@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-184
+## Current handoff — 2026-12-29, MA-185
+
+MA-185 PROMISING superposed-expert-codes binding screen. Synthetic operators only.
+
+MA-187 new domain Mirror.
+
+## Previous handoff — 2026-12-29, MA-184
 
 MA-184 FAIL holographic-address binding screen. Synthetic operators only.
 

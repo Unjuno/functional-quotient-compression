@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-185 · PROMISING · 2026-12-29
+
+MA-185 PROMISING superposed-expert-codes binding screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-185-binding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-185-binding/VERIFICATION.json)
+
 ### MA-184 · FAIL · 2026-12-29
 
 MA-184 FAIL holographic-address binding screen.
