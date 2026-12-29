@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-275 · FAIL · 2026-12-29
+
+MA-275 FAIL BOFT attention screen.
+
+Synthetic soft targets only. [Report](../../experiments/mirror_applications/ma-275-attention/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-275-attention/VERIFICATION.json)
+
 ### MA-270 · NOT ESTABLISHED · 2026-12-29
 
 MA-270 NOT ESTABLISHED IA3 MoE screen.

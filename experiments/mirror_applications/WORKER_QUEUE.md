@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-270
+## Current handoff — 2026-12-29, MA-275
+
+MA-275 FAIL BOFT attention screen. Synthetic soft targets only.
+
+MA-277 quantization-compatible OFTv2 Mirror views.
+
+## Previous handoff — 2026-12-29, MA-270
 
 MA-270 NOT ESTABLISHED IA3 MoE screen. Synthetic regression only.
 
