@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-102 · FAIL · 2026-12-29
+
+MA-102 FAIL temperature fixed-update screen.
+
+Synthetic fixed-update mechanism only. [Report](../../experiments/mirror_applications/ma-102-ffn/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-102-ffn/VERIFICATION.json)
+
 ### MA-101 · FAIL · 2026-12-29
 
 MA-101 FAIL soft_threshold fixed-update screen.

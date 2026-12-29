@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-101
+## Current handoff — 2026-12-29, MA-102
+
+MA-102 FAIL temperature fixed-update screen. Synthetic fixed-update mechanism only.
+
+MA-103 factorized activation-basis mixture.
+
+## Previous handoff — 2026-12-29, MA-101
 
 MA-101 FAIL soft_threshold fixed-update screen. Synthetic fixed-update mechanism only.
 
