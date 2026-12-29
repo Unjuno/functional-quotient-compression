@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-240
+## Current handoff — 2026-12-29, MA-242
+
+MA-242 FAIL PathMoE MoE screen. Synthetic regression only.
+
+MA-243 low-rank router + Mirror-expanded logical experts.
+
+## Previous handoff — 2026-12-29, MA-240
 
 MA-240 NOT ESTABLISHED planar state space screen. Synthetic operators only.
 

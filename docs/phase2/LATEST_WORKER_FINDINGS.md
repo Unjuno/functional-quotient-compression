@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-242 · FAIL · 2026-12-29
+
+MA-242 FAIL PathMoE MoE screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-242-moe/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-242-moe/VERIFICATION.json)
+
 ### MA-240 · NOT ESTABLISHED · 2026-12-29
 
 MA-240 NOT ESTABLISHED planar state space screen.
