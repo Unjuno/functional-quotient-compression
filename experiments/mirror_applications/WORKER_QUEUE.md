@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-310
+## Current handoff — 2026-12-29, MA-313
+
+MA-313 PROMISING layers intrinsic screen. Synthetic regression only.
+
+MA-316 input-conditioned intrinsic Mirror coordinate.
+
+## Previous handoff — 2026-12-29, MA-310
 
 MA-310 FAIL ensemble mimo screen. Synthetic regression only.
 

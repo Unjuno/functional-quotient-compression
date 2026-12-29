@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-313 · PROMISING · 2026-12-29
+
+MA-313 PROMISING layers intrinsic screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-313-intrinsic/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-313-intrinsic/VERIFICATION.json)
+
 ### MA-310 · FAIL · 2026-12-29
 
 MA-310 FAIL ensemble mimo screen.
