@@ -1,0 +1,3 @@
+# Working memory overlay
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/memory.py development and python source/memory.py fresh with NumPy, SciPy and one BLAS thread.
+PA11 motivates MAP and Walsh binding, PA12 superposition and PA13 role-specific retrieval. Supplied state. All methods rank by cosine using unit keys. Query norm is constant across candidates. Exact replacement stores normalized changed keys. Factored modes store raw long-term keys and reconstruct before normalizing. Timing includes reconstruction. MACs exclude normalization. Synthetic key retrieval only.
