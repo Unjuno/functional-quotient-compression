@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-209 · NOT ESTABLISHED · 2026-12-29
+
+MA-209 NOT ESTABLISHED ensemble distillation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-209-distill/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-209-distill/VERIFICATION.json)
+
 ### MA-207 · NOT ESTABLISHED · 2026-12-29
 
 MA-207 NOT ESTABLISHED multi distillation screen.

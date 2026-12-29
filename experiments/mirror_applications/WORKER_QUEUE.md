@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-207
+## Current handoff — 2026-12-29, MA-209
+
+MA-209 NOT ESTABLISHED ensemble distillation screen. Synthetic operators only.
+
+MA-210 Mirror self-distillation.
+
+## Previous handoff — 2026-12-29, MA-207
 
 MA-207 NOT ESTABLISHED multi distillation screen. Synthetic operators only.
 
