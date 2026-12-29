@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-267 · NOT ESTABLISHED · 2026-12-29
+
+MA-267 NOT ESTABLISHED private adapter screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-267-adapter/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-267-adapter/VERIFICATION.json)
+
 ### MA-264 · FAIL · 2026-12-29
 
 MA-264 FAIL packet packet screen.

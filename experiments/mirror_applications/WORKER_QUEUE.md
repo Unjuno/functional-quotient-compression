@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-264
+## Current handoff — 2026-12-29, MA-267
+
+MA-267 NOT ESTABLISHED private adapter screen. Synthetic regression only.
+
+MA-269 IA3 head-specific Mirror gates.
+
+## Previous handoff — 2026-12-29, MA-264
 
 MA-264 FAIL packet packet screen. Synthetic soft targets only.
 
