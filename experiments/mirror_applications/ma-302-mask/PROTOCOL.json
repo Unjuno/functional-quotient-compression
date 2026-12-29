@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-302",
+  "title": "cyclic",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "14852159d405c1c8f7347efb4e03cd581d19bfd5",
+  "hypothesis": "Cyclic logit reconstruction preserves 98% decisions and halves aligned mask bits vs independent packed masks with lower NMSE than shared majority and equal-size random shift.",
+  "physical_object": "fixed Gaussian 32x32 backbone and one packed score-sign template",
+  "mirror_coordinate": "one cyclic column offset per task",
+  "logical_multiplicity": "16 masks",
+  "prior_art_refs": [
+    "PA31"
+  ],
+  "controls": [
+    "independent packed",
+    "shared majority",
+    "random shift",
+    "cyclic",
+    "majority plus exact XOR exception indices"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      302000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      302011,
+      302012,
+      302013
+    ],
+    "locked_before_access": true,
+    "selection": "Synthetic frozen score logits Gaussian shifted by independent uniform integer offsets plus .05 noise, stress independent Gaussian logits. Threshold zero. Estimate shifts via maximum agreement with first mask then inverse-align and majority. Evaluate 256 Gaussian inputs per task. Median 21 warm forwards with reconstruction. Measure pair Hamming diversity."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 backbone",
+      "packed masks, uint8 shifts and uint16 exception counts and indices where used"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met",
+  "failure_gate": "FAIL if agreement below 95% or no mask saving or no NMSE gain vs majority else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Frozen mask compression only, no SupSup training claim."
+  ]
+}
