@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-145",
+  "title": "retriever-views",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "51f47e427aeb9fa579b12704844aaafae25dce55",
+  "hypothesis": "Rank two views match full recall within .01 at fewer total bytes and beat tied, rank one and binding by .02.",
+  "physical_object": "four 64 by 64 query retrievers plus common 128 by 64 key bank",
+  "mirror_coordinate": "rank two update to reference retriever",
+  "logical_multiplicity": "four retrievers",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent retrievers",
+    "hard tied reference",
+    "rank one residual",
+    "MAP superposed retrievers",
+    "Walsh superposed retrievers"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      145000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      145011,
+      145012,
+      145013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian keys. Reference random orthogonal matrix. Other matrices multiply reference by two orthogonal axis reflections aligned, private independent orthogonal. Export SVD rank two or one differences. Bind output columns by signs. Query four repeats per row per role transformed by transpose plus Gaussian noise std 1.5. Dot retrieval. Primary aligned mean recall@1. Time 30 batches 2048 queries."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys matrices and factors",
+      "packed signs or Walsh IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned deficit <=.01 vs full, smaller and gain >=.02 vs best simple.",
+  "failure_gate": "FAIL if deficit >.05 or no savings or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied operators. LoRA equivalent."
+  ]
+}
