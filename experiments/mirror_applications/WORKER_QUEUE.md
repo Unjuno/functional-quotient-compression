@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-188
+## Current handoff — 2026-12-29, MA-190
+
+MA-190 PROMISING mirror-rehearsal continual adaptation screen. Synthetic operators only.
+
+MA-191 old-rule-preserving Mirror update.
+
+## Previous handoff — 2026-12-29, MA-188
 
 MA-188 FAIL new-skill continual adaptation screen. Synthetic operators only.
 
