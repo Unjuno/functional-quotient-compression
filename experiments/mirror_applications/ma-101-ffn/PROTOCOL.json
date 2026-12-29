@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-101",
+  "title": "soft_threshold",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "963167462f3118c65c2a39a3fa7865c8e6e01e51",
+  "hypothesis": "Signed soft threshold beats opposed ReLU gates by .001 aligned excess at equal bytes.",
+  "physical_object": "8-16-8 soft threshold FFN",
+  "mirror_coordinate": "role-specific activation threshold per channel",
+  "logical_multiplicity": "four roles",
+  "prior_art_refs": [
+    "PA04",
+    "PA06"
+  ],
+  "controls": [
+    "untied W_up plus bias",
+    "tied",
+    "rank1 LoRA",
+    "generated shift",
+    "static gain",
+    "role bias",
+    "two opposed ReLUs with shared threshold"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      101000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      101011,
+      101012,
+      101013
+    ],
+    "locked_before_access": true,
+    "selection": "Four roles. Frozen paid W_down. Gaussian fan-in weights. Signed soft threshold sign(u) relu(abs(u)-t), t=softplus(logit). Aligned logits uniform [-2,0], private independent W_up at zero logits. Baseline threshold logit zero, role bias and generated shift act before threshold. Compare relu(u-t)-relu(-u-t) at identical budget. MSE 200 Adam steps lr .03 on 128 Gaussian inputs. Score teacher excess NLL and activation variance on 512 new inputs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors including frozen projection",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean excess beats opposed gates by .001 at equal bytes.",
+  "failure_gate": "FAIL within .0001 of opposed gates or worse. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic threshold parameterization only."
+  ]
+}
