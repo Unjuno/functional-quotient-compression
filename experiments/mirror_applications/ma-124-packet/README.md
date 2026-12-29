@@ -1,0 +1,3 @@
+# Two packet branches
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/packet.py development and python source/packet.py fresh with NumPy and SciPy, one CPU thread.
+PA09 motivates marginal heads, PA10 shared randomness. Synthetic categorical proxies given context ID. AR stores dense conditionals. PTP stores context-specific branch tables. Two stores global permutations. Mirror encodes the second by one offset. One discards the second, so validity alone misses collapse. CDF comparisons and branch draws exclude indexing. Timing includes RNG but excludes export and scoring. Exact joint NLL averages over both branches with scoring-only smoothing. All decoder state including header charged.
