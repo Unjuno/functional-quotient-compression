@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-146",
+  "title": "query-bias",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7e284248ae3b08e98264351e3e4ba2c966aab640",
+  "hypothesis": "Factored calibration preserves recall within .01 of independent bias vectors at fewer bytes and beats pooled or binding by .02.",
+  "physical_object": "common 128 by 64 memory and query corrections",
+  "mirror_coordinate": "one scalar per role along shared query bias direction",
+  "logical_multiplicity": "four query roles",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent query biases",
+    "uncorrected",
+    "pooled correction",
+    "MAP superposed biases",
+    "Walsh superposed biases"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      146000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      146011,
+      146012,
+      146013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian keys. Four roles with additive query drift: Gaussian direction times coefficients -3,-2,2,3 aligned, private independent Gaussian directions with same scales. Estimate mean query minus key on 256 separate paired calibration examples per role with Gaussian noise std 1.5. SVD rank one uncentered. Four fresh noisy queries per memory row per role std 1.5. Supplied role. Primary aligned mean dot recall@1. Time 30 batches 2048 queries."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys and correction state",
+      "packed signs or Walsh IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned deficit <=.01 vs full, smaller and gain >=.02 vs best simple.",
+  "failure_gate": "FAIL if deficit >.05 or no savings or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic paired calibration. Rank one linear bias is equivalent."
+  ]
+}
