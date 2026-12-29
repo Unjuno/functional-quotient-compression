@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-114",
+  "title": "output",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e853f1f07e4c547131704d26b1f66f2f7fb2f344",
+  "hypothesis": "Output rotation improves mean heldout NLL by .01 over cheap output adapters and input rotation.",
+  "physical_object": "128 ASCII by 16 tied input/output table and 16 by 16 transition",
+  "mirror_coordinate": "eight angles per domain on output embedding",
+  "logical_multiplicity": "three roles",
+  "prior_art_refs": [
+    "PA13",
+    "https://arxiv.org/abs/1608.05859"
+  ],
+  "controls": [
+    "tied",
+    "output vector shift",
+    "output gain",
+    "output rank2",
+    "private output with shared input",
+    "dense output map",
+    "logit bias",
+    "input rotation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      114000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      114011,
+      114012,
+      114013
+    ],
+    "locked_before_access": true,
+    "selection": "Generate unique arithmetic code, equation and English lines with shared numbers, operators +,-,* and variables. 384 train and 128 test per domain, disjoint ordered operand pairs. ASCII bigram counts. Logits from input E then W then transformed E transpose. Fit equal-domain cross entropy for 180 full batch Adam steps lr .04. Same initialization. Score equal mean heldout nats per character and individual domains. Time all three 128-row logits."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors once including role parameters",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if .01 better than best tied/bias/gain/rank2/logit bias/input rotation and within .01 of private and dense, fewer bytes than private.",
+  "failure_gate": "FAIL if no gain over best cheap control including input rotation. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Template-generated ASCII bigrams, not real corpus or semantic transfer."
+  ]
+}
