@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-404",
+  "title": "Position-conditioned normalization",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "2d094007ffa3fa370dd8365d07ca7062a0c437ff",
+  "hypothesis": "Position-conditioned scales, bias and pair mixing from rank four codes reduce aligned NMSE by .01 vs full and rank-four diagonal norm, within .005 of full pair norm at <=50% full pair bytes.",
+  "physical_object": "Sequence length 32 width 16 layer normalization",
+  "mirror_coordinate": "position code times shared basis of 48 modulation coefficients",
+  "logical_multiplicity": "32 positions",
+  "prior_art_refs": [
+    "PA64"
+  ],
+  "controls": [
+    "full affine",
+    "rank-four affine",
+    "full pair",
+    "rank-four pair",
+    "rank-four wrong pairing",
+    "dense affine"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      404000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      404011,
+      404012,
+      404013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs with per-token normalization epsilon 1e-5. Gaussian rank four 32x48 offsets SD .25 plus iid .01 noise. Stress independent coefficients SD .25. Fit position-wise least squares on 128 sequences then rank-four truncated SVD. Test 512 sequences. Median 31 warm forwards including normalization and coefficient reconstruction. Wrong pairing circular shift by 2."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 coefficient arrays or scores and bases"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both affine controls on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement over best affine or above byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic post-normalization modulation. No spatial generator claims."
+  ]
+}
