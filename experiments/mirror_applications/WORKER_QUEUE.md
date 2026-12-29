@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-125
+## Current handoff — 2026-12-29, MA-126
+
+MA-126 PROMISING beam-candidates packet screen. Synthetic pairs only.
+
+MA-127 Mirror latent branch candidates.
+
+## Previous handoff — 2026-12-29, MA-125
 
 MA-125 NOT ESTABLISHED speculative-streams packet screen. Synthetic pairs only.
 
