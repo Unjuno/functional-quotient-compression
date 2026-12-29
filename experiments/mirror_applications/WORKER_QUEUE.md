@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-122
+## Current handoff — 2026-12-29, MA-123
+
+MA-123 FAIL MTP-permutation packet screen. Synthetic pairs only.
+
+MA-124 Mirror packet branches.
+
+## Previous handoff — 2026-12-29, MA-122
 
 MA-122 PROMISING macro-token packet screen. Synthetic pairs only.
 
