@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-182
+## Current handoff — 2026-12-29, MA-183
+
+MA-183 PROMISING joint-HRR binding screen. Synthetic operators only.
+
+MA-184 holographic expert address.
+
+## Previous handoff — 2026-12-29, MA-182
 
 MA-182 PROMISING Kronecker binding screen. Synthetic operators only.
 
