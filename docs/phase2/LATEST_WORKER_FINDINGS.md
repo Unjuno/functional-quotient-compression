@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-096 · FAIL · 2026-12-29
+
+MA-096 FAIL SwiGLU_gate FFN projection screen.
+
+Synthetic fixed-update mechanism only. [Report](../../experiments/mirror_applications/ma-096-ffn/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-096-ffn/VERIFICATION.json)
+
 ### MA-095 · PROMISING · 2026-12-29
 
 MA-095 PROMISING GLU_gate FFN projection screen.

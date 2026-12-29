@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-095
+## Current handoff — 2026-12-29, MA-096
+
+MA-096 FAIL SwiGLU_gate FFN projection screen. Synthetic fixed-update mechanism only.
+
+MA-097 Mirror SwiGLU value side.
+
+## Previous handoff — 2026-12-29, MA-095
 
 MA-095 PROMISING GLU_gate FFN projection screen. Synthetic fixed-update mechanism only.
 
