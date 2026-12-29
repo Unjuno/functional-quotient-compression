@@ -1,0 +1,4 @@
+# MA-074 memory sharing
+Run PYTHONPATH=source python -m unittest discover -s tests and python source/cache.py development then fresh. NumPy and SciPy with one BLAS thread.
+Both schemes decode a center plus scalar times a difference. Hard grouping minimizes projection error over the seven bipartitions. The continuous version is ordinary centered PCA on concatenated K/V. Each uses four float coefficients. A packed binary assignment could save 15 bytes, and direct indexing could skip mixing. MHA and adjacent GQA2 omit these costs. Prep includes fitting. Dense decode MACs include 2048 multiply-adds for both affine implementations. Workspace excluded.
+The exact aligned teacher deliberately has centered rank one. All three aligned worlds improve, while independent world 74011 regresses and the other two improve slightly. Thus the advantage depends on the teacher geometry. No independent capacity or Mirror-specific claim.
