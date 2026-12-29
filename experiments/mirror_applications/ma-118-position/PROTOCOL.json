@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-118",
+  "title": "period-phase",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "d4c3fe6064fad118a4a31ad8b9ea5b5a168041c0",
+  "hypothesis": "Common phase preserves aligned attention within .001 of Fourier and full at fewer bytes than Fourier.",
+  "physical_object": "RoPE positional module width 16",
+  "mirror_coordinate": "shared phase per head and amplitudes per pair",
+  "logical_multiplicity": "four heads",
+  "prior_art_refs": [
+    "PA13",
+    "arXiv:2104.09864",
+    "arXiv:2306.15595",
+    "arXiv:2402.13753"
+  ],
+  "controls": [
+    "standard",
+    "constant pair offset",
+    "Fourier sin+cos per pair",
+    "full period table"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      118000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      118011,
+      118012,
+      118013
+    ],
+    "locked_before_access": true,
+    "selection": "Four heads, eight pairs, standard base 10000. Add period 16 sine with uniform head phase [-pi,pi] and iid amplitudes uniform [-1,1]. Private iid uniform offsets per period index. Fourier project then leading SVD per head. Constant uses mean. 64 independent Gaussian final queries and keys at lengths 64 and 512. Primary mean excess attention NLL at 512."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 coefficients",
+      "128-byte header with base dimensions period"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned long excess <= min(full,Fourier)+.001 and beats best constant or standard by .001 at fewer bytes than Fourier.",
+  "failure_gate": "FAIL if > Fourier+.005 or no savings over Fourier. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied schedules. Only positional module."
+  ]
+}
