@@ -3,46 +3,47 @@
   "title": "dequantization-transform",
   "status": "SCREENING",
   "evidence_lane": "MECHANISM",
-  "base_commit": "d1f10614a5ddd378d29eb030d56a8f5a45c1b309",
-  "hypothesis": "Row signs preserve aligned routed NMSE within .005 of independent at fewer bytes and beat equal-byte output signs by .01.",
-  "physical_object": "shared int4 ReLU expert",
-  "mirror_coordinate": "packed row signs on down projection",
-  "logical_multiplicity": "four routed experts",
+  "base_commit": "fe3270343b4816dc458dac02313997cc12738d9a",
+  "hypothesis": "Pair rotations preserve aligned NMSE within .005 of independent and improve equal-byte pair gain by .01 with fewer bytes than independent.",
+  "physical_object": "shared row INT4 matrix",
+  "mirror_coordinate": "pairwise output angles after dequantization",
+  "logical_multiplicity": "four linear maps",
   "prior_art_refs": [
     "PA11",
     "PA12",
-    "arXiv:2312.17238"
+    "arXiv:2402.04396",
+    "arXiv:2405.16406",
+    "arXiv:2305.14314"
   ],
   "controls": [
-    "independent int4",
-    "shared first",
-    "output signs",
-    "hidden gate",
-    "row signs",
-    "rank-one residual on down"
+    "independent",
+    "tied",
+    "pair gain",
+    "output activation rotation",
+    "rank1",
+    "dequant rotation"
   ],
   "development": {
     "worlds_or_seeds": [
-      168000
+      168100
     ],
     "selection_metric": "Smoke only"
   },
   "fresh": {
     "worlds_or_seeds": [
-      168011,
-      168012,
-      168013
+      168111,
+      168112,
+      168113
     ],
     "locked_before_access": true,
-    "selection": "Four Gaussian two-matrix 64-wide ReLU experts. Common first expert with random row signs on down matrix aligned or iid private. Fit signs by correlation with first. Rank one SVD vs decoded first down. Row max abs /7. Top one Gaussian linear router on 512 Gaussian inputs. Primary mean aligned routed NMSE. 100 calls decode and decode plus forward."
+    "selection": "Four Gaussian 64x64 matrices iid private or first with uniform [-pi,pi] output pair rotations aligned. Estimate angles via pair Procrustes vs decoded first, gains least squares, SVD rank1 vs decoded first. Row max abs /7. Primary aligned mean activation NMSE over 512 Gaussian inputs. 100 decode and 100 decode plus forward calls."
   },
   "storage": {
     "authority": "actual serialized inference payload bytes",
     "paid_objects": [
-      "256 byte header",
+      "128 byte header",
       "packed nibbles",
-      "fp32 scales router and factors",
-      "packed signs"
+      "fp32 scales angles gains factors"
     ]
   },
   "compute": {
@@ -51,9 +52,10 @@
     "report_active_compute_proxy": true,
     "report_isolated_wall_clock": true
   },
-  "success_gate": "PROMISING if aligned excess <=.005 vs independent, smaller and gain >=.01 vs output signs.",
+  "success_gate": "PROMISING if aligned excess <=.005 vs independent, smaller and gain >=.01 vs pair gain.",
   "failure_gate": "FAIL if excess >.02 or no saving or no gain. Else NOT ESTABLISHED unless promising.",
   "boundaries": [
-    "Synthetic supplied weights. Ordinary hidden sign gate equivalent."
-  ]
+    "Synthetic weights. Output rotation equivalent."
+  ],
+  "amendment": "A1 wrong previous protocol, exclude original seeds"
 }
