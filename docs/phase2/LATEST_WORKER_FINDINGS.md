@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-213 · FAIL · 2026-12-29
+
+MA-213 FAIL bootstrap distillation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-213-distill/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-213-distill/VERIFICATION.json)
+
 ### MA-212 · FAIL · 2026-12-29
 
 MA-212 FAIL disagree distillation screen.

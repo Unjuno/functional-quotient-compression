@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-212
+## Current handoff — 2026-12-29, MA-213
+
+MA-213 FAIL bootstrap distillation screen. Synthetic operators only.
+
+MA-214 uncertainty from View disagreement.
+
+## Previous handoff — 2026-12-29, MA-212
 
 MA-212 FAIL disagree distillation screen. Synthetic operators only.
 
