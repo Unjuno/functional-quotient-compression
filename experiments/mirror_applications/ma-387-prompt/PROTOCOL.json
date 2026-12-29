@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-387",
+  "title": "Prompt superposition",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "132bcb8205eccf2e3bd757a2dd8b6278a4d77597",
+  "hypothesis": "Signed binding with low-rank cleanup at 64 prompts retains >=95% nearest-source accuracy, NMSE <=.1, <=40% full bytes and lower NMSE than raw binding and budget-matched SVD.",
+  "physical_object": "64D prompt bank with known integer addresses",
+  "mirror_coordinate": "seeded signs per address, 16 buckets, project unbound sums onto paid rank-four right singular basis",
+  "logical_multiplicity": "16/32/64/128 prompts",
+  "prior_art_refs": [
+    "PA56",
+    "PA11"
+  ],
+  "controls": [
+    "full",
+    "int8",
+    "raw signed",
+    "SVD within same byte cap",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      387000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      387011,
+      387012,
+      387013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian rank-four prompts divided by two plus iid .03 noise, stress independent Gaussian. Prefix loads. ID modulo 16, sign seed 387. Cosine nearest original row for evaluation only. Median 31 warm all-address decodes including sign generation. No optimization."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with seed and layout",
+      "fp32 arrays or int8 with fp32 scales including any cleanup basis"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats raw and SVD on >=2 seeds",
+  "failure_gate": "FAIL if mean NMSE >.2 or accuracy <.9 or above byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known addresses. Nearest-source metric uses evaluation references only."
+  ]
+}
