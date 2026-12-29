@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-231
+## Current handoff — 2026-12-29, MA-232
+
+MA-232 PROMISING hot state space screen. Synthetic operators only.
+
+MA-233 lazy Mirror materialization.
+
+## Previous handoff — 2026-12-29, MA-231
 
 MA-231 FAIL folded state space screen. Synthetic operators only.
 
