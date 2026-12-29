@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-242",
+  "title": "PathMoE",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5315d38bfac9dc370b9313206adb64befcf54fb4",
+  "hypothesis": "Path shared router with tied rotated experts reduces aligned mean held-out residual NMSE by 5% vs both tying and pair gain while within 10% of Path full at <=60% bytes.",
+  "physical_object": "Three residual layers width 12, four 12x24x12 ReLU experts, shared top1 router with softmax confidence",
+  "mirror_coordinate": "12 hidden pair angles per layer and expert",
+  "logical_multiplicity": "12 expert roles from four",
+  "prior_art_refs": [
+    "PA02 arXiv:2603.18297"
+  ],
+  "controls": [
+    "independent routers and experts",
+    "Path full experts",
+    "Path tied",
+    "Path gain",
+    "Path mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      242000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      242011,
+      242012,
+      242013
+    ],
+    "locked_before_access": true,
+    "selection": "Teacher Path full with shared base + 0.25 independent noise on weights aligned, independent weights stress. Standard Gaussian streams. Adam .01 240 steps batch 96, 1024 held out. Median 21 warm evals."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "all float32 parameters including router"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both simple controls on >=2 paired seeds",
+  "failure_gate": "FAIL if mean no better than best simple control or above byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Fixed budget synthetic regression. No LM or capacity claims."
+  ]
+}
