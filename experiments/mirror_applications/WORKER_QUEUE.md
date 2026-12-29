@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-074
+## Current handoff — 2026-12-29, MA-075
+
+MA-075 PROMISING frozen affine extension beats nearest with zero drift. Synthetic analytic export. No GPU bandwidth claim.
+
+MA-077 two physical blocks to eight logical layers.
+
+## Previous handoff — 2026-12-29, MA-074
 
 MA-074 PROMISING affine memory improves over hard grouping on aligned geometry. Synthetic analytic export. No GPU bandwidth claim.
 

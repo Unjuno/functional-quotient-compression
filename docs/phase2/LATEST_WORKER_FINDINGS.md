@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-075 · PROMISING · 2026-12-29
+
+MA-075 PROMISING frozen affine extension beats nearest with zero drift.
+
+Synthetic analytic export. No GPU bandwidth claim. [Report](../../experiments/mirror_applications/ma-075-kv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-075-kv/VERIFICATION.json)
+
 ### MA-074 · PROMISING · 2026-12-29
 
 MA-074 PROMISING affine memory improves over hard grouping on aligned geometry.
