@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-334 · PROMISING · 2026-12-29
+
+MA-334 PROMISING Canonical permutation storage orbit screen.
+
+Synthetic permutations only. [Report](../../experiments/mirror_applications/ma-334-orbit/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-334-orbit/VERIFICATION.json)
+
 ### MA-329 · FAIL · 2026-12-29
 
 MA-329 FAIL TT prune output screen.

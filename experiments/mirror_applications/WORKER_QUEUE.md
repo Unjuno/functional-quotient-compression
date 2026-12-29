@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-329
+## Current handoff — 2026-12-29, MA-334
+
+MA-334 PROMISING Canonical permutation storage orbit screen. Synthetic permutations only.
+
+MA-336 Lie-group Mirror attention roles.
+
+## Previous handoff — 2026-12-29, MA-329
 
 MA-329 FAIL TT prune output screen. Synthetic soft targets only.
 
