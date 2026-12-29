@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-378",
+  "title": "Selective private residuals",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "d774da181f5acac38187485c06811935d4f93c31",
+  "hypothesis": "Allocating two rank-four readout corrections by calibration recovery lowers aligned mean NMSE by 1% vs first-two and last-two allocation, within 10% of all-seven corrections, at <=110% plain bytes.",
+  "physical_object": "Nested 32 to 16 ReLU widths 16 to 112 step 16",
+  "mirror_coordinate": "selected child IDs with private rank-four residual on a fixed 32-channel input feature map",
+  "logical_multiplicity": "seven children, two private slots",
+  "prior_art_refs": [
+    "PA52",
+    "PA53"
+  ],
+  "controls": [
+    "plain",
+    "first two",
+    "last two",
+    "all seven",
+    "independent fine-tuned children",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      378000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      378011,
+      378012,
+      378013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs, random width112 ReLU teacher and tanh stress. Train shared all widths Adam .01 160 steps batch64. Fit rank four truncated least squares of residual on raw inputs using 2048 new examples. Select two largest NMSE reductions on separate 1024 calibration examples. Compare full independent fine tuning from shared slices Adam .003 32 steps with same 2048 examples. 1024 untouched test. Median 31 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including selected IDs",
+      "FP32 bank and physically retained factors only"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both static placements on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement over best static placement or over byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic regression. Calibration selection is part of frozen fitting algorithm."
+  ]
+}
