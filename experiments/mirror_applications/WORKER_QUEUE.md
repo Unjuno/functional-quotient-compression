@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-290
+## Current handoff — 2026-12-29, MA-291
+
+MA-291 PROMISING plan packet screen. Synthetic soft targets only.
+
+MA-293 Mirror task arithmetic composition.
+
+## Previous handoff — 2026-12-29, MA-290
 
 MA-290 FAIL transient memory screen. Synthetic regression only.
 

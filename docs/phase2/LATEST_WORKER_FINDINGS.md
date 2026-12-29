@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-291 · PROMISING · 2026-12-29
+
+MA-291 PROMISING plan packet screen.
+
+Synthetic soft targets only. [Report](../../experiments/mirror_applications/ma-291-packet/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-291-packet/VERIFICATION.json)
+
 ### MA-290 · FAIL · 2026-12-29
 
 MA-290 FAIL transient memory screen.
