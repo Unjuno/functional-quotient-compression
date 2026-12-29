@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-300
+## Current handoff — 2026-12-29, MA-302
+
+MA-302 FAIL cyclic mask screen. Synthetic regression only.
+
+MA-305 soft supermask interpolation via Mirror coordinate.
+
+## Previous handoff — 2026-12-29, MA-300
 
 MA-300 PROMISING router continual screen. Synthetic regression only.
 
