@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-262
+## Current handoff — 2026-12-29, MA-263
+
+MA-263 FAIL continual continual screen. Synthetic regression only.
+
+MA-264 BatchEnsemble-style packet/draft branches.
+
+## Previous handoff — 2026-12-29, MA-262
 
 MA-262 FAIL heads attention screen. Synthetic soft targets only.
 

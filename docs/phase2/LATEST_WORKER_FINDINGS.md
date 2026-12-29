@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-263 · FAIL · 2026-12-29
+
+MA-263 FAIL continual continual screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-263-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-263-continual/VERIFICATION.json)
+
 ### MA-262 · FAIL · 2026-12-29
 
 MA-262 FAIL heads attention screen.
