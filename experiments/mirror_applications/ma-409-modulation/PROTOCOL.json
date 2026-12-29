@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-409",
+  "title": "CondConv kernel rotations",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1249dea91d2f60b6b657a54ccec01c3e0b85b9c5",
+  "hypothesis": "Eight rotated logical kernels from two bases cut NMSE by .01 vs rank-two SVD and gain sharing at <=35% full payload, within .01 of full. Effective rank >=90% of full.",
+  "physical_object": "Eight 1D convolution kernels 8 input and 8 output channels, length three",
+  "mirror_coordinate": "two bases, four output pair rotations per role",
+  "logical_multiplicity": "eight kernel roles mixed per input",
+  "prior_art_refs": [
+    "PA66"
+  ],
+  "controls": [
+    "full",
+    "two SVD components",
+    "four SVD components",
+    "two bases with output pair gains",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      409000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      409011,
+      409012,
+      409013
+    ],
+    "locked_before_access": true,
+    "selection": "Frozen Gaussian 8x8 router applied to sequence mean times sqrt(12) then softmax, SD .5. Gaussian inputs length 12. Two Gaussian fan-in kernels, first two unmodified, others rotate alternating bases by iid angles uniform [-2,2] plus .01 noise. Stress independent kernels. Fit nearest coefficients by least squares for gains and pair Procrustes for rotations. Audit 512 sequences valid convolution. Effective rank exp entropy normalized singular values of flattened bank. Median 31 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with alternating rule",
+      "FP32 router, bases and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both on >=2 seeds",
+  "failure_gate": "FAIL if no aligned improvement over better of gain and rank-two SVD or above cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic frozen routing and known grouping. No vision claims."
+  ]
+}
