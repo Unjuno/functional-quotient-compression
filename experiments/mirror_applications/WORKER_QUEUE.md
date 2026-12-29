@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-050
+## Current handoff — 2026-12-29, MA-051
+
+MA-051 PROMISING on aligned noisy soft. Synthetic known readout. No exact same-byte claim.
+
+Proceed to MA-052 role-specific heads.
+
+## Previous handoff — 2026-12-29, MA-050
 
 MA-050 PROMISING on aligned noisy top. Synthetic known readout. No exact same-byte claim.
 
