@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-207",
+  "title": "multi",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "97693a3163d0c3a4debd6e5bcc0b3605a0da99d0",
+  "hypothesis": "Aligned mean member KL within .005 of independent at fewer bytes and at least .001 better than best of single, temperature and pair gain.",
+  "physical_object": "16-16-8 ReLU classifier",
+  "mirror_coordinate": "four angles per logit vector per view",
+  "logical_multiplicity": "four soft predictions",
+  "prior_art_refs": [
+    "PA09",
+    "PA10",
+    "arXiv:1503.02531"
+  ],
+  "controls": [
+    "ordinary single mean",
+    "independent students",
+    "shared trunk four heads",
+    "shared rank1 output residual",
+    "four pair gains",
+    "mirror",
+    "four scalar temperatures"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      207000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      207011,
+      207012,
+      207013
+    ],
+    "locked_before_access": true,
+    "selection": "16 Gaussian inputs, 8 classes. Gaussian fan-in teacher 16-32-8 ReLU logits times 2. Four teachers from same logits rotated by iid uniform [-1,1] angles per adjacent class pair. Stress iid teachers. Adam .02 200 steps of 64 common Gaussian examples. Soft cross entropy. Test 2048 new inputs. Fit individual teachers with all multi-output methods, single fits mean. Report member and ensemble KL, ensemble top-label expected calibration error 10 equal bins, teacher argmax agreement, member JS. Warm 50 inference calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header and all fp32 tensors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if excess >.02, no saving or no gain over best simple control. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Fixed-budget synthetic distillation, no token drafting claim."
+  ],
+  "metric": "member"
+}
