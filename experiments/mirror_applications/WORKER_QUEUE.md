@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-097
+## Current handoff — 2026-12-29, MA-098
+
+MA-098 PROMISING groups FFN projection screen. Synthetic fixed-update mechanism only.
+
+MA-099 Mirror channel blocks.
+
+## Previous handoff — 2026-12-29, MA-097
 
 MA-097 PROMISING SwiGLU_value FFN projection screen. Synthetic fixed-update mechanism only.
 
