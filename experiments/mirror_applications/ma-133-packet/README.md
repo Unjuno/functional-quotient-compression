@@ -1,0 +1,3 @@
+# Branch and packet factorization
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/packet.py development and python source/packet.py fresh with NumPy and SciPy, one CPU thread.
+PA09 motivates marginal heads, PA10 shared randomness. AR caches the first symbol and retrieves its suffix. PTP samples an explicit row. Branch factor stores two Bernoulli probabilities per context and multiplies their distributions. Packet factor adds a shared phase pattern to a first symbol. Exact path overlap determines TV, with scoring-only smoothing for NLL. Time includes reconstruction and RNG. CDF counts omit indexing and factor arithmetic. Synthetic supplied laws only.
