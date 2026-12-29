@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-140 · PROMISING · 2026-12-29
+
+MA-140 PROMISING candidate-pruning packet screen.
+
+Synthetic packets only. [Report](../../experiments/mirror_applications/ma-140-packet/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-140-packet/VERIFICATION.json)
+
 ### MA-139 · PROMISING · 2026-12-29
 
 MA-139 PROMISING latent-bank packet screen.

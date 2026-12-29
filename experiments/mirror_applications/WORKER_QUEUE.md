@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-139
+## Current handoff — 2026-12-29, MA-140
+
+MA-140 PROMISING candidate-pruning packet screen. Synthetic packets only.
+
+MA-141 one memory bank to many Mirror memories.
+
+## Previous handoff — 2026-12-29, MA-139
 
 MA-139 PROMISING latent-bank packet screen. Synthetic packets only.
 
