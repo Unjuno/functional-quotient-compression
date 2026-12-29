@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-118
+## Current handoff — 2026-12-29, MA-119
+
+MA-119 FAIL local-global positional attention screen. Synthetic attention only.
+
+MA-120 document-boundary Mirror.
+
+## Previous handoff — 2026-12-29, MA-118
 
 MA-118 PROMISING period-phase positional attention screen. Synthetic attention only.
 

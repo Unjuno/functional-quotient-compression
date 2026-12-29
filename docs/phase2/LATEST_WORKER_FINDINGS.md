@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-119 · FAIL · 2026-12-29
+
+MA-119 FAIL local-global positional attention screen.
+
+Synthetic attention only. [Report](../../experiments/mirror_applications/ma-119-position/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-119-position/VERIFICATION.json)
+
 ### MA-118 · PROMISING · 2026-12-29
 
 MA-118 PROMISING period-phase positional attention screen.
