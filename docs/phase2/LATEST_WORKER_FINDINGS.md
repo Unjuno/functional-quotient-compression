@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-134 · NOT ESTABLISHED · 2026-12-29
+
+MA-134 NOT ESTABLISHED rollback-resample packet screen.
+
+Synthetic packets only. [Report](../../experiments/mirror_applications/ma-134-packet/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-134-packet/VERIFICATION.json)
+
 ### MA-133 · PROMISING · 2026-12-29
 
 MA-133 PROMISING branch-packet packet screen.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-133
+## Current handoff — 2026-12-29, MA-134
+
+MA-134 NOT ESTABLISHED rollback-resample packet screen. Synthetic packets only.
+
+MA-135 Mirror packet confidence routing.
+
+## Previous handoff — 2026-12-29, MA-133
 
 MA-133 PROMISING branch-packet packet screen. Synthetic packets only.
 
