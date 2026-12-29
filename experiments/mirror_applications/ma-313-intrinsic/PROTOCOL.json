@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-313",
+  "title": "layers",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "90a8fd03234a9b72bbba590e73d53fc00bd345e2",
+  "hypothesis": "Multiplicative task and layer codes reduce aligned residual NMSE >=10% vs tied and equal-byte additive codes within .02 of independent coordinates at <=40% coordinate bytes.",
+  "physical_object": "four 16 square residual tanh layers with seeded Gaussian bases of dimension eight",
+  "mirror_coordinate": "elementwise product of task and layer vectors",
+  "logical_multiplicity": "12 tasks x 4 layers",
+  "prior_art_refs": [
+    "PA33"
+  ],
+  "controls": [
+    "independent per layer",
+    "task only",
+    "additive task plus layer",
+    "product",
+    "rank two product sum"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      313000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      313011,
+      313012,
+      313013
+    ],
+    "locked_before_access": true,
+    "selection": "Teacher intrinsic coordinates Gaussian task times (1+.5 Gaussian layer) plus .05 Gaussian noise, stress independent Gaussian. Fit 200 Adam .04 steps on 32 Gaussian examples per task per update. Evaluate residual relative to unadapted model on 128 held out per task and drop each layer update separately. Median 21 warm forwards including projection."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with PCG64 seed",
+      "fp32 backbone and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and beats both simple controls on >=2 paired seeds",
+  "failure_gate": "FAIL if no mean improvement vs better simple control or exceeds byte cap or >.05 behind independent else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Fixed budget synthetic regression, no LM or capacity claims."
+  ]
+}
