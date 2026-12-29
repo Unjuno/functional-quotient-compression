@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-340 · PROMISING · 2026-12-29
+
+MA-340 PROMISING C4 packet branches packet screen.
+
+Synthetic cyclic paths only. [Report](../../experiments/mirror_applications/ma-340-packet/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-340-packet/VERIFICATION.json)
+
 ### MA-339 · PROMISING · 2026-12-29
 
 MA-339 PROMISING Aligned task delta composition merge screen.
