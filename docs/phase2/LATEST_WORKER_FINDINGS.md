@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-217 · NOT ESTABLISHED · 2026-12-29
+
+MA-217 NOT ESTABLISHED OOD distillation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-217-distill/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-217-distill/VERIFICATION.json)
+
 ### MA-216 · PROMISING · 2026-12-29
 
 MA-216 PROMISING robustness distillation screen.

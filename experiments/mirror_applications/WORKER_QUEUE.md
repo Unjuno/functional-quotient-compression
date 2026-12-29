@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-216
+## Current handoff — 2026-12-29, MA-217
+
+MA-217 NOT ESTABLISHED OOD distillation screen. Synthetic operators only.
+
+MA-218 calibration Mirror.
+
+## Previous handoff — 2026-12-29, MA-216
 
 MA-216 PROMISING robustness distillation screen. Synthetic operators only.
 
