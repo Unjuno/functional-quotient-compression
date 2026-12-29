@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-122 · PROMISING · 2026-12-29
+
+MA-122 PROMISING macro-token packet screen.
+
+Synthetic pairs only. [Report](../../experiments/mirror_applications/ma-122-packet/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-122-packet/VERIFICATION.json)
+
 ### MA-120 · FAIL · 2026-12-29
 
 MA-120 FAIL document-boundary positional attention screen.

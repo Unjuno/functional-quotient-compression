@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-120
+## Current handoff — 2026-12-29, MA-122
+
+MA-122 PROMISING macro-token packet screen. Synthetic pairs only.
+
+MA-123 Mirror multi-token prediction heads.
+
+## Previous handoff — 2026-12-29, MA-120
 
 MA-120 FAIL document-boundary positional attention screen. Synthetic attention only.
 
