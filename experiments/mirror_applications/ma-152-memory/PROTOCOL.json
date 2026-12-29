@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-152",
+  "title": "memory-compression",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "af7c29d2369a08e7b56f6c49c00b6d1a3f61e247",
+  "hypothesis": "Shared int4 keys with sign masks preserve recall within .01 of full at fewer bytes than independent int4 and shared int8.",
+  "physical_object": "four memory banks compressed to shared quantized keys",
+  "mirror_coordinate": "role sign mask on int4 reference",
+  "logical_multiplicity": "four role banks",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "full fp32",
+    "independent int4",
+    "shared int8 signs",
+    "tied int4",
+    "MAP",
+    "Walsh"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      152000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      152011,
+      152012,
+      152013
+    ],
+    "locked_before_access": true,
+    "selection": "128 Gaussian keys width 64. Four roles random channel sign flips of same reference aligned, private iid keys. Estimate signs from column correlations against first bank. Symmetric signed per-row max quantization limits 7 or 127. Packed nibbles. Dot retrieval with supplied role and four queries per row Gaussian noise std 1.5. Primary aligned mean recall. Time ten alternating rounds five batches 2048 including decompression."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "quantized or fp32 keys",
+      "fp32 row scales",
+      "packed signs or Walsh IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned deficit <=.01 vs full, smaller than both quantized controls.",
+  "failure_gate": "FAIL if deficit >.05 or no savings. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic signed views. Ordinary sign coding equivalent."
+  ]
+}
