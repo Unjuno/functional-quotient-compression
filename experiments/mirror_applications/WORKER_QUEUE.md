@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-236
+## Current handoff — 2026-12-29, MA-237
+
+MA-237 NOT ESTABLISHED tensor-block state space screen. Synthetic operators only.
+
+MA-238 shared-prefix divergent Mirrors.
+
+## Previous handoff — 2026-12-29, MA-236
 
 MA-236 PROMISING simd state space screen. Synthetic operators only.
 

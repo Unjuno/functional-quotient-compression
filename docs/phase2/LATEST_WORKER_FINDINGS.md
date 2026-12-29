@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-237 · NOT ESTABLISHED · 2026-12-29
+
+MA-237 NOT ESTABLISHED tensor-block state space screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-237-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-237-ssm/VERIFICATION.json)
+
 ### MA-236 · PROMISING · 2026-12-29
 
 MA-236 PROMISING simd state space screen.
