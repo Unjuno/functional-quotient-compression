@@ -1,0 +1,1 @@
+105000 development passed. No tuning. Supplement before fresh access, separate from primary gates. Fold the post-GELU B factor through W_down and measure actual payload and replay difference for both shared and private rank4. This reordering is valid because the residual bypasses GELU. Keep primary metrics unchanged.
