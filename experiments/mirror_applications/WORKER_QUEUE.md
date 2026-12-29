@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-130
+## Current handoff — 2026-12-29, MA-131
+
+MA-131 PROMISING latent-rules packet screen. Synthetic pairs only.
+
+MA-132 P phase slots x K Mirrors.
+
+## Previous handoff — 2026-12-29, MA-130
 
 MA-130 PROMISING rejection-proposals packet screen. Synthetic pairs only.
 
