@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-323
+## Current handoff — 2026-12-29, MA-324
+
+MA-324 FAIL TT attention screen. Synthetic soft targets only.
+
+MA-326 tensorized output-head Mirror views.
+
+## Previous handoff — 2026-12-29, MA-323
 
 MA-323 NOT ESTABLISHED TT MoE screen. Synthetic regression only.
 

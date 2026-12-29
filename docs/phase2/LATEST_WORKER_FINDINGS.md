@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-324 · FAIL · 2026-12-29
+
+MA-324 FAIL TT attention screen.
+
+Synthetic soft targets only. [Report](../../experiments/mirror_applications/ma-324-attention/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-324-attention/VERIFICATION.json)
+
 ### MA-323 · NOT ESTABLISHED · 2026-12-29
 
 MA-323 NOT ESTABLISHED TT MoE screen.
