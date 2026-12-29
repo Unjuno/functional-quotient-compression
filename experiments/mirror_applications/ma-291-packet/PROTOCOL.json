@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-291",
+  "title": "plan",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "393ad51703355e81d76141c8e8164364798ac158",
+  "hypothesis": "Circular fast plan reduces aligned joint NLL by .1 nat and improves valid path fraction by .05 vs best same-state Cartesian and static and random input controls at <=8 state bytes.",
+  "physical_object": "fixed four-slot decoder over 16 circular tokens",
+  "mirror_coordinate": "phase of running complex moment from noisy context",
+  "logical_multiplicity": "four parallel slots with common stochastic branch",
+  "prior_art_refs": [
+    "PA25",
+    "PA10"
+  ],
+  "controls": [
+    "static phase",
+    "uniform PTP-style random input",
+    "Cartesian mean plus shared noise",
+    "circular phase plus shared noise",
+    "full histogram"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      291000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      291011,
+      291012,
+      291013
+    ],
+    "locked_before_access": true,
+    "selection": "4096 contexts with eight noisy phase observations (Gaussian sd 1 token). Uniform hidden center, stress equal mixture of center and antipode with iid context draws. True branch center plus or minus one equiprobable. Slots branch plus 0,2,4,6 mod 16. Joint NLL over 16 paths via exact shared branch marginal with .01 uniform floor. Valid means sampled path starts in true support. Median 21 warm end-to-end timings including write and sampling."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with seed and decoder",
+      "per context float32 plan or int32 counts"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and beats all three on both metrics in >=2 paired worlds",
+  "failure_gate": "FAIL if no mean improvement in either metric over best of three or exceeds state cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic constrained packets. Full histogram diagnostic only."
+  ]
+}
