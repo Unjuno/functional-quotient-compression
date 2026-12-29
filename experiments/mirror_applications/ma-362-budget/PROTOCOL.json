@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-362",
+  "title": "Budget-conditioned Transformer",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "439162f109f30db6596c887d46cb99ef68da8a82",
+  "hypothesis": "Budget-conditioned attention and FFN channel scales cut mean NMSE over three budgets by 5% vs both plain sharing and scalar gates. No budget >5% worse than plain. Within 10% mean of independent specialists at <=60% bank bytes.",
+  "physical_object": "One residual causal Transformer block width 8 length 6, active heads 1/2/4 of width 4 and FFN prefix 8/16/32 GELU",
+  "mirror_coordinate": "two 8D branch scales per budget",
+  "logical_multiplicity": "three budgets",
+  "prior_art_refs": [
+    "PA49",
+    "PA51"
+  ],
+  "controls": [
+    "plain nested",
+    "scalar branch gains per budget",
+    "independent specialists",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      362000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      362011,
+      362012,
+      362013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian sequences. Common frozen full-width teacher, stress two stacked teachers. Pre-LN without affine. Adam .01 200 updates batch 16 with all budgets every step, mean MSE on residual. 128 held out, per-budget NMSE normalized by teacher residual energy. Median 21 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 active bank including budget gains"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats plain and scalar on >=2 seeds averaged over budgets",
+  "failure_gate": "FAIL if no mean improvement over best shared control or above byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Fixed-update synthetic teacher regression. No capacity or LM claims."
+  ]
+}
