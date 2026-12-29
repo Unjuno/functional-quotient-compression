@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-388
+## Current handoff — 2026-12-29, MA-390
+
+MA-390 PROMISING Hash collision rotations embedding screen. Synthetic token prediction only.
+
+MA-394 shared adaptive input/output Mirror tie.
+
+## Previous handoff — 2026-12-29, MA-388
 
 MA-388 NOT ESTABLISHED Packet prompt planning prompt screen. Synthetic prompt retrieval only.
 

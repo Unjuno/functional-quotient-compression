@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-390 · PROMISING · 2026-12-29
+
+MA-390 PROMISING Hash collision rotations embedding screen.
+
+Synthetic token prediction only. [Report](../../experiments/mirror_applications/ma-390-embedding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-390-embedding/VERIFICATION.json)
+
 ### MA-388 · NOT ESTABLISHED · 2026-12-29
 
 MA-388 NOT ESTABLISHED Packet prompt planning prompt screen.
