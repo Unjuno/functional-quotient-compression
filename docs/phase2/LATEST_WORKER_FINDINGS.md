@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-336 · PROMISING · 2026-12-29
+
+MA-336 PROMISING SO2 attention screen.
+
+Synthetic SO2 regression only. [Report](../../experiments/mirror_applications/ma-336-attention/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-336-attention/VERIFICATION.json)
+
 ### MA-334 · PROMISING · 2026-12-29
 
 MA-334 PROMISING Canonical permutation storage orbit screen.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-334
+## Current handoff — 2026-12-29, MA-336
+
+MA-336 PROMISING SO2 attention screen. Synthetic SO2 regression only.
+
+MA-339 symmetry-aware Mirror model merging.
+
+## Previous handoff — 2026-12-29, MA-334
 
 MA-334 PROMISING Canonical permutation storage orbit screen. Synthetic permutations only.
 
