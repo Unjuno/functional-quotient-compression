@@ -1,0 +1,3 @@
+# Quantized base and role-specific LoRA
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/quant.py development and python source/quant.py fresh with NumPy and one BLAS thread.
+Targeted abstract review includes QLoRA (2305.14314) and LoftQ (2310.08659). PA11 and PA12 provide binding context. Synthetic supplied rank-four updates on one row-scaled int4 base. No training or quantization-aware initialization. Primary coefficients fp16. Secondary packed signs added during development. Timing excludes export and header parsing. Forward MACs omit adapter reconstruction, which adds 65536 MACs for four rank-four products.
