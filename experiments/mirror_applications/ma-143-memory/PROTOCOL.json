@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-143",
+  "title": "fact-episode",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "893bd771d62797ff37a14dd0fef2d73c7a770d17",
+  "hypothesis": "Episode offsets preserve joint entity and episode recall within .01 of full at half bytes and beat tied and VSA by .02.",
+  "physical_object": "entity keys and episode keys",
+  "mirror_coordinate": "four shared episode residual vectors",
+  "logical_multiplicity": "one fact plus four episode memories",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent keys",
+    "tied no episode signal",
+    "factorized entity plus episode scoring",
+    "MAP sign superposition",
+    "Walsh sign superposition"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      143000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      143011,
+      143012,
+      143013
+    ],
+    "locked_before_access": true,
+    "selection": "128 entities width 64 Gaussian keys. Four episodes each add Gaussian offset std .6 common across entities aligned or iid per entity private. Fit episode offsets by mean residual. Fact queries search 128 keys, episode queries all 512 with unknown episode. Four repeats per key Gaussian noise std 1.5. Unnormalized dot argmax. VSA stores signed sum of episode keys per entity plus fact keys, scores all bindings. Primary aligned mean exact episode and entity recall@1. Time 20 batches 2560 queries including decoding."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys and offsets",
+      "packed MAP signs or Walsh indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned deficit <=.01 vs full, at most half bytes and gain >=.02 vs best tied or VSA.",
+  "failure_gate": "FAIL if deficit >.05 or exceeds half bytes or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic keys only. Factorized scoring is algebraically equivalent."
+  ]
+}
