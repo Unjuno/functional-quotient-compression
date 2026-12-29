@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-087",
+  "title": "skip",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "cad81534e05be1df7e857601b7174303303358c6",
+  "hypothesis": "Continuous residual views beat binary skip by .001 pooled excess NLL with same active steps and bytes.",
+  "physical_object": "shared 8x8 residual tanh matrix",
+  "mirror_coordinate": "depth coefficient on residual, zero is skip",
+  "logical_multiplicity": "six steps",
+  "prior_art_refs": [
+    "PA01",
+    "PA06"
+  ],
+  "controls": [
+    "untied",
+    "tied",
+    "binary skip",
+    "static rank1 LoRA plus skip",
+    "input-conditioned scalar gate plus skip"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      87000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      87011,
+      87012,
+      87013
+    ],
+    "locked_before_access": true,
+    "selection": "Six steps width8. Frozen base W Gaussian sd 1/sqrt(8). x+.4*g*tanh(xW). Active steps 0,2,3,5 with gains 1,.5,-.5,1 or independent private matrices with unit gains. Supply binary pattern to all except tied. Serialize mask or gains. Fit 128 Gaussian sequences teacher-forced MSE 120 full batch Adam updates lr .03 for learned controls, closed form scalar least squares for Mirror. 512 fresh inputs final teacher excess NLL, replay and timing. Average two conditions equally."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 matrices and coefficients",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if pooled mean excess beats binary by .001 at same bytes and MACs and within .001 of generated gate.",
+  "failure_gate": "FAIL if no gain over binary or higher byte budget. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known skip schedule, synthetic teacher. No uniqueness or capacity claims."
+  ]
+}
