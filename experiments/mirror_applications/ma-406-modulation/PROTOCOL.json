@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-406",
+  "title": "Modulated attention",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6c8e19d8f9eedb7bb64924d0d59e75faca6b98a6",
+  "hypothesis": "Context input modulation and column normalization reduce aligned soft NLL by .003 vs IA3, FiLM and unnormalized modulation, within .01 of private heads at <=40% private bytes. Context collapse costs .01.",
+  "physical_object": "Causal attention length 6 width 8 with four external context IDs",
+  "mirror_coordinate": "eight input gains per context shared over QKV, normalize each output column",
+  "logical_multiplicity": "four conditional attention roles",
+  "prior_art_refs": [
+    "PA65",
+    "PA63"
+  ],
+  "controls": [
+    "tied",
+    "IA3 K,V output gains",
+    "FiLM QKV output scale and shift",
+    "input gains",
+    "private QKV",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      406000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      406011,
+      406012,
+      406013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian sequences, uniform context. Gaussian QKV SD 1/sqrt8. Teacher input gains 1 plus Gaussian SD .8, normalize then add iid .015 noise. Stress private Gaussian matrices. Adam .025 250 steps batch 32. Softmax on eight attention outputs per token. 512 audit sequences, collapse best constant context, median 31 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 weights and context codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats all three on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement over best of three or above cap or collapse no worse else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic soft targets and supplied context. No LM claims."
+  ]
+}
