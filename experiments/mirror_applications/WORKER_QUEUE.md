@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-275
+## Current handoff — 2026-12-29, MA-277
+
+MA-277 PROMISING int8 quantization screen. CPU synthetic int8 inference only.
+
+MA-279 Compacter shared slow weights + compositional Mirror fast factors.
+
+## Previous handoff — 2026-12-29, MA-275
 
 MA-275 FAIL BOFT attention screen. Synthetic soft targets only.
 

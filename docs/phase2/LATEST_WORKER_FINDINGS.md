@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-277 · PROMISING · 2026-12-29
+
+MA-277 PROMISING int8 quantization screen.
+
+CPU synthetic int8 inference only. [Report](../../experiments/mirror_applications/ma-277-quant/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-277-quant/VERIFICATION.json)
+
 ### MA-275 · FAIL · 2026-12-29
 
 MA-275 FAIL BOFT attention screen.
