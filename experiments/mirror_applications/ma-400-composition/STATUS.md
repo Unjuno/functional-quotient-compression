@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-400
+H Additive angles on three axes yield held combination NMSE below .02, improving by .02 vs flat lookup, additive channel gains and all axis omissions at <=90% lookup bytes.
+T Gates by axis (0 width, 1 expert, 2 time) {(0, 'common'): 0.09584672252337138, (0, 'mirror'): 1.300921207795606e-07, (1, 'common'): 0.061995776991049446, (1, 'mirror'): 1.0474893722782023e-07, (2, 'common'): 0.12359996636708577, (2, 'mirror'): 1.9842995394962296e-07}. Joint [400011, 400012, 400013]. Held NMSE additive rotations 5.9057e-07, lookup 0.43028, gain 0.31538, stress 0.16062. 5184 vs lookup 6016 B. Means (held NMSE, seen NMSE, stress held NMSE, bytes, us per 512 tokens) {'common': (0.253008, 0.235761, 0.118429, 5008.0, 248.204), 'expert': (0.100522, 0.0934316, 0.140766, 5120.0, 387.569), 'gain': (0.315381, 0.291676, 0.122332, 5376.0, 196.551), 'lookup': (0.430276, 7.92983e-07, 0.120333, 6016.0, 276.37), 'mirror': (5.90574e-07, 5.57694e-07, 0.160621, 5184.0, 315.969), 'time': (0.0683263, 0.0610476, 0.154129, 5120.0, 388.369), 'width': (0.0979306, 0.0922663, 0.145761, 5120.0, 324.355)}.
+D PROMISING on CPU.
+C Teacher angles add exactly. Flat lookup has untrained held entries. The shared backbone and addresses are supplied.
+U Learned routing, packet prediction and nonadditive interactions.
