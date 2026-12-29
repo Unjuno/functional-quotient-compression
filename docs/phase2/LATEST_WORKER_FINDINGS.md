@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-081 · FAIL · 2026-12-29
+
+MA-081 FAIL stretch matches reciprocal gates.
+
+Synthetic fixed-update mechanism only. [Report](../../experiments/mirror_applications/ma-081-depth/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-081-depth/VERIFICATION.json)
+
 ### MA-080 · PROMISING · 2026-12-29
 
 MA-080 PROMISING periodic rotation compresses aligned two-step cycle.

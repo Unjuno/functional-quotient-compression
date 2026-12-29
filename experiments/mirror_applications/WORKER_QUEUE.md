@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-080
+## Current handoff — 2026-12-29, MA-081
+
+MA-081 FAIL stretch matches reciprocal gates. Synthetic fixed-update mechanism only.
+
+MA-082 depth-specific low-rank view.
+
+## Previous handoff — 2026-12-29, MA-080
 
 MA-080 PROMISING periodic rotation compresses aligned two-step cycle. Synthetic fixed-update mechanism only.
 
