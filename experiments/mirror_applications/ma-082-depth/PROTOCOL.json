@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-082",
+  "title": "depth",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "99334fc1a2109cf927da6891a8c16a1b5adff9d4",
+  "hypothesis": "Two blocks with a shared low-rank basis recover aligned eight-step teacher at lower NLL than simpler shared controls with <=60% untied payload.",
+  "physical_object": "two alternating 16x16 tanh residual maps",
+  "mirror_coordinate": "four depth coefficients on four shared rank-one updates",
+  "logical_multiplicity": "eight sequential layers",
+  "prior_art_refs": [
+    "PA01",
+    "PA06"
+  ],
+  "controls": [
+    "untied",
+    "tied",
+    "rank1 static LoRA",
+    "generated input-conditioned diagonal gains",
+    "static diagonal gains",
+    "rank4 static LoRA",
+    "rank4 shared factors with input-conditioned diagonal modulation (depth bias plus linear input)"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      82000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      82011,
+      82012,
+      82013
+    ],
+    "locked_before_access": true,
+    "selection": "Three aligned and three independent teachers. x + .4 tanh(xW), iid N(0,.25) weights, aligned rank-four shared input and output factors iid N(0,.25), coefficients uniform [-1,1]. Fit teacher-forced layer MSE on 256 16D Gaussian inputs full batch 300 Adam steps lr .02. Evaluate composed final teacher excess NLL and drop-last utility on independent 512 inputs. Same first two initial matrices. Generated gain uses shared 16x16 map and layer biases on layer input. Report dense MACs per example and wall."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors including modulation",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess within .001 of static rank4 and generated rank4, at least .001 better than rank1, and smaller than both rank4 controls.",
+  "failure_gate": "FAIL if larger or equal bytes to either rank4 control or aligned gap >.005 to either. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic block mechanism only, fixed updates, no LM or capacity claim."
+  ]
+}
