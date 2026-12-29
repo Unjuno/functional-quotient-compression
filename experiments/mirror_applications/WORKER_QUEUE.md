@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-227
+## Current handoff — 2026-12-29, MA-228
+
+MA-228 PROMISING mixed-traces state space screen. Synthetic operators only.
+
+MA-229 multiple Views packed in batch.
+
+## Previous handoff — 2026-12-29, MA-227
 
 MA-227 PROMISING frequency state space screen. Synthetic operators only.
 
