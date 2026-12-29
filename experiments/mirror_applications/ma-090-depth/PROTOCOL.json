@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-090",
+  "title": "factor",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "de14fec46677a5ebe684dab625b995e11b3f311b",
+  "hypothesis": "Multiplicative role-depth factorization preserves aligned NLL within .001 of free angles while reducing bytes vs free and beating additive by .001.",
+  "physical_object": "two alternating 16x16 tanh residual maps",
+  "mirror_coordinate": "rotation angles factored into two block roles times four depths per channel pair",
+  "logical_multiplicity": "eight sequential layers",
+  "prior_art_refs": [
+    "PA01",
+    "PA06"
+  ],
+  "controls": [
+    "untied",
+    "tied",
+    "rank1 static LoRA",
+    "generated input-conditioned diagonal gains",
+    "static diagonal gains",
+    "free eight angle rows",
+    "additive two role plus four depth rows"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      90000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      90011,
+      90012,
+      90013
+    ],
+    "locked_before_access": true,
+    "selection": "Four depths each with two alternating roles. Aligned teacher products of role and depth angle rows drawn independently U[-1,1]. Private teacher uses eight independent U[-1,1] angle rows on same two bases. Factor student initialized role ones and depth zeros. Additive and free start zero. x + .4 tanh(xW), iid N(0,.25) weights,  Fit teacher-forced layer MSE on 256 16D Gaussian inputs full batch 300 Adam steps lr .02. Evaluate composed final teacher excess NLL and drop-last utility on independent 512 inputs. Same first two initial matrices. Generated gain uses shared 16x16 map and layer biases on layer input. Report dense MACs per example and wall."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors including modulation",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess within .001 of free, beats additive and all nonrotation shared controls by .001, fewer bytes than free.",
+  "failure_gate": "FAIL if aligned worse than free by >.005 or no byte saving. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic block mechanism only, fixed updates, no LM or capacity claim."
+  ]
+}
