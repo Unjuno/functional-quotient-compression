@@ -1,0 +1,61 @@
+{
+  "experiment_id": "MA-176",
+  "title": "permutation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e91bcfe2de91f83080c75cec45e0de6f0abb3f11",
+  "hypothesis": "permutation inverse binding recovers aligned outputs below 1e-6 NMSE at <=40% of untied bytes and improves hard tying by .1.",
+  "physical_object": "64 by 32 fp32 linear expert",
+  "mirror_coordinate": "permutation",
+  "logical_multiplicity": "four addressed readouts",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "untied",
+    "tied mean",
+    "rank1 per role on mean",
+    "map",
+    "hadamard",
+    "sign",
+    "permutation",
+    "correlation",
+    "complex",
+    "dense inverse recomputed from seed"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      176000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      176011,
+      176012,
+      176013
+    ],
+    "locked_before_access": true,
+    "selection": "Four seeded orthogonal bindings on 64 channels. Input is bound Gaussian filler, target is original filler times common Gaussian expert aligned or independent Gaussian experts private. Fit each shared expert by mean after undoing candidate readout transforms on equivalent teacher matrices. Full teacher matrices for untied. Rank1 SVD residuals. Score mean output NMSE and filler unbinding NMSE over 256 inputs per role. Time 50 warm forward calls excluding deterministic address setup."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with address seed and method",
+      "fp32 weights and factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean NMSE <1e-6 and <=40% untied bytes and improvement over tied >.1.",
+  "failure_gate": "FAIL if aligned NMSE >.01 or no storage saving. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known planted keys. Dense inverse is equivalent. No independent capacity claim."
+  ]
+}
