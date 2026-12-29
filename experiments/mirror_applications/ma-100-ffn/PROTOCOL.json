@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-100",
+  "title": "sparse",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9aeb804988cb722be5fa6c7b704d77338b171eb6",
+  "hypothesis": "Sparse rotation matches free within .001 aligned excess while reducing bytes with paid indices.",
+  "physical_object": "8-16-8 GELU FFN",
+  "mirror_coordinate": "two active pairs per role among eight, known random support",
+  "logical_multiplicity": "four roles",
+  "prior_art_refs": [
+    "PA04",
+    "PA06"
+  ],
+  "controls": [
+    "untied target projection",
+    "tied",
+    "rank1 LoRA",
+    "input generated gain",
+    "static gain",
+    "unconstrained pair matrix",
+    "free per-pair angles"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      100000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      100011,
+      100012,
+      100013
+    ],
+    "locked_before_access": true,
+    "selection": "Four roles shared Gaussian inputs. Freeze paid W_down, train W_up and modulation. Gaussian weights sd fan-in^-0.5. Supply two random pair indices per role. Aligned teacher rotates only these pairs, private rotates all eight. Angles uniform [-1,1]. Fit MSE on 128 examples for 200 Adam steps lr .03. Evaluate excess NLL and activation variance on 512 new inputs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors including frozen projection",
+      "header",
+      "int32 pair indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean excess within .001 of free angles, untied and pair, <=80% best tied/gain/generated/LoRA, <=65% untied bytes and fewer bytes than free.",
+  "failure_gate": "FAIL if worse than free by >.005 or no gain over best non-pair non-free shared or exceeds byte limit. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic fixed updates. Pair matrix contains rotations. No uniqueness claim."
+  ]
+}
