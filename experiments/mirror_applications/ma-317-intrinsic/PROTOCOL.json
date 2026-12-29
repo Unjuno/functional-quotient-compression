@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-317",
+  "title": "routing",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1e419b45263aafed5308ca6c3337e0db518dcc69",
+  "hypothesis": "Direct coordinate regression stays within .03 aligned NMSE of both hard and soft ID routing at <=50% hard model bytes.",
+  "physical_object": "six seeded orthonormal 8 square directions",
+  "mirror_coordinate": "linear map from noisy context to six coefficients",
+  "logical_multiplicity": "32 task maps",
+  "prior_art_refs": [
+    "PA33",
+    "PA31"
+  ],
+  "controls": [
+    "oracle ID",
+    "nearest centroid ID",
+    "posterior mean coordinates",
+    "direct regression",
+    "constant mean"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      317000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      317011,
+      317012,
+      317013
+    ],
+    "locked_before_access": true,
+    "selection": "32 Gaussian centers width 12. 64 train and 64 test contexts per task with iid noise sd .7. Aligned codes linear Gaussian projection of centers, stress independent. Teacher matrices include .025 Gaussian noise. Project teacher matrices on basis. Least squares direct map, centroid softmax known variance. Gaussian query per context. Median 21 warm forwards. Diagnostic nearest code ID excluded from deployment."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including PCG64 seed",
+      "fp32 routing and code arrays"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and beats constant and within .03 of hard on >=2 seeds",
+  "failure_gate": "FAIL if gap vs best router >.1 or above byte cap or no gain vs constant else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known training IDs, inference without IDs except oracle."
+  ]
+}
