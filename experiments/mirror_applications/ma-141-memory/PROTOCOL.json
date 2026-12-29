@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-141",
+  "title": "memory-views",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "c7a9e87c638c0705cc53ffdf9dd2731c014ae1f9",
+  "hypothesis": "One bank with per-role rotations preserves recall within .01 at half independent bytes and beats tied, diagonal sign and superposed binding by .02.",
+  "physical_object": "128 row width 64 key memory with implicit row IDs",
+  "mirror_coordinate": "32 planar rotation angles per role",
+  "logical_multiplicity": "four banks",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent banks",
+    "hard tied first bank",
+    "best diagonal signs",
+    "MAP random sign superposition",
+    "Walsh Hadamard sign superposition"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      141000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      141011,
+      141012,
+      141013
+    ],
+    "locked_before_access": true,
+    "selection": "Four roles. Standard normal keys. Aligned banks rotate first bank in 32 coordinate planes by independent uniform angles, first identity. Private iid banks. Fit angles by paired dot and cross sums. Query all rows four times with iid Gaussian noise std 1.5. Dot retrieval. Primary aligned mean recall@1. Time 30 batches 2048 queries including unbinding. Superpose role-bound keys by sum and bind queries. Charge sign vectors packed or Walsh row IDs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys and angles",
+      "packed signs or Walsh indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned deficit <=.01 vs independent, at most half bytes and gain >=.02 vs best simple.",
+  "failure_gate": "FAIL if deficit >.05 or exceeds half bytes or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic paired keys. Ordinary block orthogonal alignment equivalent."
+  ]
+}
