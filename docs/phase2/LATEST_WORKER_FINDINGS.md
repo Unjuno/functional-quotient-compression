@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-166 · PROMISING · 2026-12-29
+
+MA-166 PROMISING quantized-lora quantization screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-166-quant/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-166-quant/VERIFICATION.json)
+
 ### MA-165 · PROMISING · 2026-12-29
 
 MA-165 PROMISING sparse-exceptions quantization screen.
