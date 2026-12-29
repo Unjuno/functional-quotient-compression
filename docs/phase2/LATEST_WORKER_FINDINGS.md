@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-165 · PROMISING · 2026-12-29
+
+MA-165 PROMISING sparse-exceptions quantization screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-165-quant/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-165-quant/VERIFICATION.json)
+
 ### MA-164 · FAIL · 2026-12-29
 
 MA-164 FAIL centroid-reflections quantization screen.

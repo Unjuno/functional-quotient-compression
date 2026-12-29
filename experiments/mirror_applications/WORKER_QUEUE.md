@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-164
+## Current handoff — 2026-12-29, MA-165
+
+MA-165 PROMISING sparse-exceptions quantization screen. Synthetic operators only.
+
+MA-166 Mirror quantized LoRA.
+
+## Previous handoff — 2026-12-29, MA-164
 
 MA-164 FAIL centroid-reflections quantization screen. Synthetic operators only.
 
