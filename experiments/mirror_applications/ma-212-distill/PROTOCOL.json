@@ -1,0 +1,65 @@
+{
+  "experiment_id": "MA-212",
+  "title": "disagree",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "027d79d44e656d46800d217c194af97fe6f029ea",
+  "hypothesis": "disagree improves aligned ensemble KL by .001 over unregularized Mirror with expected ECE increase <=.005 and member KL excess <=.02.",
+  "physical_object": "16-16-8 ReLU classifier",
+  "mirror_coordinate": "four angles per logit vector per view",
+  "logical_multiplicity": "four soft predictions",
+  "prior_art_refs": [
+    "PA09",
+    "PA10",
+    "arXiv:1503.02531"
+  ],
+  "controls": [
+    "ordinary single mean",
+    "independent students",
+    "shared trunk four heads",
+    "shared rank1 output residual",
+    "four pair gains",
+    "mirror",
+    "four scalar temperatures",
+    "Mirror no regularizer",
+    "Mirror snapshot",
+    "Mirror JS penalty",
+    "Mirror JS bonus",
+    "single snapshot",
+    "heads with primary regularizer",
+    "teacher JS matching"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      212000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      212011,
+      212012,
+      212013
+    ],
+    "locked_before_access": true,
+    "selection": "16 Gaussian inputs, 8 classes. Gaussian fan-in teacher 16-32-8 ReLU logits times 2. Four teachers from same logits rotated by iid uniform [-1,1] angles per adjacent class pair. Stress iid teachers. Adam .02 200 steps of 64 common Gaussian examples. Soft cross entropy. Test 2048 new inputs. Fit individual teachers with all multi-output methods, single fits mean. Report member and ensemble KL, ensemble top-label expected calibration error 10 equal bins, teacher argmax agreement, member JS. Warm 50 inference calls. Primary metric ensemble KL. Snapshot copies student after 100 steps then mixes detached snapshot ensemble probabilities 1:1 with supervised targets for remaining steps. Agreement adds .5 JS, disagreement subtracts .5 JS. JS differentiable mean KL to current ensemble mean. Identical initial states within architecture. Include snapshot prediction compute. After two collapse failures add secondary teacher JS matching control. Add 2 times squared difference between batch-average student and teacher JS. Compare to unregularized and fixed JS bonus. No new decision gate."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header and all fp32 tensors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if no ensemble gain, ECE excess >.01 or member KL excess >.04. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Fixed-budget synthetic distillation, no token drafting claim."
+  ],
+  "metric": "ensemble"
+}
