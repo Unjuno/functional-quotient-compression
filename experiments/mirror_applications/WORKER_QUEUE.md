@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-219
+## Current handoff — 2026-12-29, MA-220
+
+MA-220 FAIL early-stop distillation screen. Synthetic operators only.
+
+MA-221 Mirror SSM state.
+
+## Previous handoff — 2026-12-29, MA-219
 
 MA-219 FAIL adaptive distillation screen. Synthetic operators only.
 

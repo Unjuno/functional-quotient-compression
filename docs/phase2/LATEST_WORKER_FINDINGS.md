@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-220 · FAIL · 2026-12-29
+
+MA-220 FAIL early-stop distillation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-220-distill/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-220-distill/VERIFICATION.json)
+
 ### MA-219 · FAIL · 2026-12-29
 
 MA-219 FAIL adaptive distillation screen.
