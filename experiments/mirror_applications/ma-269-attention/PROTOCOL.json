@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-269",
+  "title": "IA3",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "30d4124de70c71534a205ae5fd8de1ca2a441376",
+  "hypothesis": "Mirror reduces aligned mean soft target NLL by .003 nats vs both IA3 and tying, within .02 of full at <=50% bytes. Repeating best single Mirror head costs >=.005 nats.",
+  "physical_object": "shared QKV 16x8 each",
+  "mirror_coordinate": "pair gain plus pair rotation on K and V per head, 64 floats matching IA3",
+  "logical_multiplicity": "four causal heads concatenated as logits",
+  "prior_art_refs": [
+    "PA19"
+  ],
+  "controls": [
+    "full MHA",
+    "tied",
+    "IA3 KV channel gains",
+    "pair gains",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      269000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      269011,
+      269012,
+      269013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs length 6 width 16. Softmax over concatenated 32 logits. Fan-in Gaussian shared teacher projections plus .35 independent fan-in noise, stress independent. Adam .03 160 updates batch 12, 128 held out. Median 21 warm forwards. Collapse each head to four identical copies and take lowest NLL."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 weights and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats all three shared controls by .003 on mean and beats them on >=2 paired seeds",
+  "failure_gate": "FAIL if mean no better than best shared control or above byte cap or collapse no worse else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Fixed budget synthetic soft targets. No LM or capacity claims."
+  ]
+}
