@@ -1,0 +1,1 @@
+Post-hoc timing audit on identical hashed payloads, alternating order, ten pairs per fresh seed. Median 1.2143x, 26/30 above or equal to 1.05x. Same seeds and CPU, no independent generalization claim. Frozen decision unchanged.
