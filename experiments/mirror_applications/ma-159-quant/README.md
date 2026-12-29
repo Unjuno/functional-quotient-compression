@@ -1,0 +1,3 @@
+# Shared table with per-role index streams
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/quant.py development and python source/quant.py fresh with NumPy and one BLAS thread.
+Targeted abstract review of AQLM (2401.06118) and VPTQ (2409.17066) covers joint codebook optimization and lookup quantization. PA91 and PA92 motivate discrete and residual coding. PA11 and PA12 give binding context. Scalar Lloyd proxies only. Tied averages independently fitted centroids with role indices unchanged. Joint fits one table over all values. Polynomial calibration pays twenty floats, as does the rank-one table update. Forward MACs exclude decoding. Timing includes nibble unpacking, excludes header parsing and fitting. No novelty claim.
