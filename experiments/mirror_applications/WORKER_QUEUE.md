@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-138
+## Current handoff — 2026-12-29, MA-139
+
+MA-139 PROMISING latent-bank packet screen. Synthetic packets only.
+
+MA-140 Mirror packet candidate pruning.
+
+## Previous handoff — 2026-12-29, MA-138
 
 MA-138 PROMISING slot-specialization packet screen. Synthetic packets only.
 
