@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-073",
+  "title": "V",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "61eefb9f20332a0aca1bc8f5304755b9ddac441c",
+  "hypothesis": "One residual channel per token beats rank-five joint V factorization by .001 excess NLL at no more total bytes.",
+  "physical_object": "Grouped fp32 KV projection and cache",
+  "mirror_coordinate": "head-specific four-channel loading on a shared scalar V correction",
+  "logical_multiplicity": "four query roles",
+  "prior_art_refs": [
+    "PA07",
+    "PA08"
+  ],
+  "controls": [
+    "MHA",
+    "MQA",
+    "GQA2",
+    "joint SVD5"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      73000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      73011,
+      73012,
+      73013
+    ],
+    "locked_before_access": true,
+    "selection": "128 independent queries width16, four heads width4, 64 memory tokens. Common K and V plus centered rank-one V correction, or independent V. Compare mean V plus top residual singular component to SVD5 on concatenated V. Standard controls average projections by group. Equal pooled weight."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 model including factors",
+      "latent cache",
+      "headers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if pooled gain >=.001 over joint at no more total bytes.",
+  "failure_gate": "FAIL if joint matches within 1e-7 or wins at no more bytes. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Frozen synthetic teacher, analytic export. Effective cache bandwidth is not hardware traffic."
+  ]
+}
