@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-283
+## Current handoff — 2026-12-29, MA-284
+
+MA-284 FAIL monarch MoE screen. Synthetic regression only.
+
+MA-285 butterfly-circulant hybrid Mirror address.
+
+## Previous handoff — 2026-12-29, MA-283
 
 MA-283 FAIL mixer Monarch screen. Synthetic soft targets only.
 
