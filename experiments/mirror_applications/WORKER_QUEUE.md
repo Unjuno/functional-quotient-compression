@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-062
+## Current handoff — 2026-12-29, MA-064
+
+MA-064 FAIL static folding matches K. Synthetic analytic export. No GPU bandwidth claim.
+
+Isolate V in MA-065 then redesign for context-dependent transforms.
+
+## Previous handoff — 2026-12-29, MA-062
 
 MA-062 FAIL static folding matches KV. Synthetic analytic export. No GPU bandwidth claim.
 
