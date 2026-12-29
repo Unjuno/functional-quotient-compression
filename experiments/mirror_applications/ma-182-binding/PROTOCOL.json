@@ -1,0 +1,61 @@
+{
+  "experiment_id": "MA-182",
+  "title": "Kronecker",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e590195cc3bc6bf50b6bf278e79c8b2d2fee4138",
+  "hypothesis": "kronecker inverse binding recovers aligned outputs below 1e-6 NMSE at <=40% of untied bytes and improves hard tying by .1.",
+  "physical_object": "64 by 32 fp32 linear expert",
+  "mirror_coordinate": "kronecker",
+  "logical_multiplicity": "four addressed readouts",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "untied",
+    "tied mean",
+    "rank1 per role on mean",
+    "map",
+    "hadamard",
+    "sign",
+    "permutation",
+    "correlation",
+    "complex",
+    "dense inverse recomputed from seed"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      182000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      182011,
+      182012,
+      182013
+    ],
+    "locked_before_access": true,
+    "selection": "Four seeded orthogonal bindings on 64 channels. Input is bound Gaussian filler, target is original filler times common Gaussian expert aligned or independent Gaussian experts private. Fit each shared expert by mean after undoing candidate readout transforms on equivalent teacher matrices. Full teacher matrices for untied. Rank1 SVD residuals. Score mean output NMSE and filler unbinding NMSE over 256 inputs per role. Time 50 warm forward calls excluding deterministic address setup. Two independent seeded 8x8 Gaussian QR factors applied to each 8x8 filler by left and right multiplication. Dense control expands the product."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with address seed and method",
+      "fp32 weights and factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean NMSE <1e-6 and <=40% untied bytes and improvement over tied >.1.",
+  "failure_gate": "FAIL if aligned NMSE >.01 or no storage saving. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known planted keys. Dense inverse is equivalent. No independent capacity claim."
+  ]
+}
