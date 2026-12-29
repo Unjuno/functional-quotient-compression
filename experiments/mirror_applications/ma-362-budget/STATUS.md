@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-362
+H Budget-conditioned attention and FFN channel scales cut mean NMSE over three budgets by 5% vs both plain sharing and scalar gates. No budget >5% worse than plain. Within 10% mean of independent specialists at <=60% bank bytes.
+T [362011, 362012, 362013]. Mean NMSE budget gains 0.13530, scalar 0.13645, plain 0.13662, private 0.12818. 4416 vs private 7296 B (60.526%). Means by model and active heads (aligned NMSE, stress NMSE, bank bytes, MACs/token, ms per 768 tokens) {('mirror', 1): (0.195848, 0.251918, 4416, 304, 0.651434), ('mirror', 2): (0.126232, 0.19961, 4416, 608, 0.93656), ('mirror', 4): (0.083814, 0.176673, 4416, 1216, 1.270331), ('plain', 1): (0.197602, 0.259967, 4224, 304, 0.610468), ('plain', 2): (0.126347, 0.200042, 4224, 608, 0.933968), ('plain', 4): (0.085918, 0.180263, 4224, 1216, 1.434515), ('private', 1): (0.209533, 0.248204, 7296, 304, 0.819491), ('private', 2): (0.112304, 0.192681, 7296, 608, 1.541398), ('private', 4): (0.062695, 0.159951, 7296, 1216, 1.772885), ('scalar', 1): (0.196437, 0.252416, 4248, 304, 0.658968), ('scalar', 2): (0.128312, 0.199268, 4248, 608, 0.869322), ('scalar', 4): (0.084602, 0.176353, 4248, 1216, 1.593758)}.
+D FAIL on CPU.
+C The full budget matches teacher architecture. Storage cap is exceeded even before fitting.
+U Longer training and language modeling.
