@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-223",
+  "title": "state-channels",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f19633bbae75693b1f71c96eff021131a4ebaf5f",
+  "hypothesis": "Aligned NMSE below 1e-6 at quarter state vs same model private states and gain .01 over cosine gates.",
+  "physical_object": "width 32 diagonal SSM",
+  "mirror_coordinate": "16 pair angles per drive",
+  "logical_multiplicity": "four state channels",
+  "prior_art_refs": [
+    "PA11",
+    "arXiv:2206.11893",
+    "arXiv:2405.21060"
+  ],
+  "controls": [
+    "independent input maps",
+    "shared map private states",
+    "shared state folded heads",
+    "tied",
+    "gain",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      223000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      223011,
+      223012,
+      223013
+    ],
+    "locked_before_access": true,
+    "selection": "32 sequences length 64. Four Gaussian width16 inputs identical aligned or iid private. Width32 zero states, decay U(.6,.98) repeated in each pair, common Gaussian B and C fan-in normalized 16x32 and 32x8. Rotate drives by supplied uniform [-1,1] angles per pair. Compare one mean-input recurrence with rotated state vs rotating each drive at independent states. Shared state controls folded C, no rotation and equal-byte cosine gains. Warm 20 scans, mean role NMSE, state read/write throughput proxy."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "192 byte header",
+      "fp32 tensors including angles",
+      "raw recurrent state separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if aligned NMSE >.01 or no state saving or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic common input and repeated eigenvalues."
+  ]
+}
