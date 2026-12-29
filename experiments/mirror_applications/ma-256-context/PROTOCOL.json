@@ -1,0 +1,53 @@
+{
+  "experiment_id": "MA-256",
+  "title": "cyclic",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "28d9bba5c0df627bff4d6c72ce427e62d16567fc",
+  "hypothesis": "Fourier phase powers at 8 tasks cut aligned NMSE 25% vs random unitary and 10% vs Walsh at <=30% independent bytes.",
+  "physical_object": "128 by 16 complex64 summed weight",
+  "mirror_coordinate": "cyclic phase powers on eight 16-channel groups",
+  "logical_multiplicity": "1 2 4 8 16 task maps",
+  "prior_art_refs": [
+    "PA16"
+  ],
+  "controls": [
+    "independent",
+    "random unit phases",
+    "Walsh signs",
+    "Fourier powers"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      256000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      256011,
+      256012,
+      256013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian real 16x16 maps repeated across eight groups plus .1 iid Gaussian noise, stress independent Gaussian weights. Standard Gaussian inputs 128 per task. Real output after conjugate decoding. Median 31 warm forwards, measure NMSE curve and phase composition error."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header includes random seed or deterministic formula and count",
+      "fp32 independent or complex64 sum"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met",
+  "failure_gate": "FAIL if no improvement over random or byte cap exceeded else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear interference only. Walsh ties preclude specificity."
+  ]
+}
