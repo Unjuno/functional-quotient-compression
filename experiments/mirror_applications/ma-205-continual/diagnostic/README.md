@@ -1,0 +1,4 @@
+# Post-hoc drift replay and redesign
+From MA-205 run python diagnostic/checkdrift.py. It replays both primary methods and asserts exact inference payload hashes. Columns give method, steps, increases above 1e-8, mean linear term, mean quadratic term, mean actual loss change, max decomposition error. For fixed orthogonal output views and backbone displacement S, mean old loss change equals gradient dot S plus mean square of X S. Orthogonality leaves the positive second term.
+
+Exploratory amendment A1, separate seeds 205111 through 205113, aligned only. Use identical training and compare conflict, orthogonal, extra replay and bounded conflict. For bounded conflict scale the corrected displacement by clamp(-linear / quadratic, 0, 1) per step. Test whether final NMSE improves on conflict with less forgetting. No changes to primary decision. Measure number of fully blocked steps and charge one additional old batch projection per old task per step.
