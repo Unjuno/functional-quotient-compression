@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-354
+## Current handoff — 2026-12-29, MA-358
+
+MA-358 FAIL Iterative key retrieval memory screen. Synthetic memory predictions only.
+
+MA-362 Mirror compute-budget coordinate.
+
+## Previous handoff — 2026-12-29, MA-354
 
 MA-354 PROMISING Adaptive ensemble compute ensemble screen. Synthetic ensemble predictions only.
 

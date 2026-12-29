@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-358 · FAIL · 2026-12-29
+
+MA-358 FAIL Iterative key retrieval memory screen.
+
+Synthetic memory predictions only. [Report](../../experiments/mirror_applications/ma-358-memory/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-358-memory/VERIFICATION.json)
+
 ### MA-354 · PROMISING · 2026-12-29
 
 MA-354 PROMISING Adaptive ensemble compute ensemble screen.
