@@ -1,0 +1,61 @@
+{
+  "experiment_id": "MA-187",
+  "title": "new-domain",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f704fdd9fc5931291da7056fd9718e7af83e7c7e",
+  "hypothesis": "Output pair rotations adapt domain tasks with final aligned NMSE <.01 and forgetting <=.001 at fewer bytes than LoRA and .01 gain over best gain control.",
+  "physical_object": "frozen fp32 32x32 linear backbone",
+  "mirror_coordinate": "16 output pair rotations per domain",
+  "logical_multiplicity": "four sequential tasks",
+  "prior_art_refs": [
+    "PA05",
+    "PA06",
+    "arXiv:2106.09685"
+  ],
+  "controls": [
+    "frozen",
+    "shared full Adam reset",
+    "shared full Adam carried",
+    "private full",
+    "private rank2 LoRA",
+    "generated rank2 fixed seeded factors diagonal modulation",
+    "16 pair gains",
+    "32 channel gains",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      187000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      187011,
+      187012,
+      187013
+    ],
+    "locked_before_access": true,
+    "selection": "Four Gaussian input tasks. Distinct lognormal channel std log sigma .5. Aligned backbone outputs rotated by independent uniform [-1,1] radians per pair. Private iid Gaussian teachers. All Gaussian weights std 1/sqrt(32). Adam .03 MSE 100 steps per task batch64 same draws. Test 512 per task. Final mean task NMSE and signed final minus acquisition NMSE over first three. Warm all-task inference timing 50 calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with method and generated basis seed",
+      "fp32 backbone and task parameters or standalone full maps",
+      "optimizer tensor bytes separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if NMSE >.05 or forgetting >.01 or no saving over LoRA or no improvement over gains. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known task ID. Fixed updates only. Synthetic."
+  ]
+}
