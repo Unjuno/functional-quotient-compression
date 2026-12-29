@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-283",
+  "title": "mixer",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b8857e68b73fb40174ab221e6ad75875fef51068",
+  "hypothesis": "Inter-block rotations lower aligned mean soft NLL by .003 vs tying and pair gains and stay within .02 of independent Monarch at <=50% bytes.",
+  "physical_object": "two stages of four 4x4 blocks separated by shuffle on both length and feature axes",
+  "mirror_coordinate": "eight angles per axis and role before shuffle",
+  "logical_multiplicity": "four mixer roles",
+  "prior_art_refs": [
+    "PA24"
+  ],
+  "controls": [
+    "independent Monarch mixers",
+    "shared Monarch",
+    "matched pair scales",
+    "mirror",
+    "dense separable mixers"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      283000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      283011,
+      283012,
+      283013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian 16x16 input. Four fixed roles, soft targets over features. Gaussian fan-in Monarch shared stages plus .25 independent fan-in noise, stress independent Monarch. Adam .03 160 steps batch 8 per role, 128 held out per role. Median 21 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "all fp32 weights and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both compact controls on >=2 paired seeds",
+  "failure_gate": "FAIL if no mean improvement over best compact control or above byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Bidirectional synthetic mixing, no causal LM or capacity claim."
+  ]
+}
