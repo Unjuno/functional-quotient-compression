@@ -1,0 +1,3 @@
+# Low rank query retrievers
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/memory.py development and python source/memory.py fresh with NumPy, SciPy and one BLAS thread.
+PA11 motivates MAP and Walsh signs, PA12 superposition and PA13 role-conditioned retrieval. All methods pay the common key bank. Given role and supplied retrievers, fit low rank differences via SVD, including zero reference factors. VSA superposes signed output channels and unbinds after projection. Timings include projection and retrieval. MACs omit sign generation. Synthetic query operators only.
