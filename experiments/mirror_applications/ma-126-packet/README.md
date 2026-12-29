@@ -1,0 +1,3 @@
+# Four candidate beam
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/packet.py development and python source/packet.py fresh with NumPy and SciPy, one CPU thread.
+PA09 motivates Cartesian marginal proposals and PA10 joint proposals. Synthetic categorical proxies with deterministic second token. AR ranks first probabilities once per unique context then expands exact successors. PTP stores those pairs. Step repeats one displacement. Mirror stores three. Target mass counts unique supported pairs only. NLL scores the restricted normalized law with scoring-only smoothing. Timing includes proposal and rescoring, excludes deduplication and metric computation. Candidate token rate is not generated token throughput. All modes pay target state.
