@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-194 · PROMISING · 2026-12-29
+
+MA-194 PROMISING split-interference continual adaptation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-194-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-194-continual/VERIFICATION.json)
+
 ### MA-193 · PROMISING · 2026-12-29
 
 MA-193 PROMISING unused-allocation continual adaptation screen.
