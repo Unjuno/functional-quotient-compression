@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-139",
+  "title": "latent-bank",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5e60f206480b367a65506e8f059a9f64c810a75b",
+  "hypothesis": "Four shared latent distributions plus shifts preserve joint NLL within .001 of explicit and beat unshifted four-centroid quantization by .01 at lower bytes than explicit.",
+  "physical_object": "bank of categorical latent laws",
+  "mirror_coordinate": "bank index plus cyclic permutation per context",
+  "logical_multiplicity": "64 four-path decoders",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR",
+    "independent MTP",
+    "parallel PTP explicit",
+    "four-centroid hard bank",
+    "single centroid with shift"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      139000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      139011,
+      139012,
+      139013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts four distinct four-token paths, each slot random permutation of four distinct symbols from 16. Aligned four Gaussian softmax latent laws with all four shifts each repeated four times shuffled. Private 64 independent laws. Align maxima to index zero then deterministic farthest-first Euclidean Lloyd clustering 20 iterations. Hard bank skips alignment. Store byte indices and byte shifts. Primary aligned mean exact joint NLL with 1e-8 uniform smoothing, TV, validity. 30 batches 4096 balanced contexts including reconstruction."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 bank",
+      "uint8 indices shifts and paths"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if excess <=.001 vs explicit, smaller than explicit and gain >=.01 vs both smaller banks.",
+  "failure_gate": "FAIL if excess >.01 or no savings or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied laws. Ordinary rotation-aware vector quantization equivalent."
+  ]
+}
