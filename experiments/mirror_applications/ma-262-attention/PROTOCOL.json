@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-262",
+  "title": "heads",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "d06f59cbdee350b7947eadf5b1f47d07d4b4adb6",
+  "hypothesis": "Mirror reduces aligned mean soft target NLL by .003 nats vs both BatchEnsemble and tying, within .02 of full at <=50% bytes. Repeating best single Mirror head costs >=.005 nats.",
+  "physical_object": "shared QKV 16x8 each",
+  "mirror_coordinate": "pair rotations on input and output per head and projection",
+  "logical_multiplicity": "four causal heads concatenated as logits",
+  "prior_art_refs": [
+    "PA17"
+  ],
+  "controls": [
+    "full MHA",
+    "tied",
+    "BatchEnsemble input and output gains",
+    "pair gains",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      262000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      262011,
+      262012,
+      262013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs length 6 width 16. Softmax over concatenated 32 logits. Fan-in Gaussian shared teacher projections plus .35 independent fan-in noise, stress independent. Adam .03 160 updates batch 12, 128 held out. Median 21 warm forwards. Collapse each head to four identical copies and take lowest NLL."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 weights and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats all three shared controls by .003 on mean and beats them on >=2 paired seeds",
+  "failure_gate": "FAIL if mean no better than best shared control or above byte cap or collapse no worse else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Fixed budget synthetic soft targets. No LM or capacity claims."
+  ]
+}
