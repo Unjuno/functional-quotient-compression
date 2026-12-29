@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-382 · NOT ESTABLISHED · 2026-12-29
+
+MA-382 NOT ESTABLISHED Signed adapter arithmetic adapter screen.
+
+Synthetic adapter mixtures only. [Report](../../experiments/mirror_applications/ma-382-adapter/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-382-adapter/VERIFICATION.json)
+
 ### MA-380 · PROMISING · 2026-12-29
 
 MA-380 PROMISING Adapter basis fusion adapter screen.

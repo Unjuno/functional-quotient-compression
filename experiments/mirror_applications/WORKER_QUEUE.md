@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-380
+## Current handoff — 2026-12-29, MA-382
+
+MA-382 NOT ESTABLISHED Signed adapter arithmetic adapter screen. Synthetic adapter mixtures only.
+
+MA-384 Mirror-compressed prompt keys and values.
+
+## Previous handoff — 2026-12-29, MA-380
 
 MA-380 PROMISING Adapter basis fusion adapter screen. Synthetic adapter mixtures only.
 
