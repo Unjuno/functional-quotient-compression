@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-090 · PROMISING · 2026-12-29
+
+MA-090 PROMISING factorized depth-role rotation screen.
+
+Synthetic fixed-update mechanism only. [Report](../../experiments/mirror_applications/ma-090-depth/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-090-depth/VERIFICATION.json)
+
 ### MA-089 · NOT ESTABLISHED · 2026-12-29
 
 MA-089 NOT ESTABLISHED pruning misses gain threshold vs merged.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-089
+## Current handoff — 2026-12-29, MA-090
+
+MA-090 PROMISING factorized depth-role rotation screen. Synthetic fixed-update mechanism only.
+
+MA-091 Mirror W_up.
+
+## Previous handoff — 2026-12-29, MA-089
 
 MA-089 NOT ESTABLISHED pruning misses gain threshold vs merged. Synthetic frozen-base mechanism only.
 
