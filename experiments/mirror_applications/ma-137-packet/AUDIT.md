@@ -1,0 +1,1 @@
+Same hashed aligned exports, alternating order, 36 paired repetitions. Post-hoc median 1.1767x PTP contradicts the original 0.9099x timing direction. Retain preregistered FAIL. Speed is unresolved and needs independent controlled timing. No change to quality or storage.
