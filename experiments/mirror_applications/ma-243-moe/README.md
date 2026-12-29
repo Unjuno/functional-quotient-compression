@@ -1,0 +1,4 @@
+# Low-rank routing and compact experts
+PA03 motivates a factorized score matrix. A 12 by 3 by 12 router uses 72 MACs against 144 dense. All conditions choose one of 12 IDs. The compact arms use ID modulo four to select a physical expert. The full controls keep 12 distinct matrices per projection. The teacher has 12 distinct experts with either grouped correlations or independent weights. Training predicts only the residual. The active expert adds 576 MACs. Nonlinear operations, indexing, and view arithmetic enter wall time. Route coverage measures utilization only.
+
+Run PYTHONPATH=source python source/bench.py development then fresh with CPU PyTorch 2.6. Compact arms share initial weights and all arms see the same data. This tests fixed-budget regression, without hardware-specific kernels or LM scale.
