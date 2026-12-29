@@ -1,0 +1,61 @@
+{
+  "experiment_id": "MA-110",
+  "title": "clusters",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "0e1bc881b492aeea0edc97478fabb4a5109ad1d5",
+  "hypothesis": "Cluster rotations transfer within .001 of dense and beat global rotation by .001 at lower bytes than dense.",
+  "physical_object": "tied 128 by 16 embedding",
+  "mirror_coordinate": "eight paired rotation angles per clusters",
+  "logical_multiplicity": "four clusters roles",
+  "prior_art_refs": [
+    "PA13",
+    "https://arxiv.org/abs/1608.05859",
+    "https://arxiv.org/abs/1702.03859"
+  ],
+  "controls": [
+    "tied identity",
+    "additive role vector",
+    "diagonal gain",
+    "rank2 residual",
+    "full orthogonal Procrustes",
+    "dense least squares",
+    "private table with tied fallback",
+    "context-only paired rotation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      110000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      110011,
+      110012,
+      110013
+    ],
+    "locked_before_access": true,
+    "selection": "Four vocabulary contexts. 128 Gaussian base tokens width16. Supplied balanced random partition into four clusters, 24 fit and 8 heldout per cluster per context. Aligned angles uniform [-1,1] per context and cluster vs independent angles per token. Compare per-cluster maps and context-only rotations. Tied output base transpose /4. Score held-out and seen excess NLL. Charge one uint8 cluster ID per token only where used."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 base once",
+      "maps or angles or tables",
+      "header",
+      "uint8 cluster IDs for cluster maps"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess <=.001 plus best full map and beats best cheap including global by .001 using fewer bytes than dense.",
+  "failure_gate": "FAIL if aligned worse than orthogonal by >.005 or no gain over cheap. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic known token correspondence. No novelty or real transfer claim."
+  ]
+}
