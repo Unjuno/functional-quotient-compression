@@ -1,0 +1,60 @@
+{
+  "experiment_id": "MA-222",
+  "title": "selective",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "286a1d3c4168954658be0a44d59b69a8eba3ddb7",
+  "hypothesis": "Aligned NMSE below 1e-6 at <=.7 times model bytes of shared recurrence private readouts, quarter independent state and .01 gain vs pair gains.",
+  "physical_object": "diagonal recurrent state width 32",
+  "mirror_coordinate": "four sets of 16 readout pair rotations",
+  "logical_multiplicity": "four simultaneous readouts",
+  "prior_art_refs": [
+    "PA11",
+    "arXiv:2206.11893",
+    "arXiv:2312.00752"
+  ],
+  "controls": [
+    "independent recurrences",
+    "shared recurrence private readouts",
+    "hard tie first",
+    "equal-byte pair gains",
+    "rank1 residual",
+    "mirror",
+    "folded rotations"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      222000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      222011,
+      222012,
+      222013
+    ],
+    "locked_before_access": true,
+    "selection": "32 sequences length 64 iid Gaussian width 16. Zero initial states, shared input projection B 16x32, decay U(.6,.98). Selective scalar readout via x C.T dotted with state, C shape 32x16. Input-dependent step softplus(x d), decay raised to step and input multiplied by step. Gaussian projections fan-in normalized. Four C matrices with common first and planted uniform [-1,1] row-pair rotations aligned, private iid C and B and decay. Fit relative angles via paired Procrustes, gains via least squares, SVD rank1 vs first. Shared methods use first recurrence. Time 20 warm sequence runs excluding reconstruction. Mean per-role NMSE. Report raw final state bytes, effective state read/write bytes per second, dense MACs and folded cache."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "192 byte header",
+      "fp32 decay B C step weights as applicable",
+      "coordinates and factors",
+      "state reported separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if aligned NMSE >.01 or no model saving over private readouts or no quality gain over gains. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic state-space component only. Shared recurrence alone explains state saving."
+  ]
+}
