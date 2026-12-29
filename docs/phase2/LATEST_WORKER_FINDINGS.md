@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-238 · PROMISING · 2026-12-29
+
+MA-238 PROMISING prefix state space screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-238-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-238-ssm/VERIFICATION.json)
+
 ### MA-237 · NOT ESTABLISHED · 2026-12-29
 
 MA-237 NOT ESTABLISHED tensor-block state space screen.

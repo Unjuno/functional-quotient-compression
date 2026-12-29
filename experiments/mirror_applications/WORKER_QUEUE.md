@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-237
+## Current handoff — 2026-12-29, MA-238
+
+MA-238 PROMISING prefix state space screen. Synthetic operators only.
+
+MA-239 Mirror kernel autotuning.
+
+## Previous handoff — 2026-12-29, MA-237
 
 MA-237 NOT ESTABLISHED tensor-block state space screen. Synthetic operators only.
 
