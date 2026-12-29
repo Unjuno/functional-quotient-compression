@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-377",
+  "title": "Matched architecture generators",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7e975248e5f48ce9fa6b7a83625c683da9431d95",
+  "hypothesis": "Structured sinusoidal generator lowers mean aligned child NMSE by 2% vs equal-byte tanh generator and plain, within 5% of lookup, Spearman >=.9 vs independent specialist ranking.",
+  "physical_object": "32 to 16 nested FFN widths 16 to 112 step 16",
+  "mirror_coordinate": "two learned frequency and phase pairs, sine features and affine output to FiLM",
+  "logical_multiplicity": "seven trained children",
+  "prior_art_refs": [
+    "PA62",
+    "PA05"
+  ],
+  "controls": [
+    "plain",
+    "tanh hypernetwork 1-2-32",
+    "lookup FiLM",
+    "private specialists",
+    "mirror sine 1-2-32"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      377000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      377011,
+      377012,
+      377013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs, width 112 random ReLU teacher, stress tanh output. Adam .01 160 updates batch 64 all seven widths per step. Matched generator initialization. 1024 held out. Median 31 warm forwards. Spearman by width using independent child errors as reference."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 bank and all generator parameters"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats plain and hypernetwork on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement over best of plain and hyper or generator larger than hyper else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic fixed-update regression. Ranking can reflect width alone."
+  ]
+}
