@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-047
+## Current handoff — 2026-12-29, MA-049
+
+MA-049 FAIL on aligned noisy QKV. Synthetic known readout. No exact same-byte claim.
+
+Proceed to MA-050 top-k logical heads.
+
+## Previous handoff — 2026-12-29, MA-047
 
 MA-047 PROMISING on aligned noisy QKV. Synthetic known readout. No exact same-byte claim.
 
