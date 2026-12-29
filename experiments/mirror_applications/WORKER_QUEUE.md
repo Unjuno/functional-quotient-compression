@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-081
+## Current handoff — 2026-12-29, MA-082
+
+MA-082 NOT ESTABLISHED shared rank-four depth screen. Synthetic fixed-update mechanism only.
+
+MA-083 shared attention and depth-conditioned FFN.
+
+## Previous handoff — 2026-12-29, MA-081
 
 MA-081 FAIL stretch matches reciprocal gates. Synthetic fixed-update mechanism only.
 

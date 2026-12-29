@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-082 · NOT ESTABLISHED · 2026-12-29
+
+MA-082 NOT ESTABLISHED shared rank-four depth screen.
+
+Synthetic fixed-update mechanism only. [Report](../../experiments/mirror_applications/ma-082-depth/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-082-depth/VERIFICATION.json)
+
 ### MA-081 · FAIL · 2026-12-29
 
 MA-081 FAIL stretch matches reciprocal gates.
