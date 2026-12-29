@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-321",
+  "title": "tucker",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "dd85339e9b1e17b36aecd80fcba803ae74a1cbef",
+  "hypothesis": "Multiplicative QKV role and head coefficients lower aligned soft NLL by .003 vs additive and tied at <=95% Tucker bytes, within .01 of Tucker. Mean pre-mask asymmetry >.1 and Q=K collapse costs >=.003.",
+  "physical_object": "Tucker matrix bank 16x8 left, four 8x4 cores, 4x8 right",
+  "mirror_coordinate": "product of four-dimensional role and head codes",
+  "logical_multiplicity": "12 QKV matrices across four heads",
+  "prior_art_refs": [
+    "PA35",
+    "PA07"
+  ],
+  "controls": [
+    "full MHA",
+    "ordinary Tucker free coefficients",
+    "Tucker tied QKV",
+    "Tucker additive",
+    "Tucker product"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      321000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      321011,
+      321012,
+      321013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs length 6 width 16. Softmax over concatenated 32 logits. Teacher free Tucker coefficients with role x head Gaussian product plus .1 noise, stress independent dense. Adam .02 200 updates batch 12, 128 held out. Median 21 warm forwards. Replace K by Q and separately force all heads to best one."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 basis factors cores and codes",
+      "materialized KV cache separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both simple controls on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement vs best simple or above cap or asymmetry <=.1 or Q=K no worse else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic fixed budget only. No LM claims."
+  ]
+}
