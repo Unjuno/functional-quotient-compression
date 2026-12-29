@@ -1,0 +1,4 @@
+# MA-075 continual KV extension
+Run PYTHONPATH=source python -m unittest discover -s tests and python source/cache.py development then fresh. NumPy, SciPy, one BLAS thread.
+The first two projections define a frozen center and difference. Appending a role reads only its target projections and frozen state. No previous targets are needed. Independent single-head outputs are replayed after both appends, with NLL on roles three and four. GQA2 and MQA are offline references, not retention controls. Zero drift for offline rows is a placeholder. Hard assignment uses float coefficients for the common decoder and could pack bits.
+Serialized models grow from 2184 to 2700 to 3216 bytes, including 512 B Q/O per role plus 4 B for the coefficient. Cache stays fixed. Prep includes initial projection, evaluation excludes retention checks. Dense MACs include mixing. No joint attention or trained continual learning claim.
