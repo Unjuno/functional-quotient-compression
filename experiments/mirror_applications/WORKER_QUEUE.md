@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-146
+## Current handoff — 2026-12-29, MA-147
+
+MA-147 PROMISING document-views retrieval screen. Synthetic retrieval only.
+
+MA-148 query-document paired Mirror.
+
+## Previous handoff — 2026-12-29, MA-146
 
 MA-146 PROMISING query-bias retrieval screen. Synthetic retrieval only.
 
