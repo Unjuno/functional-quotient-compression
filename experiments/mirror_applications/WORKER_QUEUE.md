@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-068
+## Current handoff — 2026-12-29, MA-069
+
+MA-069 FAIL static folding matches KV. Synthetic analytic export. No GPU bandwidth claim.
+
+MA-070 quantify basis choice under low-bit cache rounding.
+
+## Previous handoff — 2026-12-29, MA-068
 
 MA-068 FAIL gated scoring matches K. Synthetic analytic export. No GPU bandwidth claim.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-069 · FAIL · 2026-12-29
+
+MA-069 FAIL static folding matches KV.
+
+Synthetic analytic export. No GPU bandwidth claim. [Report](../../experiments/mirror_applications/ma-069-kv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-069-kv/VERIFICATION.json)
+
 ### MA-068 · FAIL · 2026-12-29
 
 MA-068 FAIL gated scoring matches K.
