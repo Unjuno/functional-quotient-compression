@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-210
+## Current handoff — 2026-12-29, MA-211
+
+MA-211 FAIL agree distillation screen. Synthetic operators only.
+
+MA-212 View disagreement training.
+
+## Previous handoff — 2026-12-29, MA-210
 
 MA-210 FAIL snapshot distillation screen. Synthetic operators only.
 
