@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-093
+## Current handoff — 2026-12-29, MA-094
+
+MA-094 FAIL threshold equivalent to bias. Synthetic fixed-update mechanism only.
+
+MA-095 Mirror gated-FFN.
+
+## Previous handoff — 2026-12-29, MA-093
 
 MA-093 PROMISING hidden FFN projection screen. Synthetic fixed-update mechanism only.
 

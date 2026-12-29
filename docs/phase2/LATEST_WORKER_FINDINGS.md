@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-094 · FAIL · 2026-12-29
+
+MA-094 FAIL threshold equivalent to bias.
+
+Synthetic fixed-update mechanism only. [Report](../../experiments/mirror_applications/ma-094-ffn/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-094-ffn/VERIFICATION.json)
+
 ### MA-093 · PROMISING · 2026-12-29
 
 MA-093 PROMISING hidden FFN projection screen.
