@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-259 · FAIL · 2026-12-29
+
+MA-259 FAIL unbind context screen.
+
+Synthetic linear maps only. [Report](../../experiments/mirror_applications/ma-259-context/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-259-context/VERIFICATION.json)
+
 ### MA-256 · FAIL · 2026-12-29
 
 MA-256 FAIL cyclic context screen.

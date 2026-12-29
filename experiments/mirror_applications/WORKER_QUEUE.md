@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-256
+## Current handoff — 2026-12-29, MA-259
+
+MA-259 FAIL unbind context screen. Synthetic linear maps only.
+
+MA-262 BatchEnsemble-style rank-one logical heads.
+
+## Previous handoff — 2026-12-29, MA-256
 
 MA-256 FAIL cyclic context screen. Synthetic linear maps only.
 
