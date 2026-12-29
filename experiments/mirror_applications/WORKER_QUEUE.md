@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-166
+## Current handoff — 2026-12-29, MA-167
+
+MA-167 PROMISING quantized-moe quantization screen. Synthetic operators only.
+
+MA-168 Mirror dequantization transform.
+
+## Previous handoff — 2026-12-29, MA-166
 
 MA-166 PROMISING quantized-lora quantization screen. Synthetic operators only.
 
