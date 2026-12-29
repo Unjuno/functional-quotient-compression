@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-188 · FAIL · 2026-12-29
+
+MA-188 FAIL new-skill continual adaptation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-188-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-188-continual/VERIFICATION.json)
+
 ### MA-187 · PROMISING · 2026-12-29
 
 MA-187 PROMISING new-domain continual adaptation screen.
