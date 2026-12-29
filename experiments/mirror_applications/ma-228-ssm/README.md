@@ -1,0 +1,3 @@
+# Short and long memory
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/scan.py development and python source/scan.py fresh with one BLAS thread and NumPy.
+HiPPO and Zamba motivate comparing multiple time scales and shared recurrent components. PA11 motivates addressed reads. This synthetic component uses two exponential averages and four mixtures. A single width-32 trace and two traces are compared with four independent pairs. Basis stores both coefficients, Mirror reconstructs the complement. All single traces use least squares on impulse responses. Timing includes mean input reduction. State throughput counts one read and write per step, not measured hardware bandwidth. Scalar products count recurrence and readout only.
