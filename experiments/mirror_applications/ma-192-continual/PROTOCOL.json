@@ -1,0 +1,64 @@
+{
+  "experiment_id": "MA-192",
+  "title": "consolidation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1f0a3d4d7f0b5da7a147aa6349322de909e161c9",
+  "hypothesis": "Consolidated aligned NMSE within .001 of private full and .01 better than equal-byte pair gains at <=30 percent of private full bytes.",
+  "physical_object": "32x32 shared linear map",
+  "mirror_coordinate": "16 output angles per task",
+  "logical_multiplicity": "four sequential domains",
+  "prior_art_refs": [
+    "PA05",
+    "PA06",
+    "arXiv:2106.09685"
+  ],
+  "controls": [
+    "full Adam reset",
+    "full Adam carry",
+    "full replay",
+    "private full",
+    "private rank2 LoRA",
+    "seeded generated rank2 diagonal",
+    "joint backbone and current angles",
+    "joint replay",
+    "lock backbone after task one",
+    "posthoc mean plus pair gains",
+    "posthoc first plus rotations",
+    "posthoc aligned average plus rotations"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      192000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      192011,
+      192012,
+      192013
+    ],
+    "locked_before_access": true,
+    "selection": "Four Gaussian tasks with lognormal channel std log sigma .5. Aligned teacher common Gaussian backbone plus independent uniform [-1,1] output pair rotations. Private iid Gaussian teachers. Starting backbone teacher base plus .2 scaled independent noise. Gaussian weights std 1/sqrt(32). 80 Adam .03 steps per task batch64 MSE, reset except carry. Replay replaces last 32 examples with uniform samples from first 64 pairs per previous task. Past angles frozen. Lock freezes backbone after first. Test 512 per task. Final mean NMSE and signed final minus acquisition NMSE over first three tasks, 50 warm inference calls. After four full maps, estimate per-pair angles against first by dot and cross sums. Undo rotations and average then refit angles once. Compare first-only anchor and least squares pair gains against mean. Report training bank separately."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with seeded basis metadata",
+      "fp32 weights and task codes",
+      "optimizer tensor and training replay bytes separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if excess >.01 or no gain over pair gains or no saving. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known task ID. Fixed updates only. Synthetic."
+  ]
+}
