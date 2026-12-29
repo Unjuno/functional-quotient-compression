@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-104",
+  "title": "before",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1b77a822cb680cd250a0c9d99a83e5de3844b6e0",
+  "hypothesis": "Shared rank-four residual matches private rank four within .001 aligned excess and improves rank one by .001 with fewer bytes than private rank four.",
+  "physical_object": "8-16-8 GELU FFN",
+  "mirror_coordinate": "four shared residual directions with role diagonal coefficients before GELU",
+  "logical_multiplicity": "four roles",
+  "prior_art_refs": [
+    "PA04",
+    "PA06"
+  ],
+  "controls": [
+    "untied residual matrix",
+    "tied",
+    "rank1 LoRA",
+    "rank4 LoRA",
+    "input generated diagonal on same basis",
+    "static channel gain"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      104000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      104011,
+      104012,
+      104013
+    ],
+    "locked_before_access": true,
+    "selection": "Freeze and pay teacher base W_up and W_down. Add x A diag(role) B at specified position, compare private xAB at same position. Gaussian weights fan-in std. Aligned role coefficients uniform [-1,1] and independent residual matrix negative. All adapters zero output initially. Fit MSE 200 Adam steps lr .03 on 128 Gaussian inputs, evaluate teacher excess NLL and hidden and output variance on 512 new inputs. Report MACs per role, latency for all four."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all fp32 tensors including frozen projections",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean excess <=.001 plus best of rank4, generated and untied, beats rank1 by .001, smaller than rank4 and generated.",
+  "failure_gate": "FAIL if worse than rank4 by >.005 or no improvement over rank1. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Fixed updates, synthetic shared basis; no uniqueness claim."
+  ]
+}
