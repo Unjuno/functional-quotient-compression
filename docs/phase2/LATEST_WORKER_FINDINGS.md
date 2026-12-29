@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-298 · FAIL · 2026-12-29
+
+MA-298 FAIL retention continual screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-298-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-298-continual/VERIFICATION.json)
+
 ### MA-295 · PROMISING · 2026-12-29
 
 MA-295 PROMISING soup merge screen.

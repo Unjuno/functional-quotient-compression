@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-295
+## Current handoff — 2026-12-29, MA-298
+
+MA-298 FAIL retention continual screen. Synthetic regression only.
+
+MA-300 Mirror sparse-subspace router with shared codebook.
+
+## Previous handoff — 2026-12-29, MA-295
 
 MA-295 PROMISING soup merge screen. Synthetic regression only.
 
