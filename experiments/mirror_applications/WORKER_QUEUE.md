@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-336
+## Current handoff — 2026-12-29, MA-339
+
+MA-339 PROMISING Aligned task delta composition merge screen. Synthetic task reconstruction only.
+
+MA-340 group-addressed packet branches.
+
+## Previous handoff — 2026-12-29, MA-336
 
 MA-336 PROMISING SO2 attention screen. Synthetic SO2 regression only.
 
