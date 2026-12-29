@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-317
+## Current handoff — 2026-12-29, MA-321
+
+MA-321 PROMISING tucker attention screen. Synthetic soft targets only.
+
+MA-323 TT-core logical experts.
+
+## Previous handoff — 2026-12-29, MA-317
 
 MA-317 FAIL routing intrinsic screen. Synthetic regression only.
 

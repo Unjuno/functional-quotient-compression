@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-321 · PROMISING · 2026-12-29
+
+MA-321 PROMISING tucker attention screen.
+
+Synthetic soft targets only. [Report](../../experiments/mirror_applications/ma-321-attention/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-321-attention/VERIFICATION.json)
+
 ### MA-317 · FAIL · 2026-12-29
 
 MA-317 FAIL routing intrinsic screen.
