@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-343
+## Current handoff — 2026-12-29, MA-345
+
+MA-345 PROMISING Circular client interpolation federated screen. Synthetic client interpolation only.
+
+MA-347 holographically compressed client-code bank.
+
+## Previous handoff — 2026-12-29, MA-343
 
 MA-343 PROMISING Product-space aggregation federated screen. Synthetic client updates only.
 

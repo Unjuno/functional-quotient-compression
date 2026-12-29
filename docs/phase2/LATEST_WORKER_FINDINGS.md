@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-345 · PROMISING · 2026-12-29
+
+MA-345 PROMISING Circular client interpolation federated screen.
+
+Synthetic client interpolation only. [Report](../../experiments/mirror_applications/ma-345-fed/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-345-fed/VERIFICATION.json)
+
 ### MA-343 · PROMISING · 2026-12-29
 
 MA-343 PROMISING Product-space aggregation federated screen.
