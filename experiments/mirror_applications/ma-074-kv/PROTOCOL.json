@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-074",
+  "title": "KV",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b4bfd5c8276bf83cf1bd356af9ff756b3b38bfa5",
+  "hypothesis": "Two physical memory banks with continuous coordinates improve excess NLL by .001 over best hard two-bank grouping within 16 extra model bytes.",
+  "physical_object": "Grouped fp32 KV projection and cache",
+  "mirror_coordinate": "one scalar per head on a centered KV line",
+  "logical_multiplicity": "four query roles",
+  "prior_art_refs": [
+    "PA07",
+    "PA08"
+  ],
+  "controls": [
+    "MHA",
+    "MQA",
+    "GQA2",
+    "best partition of four heads into two groups"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      74000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      74011,
+      74012,
+      74013
+    ],
+    "locked_before_access": true,
+    "selection": "128 queries width16, four heads width4 and 64 memory tokens. Aligned K,V share coordinates [-1,-.33,.33,1] on random affine line or are independent. Fit centered rank-one PCA on joint KV projections. Compare all seven partitions by minimum joint projection squared error, charging four fp32 indicators with same decoder. Equal pooled weight. This is ordinary affine mixing."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "model including coordinates",
+      "cache",
+      "headers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if pooled improvement >=.001 over best partition with same cache and <=16 extra model bytes.",
+  "failure_gate": "FAIL if no gain or larger budget. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Frozen synthetic teacher, analytic export. Effective cache bandwidth is not hardware traffic."
+  ]
+}
