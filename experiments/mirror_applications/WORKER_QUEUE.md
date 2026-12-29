@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-107
+## Current handoff — 2026-12-29, MA-108
+
+MA-108 PROMISING modality held-out transfer screen. Synthetic lookup transfer only.
+
+MA-109 input Mirror plus inverse LM-head Mirror.
+
+## Previous handoff — 2026-12-29, MA-107
 
 MA-107 PROMISING language held-out transfer screen. Synthetic lookup transfer only.
 

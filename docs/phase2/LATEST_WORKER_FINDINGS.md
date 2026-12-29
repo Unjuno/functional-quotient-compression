@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-108 · PROMISING · 2026-12-29
+
+MA-108 PROMISING modality held-out transfer screen.
+
+Synthetic lookup transfer only. [Report](../../experiments/mirror_applications/ma-108-embedding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-108-embedding/VERIFICATION.json)
+
 ### MA-107 · PROMISING · 2026-12-29
 
 MA-107 PROMISING language held-out transfer screen.
