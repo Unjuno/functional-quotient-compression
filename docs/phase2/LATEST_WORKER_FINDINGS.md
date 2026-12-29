@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-146 · PROMISING · 2026-12-29
+
+MA-146 PROMISING query-bias retrieval screen.
+
+Synthetic retrieval only. [Report](../../experiments/mirror_applications/ma-146-memory/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-146-memory/VERIFICATION.json)
+
 ### MA-145 · NOT ESTABLISHED · 2026-12-29
 
 MA-145 NOT ESTABLISHED retriever-views retrieval screen.
