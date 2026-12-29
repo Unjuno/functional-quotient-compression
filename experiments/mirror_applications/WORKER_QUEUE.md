@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-194
+## Current handoff — 2026-12-29, MA-195
+
+MA-195 PROMISING merge-similar continual adaptation screen. Synthetic operators only.
+
+MA-196 Mirror birth/death pruning.
+
+## Previous handoff — 2026-12-29, MA-194
 
 MA-194 PROMISING split-interference continual adaptation screen. Synthetic operators only.
 
