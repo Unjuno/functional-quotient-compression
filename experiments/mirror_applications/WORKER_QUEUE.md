@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-233
+## Current handoff — 2026-12-29, MA-234
+
+MA-234 NOT ESTABLISHED int8 state space screen. Synthetic operators only.
+
+MA-235 View grouping for GEMM.
+
+## Previous handoff — 2026-12-29, MA-233
 
 MA-233 PROMISING lazy state space screen. Synthetic operators only.
 
