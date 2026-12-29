@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-088
+## Current handoff — 2026-12-29, MA-089
+
+MA-089 NOT ESTABLISHED pruning misses gain threshold vs merged. Synthetic frozen-base mechanism only.
+
+MA-090 factorized block-role by depth view.
+
+## Previous handoff — 2026-12-29, MA-088
 
 MA-088 FAIL linear depth extrapolation matches generated gate. Synthetic frozen-base mechanism only.
 

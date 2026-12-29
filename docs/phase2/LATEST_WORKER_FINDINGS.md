@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-089 · NOT ESTABLISHED · 2026-12-29
+
+MA-089 NOT ESTABLISHED pruning misses gain threshold vs merged.
+
+Synthetic frozen-base mechanism only. [Report](../../experiments/mirror_applications/ma-089-depth/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-089-depth/VERIFICATION.json)
+
 ### MA-088 · FAIL · 2026-12-29
 
 MA-088 FAIL linear depth extrapolation matches generated gate.
