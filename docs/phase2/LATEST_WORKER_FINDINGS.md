@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-398 · PROMISING · 2026-12-29
+
+MA-398 PROMISING Functional embedding compaction embedding screen.
+
+Synthetic token prediction only. [Report](../../experiments/mirror_applications/ma-398-embedding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-398-embedding/VERIFICATION.json)
+
 ### MA-396 · PROMISING · 2026-12-29
 
 MA-396 PROMISING Token class rotation embedding screen.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-396
+## Current handoff — 2026-12-29, MA-398
+
+MA-398 PROMISING Functional embedding compaction embedding screen. Synthetic token prediction only.
+
+MA-400 independent component checks before architecture x expert x time composition.
+
+## Previous handoff — 2026-12-29, MA-396
 
 MA-396 PROMISING Token class rotation embedding screen. Synthetic token prediction only.
 
