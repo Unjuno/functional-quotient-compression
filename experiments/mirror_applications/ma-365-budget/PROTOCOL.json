@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-365",
+  "title": "Depth-calibrated continuation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "58dcd47f850114e63672eddc4770ffa39b610693",
+  "hypothesis": "Depth-specific temperature of shared confidence improves reached-exit ECE by .005 vs shared and raw, within .01 ECE and accuracy of independent heads, mean depth <=3.5, fewer router bytes than independent.",
+  "physical_object": "Four sequential Gaussian evidence increments, shared binary accumulator and sign readout",
+  "mirror_coordinate": "depth scale on common learned logit of correctness",
+  "logical_multiplicity": "three early exit policies",
+  "prior_art_refs": [
+    "PA50"
+  ],
+  "controls": [
+    "raw sigmoid margin",
+    "shared logistic",
+    "shared plus depth bias",
+    "independent logistic",
+    "full depth",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      365000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      365011,
+      365012,
+      365013
+    ],
+    "locked_before_access": true,
+    "selection": "Balanced in expectation binary labels +/-1. Independent unit Gaussian increments with signed means .25,.5,1,1.5 aligned and .65 constant stress. Accumulate unweighted. Fit confidence on absolute margin to current correctness by BCE Adam .05 250 full steps on 4096 trajectories. Audit 8192. Exit at .85 else force fourth. ECE 15 equal bins over reached decisions depths 1-3, also accepted early. Median 21 warm forwards with active subset."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with fixed accumulator, readout, threshold",
+      "FP32 head coefficients"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and improves ECE vs raw and shared on >=2 seeds",
+  "failure_gate": "FAIL if no mean ECE improvement over better of shared and raw or accuracy loss >.02 vs independent or no byte savings vs independent else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic sequential classifier only. No Transformer latency claims."
+  ]
+}
