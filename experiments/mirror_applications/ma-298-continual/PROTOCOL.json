@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-298",
+  "title": "retention",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ed23b937a282310d6d6dee4b10b9eb61cccdddb5",
+  "hypothesis": "Phase superposition retains >=99% old-task top1 decisions and NMSE <=.001 at <=60% exact sparse bytes while beating sign and int8 retention.",
+  "physical_object": "eight frozen 64x16 sparse linear expert deltas, eight selected input rows per task",
+  "mirror_coordinate": "seeded task phase per packed local row, sum across tasks in eight slots",
+  "logical_multiplicity": "eight task experts",
+  "prior_art_refs": [
+    "PA30",
+    "PA16"
+  ],
+  "controls": [
+    "exact sparse",
+    "int8 per task",
+    "real sign sum",
+    "complex phase sum",
+    "exact dense scatter with private collision table"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      298000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      298011,
+      298012,
+      298013
+    ],
+    "locked_before_access": true,
+    "selection": "Post-discovery synthetic blocks. Task-specific utility top eight from Gaussian candidate row norms with 10x boost on disjoint eight-row regions, stress same boosted region. Freeze and evaluate after 2/4/8 tasks on 256 Gaussian queries each prior task, final primary oldest seven pooled. Median 21 warm reads including reconstruction."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header incl seed",
+      "uint8 row indices",
+      "fp32 rows or complex64 sum or int8 rows with scale"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met",
+  "failure_gate": "FAIL if below 99% retention or exceeds byte cap or no improvement vs sign and int8 else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known task IDs, post-discovery screen only. No SETA training replication."
+  ]
+}
