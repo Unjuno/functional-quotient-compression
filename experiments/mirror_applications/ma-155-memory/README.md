@@ -1,0 +1,3 @@
+# Online role allocation
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/memory.py development and python source/memory.py fresh with NumPy, SciPy and one BLAS thread.
+PA11 motivates MAP and Walsh signs, PA12 superposition and PA13 role-specific lookup. Appends consume only previous bytes and next keys. Task ID supplied. Exact dedup compares paired rows to initial memory. Sign-only drops exceptions. Mirror stores exact replacement rows and packed masks. Write time includes serialization. Read timing includes reconstruction. MACs count dot products only. Updates count bank writes. Query noise is fixed across stages. Synthetic keys only.
