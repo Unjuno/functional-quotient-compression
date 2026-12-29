@@ -1,0 +1,3 @@
+# Shared latent law bank
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/packet.py development and python source/packet.py fresh with NumPy and SciPy, one CPU thread.
+PA09 motivates marginal heads and PA10 shared randomness. AR looks up a suffix from first symbol. PTP samples one of four supplied paths using a context-specific law. Mirror rotates each law to put the maximum first and clusters into four centroids. Exact path mass gives TV by one minus overlap and scoring-only smoothed NLL. CDF counts omit indexing. Timing includes decoding and RNG. Run PYTHONPATH=source python audit.py for the secondary exact row dictionary. Synthetic laws only.
