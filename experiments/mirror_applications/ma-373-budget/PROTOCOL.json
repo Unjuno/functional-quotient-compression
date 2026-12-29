@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-373",
+  "title": "Nested FFN gain placement",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "8ce10423f5cfef851f52f63d4316b01e1f8fc204",
+  "hypothesis": "Width-specific gains on first 16 neurons lower mean aligned NMSE by 2% vs plain, scalar and last 16 at equal bytes to tail and <=103% of plain. Neutralizing gains increases NMSE by at least 1%.",
+  "physical_object": "32 to 16 nested ReLU FFN widths 16/32/64/128",
+  "mirror_coordinate": "16 prefix gains per width",
+  "logical_multiplicity": "four widths",
+  "prior_art_refs": [
+    "PA53"
+  ],
+  "controls": [
+    "plain nested",
+    "scalar per width",
+    "tail last 16 gains",
+    "all active gains",
+    "independent specialists",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      373000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      373011,
+      373012,
+      373013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs. Frozen Gaussian fan-in scaled width 128 teacher, stress tanh of teacher. All widths jointly trained by Adam .01 250 steps batch 64. 1024 held out. Median 51 warm forwards. Utilization by normalized participation ratio of per-neuron mean squared contribution. Disable learned gains at evaluation."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 bank including only active gain parameters"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats plain scalar and tail on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement over best of plain scalar tail or above size cap or neutralization does not hurt else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic fixed-update regression. No LM claims."
+  ]
+}
