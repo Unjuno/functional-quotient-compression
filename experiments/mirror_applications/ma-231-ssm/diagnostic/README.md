@@ -1,1 +1,2 @@
 Secondary MA-230 timing ablation. Run PYTHONPATH=source python diagnostic/compare.py with one BLAS thread. Three new seeds, randomized 100 rounds after ten warmups, same C call and output buffer. Columns one and two passes. Test whether one pass retains >=10 percent time reduction.
+Mean of medians 147.91 vs 161.32 microseconds. One pass saved 8.31 percent, below the secondary threshold. The larger NumPy comparison also changes implementation and allocation. Primary results unchanged.
