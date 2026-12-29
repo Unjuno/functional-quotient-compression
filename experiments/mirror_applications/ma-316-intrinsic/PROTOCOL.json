@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-316",
+  "title": "dynamic",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b0a25376b16da91307cb09d68355fdb32613ab08",
+  "hypothesis": "Context angles for four coordinate pairs lower aligned residual NMSE >=10% vs direct hypernetwork and rank two generation at <=50% direct state bytes and no higher total model bytes.",
+  "physical_object": "PCG64 seeded eight Gaussian 16 square residual directions",
+  "mirror_coordinate": "four generated angles expanded to cos/sin code pairs",
+  "logical_multiplicity": "one dynamic map per context",
+  "prior_art_refs": [
+    "PA33",
+    "PA25",
+    "PA05"
+  ],
+  "controls": [
+    "static coordinate",
+    "8-32-8 tanh hypernetwork",
+    "8-32-64 rank two generator",
+    "four scalar fixed-axis gains",
+    "four angles"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      316000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      316011,
+      316012,
+      316013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian context width 8. Aligned teacher four linear phase projections scaled by inverse sqrt width with .1 independent linear amplitude variation. Stress unrestricted eight linear coordinates. Gaussian inputs 8 per context. Adam .015 240 steps batch 32 contexts. 256 unseen contexts. Median 21 warm end-to-end evaluations."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with basis seed",
+      "fp32 generator parameters and separate per-context generated state"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats gain on mean and direct on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement over direct or gain or above either cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic residual maps only. State means minimal emitted code, report expanded temporary separately."
+  ]
+}
