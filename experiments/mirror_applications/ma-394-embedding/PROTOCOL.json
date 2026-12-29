@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-394",
+  "title": "Adaptive embedding role tying",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9a2f4900c81fa176fc979e4fa876651016c50ce4",
+  "hypothesis": "Output pair rotation and scale lowers aligned NLL by .01 vs exact and gain tying, within .02 of untied and separate projection, <=60% untied bytes.",
+  "physical_object": "96-token adaptive bigram with bands 32x16 and 64x4 projected to 16",
+  "mirror_coordinate": "eight output pair angles and scales per band",
+  "logical_multiplicity": "input and output roles",
+  "prior_art_refs": [
+    "PA60"
+  ],
+  "controls": [
+    "exact tying",
+    "channel gain",
+    "separate projection shared rows",
+    "untied adaptive",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      394000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      394011,
+      394012,
+      394013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian embedding rows and fan-in scaled projections. Teacher output rotates projected input pairs uniform [-1.5,1.5] radians with scales uniform [.7,1.3], iid .05 noise. Stress independent adaptive tables. Exact soft targets from dot products /4. Adam .025 300 full steps with .75 head .25 tail mass uniform within band. Median 31 warm one-token full vocabulary forwards including reconstruction."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 rows and projections plus all role parameters"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both tying controls on >=2 seeds",
+  "failure_gate": "FAIL if no improvement over best simple tying or exceeds byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic adaptive inputs with flat softmax. No hierarchical speed or LM claims."
+  ]
+}
