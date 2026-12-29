@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-185",
+  "title": "superposed-expert-codes",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "fd87a89cba71e6af0c189d655cf53e3899518986",
+  "hypothesis": "HRR recovers aligned experts below .01 NMSE at <=30% of independent model bytes and beats MAP and Hadamard by .01.",
+  "physical_object": "64x32 fp32 expert bank",
+  "mirror_coordinate": "bundle",
+  "logical_multiplicity": "four experts",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "untied",
+    "tied",
+    "rank1",
+    "map",
+    "hadamard",
+    "correlation",
+    "compact"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      185000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      185011,
+      185012,
+      185013
+    ],
+    "locked_before_access": true,
+    "selection": "Four Gaussian 64x32 experts with only first 16 rows active aligned or iid private. 256 Gaussian inputs per expert. Compact stores active rows. Tied average and rank1 SVD residual controls. MAP Hadamard HRR encode each transposed expert along width 64 and sum. Jointly decode all roles with pseudoinverse of 64 stacked active encoding rows rcond 1e-6 then zero pad. Include independent masked HRR shrink 4/7. Primary aligned mean activation NMSE. Time 50 decode plus forward calls excluding key setup."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with key seed",
+      "fp32 bank or bundle or compact rows and factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if error >.05 or no saving or no gain over best MAP or Hadamard. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known support. Compact slots control."
+  ]
+}
