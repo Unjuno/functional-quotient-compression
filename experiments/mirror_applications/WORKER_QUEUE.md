@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-279
+## Current handoff — 2026-12-29, MA-280
+
+MA-280 NOT ESTABLISHED kronecker adapter screen. Synthetic regression only.
+
+MA-281 Kronecker Mirror expert views.
+
+## Previous handoff — 2026-12-29, MA-279
 
 MA-279 FAIL composition adapter screen. Synthetic regression only.
 
