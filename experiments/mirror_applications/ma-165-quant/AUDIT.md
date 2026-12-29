@@ -1,0 +1,1 @@
+Secondary audit on five new seeds with fixed locations and paired perturbations. As replacement standard deviation increases from 1 to 4, unchanged-entry MSE rises from .01149 to .02960 for independent row quantization but remains near .0114 with sparse replacement. This supports row-scale inflation as one mechanism. Ordinary sparse coding suffices.
