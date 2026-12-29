@@ -1,0 +1,62 @@
+{
+  "experiment_id": "MA-217",
+  "title": "OOD",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "3eeb4b21208e8a6e82296547fe7dad3a0374bc55",
+  "hypothesis": "Masked rotation JS OOD AUROC exceeds both own entropy and plain mask JS by .01 and is within .02 of independent JS at fewer bytes.",
+  "physical_object": "16-16-8 ReLU classifier",
+  "mirror_coordinate": "omit one distinct contiguous four-feature block per member, then rotate logit pairs",
+  "logical_multiplicity": "four bootstrap students",
+  "prior_art_refs": [
+    "PA09",
+    "PA10",
+    "arXiv:1612.01474"
+  ],
+  "controls": [
+    "single pooled",
+    "single pooled same total examples",
+    "independent students",
+    "four heads",
+    "rank1",
+    "pair gains",
+    "temperature",
+    "mirror",
+    "deterministic input masks",
+    "masks plus pair logit gains",
+    "masks plus rotations"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      217000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      217011,
+      217012,
+      217013
+    ],
+    "locked_before_access": true,
+    "selection": "16 Gaussian features. Fan-in Gaussian 16-32-8 ReLU teacher logits times two. 512 unique training inputs, sampled hard labels. Stress 128. Four fixed bootstrap pools, 200 shared Adam .02 steps batch64 per member. Pooled single draws from original pool at 64 or 256 per update. Test 2048 new inputs. Report ensemble KL vs teacher, expected ECE 10 bins, JS. Warm 50 calls. Uncertainty AUROC via per-example JS or entropy for detecting argmax disagreement with teacher. Shared test corruption adds independent Gaussian noise std 2 to one uniformly sampled contiguous block of four features per example. Score KL against clean teacher. OOD positives are corrupted inputs, negatives clean. Compare JS, entropy and maximum block squared norm AUROC. Aligned means primary 512-example setting."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header and all fp32 tensors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if no gain, gap to independent >.05 or no saving. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Fixed-budget synthetic classification. No causal LM claim."
+  ],
+  "metric": "ood"
+}
