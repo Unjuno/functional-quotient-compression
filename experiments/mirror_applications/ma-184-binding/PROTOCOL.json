@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-184",
+  "title": "holographic-address",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "777dbad9c3d4ab9092b2e3d57637a0e31764a108",
+  "hypothesis": "HRR recovers aligned experts below .01 NMSE at <=30% of independent model bytes and beats MAP and Hadamard by .01.",
+  "physical_object": "64x32 fp32 expert bank",
+  "mirror_coordinate": "address",
+  "logical_multiplicity": "four experts",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "untied",
+    "tied",
+    "rank1",
+    "map",
+    "hadamard",
+    "correlation",
+    "compact"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      184000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      184011,
+      184012,
+      184013
+    ],
+    "locked_before_access": true,
+    "selection": "Four Gaussian 64x32 experts with only first 16 rows active aligned or iid private. 256 Gaussian inputs per expert. Compact stores active rows. Tied average and rank1 SVD residual controls. MAP Hadamard HRR encode each transposed expert along width 64 and sum. Read one expert per batch by role inverse, mask to first 16 rows and apply optimal iid shrink 4/7. Time all four reads. Primary aligned mean activation NMSE. Time 50 decode plus forward calls excluding key setup."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with key seed",
+      "fp32 bank or bundle or compact rows and factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if error >.05 or no saving or no gain over best MAP or Hadamard. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Known support. Compact slots control."
+  ]
+}
