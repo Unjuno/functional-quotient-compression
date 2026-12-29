@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-109 · FAIL · 2026-12-29
+
+MA-109 FAIL inverse rotated tying equivalence.
+
+Synthetic lookup transfer only. [Report](../../experiments/mirror_applications/ma-109-embedding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-109-embedding/VERIFICATION.json)
+
 ### MA-108 · PROMISING · 2026-12-29
 
 MA-108 PROMISING modality held-out transfer screen.

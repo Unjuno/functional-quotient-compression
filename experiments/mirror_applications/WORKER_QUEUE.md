@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-108
+## Current handoff — 2026-12-29, MA-109
+
+MA-109 FAIL inverse rotated tying equivalence. Synthetic lookup transfer only.
+
+MA-110 Mirror vocabulary clusters.
+
+## Previous handoff — 2026-12-29, MA-108
 
 MA-108 PROMISING modality held-out transfer screen. Synthetic lookup transfer only.
 
