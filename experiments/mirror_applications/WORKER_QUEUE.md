@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-056
+## Current handoff — 2026-12-29, MA-057
+
+MA-057 PROMISING on aligned noisy O. Synthetic known QKV. No exact same-byte claim.
+
+Proceed to MA-058 temperature views.
+
+## Previous handoff — 2026-12-29, MA-056
 
 MA-056 PROMISING on aligned noisy QKV. Synthetic known readout. No exact same-byte claim.
 
