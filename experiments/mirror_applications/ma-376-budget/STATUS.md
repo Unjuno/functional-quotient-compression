@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-376
+H Quadratic output FiLM from continuous width coordinate lowers unseen midpoint NMSE by 2% vs plain, affine and linearly interpolated table, within 5% of all-width training and smaller than table.
+T [376011, 376012, 376013]. Midpoint NMSE quadratic 0.187251, affine 0.186082, table 0.185846, plain 0.184067, oracle 0.158791. 22016 vs table 22144 B. Means by model and width (aligned NMSE, stress NMSE, bank bytes, MACs/example, us per 1024) {('affine', 16): (0.2803216, 0.3049766, 21888, 768, 53.9889988), ('affine', 32): (0.2431561, 0.2738307, 21888, 1536, 62.0623347), ('affine', 48): (0.1685273, 0.1935507, 21888, 2304, 75.7530009), ('affine', 64): (0.1708368, 0.1996472, 21888, 3072, 104.1249998), ('affine', 80): (0.138206, 0.1662808, 21888, 3840, 101.362999), ('affine', 96): (0.1442533, 0.1726733, 21888, 4608, 149.5910001), ('affine', 112): (0.1244733, 0.1540515, 21888, 5376, 156.8706684), ('mirror', 16): (0.2792972, 0.3066196, 22016, 768, 60.3583333), ('mirror', 32): (0.2479, 0.278723, 22016, 1536, 71.724667), ('mirror', 48): (0.1679415, 0.1945116, 22016, 2304, 95.633665), ('mirror', 64): (0.1707945, 0.2020996, 22016, 3072, 103.8770012), ('mirror', 80): (0.1377689, 0.1671039, 22016, 3840, 119.5560011), ('mirror', 96): (0.1430572, 0.1764431, 22016, 4608, 132.4850018), ('mirror', 112): (0.1245842, 0.154731, 22016, 5376, 177.7173347), ('oracle', 16): (0.2953336, 0.3230549, 22528, 768, 51.9696672), ('oracle', 32): (0.2012685, 0.2256173, 22528, 1536, 74.079333), ('oracle', 48): (0.1665337, 0.190801, 22528, 2304, 89.7369997), ('oracle', 64): (0.1476607, 0.1743354, 22528, 3072, 107.7410003), ('oracle', 80): (0.1361035, 0.1636492, 22528, 3840, 123.116001), ('oracle', 96): (0.1274442, 0.1566624, 22528, 4608, 117.3936665), ('oracle', 112): (0.1229007, 0.1527362, 22528, 5376, 166.6416671), ('plain', 16): (0.3037362, 0.3326525, 21632, 768, 24.6320002), ('plain', 32): (0.2423927, 0.2744579, 21632, 1536, 34.8140008), ('plain', 48): (0.1680781, 0.1964526, 21632, 2304, 48.8533345), ('plain', 64): (0.1650435, 0.1970845, 21632, 3072, 61.907666), ('plain', 80): (0.1429611, 0.175822, 21632, 3840, 70.1593332), ('plain', 96): (0.1447654, 0.1795099, 21632, 4608, 83.7783336), ('plain', 112): (0.1335263, 0.1689519, 21632, 5376, 95.4696673), ('table', 16): (0.2754638, 0.3012441, 22144, 768, 52.762333), ('table', 32): (0.2596728, 0.2881168, 22144, 1536, 66.2289992), ('table', 48): (0.165185, 0.1909083, 22144, 2304, 87.673999), ('table', 64): (0.1643413, 0.192456, 22144, 3072, 99.121331), ('table', 80): (0.1350466, 0.1637949, 22144, 3840, 114.1403336), ('table', 96): (0.1335249, 0.1645482, 22144, 4608, 136.9453324), ('table', 112): (0.1217237, 0.1529209, 22144, 5376, 142.0413343)}.
+D FAIL on CPU.
+C Smooth output calibration cannot change which hidden units are shared. The oracle uses more forward passes.
+U Held-out depths, operators and language modeling.
