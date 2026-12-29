@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-084",
+  "title": "Q",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4c17a2e6d225576593ea7612cfd164ca9fa25ad5",
+  "hypothesis": "Conjugating Q recovers aligned teachers within .001 of independent depth and beats simpler shared controls at <=80% independent bytes.",
+  "physical_object": "one width8 causal attention plus tanh FFN block",
+  "mirror_coordinate": "four paired rotations per layer on Q",
+  "logical_multiplicity": "four steps",
+  "prior_art_refs": [
+    "PA01",
+    "PA06"
+  ],
+  "controls": [
+    "untied target projection",
+    "tied",
+    "rank1 static LoRA",
+    "input-conditioned diagonal gains",
+    "static gains"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      84000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      84011,
+      84012,
+      84013
+    ],
+    "locked_before_access": true,
+    "selection": "Four layers. One causal head width8, 6 tokens. Residual scales .4 each. Freeze and charge five common 8x8 teacher matrices. Only Q varies. Independent random or aligned via paired conjugation angles uniform [-1,1]. All teacher weights Gaussian sd 1/sqrt(8). Fit teacher-forced layer MSE on 32 Gaussian sequences 200 Adam steps lr .03. Evaluate composed final all-token excess NLL and drop-last utility on 128 new sequences. Shared initial projection. Generated gain uses shared input map plus layer bias."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "all fp32 tensors including frozen matrices",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean excess <=.001 plus untied and <=80% of best shared control and bytes <=80% untied.",
+  "failure_gate": "FAIL if aligned mean >= best shared or exceeds byte limit, otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic fixed-update mechanism, no LM or capacity claim."
+  ]
+}
