@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-339",
+  "title": "Aligned task delta composition",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "edc39aadfdeb335270366f3454cc448acb5e24ce",
+  "hypothesis": "Aligned mean plus two task PCA directions reduces mean task NMSE by .01 vs aligned mean, TIES, unaligned PCA and rank-one per-task residual, at <=45% bank bytes. Worst task NMSE below .05.",
+  "physical_object": "Eight permuted 16-32-8 ReLU MLPs",
+  "mirror_coordinate": "Hungarian match to common reference then shared flattened delta SVD with two coefficients per task",
+  "logical_multiplicity": "eight task-conditioned predictions",
+  "prior_art_refs": [
+    "PA37",
+    "PA27"
+  ],
+  "controls": [
+    "unaligned mean",
+    "aligned mean",
+    "aligned TIES",
+    "unaligned PCA",
+    "aligned rank one per task on stacked unit matrix",
+    "full private bank",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      339000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      339011,
+      339012,
+      339013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian common base SD .2. Eight tasks add two shared Gaussian directions SD .05 with Gaussian coefficients plus iid noise .01. Stress iid updates .08. Permute units. Match by squared row distance. TIES keep top 20% magnitude per task and sign-consistent mean scale 1. 512 Gaussian examples. Median 21 warm bank forwards including assembly. No training."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 merged mean or bank and all bases and task codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats all four on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement over best of four or size cap exceeded else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic task deltas, known task ID. No LM claims."
+  ]
+}
