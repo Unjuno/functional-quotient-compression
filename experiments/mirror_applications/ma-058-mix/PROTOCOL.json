@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-058",
+  "title": "Q",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "cefcf52133d2673bad103f3958c17eebf3e150a9",
+  "hypothesis": "Head temperatures outperform equally priced Q gains.",
+  "physical_object": "MA041 style 4-head attention",
+  "mirror_coordinate": "Q",
+  "logical_multiplicity": "Four head roles",
+  "prior_art_refs": [
+    "PA04",
+    "PA07"
+  ],
+  "controls": [
+    "bank",
+    "hyper",
+    "tie",
+    "gain",
+    "rank1",
+    "reduced",
+    "three",
+    "scale"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      58000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      58011,
+      58012,
+      58013
+    ],
+    "locked_before_access": true,
+    "selection": "Four heads, MA042 layout and noise .03. Aligned Q scales uniform .4 to 1.6. Fit leading SVD component across Q heads, orient to positive mean and clip multipliers at .001. Apply to logits vs Q weights. 512 sequences and private Q negative."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 projections",
+      "head parameters",
+      "128 byte header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean excess beats scale by .0001 and bank.",
+  "failure_gate": "FAIL if matched within 1e-7 or scale wins. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic noisy projection fitting only, no LM."
+  ]
+}
