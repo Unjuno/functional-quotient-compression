@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-365
+## Current handoff — 2026-12-29, MA-370
+
+MA-370 FAIL Latency FiLM budget screen. Synthetic CPU latency targets only.
+
+MA-373 Mirror-conditioned nested FFN neurons.
+
+## Previous handoff — 2026-12-29, MA-365
 
 MA-365 PROMISING Depth-calibrated continuation budget screen. Synthetic sequential classification only.
 

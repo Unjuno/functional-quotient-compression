@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-370 · FAIL · 2026-12-29
+
+MA-370 FAIL Latency FiLM budget screen.
+
+Synthetic CPU latency targets only. [Report](../../experiments/mirror_applications/ma-370-budget/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-370-budget/VERIFICATION.json)
+
 ### MA-365 · PROMISING · 2026-12-29
 
 MA-365 PROMISING Depth-calibrated continuation budget screen.
