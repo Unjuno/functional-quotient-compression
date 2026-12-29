@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-092
+## Current handoff — 2026-12-29, MA-093
+
+MA-093 PROMISING hidden FFN projection screen. Synthetic fixed-update mechanism only.
+
+MA-094 Mirror activation coordinates.
+
+## Previous handoff — 2026-12-29, MA-092
 
 MA-092 PROMISING W_down FFN projection screen. Synthetic fixed-update mechanism only.
 

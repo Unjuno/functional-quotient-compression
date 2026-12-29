@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-093 · PROMISING · 2026-12-29
+
+MA-093 PROMISING hidden FFN projection screen.
+
+Synthetic fixed-update mechanism only. [Report](../../experiments/mirror_applications/ma-093-ffn/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-093-ffn/VERIFICATION.json)
+
 ### MA-092 · PROMISING · 2026-12-29
 
 MA-092 PROMISING W_down FFN projection screen.
