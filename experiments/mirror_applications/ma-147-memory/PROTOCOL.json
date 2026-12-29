@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-147",
+  "title": "document-views",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1c83a1fc94b2b1736105e15a4e528d44ab501a12",
+  "hypothesis": "Shared document coordinate preserves recall within .01 of independent indexes at half bytes and beats tied, mean and VSA by .02.",
+  "physical_object": "128 documents width 64 in four views",
+  "mirror_coordinate": "per-document latent and per-role direction",
+  "logical_multiplicity": "four document indexes",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent indexes",
+    "reference only",
+    "mean index",
+    "MAP superposition",
+    "Walsh superposition",
+    "independent rank-one per role"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      147000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      147011,
+      147012,
+      147013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian base documents. Role zero unchanged. Other three add a scalar per document times Gaussian direction per role, common scalar vector aligned and independent private. Scalar standard normal, direction std 1. Normalize each resulting row for cosine retrieval. Fit shared leading left singular vector on concatenated raw differences, compare separate SVD per role. Query each normalized key four times with Gaussian noise std .18, supplied role. Primary aligned recall@1. Time 30 batches 2048 queries including reconstruction."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys and factors",
+      "packed signs or Walsh IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned deficit <=.01 vs full, at most half bytes and gain >=.02 vs best tied mean or VSA and smaller than independent rank one.",
+  "failure_gate": "FAIL if deficit >.05 or exceeds half bytes or no gain or no savings vs separate rank one. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic documents with paired rows. Ordinary shared SVD equivalent."
+  ]
+}
