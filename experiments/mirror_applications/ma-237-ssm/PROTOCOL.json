@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-237",
+  "title": "tensor-block",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "02e1880cc02a40a8c6015799ed846e72390d6ba9",
+  "hypothesis": "Verified Tensor Core tiled execution reduces latency 10 percent vs flat shared at NMSE <1e-5 and <=20 percent independent bytes.",
+  "physical_object": "128x128 fp16 matrix",
+  "mirror_coordinate": "one angle per 16 output channels",
+  "logical_multiplicity": "eight role GEMMs",
+  "prior_art_refs": [
+    "PA11",
+    "arXiv:2205.14135",
+    "arXiv:2002.06715"
+  ],
+  "controls": [
+    "expanded fp16",
+    "flat shared fp16",
+    "16x16 tiled shared fp16",
+    "block gains"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      237000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      237011,
+      237012,
+      237013
+    ],
+    "locked_before_access": true,
+    "selection": "Eight roles of 64 rows, stress 17 zero padded to 32 in tiled only. Gaussian input and fan-in normalized weights. Uniform [-1,1] angle per output block repeated across pairs. FP32 reference before rounding. CPU simulate fp16 operands fp32 accumulation and time 20 warm forwards. Tensor Core latency requires verified hardware instructions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp16 weights and coordinates"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if all conditions met on verified Tensor Core hardware.",
+  "failure_gate": "FAIL if numerical error >1e-4 or no storage saving. Otherwise NOT ESTABLISHED absent verified GPU timing.",
+  "boundaries": [
+    "CPU layout simulation cannot establish GPU speed."
+  ]
+}
