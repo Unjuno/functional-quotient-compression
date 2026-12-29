@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-096",
+  "title": "SwiGLU_gate",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "34155872cfe9c643e2969709b69e8daf4ad2003b",
+  "hypothesis": "Rotated SwiGLU_gate recovers aligned teacher within .001 excess of untied at <=65% bytes and beats shared controls.",
+  "physical_object": "8-16-8 gated FFN",
+  "mirror_coordinate": "paired output rotations of SwiGLU_gate",
+  "logical_multiplicity": "four roles",
+  "prior_art_refs": [
+    "PA04",
+    "PA06"
+  ],
+  "controls": [
+    "untied target projection",
+    "tied",
+    "rank1 LoRA",
+    "input generated gain",
+    "static gain",
+    "unconstrained pair matrix"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      96000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      96011,
+      96012,
+      96013
+    ],
+    "locked_before_access": true,
+    "selection": "Four roles with shared Gaussian inputs. Gaussian weights sd fan-in^-0.5. Freeze and pay non-target input and output projections. GLU_gate rotates before sigmoid, SwiGLU_gate before SiLU, SwiGLU_value rotates value only. Multiply branches before down projection. Aligned angles uniform [-1,1] vs independent target matrices. Fit output MSE on 128 inputs, 200 Adam steps lr .03. Evaluate teacher excess NLL and role variance of hidden and final activations on 512 new inputs. Report MACs per role and wall for all four."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors including frozen projection",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean excess within .001 of untied and general pair matrix, <=80% best tied/gain/generated/LoRA, <=65% untied bytes and fewer bytes than pair.",
+  "failure_gate": "FAIL if worse than pair by >.005 or no gain over best non-pair shared or exceeds byte limit. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic fixed updates. Pair matrix contains rotations. No uniqueness claim."
+  ]
+}
