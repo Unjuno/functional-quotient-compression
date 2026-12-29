@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-400 · PROMISING · 2026-12-29
+
+MA-400 PROMISING Factorized execution roles composition screen.
+
+Synthetic execution settings only. [Report](../../experiments/mirror_applications/ma-400-composition/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-400-composition/VERIFICATION.json)
+
 ### MA-398 · PROMISING · 2026-12-29
 
 MA-398 PROMISING Functional embedding compaction embedding screen.

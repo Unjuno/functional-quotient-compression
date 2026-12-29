@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-398
+## Current handoff — 2026-12-29, MA-400
+
+MA-400 PROMISING Factorized execution roles composition screen. Synthetic execution settings only.
+
+MA-402 factorized FiLM plus Mirror residual view.
+
+## Previous handoff — 2026-12-29, MA-398
 
 MA-398 PROMISING Functional embedding compaction embedding screen. Synthetic token prediction only.
 
