@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-215 · FAIL · 2026-12-29
+
+MA-215 FAIL epistemic distillation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-215-distill/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-215-distill/VERIFICATION.json)
+
 ### MA-214 · FAIL · 2026-12-29
 
 MA-214 FAIL uncertainty distillation screen.

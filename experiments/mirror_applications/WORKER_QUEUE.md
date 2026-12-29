@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-214
+## Current handoff — 2026-12-29, MA-215
+
+MA-215 FAIL epistemic distillation screen. Synthetic operators only.
+
+MA-216 robustness Mirror ensemble.
+
+## Previous handoff — 2026-12-29, MA-214
 
 MA-214 FAIL uncertainty distillation screen. Synthetic operators only.
 
