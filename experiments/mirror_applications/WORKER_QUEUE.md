@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-386
+## Current handoff — 2026-12-29, MA-387
+
+MA-387 FAIL Prompt superposition prompt screen. Synthetic prompt retrieval only.
+
+MA-388 packet-level Mirror prompt planning.
+
+## Previous handoff — 2026-12-29, MA-386
 
 MA-386 NOT ESTABLISHED Task-free prompt mixing prompt screen. Synthetic prompt retrieval only.
 

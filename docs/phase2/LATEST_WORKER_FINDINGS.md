@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-387 · FAIL · 2026-12-29
+
+MA-387 FAIL Prompt superposition prompt screen.
+
+Synthetic prompt retrieval only. [Report](../../experiments/mirror_applications/ma-387-prompt/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-387-prompt/VERIFICATION.json)
+
 ### MA-386 · NOT ESTABLISHED · 2026-12-29
 
 MA-386 NOT ESTABLISHED Task-free prompt mixing prompt screen.
