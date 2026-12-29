@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-057",
+  "title": "O",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "d4e5441a37c60636ac992b2286bd21eb15a660e5",
+  "hypothesis": "Shared O plus per-head input rotation preserves head utility and NLL against independent heads at lower bytes.",
+  "physical_object": "MA041 style 4-head attention",
+  "mirror_coordinate": "O",
+  "logical_multiplicity": "Four head roles",
+  "prior_art_refs": [
+    "PA04",
+    "PA07"
+  ],
+  "controls": [
+    "bank",
+    "hyper",
+    "tie",
+    "gain",
+    "rank1",
+    "reduced",
+    "three"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      57000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      57011,
+      57012,
+      57013
+    ],
+    "locked_before_access": true,
+    "selection": " 512 test inputs per task, independent private negative. Four 4D heads, width 16 length 8. All unselected projections independent. Known other projections and output readout. Fit selected weights from noisy estimates SD .03. Learn shared template and angles by 150 alternating updates. Reduced bank uses three independent selected projections with fourth tied to first. Include ordinary three-head MHA by dropping last head. Aligned teacher rotates adjacent input pairs, negative independent heads. Soft 16-class NLL and leave-one-out utility. Only transposed O is selected. QKV known. Apply output-space rotation to O."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 projections",
+      "head parameters",
+      "128 byte header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if mean excess NLL beats tie, gain, rank1, hyper and reduced by 10%, within 10% bank or better, smaller than bank and positive mean removal cost.",
+  "failure_gate": "FAIL if excess >= bank twice or >= tie or gain or no utility. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic noisy projection fitting only, no LM."
+  ]
+}
