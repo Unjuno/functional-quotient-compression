@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-066
+## Current handoff — 2026-12-29, MA-067
+
+MA-067 FAIL gated pooling matches V. Synthetic analytic export. No GPU bandwidth claim.
+
+MA-068 evaluate key decode before softmax.
+
+## Previous handoff — 2026-12-29, MA-066
 
 MA-066 FAIL static folding matches KV. Synthetic analytic export. No GPU bandwidth claim.
 
