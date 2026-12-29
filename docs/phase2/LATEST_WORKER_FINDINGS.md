@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-103 · PROMISING · 2026-12-29
+
+MA-103 PROMISING mixture fixed-update screen.
+
+Synthetic fixed-update mechanism only. [Report](../../experiments/mirror_applications/ma-103-ffn/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-103-ffn/VERIFICATION.json)
+
 ### MA-102 · FAIL · 2026-12-29
 
 MA-102 FAIL temperature fixed-update screen.
