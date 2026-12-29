@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-126",
+  "title": "beam-candidates",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "cb0ab034113e7f4f21cd32501b4205d554800de3",
+  "hypothesis": "Shift beam preserves top-four target mass within .001 at fewer bytes than explicit and at least .01 more mass than independent marginal Cartesian beam.",
+  "physical_object": "four-wide two-step beam",
+  "mirror_coordinate": "rank-specific global modular pair displacement",
+  "logical_multiplicity": "four beam candidates",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR exact beam",
+    "MTP top-two Cartesian",
+    "PTP explicit top-four",
+    "shared step progression",
+    "single"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      126000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      126011,
+      126012,
+      126013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts vocab 16. First marginal sorted Gaussian softmax randomly assigned with top four ranks sharing global modular offsets across contexts aligned. Second deterministic permutation with analogous independent offsets. Private iid rankings. Store first ranked pair and modal displacement per later rank. Step repeats rank-two displacement. Exact valid fraction, unique target mass, joint NLL after renormalizing restricted target with 1e-8 uniform smoothing. 50 batches 4096 balanced contexts including proposal and target rescoring. Primary aligned means. Count candidates and sort widths."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 target probabilities",
+      "uint8 successor map and drafts"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned deficit vs explicit <=.001, smaller and mass gain over Cartesian >=.01.",
+  "failure_gate": "FAIL if deficit >.01 or no savings or no gain over Cartesian. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic indexed beam. No LM inference."
+  ]
+}
