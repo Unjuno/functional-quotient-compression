@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-117
+## Current handoff — 2026-12-29, MA-118
+
+MA-118 PROMISING period-phase positional attention screen. Synthetic attention only.
+
+MA-119 local/global positional Mirror.
+
+## Previous handoff — 2026-12-29, MA-117
 
 MA-117 PROMISING frequency positional attention screen. Synthetic attention only.
 
