@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-246",
+  "title": "generated-LoRA",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "376cc96a4933c3b39d88b724c49cf2777acbe475",
+  "hypothesis": "Pair rotation within shared rank 4 LoRA lowers aligned NMSE >=5% vs gain and tying, within 10% of generic hypernetwork at <=50% of its bytes.",
+  "physical_object": "16 tasks, 16x4 and 4x16 shared factors on identity base",
+  "mirror_coordinate": "two angles per task",
+  "logical_multiplicity": "16 residual maps",
+  "prior_art_refs": [
+    "PA04",
+    "PA05"
+  ],
+  "controls": [
+    "independent LoRA",
+    "MLP 2-8-128 tanh generates both factors",
+    "shared",
+    "pair gain",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      246000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      246011,
+      246012,
+      246013
+    ],
+    "locked_before_access": true,
+    "selection": "Teacher shared fan-in Gaussian factors with task specific I + 0.3 Gaussian 4x4 mixing, stress independent factors. Standard Gaussian inputs. Adam .02 300 steps batch 16 per task, 128 held out each. Median 51 warm evals including generation. Record step 50 NMSE too."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including implicit identity",
+      "all float32 parameters including generator and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both simple controls on >=2 paired seeds",
+  "failure_gate": "FAIL if mean no better than best simple control or above byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Fixed budget synthetic residual regression. No LM or capacity claims."
+  ]
+}
