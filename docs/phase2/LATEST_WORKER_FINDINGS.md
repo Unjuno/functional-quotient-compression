@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-062 · FAIL · 2026-12-29
+
+MA-062 FAIL static folding matches KV.
+
+Synthetic analytic export. No GPU bandwidth claim. [Report](../../experiments/mirror_applications/ma-062-kv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-062-kv/VERIFICATION.json)
+
 ### MA-060 · PROMISING · 2026-12-29
 
 MA-060 PROMISING on aligned noisy QKV.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-060
+## Current handoff — 2026-12-29, MA-062
+
+MA-062 FAIL static folding matches KV. Synthetic analytic export. No GPU bandwidth claim.
+
+Proceed to MA-064 K-only equivalence control. MA-063 already tested.
+
+## Previous handoff — 2026-12-29, MA-060
 
 MA-060 PROMISING on aligned noisy QKV. Synthetic known readout. No exact same-byte claim.
 
