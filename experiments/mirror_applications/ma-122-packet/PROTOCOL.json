@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-122",
+  "title": "macro-token",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e57a3efc1db035c4b297238b2d5d2117e1cee291",
+  "hypothesis": "Cyclic macro view preserves joint NLL within .001 and valid rate .999 at smaller payload than exact shared-randomness lookup.",
+  "physical_object": "cached context categorical decoder",
+  "mirror_coordinate": "one cyclic shift per context unpacking a two-token macro",
+  "logical_multiplicity": "two correlated slots",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR conditional table",
+    "MTP independent marginals",
+    "PTP-style shared draw plus context lookup",
+    "joint macro categorical"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      122000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      122011,
+      122012,
+      122013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts, vocab 16. First token per context softmax iid Gaussian. Second deterministic cyclic shift uniform per context or private random permutation. Supplied law. Mirror uses modal difference. Exact mean joint NLL with common 1e-8 uniform joint smoothing for scoring only. Valid path rate unsmoothed. Primary aligned. Time 30 draws of 4096 balanced contexts including RNG. Report categorical comparisons."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte mode and dimensions",
+      "fp32 probabilities",
+      "uint8 indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess vs PTP <=.001, valid >=.999 and smaller than PTP.",
+  "failure_gate": "FAIL if aligned excess >.01 or no saving over PTP. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic exact export only. Specialized cyclic PTP can implement same rule."
+  ]
+}
