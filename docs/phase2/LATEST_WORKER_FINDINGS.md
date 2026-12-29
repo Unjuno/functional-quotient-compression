@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-293 · PROMISING · 2026-12-29
+
+MA-293 PROMISING arithmetic merge screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-293-merge/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-293-merge/VERIFICATION.json)
+
 ### MA-291 · PROMISING · 2026-12-29
 
 MA-291 PROMISING plan packet screen.
