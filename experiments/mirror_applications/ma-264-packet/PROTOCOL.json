@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-264",
+  "title": "packet",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "483833aca3c27b6fd243a92590f26a2b19a1a34b",
+  "hypothesis": "Mirror lowers aligned joint NLL .01 vs all shared controls with >=.05 more accepted prefix tokens than BatchEnsemble and no fewer distinct accepted bigrams at <=40% full bytes.",
+  "physical_object": "16 square decoder",
+  "mirror_coordinate": "input and output pair rotations per position",
+  "logical_multiplicity": "four positions",
+  "prior_art_refs": [
+    "PA17",
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "independent",
+    "tied",
+    "BatchEnsemble",
+    "pair gains",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      264000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      264011,
+      264012,
+      264013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian states width 16. Softmax per position, joint factorized. Fan-in Gaussian shared teacher projections plus .35 independent fan-in noise, stress independent. Adam .03 160 updates batch 64, 1024 held out. Median 21 warm forwards including greedy argmax. Accept until first teacher greedy disagreement."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 weights and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats all shared controls on NLL on >=2 paired seeds",
+  "failure_gate": "FAIL if mean NLL no better than best shared control or above byte cap or prefix shorter than BatchEnsemble else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Fixed budget synthetic soft targets. No LM or speculative speed claims."
+  ]
+}
