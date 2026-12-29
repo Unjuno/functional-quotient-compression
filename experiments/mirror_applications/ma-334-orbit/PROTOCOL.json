@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-334",
+  "title": "Canonical permutation storage",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "d5e16ec9824b5f39e52698bb3f8d16656fc3e90c",
+  "hypothesis": "Canonical sorting and byte indices recover all parameter bits, preserve outputs within 1e-4 and use <=20% raw bytes for eight permutation copies with order-independent base.",
+  "physical_object": "16-64-8 biasless ReLU MLP",
+  "mirror_coordinate": "hidden permutation",
+  "logical_multiplicity": "eight parameter layouts of one function",
+  "prior_art_refs": [
+    "PA37",
+    "PA47"
+  ],
+  "controls": [
+    "raw",
+    "zlib9 raw",
+    "first-copy reference plus byte permutations",
+    "sorted base with factorial indices",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      334000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      334011,
+      334012,
+      334013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian fp32 units scaled by .25, eight random permutations. Stress add .001 to first scalar per copy after first, raw fallback for unmatched. 256 Gaussian inputs. Median 21 warm bank decode, encode and forwards. No training."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "raw units",
+      "address or raw fallback including tags"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING for exact coordinate storage if hypothesis met across all aligned seeds and stress bit recovery. No specificity unless smaller than both address controls.",
+  "failure_gate": "FAIL on bit or function error else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Exact synthetic permutation orbits only. No independent function gain."
+  ]
+}
