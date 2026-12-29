@@ -1,0 +1,3 @@
+# Temporal memory selection
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/memory.py development and python source/memory.py fresh with NumPy, SciPy and one BLAS thread.
+MA-148 and MA-149 collapsed under score fusion. Here discrete updates select which historical row is eligible before scoring. PA11 motivates MAP and Walsh signs, PA12 superposition and PA13 role-specific lookup. Time supplied. Replay copies the previous snapshot then applies updates. Mirror constructs row indices and gathers versions. Both decode identical snapshots from equally sized state. Timing includes decoding and dot argmax. MACs exclude gathers and signs. Stale rows differ from latest. Synthetic memory IDs only.
