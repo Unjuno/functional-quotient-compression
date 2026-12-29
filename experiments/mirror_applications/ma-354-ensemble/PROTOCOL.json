@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-354",
+  "title": "Adaptive ensemble compute",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5db32aaba20deab17903ad5fcf812ff685bfd09e",
+  "hypothesis": "First-pair disagreement allocates four average views with aligned expected NLL .002 below fixed four, entropy and random, within .01 of all eight, and expected ECE no more than .005 above four.",
+  "physical_object": "16 to 5 softmax with shared matrix and eight multiplicative input factors",
+  "mirror_coordinate": "first two probability vectors squared disagreement selects top third for six extra views",
+  "logical_multiplicity": "eight ensemble members",
+  "prior_art_refs": [
+    "PA41"
+  ],
+  "controls": [
+    "fixed two",
+    "fixed four",
+    "fixed eight",
+    "first pair entropy",
+    "random top third",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      354000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      354011,
+      354012,
+      354013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian W SD .4, factors 1 plus iid Gaussian SD .7 on final eight features only. 3072 Gaussian inputs, last features scaled .1 for two thirds and 2 otherwise. Aligned labels distributed as full eight mixture. Stress independent redraw of eight factors on same W. Expected NLL and 15 equal width bin top-label calibration using true probabilities. Median 21 warm batch forwards with actual subset execution. No fitting."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including policy and batch quota",
+      "fp32 matrix and deployed factors only"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats all three on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement over best matched policy or average views above four else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic ensemble, batch policy, no learned posterior or latency claim."
+  ]
+}
