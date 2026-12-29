@@ -1,0 +1,3 @@
+# Dense transition views
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/scan.py development and python source/scan.py fresh with one BLAS thread and NumPy.
+Recurrent Orthogonal Networks and Unitary Evolution RNNs motivate norm-controlled dynamics. PA11 motivates addresses. Pairwise Procrustes estimates rotations of transition columns. The folded control caches all four matrices. The direct method rotates every step. Dense MACs omit elementwise operations included in timing. Effective state bytes per second count one read and write per step, not hardware bandwidth. No training.
