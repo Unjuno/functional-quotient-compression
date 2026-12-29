@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-226",
+  "title": "rate",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "8d9ce348752d6281484062cd031f2fc8c366683c",
+  "hypothesis": "Aligned NMSE <1e-6 at <=.65 full bytes, gain .01 over equal-byte offset.",
+  "physical_object": "16 damped oscillator pairs",
+  "mirror_coordinate": "one scalar per role on rate",
+  "logical_multiplicity": "four response channels",
+  "prior_art_refs": [
+    "PA11",
+    "arXiv:2111.00396",
+    "arXiv:2206.11893",
+    "arXiv:2008.07669"
+  ],
+  "controls": [
+    "independent varying spectrum",
+    "first tied",
+    "additive offset",
+    "multiplicative scale",
+    "cached coefficients"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      226000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      226011,
+      226012,
+      226013
+    ],
+    "locked_before_access": true,
+    "selection": "32 sequences length 64 iid Gaussian drive, zero state width 32, output full trajectory. Pair rotation by frequency U(.05,1.4), damping exp(-rate) with log uniform rate .01 to .4. Vary rate only. Scale base by [1,.4,1.5,2] aligned, independent draws private. LS fit from supplied spectra against first, mean difference offset control, rate floor .001. Pay common spectrum once for all models. Direct coefficients computed every step, cached control precomputes cos/sin/decay. Warm 20 scans. Mean per-role NMSE and state throughput."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 spectra and scales",
+      "state and cache separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if NMSE >.01 or no savings or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic diagonal dynamics, no learned clocks."
+  ]
+}
