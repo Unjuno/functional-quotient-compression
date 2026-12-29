@@ -1,0 +1,3 @@
+# Domain memory views
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/memory.py development and python source/memory.py fresh with NumPy, SciPy and one BLAS thread.
+PA11 motivates MAP and Walsh binding, PA12 superposition and PA13 role-specific lookup. Supplied domain and paired rows. Signed Hungarian matching reorders queries. Hybrid overwrites scores of the 32 largest residual rows for each nonreference bank with exact private dot products. MACs include overwrites averaged over all domains. Timing includes transforms and argmax. Implicit row labels only. No learned domain inference.
