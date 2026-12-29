@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-161 · PROMISING · 2026-12-29
+
+MA-161 PROMISING bitplanes quantization screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-161-quant/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-161-quant/VERIFICATION.json)
+
 ### MA-159 · PROMISING · 2026-12-29
 
 MA-159 PROMISING codebook-view quantization screen.

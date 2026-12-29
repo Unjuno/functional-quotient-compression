@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-159
+## Current handoff — 2026-12-29, MA-161
+
+MA-161 PROMISING bitplanes quantization screen. Synthetic operators only.
+
+MA-162 block quantization Mirror.
+
+## Previous handoff — 2026-12-29, MA-159
 
 MA-159 PROMISING codebook-view quantization screen. Synthetic operators only.
 
