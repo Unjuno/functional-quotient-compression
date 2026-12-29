@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-150",
+  "title": "temporal",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "89353911aadc3b71ebf23b9e93d09673a9421dc8",
+  "hypothesis": "Time-indexed row replacements preserve recall within .01 and beat ordinary snapshot delta replay by 5% throughput at equal bytes.",
+  "physical_object": "versioned 128-row width 64 key memory",
+  "mirror_coordinate": "time address selects sparse replacement rows",
+  "logical_multiplicity": "four time snapshots",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent snapshots",
+    "latest only",
+    "delta replay",
+    "MAP superposition",
+    "Walsh superposition"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      150000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      150011,
+      150012,
+      150013
+    ],
+    "locked_before_access": true,
+    "selection": "Standard Gaussian initial keys. At each of three later times replace 16 random rows aligned or 96 private with independent keys. Supplied query time. Store initial snapshot and changed rows with uint8 IDs in chronological order. Mirror maps each time and row to most recent physical row then gathers eligible keys. Replay copies and updates incrementally. Four noisy queries per row and time std 1.5. Primary aligned recall and median paired speed over ten alternating order rounds of five batches of 2048. Include reconstruction. Record recall on stale rows."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys and replacements",
+      "uint8 row IDs or Walsh indices",
+      "packed MAP signs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned deficit <=.01 vs full, smaller than full, equal bytes to replay and >=1.05x replay speed.",
+  "failure_gate": "FAIL if deficit >.05 or no savings vs full or speed <= replay. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic time snapshots. If replay ties or wins, adopt ordinary delta storage."
+  ]
+}
