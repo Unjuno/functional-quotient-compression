@@ -1,0 +1,3 @@
+# Role-specific row addresses
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/memory.py development and python source/memory.py fresh with NumPy, SciPy and one BLAS thread.
+PA11 motivates MAP and Walsh binding, PA12 superposition and PA13 role-conditioned retrieval. Query role supplied. Full stores keys reordered by address. Lookup maps retrieved row to address. Mirror estimates affine coefficients from two labels. Arbitrary permutations may yield non-invertible approximations. VSA stores one sum of signed reordered banks. Timing includes address mapping or binding. MACs count dot products only. No value payload.
