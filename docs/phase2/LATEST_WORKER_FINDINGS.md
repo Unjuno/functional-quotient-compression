@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-074 · PROMISING · 2026-12-29
+
+MA-074 PROMISING affine memory improves over hard grouping on aligned geometry.
+
+Synthetic analytic export. No GPU bandwidth claim. [Report](../../experiments/mirror_applications/ma-074-kv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-074-kv/VERIFICATION.json)
+
 ### MA-073 · NOT ESTABLISHED · 2026-12-29
 
 MA-073 NOT ESTABLISHED residual saves model bytes but loses private quality.

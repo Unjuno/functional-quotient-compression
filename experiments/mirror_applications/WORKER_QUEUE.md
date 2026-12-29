@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-073
+## Current handoff — 2026-12-29, MA-074
+
+MA-074 PROMISING affine memory improves over hard grouping on aligned geometry. Synthetic analytic export. No GPU bandwidth claim.
+
+MA-075 continual KV extension with frozen banks.
+
+## Previous handoff — 2026-12-29, MA-073
 
 MA-073 NOT ESTABLISHED residual saves model bytes but loses private quality. Synthetic analytic export. No GPU bandwidth claim.
 
