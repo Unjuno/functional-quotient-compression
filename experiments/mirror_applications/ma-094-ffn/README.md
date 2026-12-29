@@ -1,0 +1,3 @@
+# MA-094 thresholded GELU
+Run PYTHONPATH=source python -m unittest discover -s tests and python source/ffn.py development then fresh with CPU PyTorch, one thread.
+The frozen paid down projection is common. The threshold subtracts a vector from the projected input before GELU. Negating that vector gives the ordinary role bias. Both start at zero with identical shared weights and batches. Independent teachers use distinct up projections with zero bias. Generated shifts add a shared linear map plus role bias. Hidden variance measures post-GELU activation variance over four roles. Per-role dense MACs exclude pointwise functions. Timings average 40 batches of 512 inputs evaluated for all roles. No LM claim.
