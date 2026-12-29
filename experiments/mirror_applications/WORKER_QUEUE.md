@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-293
+## Current handoff — 2026-12-29, MA-294
+
+MA-294 FAIL ties merge screen. Synthetic regression only.
+
+MA-295 model-soup Mirror interpolation coordinate.
+
+## Previous handoff — 2026-12-29, MA-293
 
 MA-293 PROMISING arithmetic merge screen. Synthetic regression only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-294 · FAIL · 2026-12-29
+
+MA-294 FAIL ties merge screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-294-merge/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-294-merge/VERIFICATION.json)
+
 ### MA-293 · PROMISING · 2026-12-29
 
 MA-293 PROMISING arithmetic merge screen.
