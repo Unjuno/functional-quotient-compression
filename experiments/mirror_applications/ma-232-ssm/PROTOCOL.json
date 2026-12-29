@@ -1,0 +1,60 @@
+{
+  "experiment_id": "MA-232",
+  "title": "hot",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "50e9c4386c13782c25e512668ed6db9bede578a1",
+  "hypothesis": "Hot reduces aligned trace time >=10 percent vs fused with NMSE <1e-10 and cache <=15 percent eager.",
+  "physical_object": "128x128 matrix",
+  "mirror_coordinate": "32 sets of 64 pair angles",
+  "logical_multiplicity": "32 experts",
+  "prior_art_refs": [
+    "PA11",
+    "arXiv:2312.17238",
+    "arXiv:2401.06118"
+  ],
+  "controls": [
+    "full expanded",
+    "eager all",
+    "lazy memoized",
+    "hot four with fused fallback",
+    "fused on demand",
+    "int8 angles on demand",
+    "LRU four"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      232000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      232011,
+      232012,
+      232013
+    ],
+    "locked_before_access": true,
+    "selection": "128 requests of 8 Gaussian rows. Role IDs 0..3 receive 95 percent total probability uniformly, remaining uniform tail. Stress uniform all 32. Gaussian fan-in matrix then uniform [-1,1] pair rotation and ReLU. Fixed hot IDs in header. Signed byte angles round 127*a with paid scale. On-demand native C rotation ReLU after GEMM. Random interleaved 2 warmups then 15 measured traces starting with empty cache including setup. Per-seed median then average. Peak resident cache tensor bytes plus explicit uint8 role indices. Report hit rate, output bandwidth, NMSE."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 weights",
+      "angles or int8 plus scale",
+      "cache separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if no speed gain or NMSE >1e-8 or no cache saving over eager. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "CPU synthetic trace. Fixed hot prior."
+  ]
+}
