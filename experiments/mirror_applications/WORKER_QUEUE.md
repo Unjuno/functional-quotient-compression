@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-277
+## Current handoff — 2026-12-29, MA-279
+
+MA-279 FAIL composition adapter screen. Synthetic regression only.
+
+MA-280 Kronecker Mirror adapter.
+
+## Previous handoff — 2026-12-29, MA-277
 
 MA-277 PROMISING int8 quantization screen. CPU synthetic int8 inference only.
 

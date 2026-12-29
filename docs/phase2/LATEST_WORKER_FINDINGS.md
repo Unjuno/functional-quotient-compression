@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-279 · FAIL · 2026-12-29
+
+MA-279 FAIL composition adapter screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-279-adapter/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-279-adapter/VERIFICATION.json)
+
 ### MA-277 · PROMISING · 2026-12-29
 
 MA-277 PROMISING int8 quantization screen.
