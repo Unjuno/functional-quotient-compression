@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-060 · PROMISING · 2026-12-29
+
+MA-060 PROMISING on aligned noisy QKV.
+
+Synthetic known readout. No exact same-byte claim. [Report](../../experiments/mirror_applications/ma-060-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-060-mix/VERIFICATION.json)
+
 ### MA-059 · PROMISING · 2026-12-29
 
 MA-059 PROMISING for storage vs explicit FP32 masks only on QKV.

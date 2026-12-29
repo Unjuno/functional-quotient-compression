@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-059
+## Current handoff — 2026-12-29, MA-060
+
+MA-060 PROMISING on aligned noisy QKV. Synthetic known readout. No exact same-byte claim.
+
+Proceed to MA-062 grouped KV cache. MA-061 and 063 adjudicated.
+
+## Previous handoff — 2026-12-29, MA-059
 
 MA-059 PROMISING for storage vs explicit FP32 masks only on QKV. Synthetic known readout. No exact same-byte claim.
 
