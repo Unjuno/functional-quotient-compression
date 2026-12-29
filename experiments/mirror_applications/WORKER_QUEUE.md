@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-078
+## Current handoff — 2026-12-29, MA-080
+
+MA-080 PROMISING periodic rotation compresses aligned two-step cycle. Synthetic fixed-update mechanism only.
+
+MA-081 depth-specific stretch.
+
+## Previous handoff — 2026-12-29, MA-078
 
 MA-078 PROMISING periodic rotation compresses aligned four-step cycle. Synthetic fixed-update mechanism only.
 
