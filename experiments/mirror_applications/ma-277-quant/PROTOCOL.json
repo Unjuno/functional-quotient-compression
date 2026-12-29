@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-277",
+  "title": "int8",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "38ab301bb695d6a5b9e3df420115dac1b4ddf76d",
+  "hypothesis": "Two-stage input rotation reduces aligned NMSE 10% vs single stage OFT and rank one QLoRA-style at no more than QLoRA bytes without dense transformed weight in inference.",
+  "physical_object": "64 square symmetric int8 matrix plus scalar scale",
+  "mirror_coordinate": "two 32-angle input stages strides 1 and 2",
+  "logical_multiplicity": "four task maps",
+  "prior_art_refs": [
+    "PA22",
+    "arXiv:2305.14314"
+  ],
+  "controls": [
+    "base",
+    "OFT pair Cayley",
+    "two-stage Mirror",
+    "rank one int8-base LoRA",
+    "matched 64 channel gains"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      277000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      277011,
+      277012,
+      277013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian fan-in matrix. Aligned teacher four independent block size 4 orthogonal exp(.15 Gaussian skew) input transforms. Stress additive rank one Gaussian outer product /32. Fit 100 steps Adam .03 on 256 Gaussian inputs with frozen full precision proxy, evaluate 512 held out per task via per-row dynamic int8 inputs and int32 accumulation. Median 21 warm all task forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "int8 weights",
+      "float32 scale and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and beats gain on mean and wins vs all three on >=2 paired seeds",
+  "failure_gate": "FAIL if no mean improvement over best adapted control or above byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "CPU int8 inference only, no VRAM or NF4 claims."
+  ]
+}
