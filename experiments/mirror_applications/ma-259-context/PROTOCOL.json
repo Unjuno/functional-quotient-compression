@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-259",
+  "title": "unbind",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "29aff82a75942b08193ee11053d34d71c10de0af",
+  "hypothesis": "Projected Fourier unbinding at 8 tasks halves aligned NMSE vs random phase and VeRA, within .01 of direct group mean at <=60% independent LoRA bytes.",
+  "physical_object": "complex64 sum of grouped rank 2 LoRA factors",
+  "mirror_coordinate": "Fourier task phase over eight groups with conjugate group mean",
+  "logical_multiplicity": "2 4 8 16 residual adapters",
+  "prior_art_refs": [
+    "PA16",
+    "PA18"
+  ],
+  "controls": [
+    "independent LoRA",
+    "direct group mean",
+    "random phase projected",
+    "VeRA frozen Gaussian factors with learned rank/output scales",
+    "Fourier projected"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      259000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      259011,
+      259012,
+      259013
+    ],
+    "locked_before_access": true,
+    "selection": "64x2 and 2x64 Gaussian factors grouped along 64 axis in eight repeats plus .02 noise. Stress independent factors. Gaussian inputs 128 per task. VeRA Adam .05 150 full matrix MSE steps. Median 31 warm all-task forwards including reconstruction."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with formula and seeds",
+      "fp32 factors or scales, complex64 sums"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING only if hypothesis and no direct mean dominance in bytes and quality (tolerance .001)",
+  "failure_gate": "FAIL if direct mean dominates or no random improvement else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic adapter retrieval only."
+  ]
+}
