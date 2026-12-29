@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-400",
+  "title": "Factorized execution roles",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "129b2b7a176ebd73092a610b3cbfb653fd5cf12f",
+  "hypothesis": "Additive angles on three axes yield held combination NMSE below .02, improving by .02 vs flat lookup, additive channel gains and all axis omissions at <=90% lookup bytes.",
+  "physical_object": "Frozen causal self-attention width 8 length 4, top-one externally selected ReLU expert with nested widths 4/8/12/16, four experts, four forecast slots",
+  "mirror_coordinate": "per-axis four pair angles summed on residual output",
+  "logical_multiplicity": "64 indexed settings, 16 held combinations",
+  "prior_art_refs": [
+    "PA52",
+    "PA53",
+    "PA02",
+    "PA10"
+  ],
+  "controls": [
+    "common rotation",
+    "flat lookup",
+    "additive gains",
+    "omit width",
+    "omit expert",
+    "omit time",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      400000
+    ],
+    "selection_metric": "Pipeline smoke. Separate component prerequisite seeds 400101-400103. Each isolated axis must beat common rotation by .02 NMSE and be below .01 mean NMSE on new sequences before any joint run."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      400011,
+      400012,
+      400013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian fan-in scaled weights and inputs. Teacher per-axis iid angles uniform [-.65,.65], stress independent triple angles. Fit 64 sequences, audit 128. Withhold triples with index sum divisible by four. Isolated runs vary only one axis with other IDs zero and only that axis modulation. Adam .05 120 full steps. Median 21 warm active forwards per width."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 frozen attention, expert weights and fitted codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats all listed comparisons on >=2 seeds",
+  "failure_gate": "FAIL if no improvement over best comparison above or over byte cap. NOT ESTABLISHED if prerequisite fails or otherwise outside success.",
+  "boundaries": [
+    "Known addresses. No capacity, learned routing or autoregressive generation claims."
+  ]
+}
