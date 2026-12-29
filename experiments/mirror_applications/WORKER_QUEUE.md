@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-220
+## Current handoff — 2026-12-29, MA-221
+
+MA-221 PROMISING static state space screen. Synthetic operators only.
+
+MA-222 Mirror Mamba state projection.
+
+## Previous handoff — 2026-12-29, MA-220
 
 MA-220 FAIL early-stop distillation screen. Synthetic operators only.
 
