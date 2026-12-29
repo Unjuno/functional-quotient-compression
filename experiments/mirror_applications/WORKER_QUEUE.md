@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-404
+## Current handoff — 2026-12-29, MA-406
+
+MA-406 NOT ESTABLISHED Modulated attention modulation screen. Synthetic feature modulation only.
+
+MA-409 CondConv basis compressed by Mirror views.
+
+## Previous handoff — 2026-12-29, MA-404
 
 MA-404 PROMISING Position-conditioned normalization modulation screen. Synthetic feature modulation only.
 

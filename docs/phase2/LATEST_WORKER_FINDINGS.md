@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-406 · NOT ESTABLISHED · 2026-12-29
+
+MA-406 NOT ESTABLISHED Modulated attention modulation screen.
+
+Synthetic feature modulation only. [Report](../../experiments/mirror_applications/ma-406-modulation/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-406-modulation/VERIFICATION.json)
+
 ### MA-404 · PROMISING · 2026-12-29
 
 MA-404 PROMISING Position-conditioned normalization modulation screen.
