@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-290",
+  "title": "transient",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "033765f05d1d2bc27e760ca3eb0bc419148fbca9",
+  "hypothesis": "Context-written angles cut aligned mean NMSE >=10% vs matched pair gains and generated rank two at <=25% rank two state and faster writes than rank two.",
+  "physical_object": "shared 16 square orthogonal projection, four expert IDs provided by context and query",
+  "mirror_coordinate": "eight angles per expert from pair cross moments",
+  "logical_multiplicity": "four transient experts per session",
+  "prior_art_refs": [
+    "PA25",
+    "PA05"
+  ],
+  "controls": [
+    "static",
+    "delta update full",
+    "generated rank two residual via truncated least squares",
+    "pair gains",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      290000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      290011,
+      290012,
+      290013
+    ],
+    "locked_before_access": true,
+    "selection": "32 sessions. Gaussian inputs, 32 support examples per expert with .02 Gaussian label noise, 128 clean queries. Teacher postmix block diagonal 2x2 I+.3 Gaussian, stress rank two additive postmix Gaussian product /16. Median 11 warm write and read timings."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 projection",
+      "fp32 session state"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and beats both on >=2 paired seeds",
+  "failure_gate": "FAIL if no NMSE improvement over stronger of gain and rank two or above state cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known routes. Analytic context programming, no learned routing claims."
+  ]
+}
