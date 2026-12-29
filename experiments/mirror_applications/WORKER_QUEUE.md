@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-246
+## Current handoff — 2026-12-29, MA-252
+
+MA-252 NOT ESTABLISHED QKV attention screen. Synthetic soft targets only.
+
+MA-254 Mirror slim-verifier tiers for speculative decoding.
+
+## Previous handoff — 2026-12-29, MA-246
 
 MA-246 NOT ESTABLISHED generated-LoRA adapter screen. Synthetic regression only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-252 · NOT ESTABLISHED · 2026-12-29
+
+MA-252 NOT ESTABLISHED QKV attention screen.
+
+Synthetic soft targets only. [Report](../../experiments/mirror_applications/ma-252-attention/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-252-attention/VERIFICATION.json)
+
 ### MA-246 · NOT ESTABLISHED · 2026-12-29
 
 MA-246 NOT ESTABLISHED generated-LoRA adapter screen.
