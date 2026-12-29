@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-102",
+  "title": "temperature",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "904144ee548e6b403010f1fa12795c0c2dc1ea79",
+  "hypothesis": "Temperature SiLU beats reciprocal input/output scale control by .001 at equal bytes.",
+  "physical_object": "8-16-8 temperature SiLU",
+  "mirror_coordinate": "one log inverse temperature per role and channel",
+  "logical_multiplicity": "four roles",
+  "prior_art_refs": [
+    "PA04",
+    "PA06"
+  ],
+  "controls": [
+    "untied W_up plus bias",
+    "tied",
+    "rank1 LoRA",
+    "generated shift",
+    "static gain",
+    "role bias",
+    "SiLU with reciprocal input and output scales"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      102000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      102011,
+      102012,
+      102013
+    ],
+    "locked_before_access": true,
+    "selection": "Four roles. Frozen paid W_down. Gaussian fan-in weights. u sigmoid(u exp(a)), aligned a uniform [-1,1], private independent W_up and unit temperature. Compare SiLU(u exp(a))/exp(a). Ordinary controls use SiLU. MSE 200 Adam steps lr .03 on 128 Gaussian inputs. Score teacher excess NLL and activation variance on 512 new inputs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors including frozen projection",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned excess beats reciprocal by .001 at equal bytes.",
+  "failure_gate": "FAIL within .0001 of reciprocal or worse. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic temperature parameterization only."
+  ]
+}
