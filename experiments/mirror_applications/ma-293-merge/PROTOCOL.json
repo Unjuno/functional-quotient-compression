@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-293",
+  "title": "arithmetic",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e1a356c7afa7864eb8d07ee5cc4cd6d23cfc12de",
+  "hypothesis": "Signed angle composition lowers held-out mean aligned NMSE >=10% vs task arithmetic and polar-normalized arithmetic at <=30% dense bank bytes.",
+  "physical_object": "16 square orthogonal base and six single-task maps",
+  "mirror_coordinate": "eight recovered pair angles per task",
+  "logical_multiplicity": "30 unseen signed pairs",
+  "prior_art_refs": [
+    "PA26"
+  ],
+  "controls": [
+    "sum of dense deltas",
+    "polar normalized sum",
+    "pair gain",
+    "angle sum",
+    "sequential relative matrix product"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      293000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      293011,
+      293012,
+      293013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian QR base. Single tasks postmultiply by pair rotations with Gaussian .45 rad angles plus .02 iid weight noise. All unordered pairs with second sign +/- use clean summed angle target. Stress independent additive Gaussian .06 deltas and additive target. 256 Gaussian inputs per pair. Median 21 warm evaluations including composition."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including pair enumeration",
+      "fp32 base and all six codes or deltas"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and beats gain and within .005 of product and beats sum and polar on >=2 paired seeds",
+  "failure_gate": "FAIL if no improvement over sum or gain or cap exceeded else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear task arithmetic, no pretrained model claims."
+  ]
+}
