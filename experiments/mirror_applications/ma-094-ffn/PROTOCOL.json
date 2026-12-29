@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-094",
+  "title": "threshold",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "743d499691b543e02fea17b743f706dc11a62931",
+  "hypothesis": "Thresholded GELU improves aligned excess NLL by .001 vs ordinary role biases at equal bytes.",
+  "physical_object": "8-16-8 GELU FFN",
+  "mirror_coordinate": "role-specific activation threshold per channel",
+  "logical_multiplicity": "four roles",
+  "prior_art_refs": [
+    "PA04",
+    "PA06"
+  ],
+  "controls": [
+    "untied W_up plus bias",
+    "tied",
+    "rank1 LoRA",
+    "generated shift",
+    "static gain",
+    "role bias"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      94000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      94011,
+      94012,
+      94013
+    ],
+    "locked_before_access": true,
+    "selection": "Four roles. Frozen paid W_down. Gaussian fan-in initialization. Uniform [-1,1] thresholds aligned, independent W_up and zero bias private. Compare GELU(xW-threshold) to GELU(xW+bias), generated shift linear in x plus bias. Fit MSE 200 Adam steps lr .03 on 128 Gaussian inputs, evaluate teacher excess NLL and activation variance on 512 new inputs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors including frozen projection",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean excess beats bias by .001 at equal or lower bytes.",
+  "failure_gate": "FAIL if within .0001 of bias or worse. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic threshold parameterization only."
+  ]
+}
