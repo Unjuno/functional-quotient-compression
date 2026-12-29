@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-082
+## Current handoff — 2026-12-29, MA-083
+
+MA-083 PROMISING FFN_in depth-conditioned projection screen. Synthetic fixed-update mechanism only.
+
+MA-084 shared FFN and depth-conditioned attention.
+
+## Previous handoff — 2026-12-29, MA-082
 
 MA-082 NOT ESTABLISHED shared rank-four depth screen. Synthetic fixed-update mechanism only.
 

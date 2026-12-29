@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-083 · PROMISING · 2026-12-29
+
+MA-083 PROMISING FFN_in depth-conditioned projection screen.
+
+Synthetic fixed-update mechanism only. [Report](../../experiments/mirror_applications/ma-083-depth/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-083-depth/VERIFICATION.json)
+
 ### MA-082 · NOT ESTABLISHED · 2026-12-29
 
 MA-082 NOT ESTABLISHED shared rank-four depth screen.
