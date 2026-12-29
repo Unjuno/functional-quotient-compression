@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-231 · FAIL · 2026-12-29
+
+MA-231 FAIL folded state space screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-231-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-231-ssm/VERIFICATION.json)
+
 ### MA-230 · PROMISING · 2026-12-29
 
 MA-230 PROMISING fused state space screen.

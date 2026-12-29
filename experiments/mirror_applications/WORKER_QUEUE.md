@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-230
+## Current handoff — 2026-12-29, MA-231
+
+MA-231 FAIL folded state space screen. Synthetic operators only.
+
+MA-232 hot Mirror cache.
+
+## Previous handoff — 2026-12-29, MA-230
 
 MA-230 PROMISING fused state space screen. Synthetic operators only.
 
