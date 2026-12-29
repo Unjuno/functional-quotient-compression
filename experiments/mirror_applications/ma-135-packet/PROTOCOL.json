@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-135",
+  "title": "confidence-routing",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b8a795209f31f22064d41566ce497ac9d26a4297",
+  "hypothesis": "Confidence routing reduces TV by .02 vs fixed half split while staying within .01 of exact and improving direct throughput by 5%.",
+  "physical_object": "confidence-routed packet decoder",
+  "mirror_coordinate": "one bit per context selects modal or sampled offset",
+  "logical_multiplicity": "fast vs exact path",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR",
+    "independent MTP",
+    "direct PTP",
+    "static first half modal",
+    "always modal"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      135000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      135011,
+      135012,
+      135013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts 16 tokens Gaussian softmax first. Second adds offset with Gaussian softmax probabilities. Aligned random half contexts have modal probability .995 after rescaling remaining probabilities. Private all ordinary. Rank by max probability and use modal offset for top 32, sample exact elsewhere. Store packed mask and modal indices plus exact fallback rows only. Exact joint NLL with 1e-8 uniform smoothing, TV, validity. Time 30 batches 4096 balanced contexts including routing. Primary aligned means."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 laws",
+      "packed route bits and uint8 modes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned TV <=.01 and gain >=.02 over static, smaller and >=1.05x direct PTP throughput.",
+  "failure_gate": "FAIL if TV >.02 or no gain or no saving or throughput <= direct. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied laws. Modal routing changes the distribution."
+  ]
+}
