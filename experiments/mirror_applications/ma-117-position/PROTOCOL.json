@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-117",
+  "title": "frequency",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f74ab13b8440f0700617a3dcf0810124875dbd56",
+  "hypothesis": "Factored frequency deviations preserve aligned attention NLL within .001 of independent tables and beat per-head uniform and two-band scaling by .001 with fewer bytes than independent.",
+  "physical_object": "RoPE positional module width 16",
+  "mirror_coordinate": "log frequency residual rank one across heads and pairs",
+  "logical_multiplicity": "four heads",
+  "prior_art_refs": [
+    "PA13",
+    "arXiv:2104.09864",
+    "arXiv:2306.15595",
+    "arXiv:2402.13753"
+  ],
+  "controls": [
+    "standard RoPE",
+    "per-head position scaling",
+    "two-band scaling",
+    "independent frequencies"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      117000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      117011,
+      117012,
+      117013
+    ],
+    "locked_before_access": true,
+    "selection": "Four heads. Base 10000^(-j/8). Aligned log deviations outer product of uniform [-1,1] head and pair vectors. Private iid uniform [-1,1]. Export via rank-one SVD, control means on log deviations by head or by half. 64 independent Gaussian final queries and keys, length 64 and 512. Primary mean attention excess at 512. Compare serialized positional state only. Include reconstruction and attention logits in timing."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 coefficients",
+      "128-byte header with base and dimensions"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned long excess <=full+.001 and beats best other control by .001 at fewer bytes than full.",
+  "failure_gate": "FAIL if no gain over best other or no byte saving over full. Otherwise NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Supplied synthetic schedules. No LM or end-to-end storage claim."
+  ]
+}
