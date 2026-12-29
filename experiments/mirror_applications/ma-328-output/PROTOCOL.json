@@ -1,0 +1,53 @@
+{
+  "experiment_id": "MA-328",
+  "title": "Adaptive TT ranks",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "64b03aad2ec984ca23d430e7dd6e98c1fe5bdf03",
+  "hypothesis": "Ranks 1,1,2,3 reduce aligned NLL by .003 vs both reverse and fixed two within .01 fixed three at <=105% fixed two bytes and lower mean contraction MACs than two.",
+  "physical_object": "TT output 2x2x4 square with shared outer factors",
+  "mirror_coordinate": "task prefix of TT ranks and private active middle block",
+  "logical_multiplicity": "four domains",
+  "prior_art_refs": [
+    "PA36"
+  ],
+  "controls": [
+    "fixed ranks one two three from start",
+    "reverse allocation",
+    "independent dense",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      328000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      328011,
+      328012,
+      328013
+    ],
+    "locked_before_access": true,
+    "selection": "Frozen Gaussian embedding as MA326. Teacher nested TT ranks 1,1,2,3 with independent middle blocks, stress independent dense. Adam .02 200 updates batch 32/domain, 512 held out per domain. Median 21 warm decode calls per domain contracting only selected task."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including ranks",
+      "fp32 active cores and input embedding"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both reverse and two on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement vs best of reverse and two or above byte cap or no MAC reduction else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Oracle allocation. Synthetic fixed budget only. No LM claims."
+  ]
+}
