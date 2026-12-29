@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-225
+## Current handoff — 2026-12-29, MA-226
+
+MA-226 PROMISING rate state space screen. Synthetic operators only.
+
+MA-227 frequency-band Mirrors.
+
+## Previous handoff — 2026-12-29, MA-225
 
 MA-225 PROMISING transition state space screen. Synthetic operators only.
 

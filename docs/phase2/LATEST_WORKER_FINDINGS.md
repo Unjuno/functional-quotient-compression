@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-226 · PROMISING · 2026-12-29
+
+MA-226 PROMISING rate state space screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-226-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-226-ssm/VERIFICATION.json)
+
 ### MA-225 · PROMISING · 2026-12-29
 
 MA-225 PROMISING transition state space screen.
