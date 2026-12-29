@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-149
+## Current handoff — 2026-12-29, MA-150
+
+MA-150 NOT ESTABLISHED temporal retrieval screen. Synthetic retrieval only.
+
+MA-151 working vs long-term memory Mirror.
+
+## Previous handoff — 2026-12-29, MA-149
 
 MA-149 FAIL top-two retrieval screen. Synthetic retrieval only.
 

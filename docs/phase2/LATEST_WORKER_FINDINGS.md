@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-150 · NOT ESTABLISHED · 2026-12-29
+
+MA-150 NOT ESTABLISHED temporal retrieval screen.
+
+Synthetic retrieval only. [Report](../../experiments/mirror_applications/ma-150-memory/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-150-memory/VERIFICATION.json)
+
 ### MA-149 · FAIL · 2026-12-29
 
 MA-149 FAIL top-two retrieval screen.
