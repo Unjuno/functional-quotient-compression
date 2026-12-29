@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-229
+## Current handoff — 2026-12-29, MA-230
+
+MA-230 PROMISING fused state space screen. Synthetic operators only.
+
+MA-231 pre-folded Mirror expert cache.
+
+## Previous handoff — 2026-12-29, MA-229
 
 MA-229 PROMISING packed state space screen. Synthetic operators only.
 
