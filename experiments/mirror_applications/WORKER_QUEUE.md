@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-254
+## Current handoff — 2026-12-29, MA-256
+
+MA-256 FAIL cyclic context screen. Synthetic linear maps only.
+
+MA-259 parameter-superposed adapter bank with Mirror unbinding.
+
+## Previous handoff — 2026-12-29, MA-254
 
 MA-254 FAIL slim verifier screen. Synthetic greedy decoding only.
 
