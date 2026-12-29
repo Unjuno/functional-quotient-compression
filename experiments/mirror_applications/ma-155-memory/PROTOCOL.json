@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-155",
+  "title": "continual",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7b757c13d57380dd4e603885d14925725e37cca8",
+  "hypothesis": "Online signed exceptions retain old and new recall within .01 at fewer bytes than exact deduplication and beat signs alone by .02.",
+  "physical_object": "online allocation of four banks",
+  "mirror_coordinate": "append sign mask and private exception rows",
+  "logical_multiplicity": "four sequential tasks",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent append",
+    "latest only",
+    "exact row dedup against reference",
+    "signs only",
+    "MAP",
+    "Walsh"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      155000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      155011,
+      155012,
+      155013
+    ],
+    "locked_before_access": true,
+    "selection": "128 Gaussian keys width 64. Each later bank flips random channels of reference and replaces 16 random rows by iid Gaussian keys aligned, all rows private. Update only from paid previous state and current bank. Estimate signs from column correlations, append exact mismatches. Score all seen tasks at each step, four fixed noisy queries per key per task Gaussian std 1.5. Primary aligned final old/new dot recall, compare final overall to signs only. Time ten batches per stage including reconstruction."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys and replacements",
+      "packed signs or Walsh IDs",
+      "uint8 row counts and indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned worst old/new deficit <=.01 vs full, smaller than dedup and overall gain >=.02 vs signs.",
+  "failure_gate": "FAIL if deficit >.05 or no savings or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic paired rows, supplied task. Ordinary sign and exception coding equivalent."
+  ]
+}
