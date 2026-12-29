@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-225",
+  "title": "transition",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "93cef5e90a0f2ed5f1fffd6fa4318c9c5bf65748",
+  "hypothesis": "Aligned NMSE <1e-6 with <=30% independent model bytes and .01 improvement over pair gains.",
+  "physical_object": "32 square dense transition",
+  "mirror_coordinate": "16 angles per transition",
+  "logical_multiplicity": "four transitions",
+  "prior_art_refs": [
+    "PA11",
+    "arXiv:1602.06662",
+    "arXiv:1511.06464"
+  ],
+  "controls": [
+    "independent",
+    "hard tie first",
+    "pair gains",
+    "rank-one SVD residual capped spectral norm .95",
+    "direct rotation",
+    "folded rotation"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      225000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      225011,
+      225012,
+      225013
+    ],
+    "locked_before_access": true,
+    "selection": "Four zero initial states 32 channels. Common Gaussian drive 32 sequences length 64. Output entire state trajectory. Aligned .95 Gaussian QR transition followed by uniform [-1,1] output pair rotations, private independent .95 QR. Estimate relative angles by Procrustes against first and gain by pair least squares. Time 20 warm scans excluding reconstruction. Mean role NMSE."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "192 byte header",
+      "fp32 matrices and codes or factors",
+      "reconstructed cache and final state separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if NMSE >.01 or no savings or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic transitions, no state sharing."
+  ]
+}
