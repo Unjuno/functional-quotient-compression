@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-201
+## Current handoff — 2026-12-29, MA-202
+
+MA-202 PROMISING learning-rate continual adaptation screen. Synthetic operators only.
+
+MA-203 natural-gradient Mirror basis.
+
+## Previous handoff — 2026-12-29, MA-201
 
 MA-201 FAIL momentum continual adaptation screen. Synthetic operators only.
 
