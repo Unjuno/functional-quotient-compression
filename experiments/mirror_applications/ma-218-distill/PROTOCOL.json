@@ -1,0 +1,64 @@
+{
+  "experiment_id": "MA-218",
+  "title": "calibration",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9f7839393bd8dab5d7a2ae8f76762b5cf4de1bbc",
+  "hypothesis": "Aligned rotated single ECE beats scalar single by .003 with ensemble KL excess <=.005 at fewer bytes than calibrated independent.",
+  "physical_object": "16-16-8 ReLU classifier",
+  "mirror_coordinate": "four logit pair angles per member",
+  "logical_multiplicity": "four bootstrap students",
+  "prior_art_refs": [
+    "PA09",
+    "PA10",
+    "arXiv:1612.01474",
+    "arXiv:1706.04599"
+  ],
+  "controls": [
+    "single pooled",
+    "single pooled same total examples",
+    "independent students",
+    "four heads",
+    "rank1",
+    "pair gains",
+    "temperature",
+    "mirror",
+    "uncalibrated",
+    "one inverse temperature",
+    "four inverse temperatures",
+    "four pair rotations plus scalar inverse temperature on same single student"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      218000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      218011,
+      218012,
+      218013
+    ],
+    "locked_before_access": true,
+    "selection": "16 Gaussian features. Fan-in Gaussian 16-32-8 ReLU teacher logits times two. 512 unique training inputs, sampled hard labels. Stress 128. Four fixed bootstrap pools, 200 shared Adam .02 steps batch64 per member. Pooled single draws from original pool at 64 or 256 per update. Test 2048 new inputs. Report ensemble KL vs teacher, expected ECE 10 bins, JS. Warm 50 calls. Uncertainty AUROC via per-example JS or entropy for detecting argmax disagreement with teacher. Separate 512 calibration inputs with sampled labels per world. Freeze base predictions. Fit scalar log inverse temperature or four member scales using Adam .05 100 full-batch calibration NLL updates. For single add four learned pair rotations initialized Gaussian std .1 with one shared log inverse scale. All scale parameters start zero. Report expected ECE and KL on untouched 2048 examples."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header and all fp32 tensors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if no ECE gain or KL excess >.02 or no saving. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Fixed-budget synthetic classification. No causal LM claim."
+  ],
+  "metric": "ece"
+}
