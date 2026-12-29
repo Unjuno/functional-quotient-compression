@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-157
+## Current handoff — 2026-12-29, MA-158
+
+MA-158 PROMISING pair-vq quantization screen. Synthetic operators only.
+
+MA-159 shared codebook + View decode.
+
+## Previous handoff — 2026-12-29, MA-157
 
 MA-157 PROMISING shared-codebook quantization screen. Synthetic operators only.
 
