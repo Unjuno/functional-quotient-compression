@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-298
+## Current handoff — 2026-12-29, MA-300
+
+MA-300 PROMISING router continual screen. Synthetic regression only.
+
+MA-302 Mirror-transformed mask logits.
+
+## Previous handoff — 2026-12-29, MA-298
 
 MA-298 FAIL retention continual screen. Synthetic regression only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-300 · PROMISING · 2026-12-29
+
+MA-300 PROMISING router continual screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-300-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-300-continual/VERIFICATION.json)
+
 ### MA-298 · FAIL · 2026-12-29
 
 MA-298 FAIL retention continual screen.
