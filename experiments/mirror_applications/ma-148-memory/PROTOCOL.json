@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-148",
+  "title": "paired-rotation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9c6cb957ba5e5d262a66d44f4c82191998080356",
+  "hypothesis": "Paired rotations improve aligned recall by .01 vs fused relative rotation at no higher bytes.",
+  "physical_object": "paired query and document rotations",
+  "mirror_coordinate": "two sets of role angles",
+  "logical_multiplicity": "four paired search functions",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "independent effective banks",
+    "query only",
+    "document only",
+    "fused relative angles",
+    "MAP",
+    "Walsh"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      148000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      148011,
+      148012,
+      148013
+    ],
+    "locked_before_access": true,
+    "selection": "128 Gaussian keys width 64. Four roles with independent uniform query and document angles over 32 planes. Query prototype rotates base by document minus query angles. Private independent Gaussian prototypes. Paired search rotates queries and keys by respective supplied angles. Fused rotates keys by difference. Dot argmax on four repetitions per key role Gaussian noise std 1.5. Primary aligned mean recall. Time 30 batches 2048 queries including rotations."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 keys angles",
+      "packed signs or Walsh IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned recall gain >=.01 vs fused at no more bytes.",
+  "failure_gate": "FAIL if fused matches within .001 or better at equal or lower bytes. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied rotations and prototypes."
+  ]
+}
