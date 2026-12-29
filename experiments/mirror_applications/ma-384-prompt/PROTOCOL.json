@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-384",
+  "title": "Joint prompt retrieval",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "fafb3749d5ce71c1ab6a5c54e932536a9b02947e",
+  "hypothesis": "Joint rank-eight key and value coordinates retain full top1 within .02, routed NMSE within .03, oracle NMSE <=.02 and old-client accuracy drop within .02 of full at <=40% FP32 bytes and smaller than separate rank-eight.",
+  "physical_object": "64 prompt pairs, 32D key and 64D value",
+  "mirror_coordinate": "shared rank-eight scores of concatenated raw keys and values",
+  "logical_multiplicity": "64 retrieved prompts",
+  "prior_art_refs": [
+    "PA56"
+  ],
+  "controls": [
+    "full",
+    "keys only compressed",
+    "values only compressed",
+    "separate rank-eight",
+    "joint mirror",
+    "row int8"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      384000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      384011,
+      384012,
+      384013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian 64x8 scores times Gaussian 8x96 basis scaled by inverse sqrt eight plus iid .05 noise. Stress independent scores for values. Refit uncentered SVD on initial 32 and final 64 rows. 32 queries per ID from normalized raw key plus iid .12 Gaussian. Cosine top1. Evaluate same old queries before and after expansion. Median 31 warm final forwards including reconstruction."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 tables or factors or int8 rows plus fp32 scales"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and routed NMSE within .03 of full on >=2 seeds",
+  "failure_gate": "FAIL if top1 gap >.05 or routed NMSE gap >.1 or above byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic prompt lookup. Refit requires original bank offline. No continual training claim."
+  ]
+}
