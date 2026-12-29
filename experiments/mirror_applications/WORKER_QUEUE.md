@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-321
+## Current handoff — 2026-12-29, MA-323
+
+MA-323 NOT ESTABLISHED TT MoE screen. Synthetic regression only.
+
+MA-324 TT-core logical attention heads.
+
+## Previous handoff — 2026-12-29, MA-321
 
 MA-321 PROMISING tucker attention screen. Synthetic soft targets only.
 

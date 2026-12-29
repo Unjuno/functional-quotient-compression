@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-323 · NOT ESTABLISHED · 2026-12-29
+
+MA-323 NOT ESTABLISHED TT MoE screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-323-moe/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-323-moe/VERIFICATION.json)
+
 ### MA-321 · PROMISING · 2026-12-29
 
 MA-321 PROMISING tucker attention screen.
