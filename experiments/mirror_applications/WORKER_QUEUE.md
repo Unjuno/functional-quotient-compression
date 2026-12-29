@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-239
+## Current handoff — 2026-12-29, MA-240
+
+MA-240 NOT ESTABLISHED planar state space screen. Synthetic operators only.
+
+MA-242 PathMoE shared router + Mirror expert views.
+
+## Previous handoff — 2026-12-29, MA-239
 
 MA-239 NOT ESTABLISHED autotuning state space screen. Synthetic operators only.
 
