@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-119",
+  "title": "local-global",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "afda0c756b3cf05d2fd0d77032dbffb254e1df0d",
+  "hypothesis": "Local/global mixture improves excess attention NLL by .001 over simple piecewise scaling at equal bytes.",
+  "physical_object": "RoPE positional module width 16",
+  "mirror_coordinate": "per head mixture of local clipped and global relative distances",
+  "logical_multiplicity": "four heads",
+  "prior_art_refs": [
+    "PA13",
+    "arXiv:2104.09864",
+    "arXiv:2306.15595",
+    "arXiv:2402.13753"
+  ],
+  "controls": [
+    "standard",
+    "local clip",
+    "piecewise linear",
+    "full per-pair slopes"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      119000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      119011,
+      119012,
+      119013
+    ],
+    "locked_before_access": true,
+    "selection": "Four heads eight pairs. Relative distance to last token, width 32 local window. Beyond window uniform slope [.1,.9] per head aligned or per pair within head private. Export mean slope by head. Mirror convex combination of clipped and global distances. Piecewise exact local then scaled tail. 64 Gaussian final queries and keys at lengths 64 and 512. Primary aligned mean excess attention NLL at 512."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 slopes",
+      "128-byte header including clip distance and base"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned beats piecewise by .001 at equal bytes.",
+  "failure_gate": "FAIL if piecewise within 1e-7 or better at equal bytes. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Supplied synthetic schedules. Position module only."
+  ]
+}
