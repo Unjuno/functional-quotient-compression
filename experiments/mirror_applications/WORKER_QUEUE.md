@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-161
+## Current handoff — 2026-12-29, MA-162
+
+MA-162 PROMISING block-scales quantization screen. Synthetic operators only.
+
+MA-163 weight-cluster Mirror codes.
+
+## Previous handoff — 2026-12-29, MA-161
 
 MA-161 PROMISING bitplanes quantization screen. Synthetic operators only.
 
