@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-112
+## Current handoff — 2026-12-29, MA-113
+
+MA-113 FAIL token_class character prediction screen. Generated ASCII bigrams only.
+
+MA-114 Mirror output head views.
+
+## Previous handoff — 2026-12-29, MA-112
 
 MA-112 FAIL domain character prediction screen. Generated ASCII bigrams only.
 

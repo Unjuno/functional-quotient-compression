@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-113 · FAIL · 2026-12-29
+
+MA-113 FAIL token_class character prediction screen.
+
+Generated ASCII bigrams only. [Report](../../experiments/mirror_applications/ma-113-embedding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-113-embedding/VERIFICATION.json)
+
 ### MA-112 · FAIL · 2026-12-29
 
 MA-112 FAIL domain character prediction screen.
