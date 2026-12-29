@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-285
+## Current handoff — 2026-12-29, MA-287
+
+MA-287 NOT ESTABLISHED cyclic adapter screen. Synthetic regression only.
+
+MA-289 Mirror delta-rule fast-weight memory.
+
+## Previous handoff — 2026-12-29, MA-285
 
 MA-285 PROMISING hybrid binding screen. Synthetic regression only.
 

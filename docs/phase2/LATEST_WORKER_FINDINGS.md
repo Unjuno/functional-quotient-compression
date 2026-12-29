@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-287 · NOT ESTABLISHED · 2026-12-29
+
+MA-287 NOT ESTABLISHED cyclic adapter screen.
+
+Synthetic regression only. [Report](../../experiments/mirror_applications/ma-287-adapter/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-287-adapter/VERIFICATION.json)
+
 ### MA-285 · PROMISING · 2026-12-29
 
 MA-285 PROMISING hybrid binding screen.
