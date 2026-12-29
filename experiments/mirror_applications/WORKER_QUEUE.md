@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-126
+## Current handoff — 2026-12-29, MA-127
+
+MA-127 PROMISING latent-branches packet screen. Synthetic pairs only.
+
+MA-128 Mirror self-consistency decoding.
+
+## Previous handoff — 2026-12-29, MA-126
 
 MA-126 PROMISING beam-candidates packet screen. Synthetic pairs only.
 
