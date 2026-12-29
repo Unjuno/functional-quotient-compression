@@ -1,0 +1,3 @@
+# Tensor product bundle
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/bind.py development and python source/bind.py fresh with one BLAS thread, NumPy and SciPy.
+PA11 motivates MAP and Hadamard controls, PA12 the HRR sum, PA13 role retrieval. Tensor bundles sum outer products of orthogonal keys with fillers. Slots use identity keys. MACs include dense encoding for compressed bundles, FFT counts separate. Timings exclude key generation, include both encoding and retrieval. Bundle bytes cover serialized fp32 values only with shapes defined by model header. No independent capacity inference.
