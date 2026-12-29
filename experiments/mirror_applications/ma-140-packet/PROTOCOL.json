@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-140",
+  "title": "candidate-pruning",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b92d2b49e59bef4705260c29c6fd3a4e96562d58",
+  "hypothesis": "Anchor pruning retains top-four mass within .001 with fewer bytes than packed top-four and improves global pruning by .01.",
+  "physical_object": "16 path packet bank pruned to four",
+  "mirror_coordinate": "top anchor plus three shared modular displacements",
+  "logical_multiplicity": "64 shortlists",
+  "prior_art_refs": [
+    "PA09",
+    "PA10"
+  ],
+  "controls": [
+    "cached AR",
+    "independent MTP",
+    "parallel PTP",
+    "packed top four",
+    "global four"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      140000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      140011,
+      140012,
+      140013
+    ],
+    "locked_before_access": true,
+    "selection": "64 contexts, 16 four-token paths with independent permutations per slot. Sorted Gaussian softmax probabilities assigned to random rankings. Aligned top four positions are context anchor plus common distinct offsets, private iid rankings. Store first context offsets. Renormalize retained weights. Packed top four stores two IDs per byte. Global uses highest mean probabilities. Primary aligned mean retained mass. Exact NLL on paths with 1e-8 uniform smoothing, TV and validity. Time 30 batches 4096 balanced contexts including reconstruction."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 weights",
+      "uint8 paths anchors offsets and packed IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mass deficit <=.001 vs packed, smaller and gain >=.01 vs global.",
+  "failure_gate": "FAIL if deficit >.01 or no savings or no gain. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic supplied laws. Ordinary delta coding equivalent."
+  ]
+}
