@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-200
+## Current handoff — 2026-12-29, MA-201
+
+MA-201 FAIL momentum continual adaptation screen. Synthetic operators only.
+
+MA-202 view-specific learning-rate geometry.
+
+## Previous handoff — 2026-12-29, MA-200
 
 MA-200 PROMISING preconditioner continual adaptation screen. Synthetic operators only.
 
