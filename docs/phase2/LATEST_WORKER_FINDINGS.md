@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-047 · PROMISING · 2026-12-29
+
+MA-047 PROMISING on aligned noisy QKV.
+
+Synthetic known readout. No exact same-byte claim. [Report](../../experiments/mirror_applications/ma-047-mix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-047-mix/VERIFICATION.json)
+
 ### MA-046 · PROMISING · 2026-12-29
 
 MA-046 PROMISING on aligned noisy VO.

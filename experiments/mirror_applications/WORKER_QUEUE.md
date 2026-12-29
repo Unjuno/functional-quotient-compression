@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-046
+## Current handoff — 2026-12-29, MA-047
+
+MA-047 PROMISING on aligned noisy QKV. Synthetic known readout. No exact same-byte claim.
+
+Proceed to MA-049 head pruning. MA-048 already adjudicated.
+
+## Previous handoff — 2026-12-29, MA-046
 
 MA-046 PROMISING on aligned noisy VO. Synthetic known QK. No exact same-byte claim.
 
