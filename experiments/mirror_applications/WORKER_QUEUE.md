@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-065
+## Current handoff — 2026-12-29, MA-066
+
+MA-066 FAIL static folding matches KV. Synthetic analytic export. No GPU bandwidth claim.
+
+MA-067 replace layer constants with continuous token-dependent phases.
+
+## Previous handoff — 2026-12-29, MA-065
 
 MA-065 FAIL segmented pooling matches V. Synthetic analytic export. No GPU bandwidth claim.
 
