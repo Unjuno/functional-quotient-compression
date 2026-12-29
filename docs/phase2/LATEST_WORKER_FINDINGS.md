@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-206 · NOT ESTABLISHED · 2026-12-29
+
+MA-206 NOT ESTABLISHED one distillation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-206-distill/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-206-distill/VERIFICATION.json)
+
 ### MA-205 · FAIL · 2026-12-29
 
 MA-205 FAIL orthogonal-gradient continual adaptation screen.
