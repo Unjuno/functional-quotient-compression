@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-216 · PROMISING · 2026-12-29
+
+MA-216 PROMISING robustness distillation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-216-distill/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-216-distill/VERIFICATION.json)
+
 ### MA-215 · FAIL · 2026-12-29
 
 MA-215 FAIL epistemic distillation screen.

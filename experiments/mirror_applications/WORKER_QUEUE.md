@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-215
+## Current handoff — 2026-12-29, MA-216
+
+MA-216 PROMISING robustness distillation screen. Synthetic operators only.
+
+MA-217 OOD Mirror disagreement.
+
+## Previous handoff — 2026-12-29, MA-215
 
 MA-215 FAIL epistemic distillation screen. Synthetic operators only.
 
