@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-180",
+  "title": "tensor-product",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "78d8a8f0ce956e61d90fdedc07c3840567ed11c5",
+  "hypothesis": "Tensor binding achieves aligned NMSE <1e-6 at <=40% untied model bytes and beats equal-width slots by 10% in warm latency.",
+  "physical_object": "shared 64 by 32 fp32 expert",
+  "mirror_coordinate": "tensor",
+  "logical_multiplicity": "four simultaneous fillers",
+  "prior_art_refs": [
+    "PA11",
+    "PA12",
+    "PA13"
+  ],
+  "controls": [
+    "slots",
+    "untied",
+    "rank1",
+    "map",
+    "hadamard",
+    "correlation",
+    "tensor"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      180000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      180011,
+      180012,
+      180013
+    ],
+    "locked_before_access": true,
+    "selection": "256 bundles each of four Gaussian width 64 fillers. Shared Gaussian expert aligned vs iid private experts. Encode with 4x4 orthogonal QR role keys and unbind by transpose. Slots stack directly. MAP Hadamard and HRR sum four orthogonal encodings in width 64 then inverse and divide by four. Shared weight is mean of teacher experts, rank1 residual per role from SVD. Untied and rank1 use slots. Score activation and unbinding NMSE. Time 50 warm encode plus read plus projection calls. Compare mean times."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including key seed",
+      "fp32 weights and factors",
+      "bundle bytes reported separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if all hypothesis conditions hold.",
+  "failure_gate": "FAIL if aligned error >.01 or slots match within 1e-6 at equal or smaller model and bundle bytes and no slower. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic simultaneous readout."
+  ]
+}
