@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-077 · PROMISING · 2026-12-29
+
+MA-077 PROMISING two blocks recover aligned eight-step teacher.
+
+Synthetic fixed-update mechanism only. [Report](../../experiments/mirror_applications/ma-077-depth/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-077-depth/VERIFICATION.json)
+
 ### MA-075 · PROMISING · 2026-12-29
 
 MA-075 PROMISING frozen affine extension beats nearest with zero drift.

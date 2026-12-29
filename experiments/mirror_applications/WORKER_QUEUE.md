@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-075
+## Current handoff — 2026-12-29, MA-077
+
+MA-077 PROMISING two blocks recover aligned eight-step teacher. Synthetic fixed-update mechanism only.
+
+MA-078 periodic depth Mirror.
+
+## Previous handoff — 2026-12-29, MA-075
 
 MA-075 PROMISING frozen affine extension beats nearest with zero drift. Synthetic analytic export. No GPU bandwidth claim.
 
