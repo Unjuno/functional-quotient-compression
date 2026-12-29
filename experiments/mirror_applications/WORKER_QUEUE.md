@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-077
+## Current handoff — 2026-12-29, MA-078
+
+MA-078 PROMISING periodic rotation compresses aligned four-step cycle. Synthetic fixed-update mechanism only.
+
+MA-080 alternating Mirror layers.
+
+## Previous handoff — 2026-12-29, MA-077
 
 MA-077 PROMISING two blocks recover aligned eight-step teacher. Synthetic fixed-update mechanism only.
 
