@@ -1,0 +1,1 @@
+Exploratory sensitivity on five additional seeds. Reference remains fixed while the other three operators receive independent variance before scaling. Mean activation NMSE excess over independent Lloyd is .00370 at .5% private variance and .00737 at 1%. The .005 tolerance fails at the latter tested point. No universal threshold inferred.
