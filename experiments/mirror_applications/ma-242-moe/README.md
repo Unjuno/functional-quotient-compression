@@ -1,0 +1,4 @@
+# Path router and expert sharing
+PA02 motivates reusing a router across consecutive layers. Each layer recomputes scores on the current hidden state. The path control keeps separate layer experts. The independent control also separates routers. Compact variants share all expert matrices. Gain scales both hidden channels per pair and Mirror rotates them before ReLU. Adjacent agreement is descriptive. Residual NMSE removes the identity shortcut.
+
+Run PYTHONPATH=source python source/bench.py development then fresh here with PyTorch 2.6 CPU. One thread. MAC count covers selected matrices and router, excluding nonlinearities and indexing. Time includes those costs. All arms see the same inputs. Compact initializations match exactly. Full banks differ in initialization shape. This is a fixed-budget mechanism test only.
