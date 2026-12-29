@@ -5,6 +5,7 @@ import unittest
 class Tests(unittest.TestCase):
     def test_equivalence(self):
         rows = list(run(124000, "aligned"))
+        self.assertGreater(rows[-1]["nll"], np.log(2))
         self.assertAlmostEqual(rows[-2]["nll"], rows[-1]["nll"])
         self.assertGreater(rows[3]["nll"], rows[-1]["nll"])
 

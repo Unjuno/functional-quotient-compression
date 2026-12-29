@@ -1,0 +1,1 @@
+A1 after fresh. Original bd4fb88a contains erroneous NLL (sum over two branches then mean over sixteen tokens). Sum over tokens and average over branches. Verify factor eight against original, preserve original timing. No changes to generator, gates or model.

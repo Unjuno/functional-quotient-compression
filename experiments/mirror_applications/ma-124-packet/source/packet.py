@@ -95,7 +95,7 @@ def run(seed, kind):
         good = j[:, x, t]
         nll = (
             -(p[:, None, :].astype(float) * np.log(good * (1 - 1e-8) + 1e-8 / 256))
-            .sum(1)
+            .sum(-1)
             .mean()
         )
         np.testing.assert_equal(
