@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-112 · FAIL · 2026-12-29
+
+MA-112 FAIL domain character prediction screen.
+
+Generated ASCII bigrams only. [Report](../../experiments/mirror_applications/ma-112-embedding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-112-embedding/VERIFICATION.json)
+
 ### MA-110 · PROMISING · 2026-12-29
 
 MA-110 PROMISING clusters held-out transfer screen.

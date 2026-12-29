@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-110
+## Current handoff — 2026-12-29, MA-112
+
+MA-112 FAIL domain character prediction screen. Generated ASCII bigrams only.
+
+MA-113 token-class Mirror embeddings.
+
+## Previous handoff — 2026-12-29, MA-110
 
 MA-110 PROMISING clusters held-out transfer screen. Synthetic lookup transfer only.
 
