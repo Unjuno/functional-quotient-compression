@@ -1,0 +1,64 @@
+{
+  "experiment_id": "MA-220",
+  "title": "early-stop",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "cf14154fea32731c925a96691f07f4cbecd5912f",
+  "hypothesis": "Argmax agreement saves >=15 percent dense MACs with KL excess <=.02 and lower warm time vs four.",
+  "physical_object": "16-16-8 ReLU classifier",
+  "mirror_coordinate": "input mask plus four logit pair angles per member",
+  "logical_multiplicity": "four bootstrap students",
+  "prior_art_refs": [
+    "PA09",
+    "PA10",
+    "arXiv:1612.01474"
+  ],
+  "controls": [
+    "single pooled",
+    "single pooled same total examples",
+    "independent students",
+    "four heads",
+    "rank1",
+    "pair gains",
+    "temperature",
+    "mirror",
+    "masked gain and masked rotation four passes",
+    "fixed two passes",
+    "confidence exit at .8",
+    "first two same top class exit",
+    "JS budget exit"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      220000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      220011,
+      220012,
+      220013
+    ],
+    "locked_before_access": true,
+    "selection": "16 Gaussian features. Fan-in Gaussian 16-32-8 ReLU teacher logits times two. 512 unique training inputs, sampled hard labels. Stress 128. Four fixed bootstrap pools, 200 shared Adam .02 steps batch64 per member. Pooled single draws from original pool at 64 or 256 per update. Test 2048 new inputs. Report ensemble KL vs teacher, expected ECE 10 bins, JS. Warm 50 calls. Uncertainty AUROC via per-example JS or entropy for detecting argmax disagreement with teacher. Each masked member omits one contiguous four-feature block. Compare full four vs two masks and adaptive extra two only on selected inputs. JS policy buys extra two on largest half JS among first two. Confidence budget buys same number on lowest mean top confidence. Agreement stops on matching argmax. Threshold control stops at .8 mean confidence. Score ensemble KL, actual active MACs and batch seconds including dispatch. Member metrics for adaptive outputs use aggregate as one prediction. All policies fixed before access."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header and all fp32 tensors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if excess >.05 or no MAC saving or no time saving. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Fixed-budget synthetic classification. No causal LM claim."
+  ],
+  "metric": "ensemble"
+}
