@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-115
+## Current handoff — 2026-12-29, MA-117
+
+MA-117 PROMISING frequency positional attention screen. Synthetic attention only.
+
+MA-118 period-phase positional Mirror.
+
+## Previous handoff — 2026-12-29, MA-115
 
 MA-115 NOT ESTABLISHED joint character prediction screen. Generated ASCII bigrams only.
 

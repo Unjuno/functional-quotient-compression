@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-117 · PROMISING · 2026-12-29
+
+MA-117 PROMISING frequency positional attention screen.
+
+Synthetic attention only. [Report](../../experiments/mirror_applications/ma-117-position/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-117-position/VERIFICATION.json)
+
 ### MA-115 · NOT ESTABLISHED · 2026-12-29
 
 MA-115 NOT ESTABLISHED joint character prediction screen.
