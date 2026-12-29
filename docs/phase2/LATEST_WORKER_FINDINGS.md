@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-193 · PROMISING · 2026-12-29
+
+MA-193 PROMISING unused-allocation continual adaptation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-193-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-193-continual/VERIFICATION.json)
+
 ### MA-192 · PROMISING · 2026-12-29
 
 MA-192 PROMISING consolidation continual adaptation screen.
