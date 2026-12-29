@@ -1,0 +1,3 @@
+# Expert weight retrieval
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/bind.py development and python source/bind.py fresh with one BLAS thread, NumPy and SciPy.
+PA11 motivates MAP and Hadamard comparisons, PA12 circular binding and PA13 addressing. Known 16-row support. Single reads use dense role matrices truncated to active columns, with 4/7 shrinkage based on isotropic interference variance 3/4. This approximation can vary by key. Joint reads use a regenerated pseudoinverse. No keys trained. MACs count decoding and all four dense expert calls. Setup excluded. Runtime inverse state regenerated from seed is 65536 bytes for single or 16384 for joint. Compact stores only active rows.
