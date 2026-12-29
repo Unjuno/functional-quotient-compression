@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-252",
+  "title": "QKV",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7236d546c33fd695cb3cea11a97b4a5a516a3a56",
+  "hypothesis": "Mirror reduces aligned mean soft target NLL by .005 nats vs both gain and tying, within .02 of full, with mean raw score antisymmetric norm ratio >.1 and <=50% full bytes.",
+  "physical_object": "one 12x12 projection",
+  "mirror_coordinate": "six pair angles each on Q and V with K fixed",
+  "logical_multiplicity": "three QKV roles",
+  "prior_art_refs": [
+    "PA07"
+  ],
+  "controls": [
+    "full",
+    "Q=K",
+    "K=V",
+    "all tied",
+    "pair gains",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      252000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      252011,
+      252012,
+      252013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs length 8 width 12. Causal attention outputs as 12 class logits. Gaussian fan-in teacher K, Q=K times exp(skew Gaussian scaled .25), V=K plus .15 fan-in noise. Stress independent QKV. Adam .03 200 updates batch 16, 128 held out. Median 21 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 weights and codes",
+      "raw projected cache separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both simple controls on >=2 paired seeds",
+  "failure_gate": "FAIL if mean no better than best simple control or above byte cap or asymmetry <=.1 else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Fixed budget synthetic soft targets. No LM or capacity claims."
+  ]
+}
