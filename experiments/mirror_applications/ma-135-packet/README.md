@@ -1,0 +1,3 @@
+# Packet confidence routing
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/packet.py development and python source/packet.py fresh with NumPy and SciPy, one CPU thread.
+PA09 motivates independent marginal heads and PA10 shared randomness. AR stores dense conditional probabilities. Direct PTP samples a first token and an offset. Confidence routing stores a packed context mask, compact modes and exact remaining rows. Timing includes unpacking and indexing. CDF comparison counts exclude routing. Target support is full, so validity is trivial. Scoring uses smoothing for NLL only. Modal approximation assigns zero raw probability to rare events and unsmoothed cross entropy is infinite. Synthetic categorical tables only.
