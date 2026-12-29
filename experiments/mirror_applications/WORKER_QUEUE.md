@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-051
+## Current handoff — 2026-12-29, MA-052
+
+MA-052 PROMISING on aligned noisy QKV. Synthetic known readout. No exact same-byte claim.
+
+Proceed to MA-053 diversity regularization.
+
+## Previous handoff — 2026-12-29, MA-051
 
 MA-051 PROMISING on aligned noisy soft. Synthetic known readout. No exact same-byte claim.
 
