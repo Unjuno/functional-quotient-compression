@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-289",
+  "title": "delta",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "506cfad0e92e0db4dfdf1de10c48638a41f5df6b",
+  "hypothesis": "Joint context rotation cuts final aligned retrieval NMSE >=10% vs best of ordinary shared delta and random sign binding and stays within .05 of independent banks at <=40% state payload.",
+  "physical_object": "32x8 delta memory with unit rate",
+  "mirror_coordinate": "context-indexed random pair rotations of keys for write and/or read",
+  "logical_multiplicity": "four contexts sharing four keys",
+  "prior_art_refs": [
+    "PA25"
+  ],
+  "controls": [
+    "ordinary shared delta",
+    "independent banks",
+    "read only",
+    "write only",
+    "both",
+    "random sign binding",
+    "context coordinate blocks"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      289000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      289011,
+      289012,
+      289013
+    ],
+    "locked_before_access": true,
+    "selection": "128 episodes per world. Four normalized Gaussian keys in first 8 coordinates aligned or all 32 stress. Write independent Gaussian values context-major, overwrite first two keys per context, measure changed and untouched final NMSE. Block control rolls keys by 8 times context. Median 11 warm complete episodes batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including seed, geometry and mode",
+      "fp32 final state, keys supplied at query time"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis and beats block control on mean and wins vs shared and sign on >=2 paired seeds",
+  "failure_gate": "FAIL if no improvement over shared or sign or block or above byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic associative memory. No learned key claims."
+  ]
+}
