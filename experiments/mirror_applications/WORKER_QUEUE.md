@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-072
+## Current handoff — 2026-12-29, MA-073
+
+MA-073 NOT ESTABLISHED residual saves model bytes but loses private quality. Synthetic analytic export. No GPU bandwidth claim.
+
+MA-074 memory head sharing.
+
+## Previous handoff — 2026-12-29, MA-072
 
 MA-072 NOT ESTABLISHED key rotation misses 10% threshold. Synthetic analytic export. No GPU bandwidth claim.
 

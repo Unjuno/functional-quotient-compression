@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-073 · NOT ESTABLISHED · 2026-12-29
+
+MA-073 NOT ESTABLISHED residual saves model bytes but loses private quality.
+
+Synthetic analytic export. No GPU bandwidth claim. [Report](../../experiments/mirror_applications/ma-073-kv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-073-kv/VERIFICATION.json)
+
 ### MA-072 · NOT ESTABLISHED · 2026-12-29
 
 MA-072 NOT ESTABLISHED key rotation misses 10% threshold.
