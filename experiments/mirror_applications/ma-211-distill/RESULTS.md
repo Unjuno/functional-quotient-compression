@@ -1,0 +1,6 @@
+# MA-211
+H agree improves aligned ensemble KL by .001 over unregularized Mirror with expected ECE increase <=.005 and member KL excess <=.02.
+T [211011, 211012, 211013]. mirror_agree ensemble KL 0.043483, gain -0.0009269, ECE change 0.001208, member excess 0.009922. 1728 B. Stress KL 0.070156. Aligned (member KL, ensemble KL, JS, expected ECE, inference microseconds) {'full': (0.0505, 0.02937, 0.1083, 0.007337, 2710.7), 'gain': (0.1219, 0.05447, 0.04601, 0.006383, 2533.8), 'heads': (0.05015, 0.03754, 0.09557, 0.006256, 3047.1), 'heads_agree': (0.06191, 0.03947, 0.04544, 0.007272, 2510.7), 'mirror': (0.05608, 0.04256, 0.09799, 0.008507, 3138.6), 'mirror_agree': (0.066, 0.04348, 0.04745, 0.009715, 3334.8), 'mirror_disagree': (0.08676, 0.04956, 0.2042, 0.01058, 3009.3), 'mirror_snapshot': (0.08969, 0.04907, 0.02328, 0.01011, 3089.8), 'rank': (0.09088, 0.04396, 0.05743, 0.005676, 2722.6), 'single': (0.1523, 0.0441, 0.0, 0.008769, 668.1), 'single_snapshot': (0.1587, 0.05046, 0.0, 0.008203, 636.1), 'temp': (0.1512, 0.04637, 0.004057, 0.007809, 2355.2)}.
+D FAIL
+C Matching a mean can erase teacher-specific signal. Increased diversity can also move the mean away from calibrated probabilities.
+U Real labels, LM drafting and convergence.
