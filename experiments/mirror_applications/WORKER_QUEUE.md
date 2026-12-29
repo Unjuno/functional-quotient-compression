@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-178
+## Current handoff — 2026-12-29, MA-179
+
+MA-179 PROMISING Walsh-Hadamard binding screen. Synthetic operators only.
+
+MA-180 tensor-product binding.
+
+## Previous handoff — 2026-12-29, MA-178
 
 MA-178 PROMISING Hadamard binding screen. Synthetic operators only.
 

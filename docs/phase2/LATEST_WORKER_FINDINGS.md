@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-179 · PROMISING · 2026-12-29
+
+MA-179 PROMISING Walsh-Hadamard binding screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-179-binding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-179-binding/VERIFICATION.json)
+
 ### MA-178 · PROMISING · 2026-12-29
 
 MA-178 PROMISING Hadamard binding screen.
