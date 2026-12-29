@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-229",
+  "title": "packed",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "64578385a029cc713ea294fa5f1b6031572b2dc0",
+  "hypothesis": "packed reduces aligned warm time by >=10 percent vs loop at worst NMSE <1e-10 and same model bytes.",
+  "physical_object": "128x128 fp32 matrix",
+  "mirror_coordinate": "eight output pair rotations and ReLU",
+  "logical_multiplicity": "eight logical linear experts",
+  "prior_art_refs": [
+    "PA11",
+    "arXiv:2002.06715",
+    "arXiv:2205.14135"
+  ],
+  "controls": [
+    "independent expanded batched matmul",
+    "loop",
+    "packed flat matmul",
+    "native fused rotation ReLU epilogue",
+    "prefolded expert cache"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      229000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      229011,
+      229012,
+      229013
+    ],
+    "locked_before_access": true,
+    "selection": "Eight roles each 64 iid Gaussian examples aligned, 1 example stress. Shared Gaussian matrix fan-in normalized, angles uniform [-1,1]. Independent expanded reference. Precompute trig or matrices outside timed loop and charge cache. 5 warmups then 51 randomized interleaved rounds. Median CPU latency per seed, arithmetic mean across seeds. Preallocated output. Fused means one C pass after GEMM, not fused GEMM. Effective logical output bandwidth."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 matrices or shared matrix plus angles",
+      "persistent regenerated caches separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if no speed gain, more model bytes or NMSE >1e-8. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "CPU only. Cache memory separate."
+  ]
+}
