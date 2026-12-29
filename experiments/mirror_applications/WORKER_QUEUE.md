@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-402
+## Current handoff — 2026-12-29, MA-404
+
+MA-404 PROMISING Position-conditioned normalization modulation screen. Synthetic feature modulation only.
+
+MA-406 StyleGAN2-like logical attention projections.
+
+## Previous handoff — 2026-12-29, MA-402
 
 MA-402 PROMISING Selective off-diagonal FiLM modulation screen. Synthetic feature modulation only.
 
