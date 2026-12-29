@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-198
+## Current handoff — 2026-12-29, MA-200
+
+MA-200 PROMISING preconditioner continual adaptation screen. Synthetic operators only.
+
+MA-201 Mirror momentum views.
+
+## Previous handoff — 2026-12-29, MA-198
 
 MA-198 PROMISING optimizer-state continual adaptation screen. Synthetic operators only.
 

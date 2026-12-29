@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-200 · PROMISING · 2026-12-29
+
+MA-200 PROMISING preconditioner continual adaptation screen.
+
+Synthetic operators only. [Report](../../experiments/mirror_applications/ma-200-continual/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-200-continual/VERIFICATION.json)
+
 ### MA-198 · PROMISING · 2026-12-29
 
 MA-198 PROMISING optimizer-state continual adaptation screen.
