@@ -1,0 +1,3 @@
+# Shared document coordinates
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/memory.py development and python source/memory.py fresh with NumPy, SciPy and one BLAS thread.
+PA11 motivates MAP and Walsh binding, PA12 superposition and PA13 role-conditioned retrieval. Supplied role and aligned document IDs. Fit raw differences from reference via joint or per-role SVD. Normalize reconstructed documents before search. Omitting query normalization preserves cosine rankings. All payloads pay index data. Timing includes reconstruction and argmax. Dot MACs exclude normalization, factor products reported separately. Synthetic documents only.
