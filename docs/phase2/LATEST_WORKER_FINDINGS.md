@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-115 · NOT ESTABLISHED · 2026-12-29
+
+MA-115 NOT ESTABLISHED joint character prediction screen.
+
+Generated ASCII bigrams only. [Report](../../experiments/mirror_applications/ma-115-embedding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-115-embedding/VERIFICATION.json)
+
 ### MA-114 · FAIL · 2026-12-29
 
 MA-114 FAIL output character prediction screen.

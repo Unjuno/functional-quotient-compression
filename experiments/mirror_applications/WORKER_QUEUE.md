@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-114
+## Current handoff — 2026-12-29, MA-115
+
+MA-115 NOT ESTABLISHED joint character prediction screen. Generated ASCII bigrams only.
+
+MA-117 multiple logical RoPE frequencies.
+
+## Previous handoff — 2026-12-29, MA-114
 
 MA-114 FAIL output character prediction screen. Generated ASCII bigrams only.
 
