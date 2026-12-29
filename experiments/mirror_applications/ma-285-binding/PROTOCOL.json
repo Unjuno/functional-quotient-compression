@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-285",
+  "title": "hybrid",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1d6c2d58954507b06509c63ec124c824bc8af02b",
+  "hypothesis": "Two butterfly stages followed by circulant reduce aligned mean residual NMSE by 10% vs strongest single and matched controls at equal bytes to four stages.",
+  "physical_object": "shared frozen 16x16 Gaussian projection",
+  "mirror_coordinate": "16 butterfly angles plus 16 circulant taps per role",
+  "logical_multiplicity": "eight maps",
+  "prior_art_refs": [
+    "PA21",
+    "PA29"
+  ],
+  "controls": [
+    "base",
+    "two-stage butterfly",
+    "circulant",
+    "four-stage butterfly",
+    "rank one additive",
+    "hybrid"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      285000
+    ],
+    "selection_metric": "Both single components must cut aligned NMSE >=5% vs base before running hybrid. No tuning."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      285011,
+      285012,
+      285013
+    ],
+    "locked_before_access": true,
+    "selection": "Teacher postmix I plus .25 Gaussian random skew on adjacent pairs plus .08 Gaussian circulant. Stress I plus iid .1 Gaussian. Adam .03 120 matrix fitting steps, Gaussian 128 examples each role. Median 21 warm forwards. Hybrid starts from identity as do components."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 shared projection and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and wins on >=2 paired seeds with both single components beating base",
+  "failure_gate": "FAIL if no mean improvement over strongest control or either component fails to beat base else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic residual maps only. Circulant implemented via direct cyclic indexing."
+  ]
+}
