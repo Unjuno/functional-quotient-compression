@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-394 · PROMISING · 2026-12-29
+
+MA-394 PROMISING Adaptive embedding role tying embedding screen.
+
+Synthetic token prediction only. [Report](../../experiments/mirror_applications/ma-394-embedding/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-394-embedding/VERIFICATION.json)
+
 ### MA-390 · PROMISING · 2026-12-29
 
 MA-390 PROMISING Hash collision rotations embedding screen.

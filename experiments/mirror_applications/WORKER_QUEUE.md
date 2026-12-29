@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-390
+## Current handoff — 2026-12-29, MA-394
+
+MA-394 PROMISING Adaptive embedding role tying embedding screen. Synthetic token prediction only.
+
+MA-396 ALBERT low-d code and token-class Mirror.
+
+## Previous handoff — 2026-12-29, MA-390
 
 MA-390 PROMISING Hash collision rotations embedding screen. Synthetic token prediction only.
 
