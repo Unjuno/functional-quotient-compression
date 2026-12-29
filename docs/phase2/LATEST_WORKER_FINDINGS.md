@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-343 · PROMISING · 2026-12-29
+
+MA-343 PROMISING Product-space aggregation federated screen.
+
+Synthetic client updates only. [Report](../../experiments/mirror_applications/ma-343-fed/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-343-fed/VERIFICATION.json)
+
 ### MA-340 · PROMISING · 2026-12-29
 
 MA-340 PROMISING C4 packet branches packet screen.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-340
+## Current handoff — 2026-12-29, MA-343
+
+MA-343 PROMISING Product-space aggregation federated screen. Synthetic client updates only.
+
+MA-345 client-code interpolation for unseen users.
+
+## Previous handoff — 2026-12-29, MA-340
 
 MA-340 PROMISING C4 packet branches packet screen. Synthetic cyclic paths only.
 
