@@ -1,0 +1,61 @@
+{
+  "experiment_id": "MA-215",
+  "title": "epistemic",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1ef6cf075f582776ea19b00f696afbdc9cc77d54",
+  "hypothesis": "Hidden rotation JS correlation exceeds both logit rotation and hidden gain by .02 and reaches .5 at fewer bytes than independent.",
+  "physical_object": "16-16-8 ReLU classifier",
+  "mirror_coordinate": "eight pre-ReLU pair angles per member",
+  "logical_multiplicity": "four bootstrap students",
+  "prior_art_refs": [
+    "PA09",
+    "PA10",
+    "arXiv:1612.01474"
+  ],
+  "controls": [
+    "single pooled",
+    "single pooled same total examples",
+    "independent students",
+    "four heads",
+    "rank1",
+    "pair gains",
+    "temperature",
+    "mirror",
+    "hidden pair rotation before ReLU",
+    "hidden pair gains before ReLU"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      215000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      215011,
+      215012,
+      215013
+    ],
+    "locked_before_access": true,
+    "selection": "16 Gaussian features. Fan-in Gaussian 16-32-8 ReLU teacher logits times two. 512 unique training inputs, sampled hard labels. Stress 128. Four fixed bootstrap pools, 200 shared Adam .02 steps batch64 per member. Pooled single draws from original pool at 64 or 256 per update. Test 2048 new inputs. Report ensemble KL vs teacher, expected ECE 10 bins, JS. Warm 50 calls. Uncertainty AUROC via per-example JS or entropy for detecting argmax disagreement with teacher. Estimate epistemic variation by per-input JS of four independent bootstrap students. Compare Spearman rank correlation of hidden rotation JS vs reference to logit rotation, equal-byte hidden gain and heads, on same test points and bootstrap draws. Single constant JS scored zero. This proxy is conditional on shared data."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header and all fp32 tensors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met.",
+  "failure_gate": "FAIL if correlation <.25 or no improvement over better of logit rotation and hidden gain or no savings. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Fixed-budget synthetic classification. No causal LM claim."
+  ],
+  "metric": "rho"
+}
