@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-329
+H After 100 updates compress rank four to nested ranks 1,1,2,3 by minimizing summed squared projection change over 24 tied bond permutations. After 100 recovery updates aligned NLL improves by .003 vs prefix and compact from start (with and without restart), within .01 of four at equal compact bytes.
+T [329011, 329012, 329013]. Soft NLL pruned 2.42528, prefix 2.42299, compact 2.52915. single head penalty 0.34202. 1632 vs compact 1632 B. Means (aligned NLL, stress NLL, single-head NLL, microseconds per token, payload bytes, assembly MACs, pre-cut NLL, post-cut NLL, training s) {'compact': (2.529149, 2.683275, 2.76635, 27.455251, 1632, 508, 2.644099, 2.644099, 0.331967), 'four': (2.42185, 2.549468, 2.767243, 27.062416, 2496, 1280, 2.428227, 2.428227, 0.321612), 'full': (2.421844, 2.262746, 2.767306, 10.4455, 5248, 0, 2.42276, 2.42276, 0.129855), 'mirror': (2.425276, 2.673482, 2.767298, 28.0105, 1632, 508, 2.428227, 2.585765, 0.324573), 'prefix': (2.42299, 2.676845, 2.769333, 27.076667, 1632, 508, 2.428227, 2.708769, 0.332399), 'restart': (2.424396, 2.678022, 2.768759, 27.569583, 1632, 508, 2.644099, 2.644099, 0.312542)}.
+D FAIL on CPU.
+C Projection preservation may not preserve predictions. Wide training costs more. Initialization and nonconvex training may obscure representational quality.
+U Pretrained models and near convergence.
