@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-284",
+  "title": "monarch",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "66b0041cd2ff347c9bc7a44baf72435224a97fbb",
+  "hypothesis": "Monarch residual reduces aligned residual NMSE >=5% vs tied, BOFT and low rank, within 10% of full at <=41% bytes and improves over collapsed role by >=5%.",
+  "physical_object": "16x16x16 ReLU FFN, four top1 routes",
+  "mirror_coordinate": "hidden residual two stages of eight 2x2 blocks with shuffle per expert",
+  "logical_multiplicity": "four logical experts",
+  "prior_art_refs": [
+    "PA24"
+  ],
+  "controls": [
+    "full standard MoE",
+    "hard tied",
+    "four stage BOFT plus pair gains",
+    "rank two residual",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      284000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      284011,
+      284012,
+      284013
+    ],
+    "locked_before_access": true,
+    "selection": "Teacher shared dense FFN plus .25 independent fan-in Gaussian noise, stress independent dense. Standard Gaussian inputs. Train top1 confidence router and experts Adam .01 240 updates batch 96, 1024 held out. Median 21 warm forwards. Collapse to best single role keeping router confidence."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "all float32 parameters including router"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats tied, BOFT and low rank on >=2 paired seeds",
+  "failure_gate": "FAIL if mean no better than best of tied, BOFT and low rank or above byte cap or no collapse penalty else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Fixed budget synthetic regression. No LM or capacity claims."
+  ]
+}
