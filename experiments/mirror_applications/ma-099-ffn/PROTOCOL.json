@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-099",
+  "title": "blocks",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "78cc14c2ffa7b3a04deb249ce75d567e00ee0427",
+  "hypothesis": "Two-stage rotations approach dense channel blocks within .001 excess at fewer bytes and improve over pair transforms by .001.",
+  "physical_object": "8-16-8 GELU FFN",
+  "mirror_coordinate": "two stages of Givens rotations per four-channel block",
+  "logical_multiplicity": "four roles",
+  "prior_art_refs": [
+    "PA04",
+    "PA06"
+  ],
+  "controls": [
+    "untied target projection",
+    "tied",
+    "rank1 LoRA",
+    "input generated gain",
+    "static gain",
+    "unconstrained pair matrix",
+    "dense 4x4 per block"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      99000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      99011,
+      99012,
+      99013
+    ],
+    "locked_before_access": true,
+    "selection": "Four roles with shared Gaussian inputs. Gaussian weights sd fan-in^-0.5. Freeze and pay non-target teacher projection. Aligned angles uniform [-1,1] vs independent target matrices. Fit output MSE on 128 inputs, 200 Adam steps lr .03. Evaluate teacher excess NLL and role variance of hidden and final activations on 512 new inputs. Report MACs per role and wall for all four. Train W_up. Stage one pairs 01 and 23, stage two 02 and 13, independently per block before GELU. Private negative uses independent W_up."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "fp32 tensors including frozen projection",
+      "header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if aligned mean excess <=.001 plus dense and untied, beats pair, gain, generated, tied and LoRA by .001, fewer bytes than dense.",
+  "failure_gate": "FAIL if worse than dense by >.005 or no gain vs pair or no byte saving. Else NOT ESTABLISHED unless promising.",
+  "boundaries": [
+    "Synthetic fixed updates. Dense blocks contain both stages."
+  ]
+}
