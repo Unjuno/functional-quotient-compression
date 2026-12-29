@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-071
+## Current handoff — 2026-12-29, MA-072
+
+MA-072 NOT ESTABLISHED key rotation misses 10% threshold. Synthetic analytic export. No GPU bandwidth claim.
+
+MA-073 value-space residual.
+
+## Previous handoff — 2026-12-29, MA-071
 
 MA-071 FAIL product VQ wins pooled centroid comparison. Synthetic analytic export. No GPU bandwidth claim.
 
