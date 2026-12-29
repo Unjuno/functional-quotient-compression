@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-348",
+  "title": "Personalized expert mixture",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "57a915e00fceafc6cd107d3ec51da547f6059496",
+  "hypothesis": "Common code improves aligned NMSE by .02 vs both single interventions, within .01 of split and private models, <=25% private bank bytes and <=10% private update bytes.",
+  "physical_object": "32 clients, four frozen 8x4 linear experts with soft input router",
+  "mirror_coordinate": "shared two-dimensional client code generates router offsets and expert output gains",
+  "logical_multiplicity": "32 personalized mixtures",
+  "prior_art_refs": [
+    "PA38",
+    "PA02"
+  ],
+  "controls": [
+    "shared",
+    "routing only",
+    "expert gain only",
+    "split codes",
+    "private dense expert deltas and route biases",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      348000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      348011,
+      348012,
+      348013
+    ],
+    "locked_before_access": true,
+    "selection": "Known Gaussian backbone SD 1/sqrt(8). Gaussian client latent drives router bias via SD .7 and expert gains via SD .35 linear maps. Stress independent latents. Fit codes and generators centrally Adam .04 200 updates batch 16 per client. 256 held out per client, median 21 warm forwards. Charge one personalized refresh after shared state deployment."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header plus all FP32 inference tensors",
+      "16 byte message header plus client state",
+      "shared deployment separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both interventions on >=2 seeds",
+  "failure_gate": "FAIL if no aligned improvement vs best intervention or exceeds either byte cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic centralized fitting, no federated convergence or privacy claims."
+  ]
+}
