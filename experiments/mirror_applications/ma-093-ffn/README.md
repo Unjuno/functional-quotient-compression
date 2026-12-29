@@ -1,0 +1,4 @@
+# MA-093 post-GELU channel views
+Run PYTHONPATH=source python -m unittest discover -s tests and python source/ffn.py development then fresh using CPU PyTorch with one thread.
+The supplied W_up is paid and frozen. The trained W_down receives GELU activations after role-specific pair rotations, general pair maps or gates. LoRA instead adapts W_down. The generated gain is a bounded linear function of shared activations plus role bias followed by tanh. The aligned teacher uses the exact rotation family. Independent teachers have separate output matrices.
+Hidden variance measures post-view activations. MACs per role count dense products and paired rotations, excluding pointwise functions. Evaluation times cover four roles over 512 inputs averaged over 40 batches. The folded diagnostic materializes four W_down matrices and times inference excluding conversion. Its payload is separately reserialized and reloaded. No independent capacity claim.
