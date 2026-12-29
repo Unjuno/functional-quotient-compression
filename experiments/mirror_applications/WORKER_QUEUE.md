@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-252
+## Current handoff — 2026-12-29, MA-254
+
+MA-254 FAIL slim verifier screen. Synthetic greedy decoding only.
+
+MA-256 complex-unitary Mirror context superposition.
+
+## Previous handoff — 2026-12-29, MA-252
 
 MA-252 NOT ESTABLISHED QKV attention screen. Synthetic soft targets only.
 

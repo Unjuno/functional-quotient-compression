@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-254 · FAIL · 2026-12-29
+
+MA-254 FAIL slim verifier screen.
+
+Synthetic greedy decoding only. [Report](../../experiments/mirror_applications/ma-254-verifier/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-254-verifier/VERIFICATION.json)
+
 ### MA-252 · NOT ESTABLISHED · 2026-12-29
 
 MA-252 NOT ESTABLISHED QKV attention screen.
