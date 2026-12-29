@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-347",
+  "title": "Signed client bank",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6068c3051c27d69523a2dcccd4417a3ca68ce59a",
+  "hypothesis": "Signed superposition plus prototype cleanup yields prediction NMSE <=.05, recovery >=95%, at <=60% FP32 bytes and improves NMSE over raw retrieval and near-budget FP16 storage.",
+  "physical_object": "512 clients with 32D codes and shared 32x8 readout",
+  "mirror_coordinate": "group 8 clients, bind with seeded random signs in three independent replicas and average after unbinding, nearest prototype cleanup",
+  "logical_multiplicity": "512 addressed clients",
+  "prior_art_refs": [
+    "PA40",
+    "PA11"
+  ],
+  "controls": [
+    "explicit FP32",
+    "FP16",
+    "int8 per-row scale",
+    "prototype index",
+    "raw signed retrieval",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      347000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      347011,
+      347012,
+      347013
+    ],
+    "locked_before_access": true,
+    "selection": "16 known Gaussian prototype codes plus iid noise SD .05, stress iid Gaussian clients. Standard Gaussian shared readout divided by sqrt(32). Implicit integer IDs 0..511 grouped contiguously. Seed 347 in payload. Recovery vs closest clean-bank prototype. Median 21 warm all-client lookup and forward including key generation. No training."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with ID layout and sign seed",
+      "fp32 readout",
+      "all stored bank arrays including prototype dictionary if used"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats raw on >=2 seeds",
+  "failure_gate": "FAIL if mean NMSE >.1 or exceeds storage cap or no improvement over raw else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic public integer IDs. No privacy guarantee. FP16 is a near-budget control."
+  ]
+}
