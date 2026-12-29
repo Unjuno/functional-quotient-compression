@@ -1,0 +1,3 @@
+# Shared integer blocks
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/quant.py development and python source/quant.py fresh with NumPy and one BLAS thread.
+Targeted abstracts reviewed before implementation include blockwise optimizer quantization (2110.02861), QLoRA (2305.14314) and GPTQ (2210.17323). PA11 and PA12 give binding context. Synthetic symmetric row quantization with fixed 64-element blocks. Low nibble first, offset seven. The half control uses the same shared codes with fp16 scales. Decode includes unpacking from loaded buffers. Forward MACs exclude reconstruction. Rank-one residual adds 16384 products. No reproduction or novelty claim.
