@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-098
+## Current handoff — 2026-12-29, MA-099
+
+MA-099 NOT ESTABLISHED blocks FFN projection screen. Synthetic fixed-update mechanism only.
+
+MA-100 sparse channel Mirror.
+
+## Previous handoff — 2026-12-29, MA-098
 
 MA-098 PROMISING groups FFN projection screen. Synthetic fixed-update mechanism only.
 
