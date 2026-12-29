@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-136 · PROMISING · 2026-12-29
+
+MA-136 PROMISING adaptive-width packet screen.
+
+Synthetic packets only. [Report](../../experiments/mirror_applications/ma-136-packet/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-136-packet/VERIFICATION.json)
+
 ### MA-135 · PROMISING · 2026-12-29
 
 MA-135 PROMISING confidence-routing packet screen.
