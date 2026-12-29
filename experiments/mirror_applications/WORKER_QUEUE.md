@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-144
+## Current handoff — 2026-12-29, MA-145
+
+MA-145 NOT ESTABLISHED retriever-views retrieval screen. Synthetic retrieval only.
+
+MA-146 query Mirror.
+
+## Previous handoff — 2026-12-29, MA-144
 
 MA-144 PROMISING domain-memory retrieval screen. Synthetic retrieval only.
 
