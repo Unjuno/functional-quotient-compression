@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-373 · NOT ESTABLISHED · 2026-12-29
+
+MA-373 NOT ESTABLISHED Nested FFN gain placement budget screen.
+
+Synthetic nested FFNs only. [Report](../../experiments/mirror_applications/ma-373-budget/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-373-budget/VERIFICATION.json)
+
 ### MA-370 · FAIL · 2026-12-29
 
 MA-370 FAIL Latency FiLM budget screen.

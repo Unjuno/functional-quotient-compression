@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-370
+## Current handoff — 2026-12-29, MA-373
+
+MA-373 NOT ESTABLISHED Nested FFN gain placement budget screen. Synthetic nested FFNs only.
+
+MA-376 continuous architecture Mirror coordinate.
+
+## Previous handoff — 2026-12-29, MA-370
 
 MA-370 FAIL Latency FiLM budget screen. Synthetic CPU latency targets only.
 
