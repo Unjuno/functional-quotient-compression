@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-456 · PROMISING · 2026-12-29
+
+MA-456 PROMISING Mirror path caching routing screen.
+
+Synthetic path caching only. [Report](../../experiments/mirror_applications/ma-456-paths/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-456-paths/VERIFICATION.json)
+
 ### MA-443 · FAIL · 2026-12-29
 
 MA-443 FAIL Support-conditioned meta initialization meta-learning screen.
