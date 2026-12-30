@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-667
+## Current handoff — 2026-12-29, MA-668
+
+MA-668 PROMISING Implicit filter quantization gauge View intervention screen. Synthetic SSM only.
+
+MA-675 signed LoRA code arithmetic with conflict resolution.
+
+## Previous handoff — 2026-12-29, MA-667
 
 MA-667 PROMISING Hyena frequency and decay coordinates intervention screen. Synthetic SSM only.
 

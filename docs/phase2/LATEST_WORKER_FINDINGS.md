@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-668 · PROMISING · 2026-12-29
+
+MA-668 PROMISING Implicit filter quantization gauge View intervention screen.
+
+Synthetic SSM only. [Report](../../experiments/mirror_applications/ma-668-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-668-ssm/VERIFICATION.json)
+
 ### MA-667 · PROMISING · 2026-12-29
 
 MA-667 PROMISING Hyena frequency and decay coordinates intervention screen.
