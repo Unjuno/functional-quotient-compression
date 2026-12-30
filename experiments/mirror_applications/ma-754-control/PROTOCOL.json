@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-754",
+  "title": "Image-prompt role attention",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6b0df38f5bdab29c6ec0d67fc2efded4a1dbf792",
+  "hypothesis": "Rank4 joint image attention views retain .99 image contribution cosine and text contribution drift <=1e-5 at half total bytes.",
+  "physical_object": "decoupled text and image cross-attention branches",
+  "mirror_coordinate": "four image K/V coefficients per role",
+  "logical_multiplicity": "16 prompt roles",
+  "prior_art_refs": [
+    "PA192"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "half",
+    "shared",
+    "separate",
+    "joint"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      754000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      754011,
+      754012,
+      754013
+    ],
+    "locked_before_access": true,
+    "selection": "16 roles with rank4 joint image projection variation or independent stress. 64 Gaussian queries width32, 12 text and 8 image tokens. Compare decoupled vs concatenated attention. Measure image contribution cosine and text contribution drift by zeroing branch values while retaining keys. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 text and image projections or dictionary and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Feature proxy only. No CLIP or diffusion image quality claim."
+  ]
+}
