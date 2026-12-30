@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-888",
+  "title": "Switching break even",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "050c54a40226c70c0f0b97fd7c292427573ff1b2",
+  "hypothesis": "Canonical reuse lowers P95 vs native at 512 tokens and 16 switches with KL <=.001 and lower peak VRAM vs resident.",
+  "physical_object": "shared 32-channel prefix",
+  "mirror_coordinate": "consumer-specific map and dwell",
+  "logical_multiplicity": "four consumers",
+  "prior_art_refs": [
+    "PA236",
+    "PA237",
+    "PA239"
+  ],
+  "controls": [
+    "mirror",
+    "native",
+    "resident",
+    "warm",
+    "ridge",
+    "weighted"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      888000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      888011,
+      888012,
+      888013
+    ],
+    "locked_before_access": true,
+    "selection": "CPU proxy. 64/512 prefix, 1/4/16 cyclic switches, 16 total independent attention reads, 31 timed full sessions after warmup. Shared 4 tanh layers width32 plus orthogonal consumer maps, stress independent hidden perturbations. Exact map from bytes each switch or preloaded. Ridge and attention weighted fits on 1024 calibration tokens. Resident prefills once per unique consumer. Main row 512/16."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 shared and consumer weights, extra map files for fitted translations"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING only if hardware gate measured on GPU and hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "NOT ESTABLISHED if GPU unavailable. CPU descriptive only.",
+  "boundaries": [
+    "Synthetic prefix CPU timing. No GPU available."
+  ]
+}
