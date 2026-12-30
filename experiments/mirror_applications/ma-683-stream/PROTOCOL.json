@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-683",
+  "title": "Dynamic stream creation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ee04b3d998d06c7c19a39429c1193759fd120609",
+  "hypothesis": "Each new signature costs <=64 B, total smaller than independent heads, new NMSE <=.02 and old output drift <=1e-5.",
+  "physical_object": "shared causal feature scan and learned head dictionary",
+  "mirror_coordinate": "eight coefficients per appended stream",
+  "logical_multiplicity": "16 source plus 16 new streams",
+  "prior_art_refs": [
+    "PA153",
+    "PA128"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "half",
+    "adapter",
+    "shared",
+    "native"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      683000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      683011,
+      683012,
+      683013
+    ],
+    "locked_before_access": true,
+    "selection": "16 supplied rank8-span source maps 32x16. Append 16 aligned or independent new maps using 64 support steps and 256 future test steps of Gaussian AR(.5) scan. Fit coefficients by least squares in source SVD basis. Full head OLS, rank4 truncated head adapter, tied mean, native projected OLS, rank4 code. Median 7 warm reads."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 dictionary, signatures or heads"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Noiseless synthetic stream, fixed scan."
+  ]
+}
