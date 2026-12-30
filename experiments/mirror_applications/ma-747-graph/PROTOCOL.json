@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-747",
+  "title": "Schema transfer coordinates",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e92d71afc44d10afdbeccbb766d303eecf8bc0da",
+  "hypothesis": "Rank3 schema codes infer unseen relation functions with <=.05 relative message error, zero source drift and <=25% relation bytes vs full.",
+  "physical_object": "shared 12-relation 16D graph convolution bank",
+  "mirror_coordinate": "three coefficients per schema inferred from four relation matrices",
+  "logical_multiplicity": "16 source and 8 novel schemas",
+  "prior_art_refs": [
+    "PA188",
+    "PA40"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "half",
+    "shared",
+    "nearest",
+    "private"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      747000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      747011,
+      747012,
+      747013
+    ],
+    "locked_before_access": true,
+    "selection": "16 source banks plus 8 target domains. Common rank3 variation or independent targets. Infer codes by OLS on first 4 relation matrices. Test other 8 using 128 entity vectors per domain and 8 random neighbors. Private fits first 4 and fills rest with mean. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 relation parameters plus separately serialized entity table"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Matched relation IDs and exact calibration weights."
+  ]
+}
