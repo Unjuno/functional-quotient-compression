@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-656
+H Product keys plus rank8 program codes recover >=95% programs at relative output RMSE <=.05 with <=25% product-full bytes and <=10% flat lookup MAC.
+T [656011, 656012, 656013]. Program recall 1, stress 0, stress route hit 1. Bytes 18560 vs full 264320. Lookup MAC 512 vs flat 8192. Gate wins 3/3. Means (relative RMSE, recall, route accuracy, bytes, fit seconds, batch seconds) {('flat', 'aligned'): (0.0, 1.0, 1.0, 295040.0, 0.000278794, 0.000320361), ('flat', 'stress'): (0.0, 1.0, 1.0, 295040.0, 0.000148815, 0.000322455), ('full', 'aligned'): (0.0, 1.0, 1.0, 264320.0, 9.4021e-05, 0.00018998), ('full', 'stress'): (0.0, 1.0, 1.0, 264320.0, 7.75833e-05, 0.000179354), ('mirror', 'aligned'): (5.21904e-07, 1.0, 1.0, 18560.0, 0.00556905, 0.000184531), ('mirror', 'stress'): (0.942149, 0.0, 1.0, 18560.0, 0.00703023, 0.00015736), ('half', 'aligned'): (0.617853, 0.0, 1.0, 10368.0, 0.00672113, 0.000138426), ('half', 'stress'): (0.970077, 0.0, 1.0, 10368.0, 0.00722802, 0.000150181), ('flatcode', 'aligned'): (5.21904e-07, 1.0, 1.0, 49280.0, 0.00511461, 0.000292533), ('flatcode', 'stress'): (0.942149, 0.0, 1.0, 49280.0, 0.00717665, 0.000294658), ('add', 'aligned'): (0.94447, 0.0, 1.0, 34944.0, 0.000118376, 0.000313049), ('add', 'stress'): (0.93709, 0.0, 1.0, 34944.0, 0.000123663, 0.000267487)}
+D PROMISING for structured programs.
+C Product keys save lookup work independently of SVD. Full product values avoid 2048 reconstruction MAC per query.
+U Learned keys, larger banks and private residuals for unrelated programs.
