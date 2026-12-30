@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-479",
+  "title": "Reversible edit codes",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9759e90322b39fc7c256f9a271ac71717f94e815",
+  "hypothesis": "Toggleable rank4 edit codes restore bitwise after every cycle with active MSE below 1e-8 at fewer bytes than full overlay and snapshot.",
+  "physical_object": "64x32 linear memory",
+  "mirror_coordinate": "16 activation flags and four coefficients per fact",
+  "logical_multiplicity": "16 concurrent edits",
+  "prior_art_refs": [
+    "PA87",
+    "PA88"
+  ],
+  "controls": [
+    "inverse",
+    "snapshot",
+    "overlay",
+    "mirror",
+    "compact_inverse"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      479000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      479011,
+      479012,
+      479013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian base SD .125, 16 unit Gaussian keys, minimum norm dual directions. Gaussian shifts in QR 4D output basis, stress iid 32D SD .35. 100 cycles random insertion and deletion orders; audit full, half removed and cleared every cycle, 256 unit probes. Snapshot restores base after full removal. Median 11 warm active reload predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 active or immutable matrix, duals, shifts or basis and coefficients, flags and snapshot where used"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if active MSE >=1e-8 or any failed reset or no full overlay savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear associative edits, fixed catalog of keys, supplied basis."
+  ]
+}
