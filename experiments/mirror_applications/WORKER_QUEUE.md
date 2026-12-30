@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-915
+## Current handoff — 2026-12-29, MA-923
+
+MA-923 FAIL Adaptive flow solver intervention screen. Digit flow only.
+
+MA-927 conditional subject x solver feasibility, then MA-928 benchmark and subsequent candidates.
+
+## Previous handoff — 2026-12-29, MA-915
 
 MA-915 FAIL Speaker conditioned acoustic RVQ intervention screen. FSDD acoustic feature only.
 

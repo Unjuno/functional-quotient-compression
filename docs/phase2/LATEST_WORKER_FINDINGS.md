@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-923 · FAIL · 2026-12-29
+
+MA-923 FAIL Adaptive flow solver intervention screen.
+
+Digit flow only. [Report](../../experiments/mirror_applications/ma-923-solver/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-923-solver/VERIFICATION.json)
+
 ### MA-915 · FAIL · 2026-12-29
 
 MA-915 FAIL Speaker conditioned acoustic RVQ intervention screen.
