@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-593
+H Four-bucket sign-permutation binding preserves private prompt accuracy within .05 and saves bytes vs private FP32.
+T [593011, 593012, 593013]. Accuracy bound 0.65625, private 0.93750, int8 0.93750, SVD 0.66667. Reconstruction NMSE 1.00000. Prompt 384 B. Gate wins 0/3. Means (accuracy, NLL, bytes, generation and decode ms) {('private', 'aligned'): (0.9375, 0.337142, 59264.0, 0.000141667, 0.619745), ('private', 'stress'): (0.9375, 0.337142, 59264.0, 0.000153667, 0.404539), ('int8', 'aligned'): (0.9375, 0.336622, 58720.0, 0.002526, 0.47536), ('int8', 'stress'): (0.9375, 0.336622, 58720.0, 0.002579, 0.450368), ('mirror', 'aligned'): (0.65625, 1.67578, 58880.0, 0.0170073, 0.506526), ('mirror', 'stress'): (0.46875, 3.37884, 58688.0, 0.016508, 0.412315), ('map', 'aligned'): (0.666667, 1.55009, 58880.0, 0.018718, 0.424175), ('map', 'stress'): (0.375, 3.21345, 58688.0, 0.017249, 0.463816), ('hadamard', 'aligned'): (0.666667, 1.55009, 58880.0, 0.0193753, 0.506989), ('hadamard', 'stress'): (0.375, 3.21345, 58688.0, 0.0177277, 0.48079), ('svd', 'aligned'): (0.666667, 1.46305, 58880.0, 0.00874233, 0.48236), ('svd', 'stress'): (0.666667, 1.46305, 58880.0, 0.005566, 0.436928), ('one', 'aligned'): (0.40625, 4.61714, 58592.0, 0.018704, 0.45037), ('one', 'stress'): (0.40625, 4.61714, 58592.0, 0.0168747, 0.452236)}
+D FAIL on synthetic nanoGPT.
+C Superposition adds the energy of other prompts during unbinding. Direct quantization avoids this interference.
+U Longer contexts and natural tasks.
