@@ -2,9 +2,10 @@
 
 MA-1078 NOT ESTABLISHED Recommendation frontier intervention screen. MovieLens CPU subset only.
 
-C02 depth rotations with quantized frozen weights. See [47 pending baseline checks](PENDING_AUDIT.csv).
+C03 independent shared-basis and private residual frontier on held-out tasks. See [47 pending baseline checks](PENDING_AUDIT.csv).
 
 [C01](c01-depth-private/STATUS.md) FAIL. Combining MA-014 and MA-029 principles in a one-expert LM did not beat rotation alone. Combination studies are tracked separately from registry IDs.
+[C02](c02-int8-fold/STATUS.md) FAIL. Folding removed rotation overhead at the cost of full resident matrices. INT8 tying dominated the folded variant on mean quality, bytes and CPU latency.
 
 ## Previous handoff — 2026-12-29, MA-1069
 
