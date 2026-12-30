@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-420
+H Domain-specific two-band frequency offsets lower length-64 last-query attention NLL by .01 vs fixed RoPE, shared offsets and domain scalar scaling, within .01 of independent domain frequencies at fewer bytes.
+T [420011, 420012, 420013]. Length 64 NLL two bands 3.68058, shared 4.07661, scalar 4.20635, fixed 4.33102, private 3.68058. Stress 4.54100. 2208 vs private 2304 B. Means by condition (last-query NLL at 16/32/64/128, bytes, ms per 256 length-64 sequences) {('fixed', 'aligned'): (2.468061, 3.296018, 4.331018, 5.217899, 2176, 2.367287), ('fixed', 'stress'): (2.468061, 3.105475, 4.265822, 5.203872, 2176, 2.004144), ('mirror', 'aligned'): (2.403326, 3.029577, 3.680575, 4.351851, 2208, 3.956363), ('mirror', 'stress'): (2.403326, 3.505095, 4.541002, 5.224649, 2208, 4.151469), ('private', 'aligned'): (2.403326, 3.029577, 3.680576, 4.351854, 2304, 3.901329), ('private', 'stress'): (2.403326, 3.505067, 4.540979, 5.224459, 2304, 4.174038), ('scalar', 'aligned'): (2.450792, 3.234362, 4.206348, 5.147674, 2192, 4.021109), ('scalar', 'stress'): (2.450792, 3.208096, 4.341167, 5.228704, 2192, 3.90992), ('shared', 'aligned'): (2.441743, 3.188898, 4.076605, 5.01155, 2208, 2.8836), ('shared', 'stress'): (2.441743, 3.310712, 4.475243, 5.323388, 2208, 2.476294)}.
+D PROMISING on CPU.
+C The teacher uses the same two bands. Reversal cannot be identified from the training prefix.
+U Learned QK and long text.
