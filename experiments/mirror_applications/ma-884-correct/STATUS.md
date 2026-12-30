@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-884
+H Rank four context correction cuts mean trajectory KL >=80% vs linear, within .001 of two-way mixture using <=25% dense correction bytes.
+T [884011, 884012, 884013]. KL 1.3366e-13 vs linear 0.046771, mixture 1.0604e-13, stress 0.029393. Late first to last 0.069917 to 0.023657. Correction 16 vs dense 128 B. Gate wins 3/3. Means (trajectory KL, first, last, payload bytes, correction bytes, MAC, seconds) {('mirror', 'aligned'): (1.336602e-13, 1.76647e-13, 1.263429e-13, 9344.0, 16.0, 9472.0, 0.0002534457), ('mirror', 'stress'): (0.02939335, 0.04154374, 0.02560151, 9344.0, 16.0, 9472.0, 0.0002682647), ('linear', 'aligned'): (0.04677107, 0.06991691, 0.03973448, 8320.0, 0.0, 9216.0, 0.0002038037), ('linear', 'stress'): (0.0480378, 0.0696635, 0.04098479, 8320.0, 0.0, 9216.0, 0.0001653223), ('dense', 'aligned'): (1.586116e-13, 2.10475e-13, 1.487599e-13, 12416.0, 128.0, 10240.0, 0.0002836043), ('dense', 'stress'): (1.573706e-13, 2.077731e-13, 1.472751e-13, 12416.0, 128.0, 10240.0, 0.000235545), ('mixture', 'aligned'): (1.060363e-13, 1.379195e-13, 1.023505e-13, 12416.0, 0.0, 10240.0, 0.0002523613), ('mixture', 'stress'): (1.044804e-13, 1.378211e-13, 9.927105e-14, 12416.0, 0.0, 10240.0, 0.0002794483), ('late', 'aligned'): (0.04476134, 0.06991691, 0.02365661, 12416.0, 128.0, 10240.0, 0.0002381473), ('late', 'stress'): (0.04592605, 0.0696635, 0.02409082, 12416.0, 128.0, 10240.0, 0.000256297), ('random', 'aligned'): (0.04128702, 0.06128433, 0.03536821, 9344.0, 16.0, 9472.0, 0.0002625567), ('random', 'stress'): (0.04177265, 0.05993549, 0.03584767, 9344.0, 16.0, 9472.0, 0.000308233)}
+D PROMISING for a rank-matched recurrence.
+C Ordinary truncated SVD matches the teacher. Hard mixture handles dense residuals without a correction message.
+U Real cache transfer, learned routing and generation drift.
