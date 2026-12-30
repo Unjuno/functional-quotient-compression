@@ -1,0 +1,6 @@
+# MA-435
+H Product of token and domain decay rates lowers held combination Bernoulli NLL by .002 vs either axis, additive and table fallback, using fewer bytes than table.
+T [435011, 435012, 435013]. Held NLL 0.397393 vs add 0.433141, token 0.434478, domain 0.437223. Stress 0.389141 vs add 0.388119. 224 vs table 640 B. Gate wins 3/3. Means (held NLL, known NLL, bytes, ms per 1024 sequences) {('token', 'aligned'): (0.4344775, 0.4280717, 192, 0.5562093), ('token', 'stress'): (0.3991583, 0.3949939, 192, 0.629187), ('domain', 'aligned'): (0.4372231, 0.4394427, 160, 0.666553), ('domain', 'stress'): (0.4029153, 0.4012669, 160, 0.5404193), ('add', 'aligned'): (0.4331414, 0.4198531, 224, 0.7054657), ('add', 'stress'): (0.3881188, 0.3878115, 224, 0.5903637), ('table', 'aligned'): (0.4344775, 0.4007708, 640, 0.6258747), ('table', 'stress'): (0.3991583, 0.3881814, 640, 0.6820107), ('mirror', 'aligned'): (0.3973934, 0.4003625, 224, 0.6333827), ('mirror', 'stress'): (0.3891408, 0.3883491, 224, 0.6320303)}
+D PROMISING on CPU for matched structure only.
+C Product equals additive modulation in log space. The teacher already uses the assumed link.
+U End-to-end learned selection from sequences and natural domains.
