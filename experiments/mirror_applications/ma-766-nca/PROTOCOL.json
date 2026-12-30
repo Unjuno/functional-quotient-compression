@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-766",
+  "title": "Damage-regime recovery",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6c30a68ac7d7a521a9c43d1e5c47413fd1dfa61d",
+  "hypothesis": "Rank2 recovery views stay within .02 absolute success of private rules, save >=40% total bytes and improve final RMSE >=10% over pooled repair.",
+  "physical_object": "shared iterative local linear repair rule",
+  "mirror_coordinate": "two PCA coordinates per damage class",
+  "logical_multiplicity": "eight repair regimes",
+  "prior_art_refs": [
+    "PA195"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "pooled",
+    "half",
+    "diffuse",
+    "wrong"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      766000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      766011,
+      766012,
+      766013
+    ],
+    "locked_before_access": true,
+    "selection": "Eight mask classes on periodic 24x24 smooth Gaussian fields, 4 directional stripe orientations x two widths. Fit 24 neighbor stencil by ridge .01 on masked cells of 32 training fields per regime. Test 16 fresh fields with unseen shifted stripes or irregular blob stress. 12 synchronous half residual updates with visible sites clamped. Success masked relative error <=.35. Median 7 calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 private stencils or shared factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known damage labels and masks."
+  ]
+}
