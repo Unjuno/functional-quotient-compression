@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-684",
+  "title": "Stream-specific writable memory",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ac123ea4dbeeea9179e6f32f5011e23805d5b357",
+  "hypothesis": "After conflicting overwrites scoped rank8 memory recalls >=.98 within .05 relative error, has zero cross-stream change, and halves full bytes.",
+  "physical_object": "shared 8x128 decoder and writable slots",
+  "mirror_coordinate": "stream-key addressed code",
+  "logical_multiplicity": "four streams sharing 64 key IDs",
+  "prior_art_refs": [
+    "PA147",
+    "PA153"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "unscoped",
+    "half",
+    "sign",
+    "native"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      684000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      684011,
+      684012,
+      684013
+    ],
+    "locked_before_access": true,
+    "selection": "Write all 256 pairs then replace even keys in each stream in order. Known orthonormal rank8 responses or independent stress. Audit every other stream after each block. Native PCA from initial writes. Unscoped last writer, sign-bound superposition, rank4 and raw scoped controls. Median 7 warm reads."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 writable state and basis and signs if used"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Explicit stream and key IDs."
+  ]
+}
