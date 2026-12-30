@@ -3,7 +3,7 @@
 body{max-width:960px;margin:auto;background:#f5f7f6;color:#172e35;font:15px/1.65 system-ui;padding:4vw}h1{font-size:clamp(23px,4vw,36px);margin:0}nav{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}button,select{border:1px solid #bdcfcf;padding:8px 13px;border-radius:6px;background:white;color:inherit;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#153e42;color:white}article{background:white;border:1px solid #d6e2df;border-radius:14px;padding:3%}h2{font-size:19px;margin:0}small{font-size:13px;color:#41615d}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{text-align:right;padding:8px;border-bottom:1px solid #e5ebe9}td:first-child,th:first-child{text-align:left}tr.front{color:#00624e;background:#e8f8f1}label{display:inline-block;margin:10px 15px 10px 0}.scroll{overflow:auto}summary{cursor:pointer}p{max-width:78ch}
 </style>
 <h1>Mirror 組み合わせ実験</h1>
-<p>各方式の平均（C10は初期値3通り×バッチ3通り、他は3シード）を比較できます。緑の行は同じ実験内で、誤差・保存容量・処理時間の3指標すべてで同等以上かつ少なくとも1指標で上回る方式がなかったものです。</p>
+<p>各方式の平均（C10は初期値3通り×バッチ3通り、C25は6シード、他は3シード）を比較できます。緑の行は同じ実験内で、誤差・保存容量・処理時間の3指標すべてで同等以上かつ少なくとも1指標で上回る方式がなかったものです。</p>
 <nav></nav><article>
 <h2></h2><small id="scope"></small><p id="finding"></p><div id="grid"></div>
 <label>並べ替え <select id="sort"><option value="e">誤差</option><option value="b">保存容量</option><option value="t">処理時間</option></select></label>
@@ -36,7 +36,8 @@ const findings=[
 '作品名を使わない方式のみ表示。直前256バイトで識別率86.81%。32バイトでは共同学習を上回りませんでした。',
 '作品名なしで比較。履歴による出力補正がゲインより71バイト小さく、CPU時間も短く、平均NLLはほぼ同じでした。',
 '作品名なしで比較。出力補正に作品別ゲインを加えると平均NLLは0.00384低下。追加75バイト、CPU時間は約43%増えました。',
-'混合バッチ32件でゲインの処理時間を約39%短縮し、全出力が一致。補正単独との品質差は基準未達でした。']
+'混合バッチ32件でゲインの処理時間を約39%短縮し、全出力が一致。補正単独との品質差は基準未達でした。',
+'6シードで処理時間の短縮は再現しましたが、品質を含む両方式の基準を満たしたのは3件でした。']
 const $=s=>document.querySelector(s)
 let idx=data.length-1
 function update(){
