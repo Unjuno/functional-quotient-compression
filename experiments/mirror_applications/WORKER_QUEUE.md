@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-696
+## Current handoff — 2026-12-29, MA-698
+
+MA-698 PROMISING Known vs learned KV translation intervention screen. Synthetic KV only.
+
+MA-700 quantized canonical cache + Mirror logical decode.
+
+## Previous handoff — 2026-12-29, MA-696
 
 MA-696 PROMISING CLSA shared sparse reads intervention screen. Synthetic KV only.
 

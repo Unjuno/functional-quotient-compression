@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-698 · PROMISING · 2026-12-29
+
+MA-698 PROMISING Known vs learned KV translation intervention screen.
+
+Synthetic KV only. [Report](../../experiments/mirror_applications/ma-698-kv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-698-kv/VERIFICATION.json)
+
 ### MA-696 · PROMISING · 2026-12-29
 
 MA-696 PROMISING CLSA shared sparse reads intervention screen.
