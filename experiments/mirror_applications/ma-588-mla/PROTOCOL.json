@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-588",
+  "title": "Prune latent reconstruction factors",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "093e6c324a6b7bcf899d71453674dfe9ab9d9c55",
+  "hypothesis": "Pruning 24 reconstruction factors to 8 by validation ablation cuts excess NLL 10% vs small-from-start and 5% vs magnitude, at equal compact bytes.",
+  "physical_object": "MA584 rank8 latent, two heads width8",
+  "mirror_coordinate": "sparse ReLU reconstruction factors 8 to K to 32",
+  "logical_multiplicity": "24 candidate factors, eight retained",
+  "prior_art_refs": [
+    "PA115"
+  ],
+  "controls": [
+    "all",
+    "mirror",
+    "magnitude",
+    "random",
+    "small",
+    "linear"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      588000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      588011,
+      588012,
+      588013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian history length16. Teacher rank8 then ReLU width12 or linear stress. Adam .02 batch32 250 steps on 512 examples then compact and refit 150 steps. Validation128 leave-one-out NLL; magnitude product of norms. Compare direct width8 and linear 400 updates. FP16 cache. Test 256 new histories. Median 7 warm decodes."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte model header, physically sliced FP32 projections, 8 byte cache header plus FP16 data"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic reconstruction only, unequal training compute."
+  ]
+}
