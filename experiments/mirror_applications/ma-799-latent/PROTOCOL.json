@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-799",
+  "title": "Perturbation-guided recurrent coordinates",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "57458edc7a5cbf40f186a56515e7890a0e1313bb",
+  "hypothesis": "Four directions discovered by finite perturbations retain causal output effects with relative RMSE <=.25 and >=20% lower error than activation PCA at clean accuracy >=.85.",
+  "physical_object": "trained 32D recurrent classifier",
+  "mirror_coordinate": "four intervention directions",
+  "logical_multiplicity": "four delayed sign tasks",
+  "prior_art_refs": [
+    "PA212"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "pca",
+    "random",
+    "half",
+    "weight"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      799000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      799011,
+      799012,
+      799013
+    ],
+    "locked_before_access": true,
+    "selection": "Train tanh RNN with four simultaneous binary readouts of initial Gaussian signs after eight steps, distractor SD .1. Adam .01 400 batches of 64. Probe hidden state after step four with +/- .05 coordinate changes on 128 discovery sequences. Evaluate 512 new sequences with Gaussian interventions SD .1 or 1.5. Compare projected intervention vs full logit changes, recurrent right singular directions and random. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 RNN plus separate projection frame"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic supervised memory tasks."
+  ]
+}
