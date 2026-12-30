@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-507
+H Shared learned rank8 butterfly reaches within .05 NLL of both LoReFT and full activation BOFT with fewer bytes than both and faster transform than dense orthogonal.
+T [507011, 507012, 507013]. NLL 1.9401 vs LoReFT 0.0684, BOFT-style 0.8356. 35573 vs BOFT-style 35000 B. Gate wins 0/3. Means (NLL, accuracy, bytes, transform and full us per 64 outcomes) {('loreft', 'aligned'): (0.068432, 1.0, 38517, 19.455, 337.393667), ('loreft', 'stress'): (0.178358, 0.989583, 38517, 18.784333, 336.475667), ('boft', 'aligned'): (0.835631, 0.859375, 35000, 125.77, 514.935667), ('boft', 'stress'): (0.875071, 0.875, 35000, 136.301667, 571.776333), ('dense', 'aligned'): (1.183791, 0.755208, 36405, 155.538667, 656.863667), ('dense', 'stress'): (1.095565, 0.6875, 36405, 173.604334, 654.674666), ('mirror', 'aligned'): (1.940106, 0.416667, 35573, 126.543333, 555.183333), ('mirror', 'stress'): (1.982471, 0.416667, 35573, 124.303, 599.793333)}
+D FAIL on frozen synthetic nanoGPT.
+C Basis overhead exceeds angle savings for four tasks. Despite joint fitting the restricted rotation trails a free projection. MA-506 involved sequential drift, a distinct limitation.
+U Amortization over more tasks and fused execution.
