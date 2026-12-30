@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-505
+## Current handoff — 2026-12-29, MA-506
+
+MA-506 FAIL Orthogonal nanoGPT interventions intervention screen. Synthetic nanoGPT retention only.
+
+MA-507 butterfly Mirror-ReFT.
+
+## Previous handoff — 2026-12-29, MA-505
 
 MA-505 PROMISING Sparse private representation corrections intervention screen. Synthetic sparse interventions only.
 

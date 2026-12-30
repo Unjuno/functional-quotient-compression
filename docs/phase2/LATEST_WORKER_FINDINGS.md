@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-506 · FAIL · 2026-12-29
+
+MA-506 FAIL Orthogonal nanoGPT interventions intervention screen.
+
+Synthetic nanoGPT retention only. [Report](../../experiments/mirror_applications/ma-506-reft/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-506-reft/VERIFICATION.json)
+
 ### MA-505 · PROMISING · 2026-12-29
 
 MA-505 PROMISING Sparse private representation corrections intervention screen.
