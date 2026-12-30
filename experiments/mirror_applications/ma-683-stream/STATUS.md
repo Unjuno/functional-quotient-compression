@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-683
+H Each new signature costs <=64 B, total smaller than independent heads, new NMSE <=.02 and old output drift <=1e-5.
+T [683011, 683012, 683013]. New NMSE 2.3285e-13, native 3.5912e-13, stress 1.0019. Growth 32 vs full 2048 B. Drift 0. Gate wins 3/3. Means (new NMSE, old NMSE, drift, bytes, growth, fit seconds, execution seconds) {('full', 'aligned'): (1.111684e-12, 0.0, 0.0, 65664.0, 2048.0, 0.00400634, 8.3314e-05), ('full', 'stress'): (1.390024e-12, 0.0, 0.0, 65664.0, 2048.0, 0.003690693, 9.501667e-05), ('mirror', 'aligned'): (2.328482e-13, 3.932446e-13, 0.0, 17536.0, 32.0, 0.00313831, 9.096767e-05), ('mirror', 'stress'): (1.001886, 3.989612e-13, 0.0, 17536.0, 32.0, 0.002760542, 9.555233e-05), ('half', 'aligned'): (0.4833239, 0.2532028, 0.0, 8832.0, 16.0, 0.001243504, 9.417033e-05), ('half', 'stress'): (0.9997362, 0.2525381, 0.0, 8832.0, 16.0, 0.001247545, 8.478967e-05), ('adapter', 'aligned'): (0.4841357, 0.4878032, 0.0, 24704.0, 768.0, 0.005475409, 8.633433e-05), ('adapter', 'stress'): (0.4922212, 0.4873922, 0.0, 24704.0, 768.0, 0.005798306, 9.5923e-05), ('shared', 'aligned'): (1.075218, 0.960948, 0.0, 2176.0, 0.0, 0.0002180313, 8.487233e-05), ('shared', 'stress'): (1.058298, 0.9652206, 0.0, 2176.0, 0.0, 0.0002445963, 8.026567e-05), ('native', 'aligned'): (3.59117e-13, 3.932446e-13, 0.0, 17536.0, 32.0, 0.00404796, 9.5691e-05), ('native', 'stress'): (0.9867275, 3.989612e-13, 0.0, 17536.0, 32.0, 0.005459825, 9.1234e-05)}
+D PROMISING for aligned stream additions.
+C Projected OLS has the same storage and recovers the noiseless span.
+U Noisy support, routing and private directions.
