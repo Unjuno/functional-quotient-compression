@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-940
+## Current handoff — 2026-12-29, MA-947
+
+MA-947 FAIL Group decoder compression intervention screen. Video decoder only.
+
+MA-949 random access after MA-948 native cut baseline blocker.
+
+## Previous handoff — 2026-12-29, MA-940
 
 MA-940 FAIL Continuous time decoder intervention screen. Video interpolation only.
 

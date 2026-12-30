@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-947 · FAIL · 2026-12-29
+
+MA-947 FAIL Group decoder compression intervention screen.
+
+Video decoder only. [Report](../../experiments/mirror_applications/ma-947-group/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-947-group/VERIFICATION.json)
+
 ### MA-940 · FAIL · 2026-12-29
 
 MA-940 FAIL Continuous time decoder intervention screen.
