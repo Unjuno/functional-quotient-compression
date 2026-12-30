@@ -16,7 +16,11 @@ for item in csv.DictReader((root / "COMBINATION_LEDGER.csv").open()):
     summary = []
     for m in sorted({r["mode"] for r in rows}):
         s = [r for r in rows if r["mode"] == m]
-        assert len(s) == 3
+        if item["id"] == "C10":
+            s.sort(key=lambda r:r["seed"])
+            assert [r["seed"] for r in s] == [11,12,13,21,22,23,31,32,33]
+        else:
+            assert len(s) == 3
         summary.append(
             dict(
                 m=m,

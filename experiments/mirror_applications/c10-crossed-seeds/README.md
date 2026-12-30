@@ -1,0 +1,10 @@
+# C10 | Initialization and minibatch interactions
+Download https://www.gutenberg.org/cache/epub/1342/pg1342.txt and export PRIDE pointing to it. SHA256 db9ada266958b1876bb95abedc2e9531813daafcb2ff9c6cf1218d1bfe856883. Use C06 commands with PYTHONPATH=source. The alphabet is fixed from the complete text. Each model sees the same paired batches per seed at 307200 training byte targets. Training uses three concurrent single-thread CPU jobs. Training seconds are cumulative elapsed time. All batch inference measurements run serially after the worker pool closes. Validation selection is per budget and seed, and never sees test metrics.
+
+Reported MAC proxy per character and layer is 4096 for wide variants or 2048 otherwise and 32 for each learned router. Gains add 32 multiplications, rotations eight plus trigonometric evaluations. Time includes routing instrumentation. Mean NLL, serialized storage and CPU time determine frontier membership within each training budget only. See C06 for FP32 reconstruction and routing details. No claim of convergence.
+
+The dense controls separate routing from reuse. Single uses two independent width-64 MLPs. Wide shares one width-128 MLP across both depths. Widegain adds input and output scalars per depth. Widerotate applies two learned rotations of coordinates 0 and 1 per depth. All payloads include a padded 4096-byte header. The split is reused from C08, so this tests new training trajectories on familiar text.
+
+Run with the pinned input and PYTHONPATH=source using python source/preflight.py, python -m unittest discover -s tests, python source/run.py development, python source/run.py fresh and python source/check.py in this directory.
+
+Each seed label ij indexes row i and column j. Each row fixes initial weights, each column fixes minibatches, and validation/test windows are identical across the entire grid. For the paired NLL contrast the descriptive initialization fraction is three times the sum of squared row mean deviations from the grand mean divided by the total centered sum of squares. Transpose for the batch fraction. No independence or population variance claim.
