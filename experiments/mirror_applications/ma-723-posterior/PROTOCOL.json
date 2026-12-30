@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-723",
+  "title": "Task-conditioned subspace posterior",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "2e376bdec62b865f045f389bf517628b0f92dd03",
+  "hypothesis": "Shared rank6 posterior matches dense predictive NLL within .02, gives 90% coverage within .03 in and out of distribution and halves bytes.",
+  "physical_object": "shared 32x6 posterior frame learned from source task weights",
+  "mirror_coordinate": "per-task latent mean and covariance",
+  "logical_multiplicity": "32 unseen regression tasks",
+  "prior_art_refs": [
+    "PA182",
+    "PA41"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "diag",
+    "point",
+    "isotropic",
+    "half"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      723000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      723011,
+      723012,
+      723013
+    ],
+    "locked_before_access": true,
+    "selection": "128 supplied rank6 Gaussian task weights for SVD. 32 unseen tasks with 12 support and 512 query examples, Gaussian observation noise .3. OOD queries scaled x3. Stress adds independent off-span task variation .25. Analytic Gaussian posterior unit latent prior vs dense lifted, diagonal, mean only, isotropic ambient and rank3. Median 7 warm predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 frame if used, means and covariance or diagonals, observation scale"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds, NLL gate on both splits",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Linear Gaussian regression only."
+  ]
+}
