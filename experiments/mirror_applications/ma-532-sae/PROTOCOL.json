@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-532",
+  "title": "Quantized sparse coefficients",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "d0496b5da5622e4ffd7a3affdcb2b141d1e43d40",
+  "hypothesis": "Four-bit quantized sparse coefficients preserve target accuracy within .01 of FP32, NLL within .02, and save bytes vs folded FP32 steering.",
+  "physical_object": "frozen nanoGPT one layer width24 heads2 context8 vocab16 with eight SAE atoms",
+  "mirror_coordinate": "four selected atom IDs and quantized coefficients per behavior",
+  "logical_multiplicity": "16 steering targets",
+  "prior_art_refs": [
+    "PA102",
+    "PA91"
+  ],
+  "controls": [
+    "full",
+    "scalar8",
+    "mirror",
+    "scalar2",
+    "vq",
+    "folded",
+    "fold8"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      532000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      532011,
+      532012,
+      532013
+    ],
+    "locked_before_access": true,
+    "selection": "MA531 pretraining and SAE width8. Train all coefficients Adam .03 60 steps then top four absolute per task fixed, refit 40. Global minmax scalar 8/4/2 bits; VQ pairs Lloyd eight centers 20 iterations farthest first, packed 3 bits; folded dense FP32 and minmax 8. Test 256 random or cyclic prefixes. Median 7 warm loaded batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch model",
+      "128 byte header, FP32 dictionary and uint8 indices unless folded, packed values and FP32 range or codebook"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if accuracy gap >.01 or NLL gap >.02 or no folded savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Fixed sparsity synthetic targets. Measure folded int8 dominance independently."
+  ]
+}
