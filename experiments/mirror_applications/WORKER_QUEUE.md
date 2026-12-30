@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-489
+## Current handoff — 2026-12-29, MA-490
+
+MA-490 PROMISING Ordered operator dictionary quantization screen. Synthetic ordered transforms only.
+
+MA-491 quantized task-vector Mirror dictionary.
+
+## Previous handoff — 2026-12-29, MA-489
 
 MA-489 FAIL Learn many then physically compact quantization screen. Synthetic sparse dictionaries only.
 

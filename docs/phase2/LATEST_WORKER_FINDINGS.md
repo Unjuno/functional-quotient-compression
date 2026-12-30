@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-490 · PROMISING · 2026-12-29
+
+MA-490 PROMISING Ordered operator dictionary quantization screen.
+
+Synthetic ordered transforms only. [Report](../../experiments/mirror_applications/ma-490-codes/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-490-codes/VERIFICATION.json)
+
 ### MA-489 · FAIL · 2026-12-29
 
 MA-489 FAIL Learn many then physically compact quantization screen.
