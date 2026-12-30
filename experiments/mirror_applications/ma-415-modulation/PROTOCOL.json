@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-415",
+  "title": "Scale rotation shear composition",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ceac55d7939a7f88829139348ddca746f76a72b8",
+  "hypothesis": "Scale then pair rotation then four cross-pair shears improves aligned NMSE by .01 over every single and pair at <=20% dense bytes. Require positive excess improvement over summed singles >.001 for synergy claim.",
+  "physical_object": "16 conditional 16D transforms",
+  "mirror_coordinate": "16 scales, eight angles, four sparse shears per role",
+  "logical_multiplicity": "16 supplied roles",
+  "prior_art_refs": [
+    "PA63",
+    "PA20",
+    "PA78"
+  ],
+  "controls": [
+    "identity",
+    "scale",
+    "rotation",
+    "shear",
+    "all pairs",
+    "dense",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      415000
+    ],
+    "selection_metric": "Smoke only. Prerequisites seeds 415101-103: each isolated axis mean NMSE <.001 and improves by .01 vs identity and both other single fits before joint evaluation."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      415011,
+      415012,
+      415013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian input. Scales uniform .5 to 1.5, angles uniform [-1,1], shear from first four to last four uniform [-.8,.8]. Stress identity plus Gaussian matrix SD .15. Least squares on 128 samples then extract scale from row norms of diagonal pair blocks and first-row angles, shear by projection. 512 audit per role. Median 31 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with fixed connections",
+      "FP32 active factors only"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING for combination if hypothesis quality and size met and beats singles and pairs on >=2 seeds. Synergy separate.",
+  "failure_gate": "FAIL if no mean improvement over best single or exceeds cap else NOT ESTABLISHED outside success or if component gates fail",
+  "boundaries": [
+    "Synthetic known sparse positions."
+  ]
+}
