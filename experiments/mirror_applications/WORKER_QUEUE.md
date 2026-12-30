@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-548
+## Current handoff — 2026-12-29, MA-549
+
+MA-549 PROMISING Robust address distance intervention screen. Synthetic address noise only.
+
+MA-552 shared FiLM generator + Mirror residual code.
+
+## Previous handoff — 2026-12-29, MA-548
 
 MA-548 FAIL Compressed intervention placement intervention screen. Synthetic placement only.
 

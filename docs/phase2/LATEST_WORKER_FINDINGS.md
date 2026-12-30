@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-549 · PROMISING · 2026-12-29
+
+MA-549 PROMISING Robust address distance intervention screen.
+
+Synthetic address noise only. [Report](../../experiments/mirror_applications/ma-549-fv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-549-fv/VERIFICATION.json)
+
 ### MA-548 · FAIL · 2026-12-29
 
 MA-548 FAIL Compressed intervention placement intervention screen.
