@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-564
+## Current handoff — 2026-12-29, MA-566
+
+MA-566 FAIL Compensating unseen layer omissions intervention screen. Synthetic LayerDrop only.
+
+MA-568 shared router for MoD + Mirror layer coordinate.
+
+## Previous handoff — 2026-12-29, MA-564
 
 MA-564 FAIL Pruning elastic configuration codes intervention screen. Synthetic nested FFN only.
 

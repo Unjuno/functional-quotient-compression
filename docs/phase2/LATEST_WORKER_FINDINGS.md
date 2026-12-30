@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-566 · FAIL · 2026-12-29
+
+MA-566 FAIL Compensating unseen layer omissions intervention screen.
+
+Synthetic LayerDrop only. [Report](../../experiments/mirror_applications/ma-566-depth/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-566-depth/VERIFICATION.json)
+
 ### MA-564 · FAIL · 2026-12-29
 
 MA-564 FAIL Pruning elastic configuration codes intervention screen.
