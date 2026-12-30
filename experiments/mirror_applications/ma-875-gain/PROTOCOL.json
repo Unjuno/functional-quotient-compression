@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-875",
+  "title": "Gain vs writable matrix",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7dd5a697fd89c35e9e36a3bdfd9469aaf7314f55",
+  "hypothesis": "Gain state attains final relative error <.05 at <=10% delta writable bytes and exact reset.",
+  "physical_object": "fixed orthogonal 16D features",
+  "mirror_coordinate": "16 writable activation gains",
+  "logical_multiplicity": "64 independent episodes",
+  "prior_art_refs": [
+    "PA235",
+    "PA229",
+    "PA230"
+  ],
+  "controls": [
+    "mirror",
+    "delta",
+    "hebb",
+    "diag",
+    "block",
+    "zero"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      875000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      875011,
+      875012,
+      875013
+    ],
+    "locked_before_access": true,
+    "selection": "64 parallel tasks. 256 unit-norm Gaussian feature observations per task, diagonal Gaussian teacher in known orthogonal basis or dense iid stress. NLMS gain .8 for diagonal, 4x4 blocks and dense. Diag sufficient statistics OLS and Hebb scaled by stream length. Probe 64 novel samples after 8 and 256 writes. Compare carry vs reset on cyclic next episode. Median 7 warm updates."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 common basis",
+      "raw writable FP32 state per task"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear online adaptation only."
+  ]
+}
