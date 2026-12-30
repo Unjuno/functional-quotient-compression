@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-588 · FAIL · 2026-12-29
+
+MA-588 FAIL Prune latent reconstruction factors intervention screen.
+
+Synthetic attention KV only. [Report](../../experiments/mirror_applications/ma-588-mla/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-588-mla/VERIFICATION.json)
+
 ### MA-587 · PROMISING · 2026-12-29
 
 MA-587 PROMISING Task-conditioned MLA reconstruction intervention screen.

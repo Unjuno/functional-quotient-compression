@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-587
+## Current handoff — 2026-12-29, MA-588
+
+MA-588 FAIL Prune latent reconstruction factors intervention screen. Synthetic attention KV only.
+
+MA-590 Mirror-generated prefix from task code.
+
+## Previous handoff — 2026-12-29, MA-587
 
 MA-587 PROMISING Task-conditioned MLA reconstruction intervention screen. Synthetic attention KV only.
 
