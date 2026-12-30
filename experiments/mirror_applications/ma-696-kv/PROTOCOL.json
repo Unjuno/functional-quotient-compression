@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-696",
+  "title": "CLSA shared sparse reads",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a54abf45ac78619fe805f7e475604478629f3959",
+  "hypothesis": "Single-index diagonal reads recover private sparse teacher within .01 nats, improve .02 over tied and halve total bytes and routing MAC.",
+  "physical_object": "one 512x32 KV pair and shared top32 index",
+  "mirror_coordinate": "per-layer diagonal key and value gains after selection",
+  "logical_multiplicity": "eight layer reads",
+  "prior_art_refs": [
+    "PA163"
+  ],
+  "controls": [
+    "full",
+    "shared",
+    "mirror",
+    "fold",
+    "value",
+    "key"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      696000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      696011,
+      696012,
+      696013
+    ],
+    "locked_before_access": true,
+    "selection": "64 decode probes. Gaussian keys values and queries. Private teacher uses identical routing queries on unmodified keys or independent queries in stress. Read attention uses layer queries and supplied diagonal gains. Teacher expected NLL over 32 outputs. Median 7 warm calls including selection. Charge one live index per route."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 keys values gains, teacher private route keys, int64 index"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic single step. External queries."
+  ]
+}
