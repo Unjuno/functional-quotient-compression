@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-572",
+  "title": "Addressed equilibrium dynamics",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7f4ff2b24ec9289f3053ccf2813a82c7493d78bf",
+  "hypothesis": "Initial-only task addresses reach >=90% correct converged solutions, >=95% convergence and >=90% noisy basin retention at smaller bytes than independent networks.",
+  "physical_object": "shared 32D tanh recurrence with constant state input",
+  "mirror_coordinate": "learned 4D task projected to initial state",
+  "logical_multiplicity": "8 random permutations of 16 symbols",
+  "prior_art_refs": [
+    "PA124",
+    "PA44"
+  ],
+  "controls": [
+    "none",
+    "mirror",
+    "persistent",
+    "fullinit",
+    "mlp",
+    "independent"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      572000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      572011,
+      572012,
+      572013
+    ],
+    "locked_before_access": true,
+    "selection": "All 128 cases. Adam .015 400 steps unroll12 CE plus .1 final step MSE. Shared recurrence initialized 1.2I. Audit <=100 simultaneous updates tolerance 1e-5 max state change. Initial Gaussian noise .05 or .5 stress. Retention within .001 infinity norm of clean converged state, failures counted. Median 7 warm solves."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 maps, embeddings, readout and task projections"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Finite-state memorization. Explicit unrolling, no implicit differentiation."
+  ]
+}
