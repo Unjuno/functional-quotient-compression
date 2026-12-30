@@ -1,87 +1,9 @@
-# MA-XXX — <short title>
+# MA-625
 
-Status: SCREENING
-Evidence lane: <MECHANISM | LANGUAGE | STORAGE | RUNTIME | CAPACITY>
-Base commit: <sha>
-Doctrine: `docs/phase2/MIRROR_PARAMETER_INTEGRATION_DOCTRINE.md`
-Integration map: `docs/phase2/MIRROR_PARAMETER_INTEGRATION_MATRIX.md`
+CPU PyTorch and NumPy. Run PYTHONPATH=source python -m unittest discover -s tests then python source/bench.py development and fresh in a scratch copy.
 
-## Hypothesis
+A shared tanh map of 4 inputs yields 12 features. The aligned teacher projects these to four orthogonal directions scaled by 0.5 before drawing Gaussian coefficients. Stress uses all twelve directions with equal prior total variance. Noise standard deviation is .15. Exact Gaussian conditioning uses eight noisy observations per task. Evaluate marginal NLL and central 90% coverage on 32 new observations for each of 256 tasks.
 
-H: <one falsifiable sentence>
+Mirror knows the planted subspace. Point drops posterior uncertainty. Diagonal drops covariance off-diagonals. Full uses a 12-dimensional isotropic prior. Rankone uses Gaussian multiplicative output weights scaled to match the aligned marginal prior variances, a linear-output analogue only. CNP trains a mean-pooled context encoder and Gaussian decoder on independent samples. It does not receive the teacher feature map. No gradient training for analytic controls.
 
-## Mirror insertion
-
-> **Mirror insertion:** this experiment adds `m` to <exact object/interface> so that <claimed logical variation> can be expressed without <targeted physical duplication/cost>.
-
-- Native method before adding `m`:
-- Exact insertion point for `m`:
-- Persistent or dynamic `m`:
-- Mirror resources to sweep (`d_m`, `K`, `rho`, factorization, private residual as applicable):
-- Cheapest ordinary parameter that might provide the same freedom:
-
-## Physical-to-logical claim
-
-- Physical object being shared:
-- Mirror/View coordinate:
-- Claimed logical multiplicity:
-- Why this could save storage:
-- Why it might fail:
-
-## Prior-art delta
-
-Read the registry row and referenced PA items first.
-
-- Closest prior art:
-- What prior art already establishes:
-- Exact Mirror-specific delta tested here:
-- Cheapest simpler control that could explain the result:
-
-## Comparisons
-
-Primary:
-1. ordinary baseline;
-2. existing non-Mirror method being replaced;
-3. byte-near low-rank/gate/shared-basis control;
-4. Mirror candidate;
-5. unrestricted independent-object upper control when practical.
-
-## Gates
-
-### PASS
-<predeclared useful-quality / byte / compute condition>
-
-### FAIL
-<condition that falsifies the hypothesis>
-
-### NOT ESTABLISHED
-<conditions where the run is informative but cannot decide the claim>
-
-## Tuning boundary
-
-Development:
-- worlds/seeds:
-- hyperparameters allowed to change:
-
-Fresh/audit:
-- worlds/seeds:
-- never used for tuning.
-
-## Storage contract
-
-List every paid inference object. Actual serialized payload is authoritative.
-
-## Compute contract
-
-Record tokens/examples, optimizer updates, active-compute proxy, isolated wall-clock, and inference throughput if relevant.
-
-## Results
-
-Do not write conclusions until RESULTS_CORE.csv and VERIFICATION.json exist.
-
-## Decision
-
-FACT:
-INTERPRETATION:
-HYPOTHESIS:
-BOUNDARY:
+Model bytes include both CNP stages or analytic feature maps. Each task record is fixed length FP32. Covariance uses packed lower triangles. Importantly, loaded timings and MACs per query exclude context inference and posterior expansion. No joint trajectory calibration claim.
