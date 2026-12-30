@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-854",
+  "title": "Session state replay",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "49b92289c94bb4515622388f8e65446139018ac3",
+  "hypothesis": "Shared rank four state replay relative error below .01 at first and eighth restore for <=25% of full total bytes.",
+  "physical_object": "32x32 delta-rule memory",
+  "mirror_coordinate": "session coefficients on output basis",
+  "logical_multiplicity": "16 independent sessions",
+  "prior_art_refs": [
+    "PA230",
+    "PA99"
+  ],
+  "controls": [
+    "mirror",
+    "full",
+    "svd",
+    "kv",
+    "random",
+    "zero"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      854000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      854011,
+      854012,
+      854013
+    ],
+    "locked_before_access": true,
+    "selection": "16 sessions, 1024 unit Gaussian key writes each gain .8, restore every 128. Values Gaussian in common orthogonal four-space or iid stress. Learn common basis via SVD on 256 independent values. Probe first 32 keys each session against uninterrupted reads. Median 7 warm final restores and block updates."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 batch state including basis or complete KV history"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic delta rule only."
+  ]
+}
