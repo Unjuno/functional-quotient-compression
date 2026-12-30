@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-645
+## Current handoff — 2026-12-29, MA-648
+
+MA-648 PROMISING Learned optimizer with scale code intervention screen. Synthetic optimizer only.
+
+MA-650 optimizer-state superposition with task Mirrors.
+
+## Previous handoff — 2026-12-29, MA-645
 
 MA-645 PROMISING Task-conditioned gradient subspace intervention screen. Synthetic optimizer only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-648 · PROMISING · 2026-12-29
+
+MA-648 PROMISING Learned optimizer with scale code intervention screen.
+
+Synthetic optimizer only. [Report](../../experiments/mirror_applications/ma-648-optim/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-648-optim/VERIFICATION.json)
+
 ### MA-645 · PROMISING · 2026-12-29
 
 MA-645 PROMISING Task-conditioned gradient subspace intervention screen.
