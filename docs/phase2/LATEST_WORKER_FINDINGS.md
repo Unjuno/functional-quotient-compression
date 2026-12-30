@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-570 · PROMISING · 2026-12-29
+
+MA-570 PROMISING State-conditioned recurrent Transformer intervention screen.
+
+Synthetic recurrent Transformer only. [Report](../../experiments/mirror_applications/ma-570-depth/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-570-depth/VERIFICATION.json)
+
 ### MA-568 · PROMISING · 2026-12-29
 
 MA-568 PROMISING Layer-specific routing coordinates intervention screen.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-568
+## Current handoff — 2026-12-29, MA-570
+
+MA-570 PROMISING State-conditioned recurrent Transformer intervention screen. Synthetic recurrent Transformer only.
+
+MA-572 DEQ multi-attractor Mirror address.
+
+## Previous handoff — 2026-12-29, MA-568
 
 MA-568 PROMISING Layer-specific routing coordinates intervention screen. Synthetic routing only.
 
