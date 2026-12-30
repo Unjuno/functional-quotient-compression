@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-587
+H Task gain on one rank8 latent reduces excess NLL 20% vs shared and stays within .01 of independent at smaller model and joint cache.
+T [587011, 587012, 587013]. Excess NLL gain 0.009659, shared 0.145580, private 0.022205, stress gain 0.172236. Joint cache 264 vs private 1032 B. Gate wins 3/3. Means (excess NLL, NLL, model bytes, cache bytes, ms per batch) {('shared', 'aligned'): (0.14558, 3.05938, 3712.0, 264.0, 1.43982), ('shared', 'stress'): (0.373192, 3.40888, 3712.0, 264.0, 1.5357), ('mirror', 'aligned'): (0.00965873, 2.92346, 3840.0, 264.0, 1.79075), ('mirror', 'stress'): (0.172236, 3.20793, 3840.0, 264.0, 1.58936), ('output', 'aligned'): (0.0755196, 2.98932, 4224.0, 264.0, 1.59129), ('output', 'stress'): (0.252713, 3.2884, 4224.0, 264.0, 1.87825), ('adapter', 'aligned'): (0.0512203, 2.96502, 4352.0, 264.0, 1.67578), ('adapter', 'stress'): (0.229877, 3.26557, 4352.0, 264.0, 1.7145), ('decoder', 'aligned'): (0.022282, 2.93608, 6784.0, 264.0, 1.78433), ('decoder', 'stress'): (0.0802016, 3.11589, 6784.0, 264.0, 1.62328), ('independent', 'aligned'): (0.0222054, 2.936, 8320.0, 1032.0, 1.65096), ('independent', 'stress'): (0.00346271, 3.03915, 8320.0, 1032.0, 1.47773)}
+D PROMISING on synthetic attention.
+C The planted teacher matches diagonal gains exactly. A shared latent may lose information when task input subspaces differ.
+U Natural contexts, upstream task effects and cross-domain transfer.
