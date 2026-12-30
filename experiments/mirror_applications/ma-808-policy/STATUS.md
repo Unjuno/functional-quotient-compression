@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-808
+H Generated action gains improve one-step success by >=.05 vs equal dense MAC concatenation at <=1.1x bytes.
+T [808011, 808012, 808013]. Success 1, direct 0.027669, bilinear 0.87891. Additive stress 0.0013021 vs additive 1. Bytes 640. Gate wins 3/3. Means (RMSE, success, bytes, linear MAC, train seconds, batch seconds) {('teacher', 'aligned'): (0.0, 1.0, 640.0, 128.0, 6.1498e-05, 2.622167e-05), ('teacher', 'stress'): (0.0, 1.0, 640.0, 128.0, 5.049567e-05, 2.243e-05), ('mirror', 'aligned'): (1.253878e-07, 1.0, 640.0, 128.0, 0.5660652, 2.428967e-05), ('mirror', 'stress'): (0.6017561, 0.001302083, 640.0, 128.0, 0.2474221, 2.4259e-05), ('direct', 'aligned'): (0.5946285, 0.02766927, 640.0, 128.0, 0.3042112, 3.505633e-05), ('direct', 'stress'): (0.3511704, 0.1263021, 640.0, 128.0, 0.3280845, 3.356833e-05), ('add', 'aligned'): (0.5559789, 0.05989583, 640.0, 128.0, 0.2431796, 2.238867e-05), ('add', 'stress'): (2.940732e-07, 1.0, 640.0, 128.0, 0.2980793, 1.930633e-05), ('bilinear', 'aligned'): (0.1497063, 0.8789062, 640.0, 128.0, 0.2485657, 2.3338e-05), ('bilinear', 'stress'): (0.6017962, 0.001302083, 640.0, 128.0, 0.248482, 1.980933e-05), ('static', 'aligned'): (0.5506431, 0.06119792, 384.0, 64.0, 0.1771592, 7.883334e-06), ('static', 'stress'): (0.596226, 0.001302083, 384.0, 64.0, 0.1959671, 7.907667e-06)}
+D PROMISING for one-step imitation.
+C The modulation formula exactly matches the teacher and the direct network has a bottleneck. Ordinary feature modulation implements the same policy.
+U Real history dependence and closed-loop returns.
