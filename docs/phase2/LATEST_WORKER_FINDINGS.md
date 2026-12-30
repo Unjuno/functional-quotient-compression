@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-831 · PROMISING · 2026-12-29
+
+MA-831 PROMISING Context generated KAN edge functions intervention screen.
+
+Synthetic edge only. [Report](../../experiments/mirror_applications/ma-831-edge/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-831-edge/VERIFICATION.json)
+
 ### MA-825 · FAIL · 2026-12-29
 
 MA-825 FAIL Context generated graph programs intervention screen.

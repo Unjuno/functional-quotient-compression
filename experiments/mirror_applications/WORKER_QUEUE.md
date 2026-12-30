@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-825
+## Current handoff — 2026-12-29, MA-831
+
+MA-831 PROMISING Context generated KAN edge functions intervention screen. Synthetic edge only.
+
+MA-839 factorized layer x task tangent code.
+
+## Previous handoff — 2026-12-29, MA-825
 
 MA-825 FAIL Context generated graph programs intervention screen. Synthetic graph only.
 
