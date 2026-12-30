@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-831
+H Rank two dynamic edge code has relative error <.05, beats equal-byte FiLM by .1 and saves >=40% vs full.
+T [831011, 831012, 831013]. Relative error 2.5908e-07 vs FiLM 0.28901, hyper 2.444e-07, stress 0.69394. Payload 2208 vs full 4224 B. Batch ms 0.405 vs hyper 3.735. Gate wins 3/3. Means (error, bytes, first projection bytes, MAC, seconds) {('full', 'aligned'): (0.0, 4224.0, 4096.0, 1280.0, 0.004292237), ('full', 'stress'): (0.0, 4224.0, 4096.0, 1280.0, 0.003742707), ('mirror', 'aligned'): (2.590794e-07, 2208.0, 32.0, 536.0, 0.0004050037), ('mirror', 'stress'): (0.693945, 2208.0, 32.0, 536.0, 0.0003835307), ('hyper', 'aligned'): (2.443986e-07, 2208.0, 32.0, 776.0, 0.003734609), ('hyper', 'stress'): (0.693945, 2208.0, 32.0, 776.0, 0.003716695), ('film', 'aligned'): (0.2890102, 2208.0, 32.0, 584.0, 0.003201173), ('film', 'stress'): (0.7768525, 2208.0, 32.0, 584.0, 0.002789127), ('static', 'aligned'): (1.0, 1152.0, 0.0, 256.0, 0.0002930283), ('static', 'stress'): (1.0, 1152.0, 0.0, 256.0, 0.000274668), ('rank1', 'aligned'): (0.493748, 1168.0, 16.0, 268.0, 0.000330122), ('rank1', 'stress'): (0.8573973, 1168.0, 16.0, 268.0, 0.000414231)}
+D PROMISING for matched low rank.
+C Ordinary low-rank hypernetwork is algebraically equivalent. Reassociating its multiplication explains reduced MAC.
+U Learned nonlinear generators, optimized kernels and natural task rank.
