@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-544",
+  "title": "Sparse private residual execution",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "927443dd9746cf120ec933cb0ddddf63bfcca264",
+  "hypothesis": "Two private hidden directions per exception restore pair accuracy within .02 of private vectors and >=.05 above shared at fewer bytes than private.",
+  "physical_object": "MA541 frozen native two-token Transformer",
+  "mirror_coordinate": "task group embedding plus sparse state-triggered residual",
+  "logical_multiplicity": "32 operators from 8 base permutations",
+  "prior_art_refs": [
+    "PA99",
+    "PA96"
+  ],
+  "controls": [
+    "shared",
+    "mirror",
+    "dense",
+    "private",
+    "lookup",
+    "patch"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      544000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      544011,
+      544012,
+      544013
+    ],
+    "locked_before_access": true,
+    "selection": "Train 8 base permutations Adam .005 500 full updates. Freeze. Each variant cycles outputs of 2 or stress 6 randomly selected states. Known exception mask. Fit rank2 or dense conditional additive residual and independent task vectors Adam .05 300 full steps. Test all ordered pairs and states; median 7 warm loaded batches. Compare output exception patch and exact table."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, raw FP32 executor including base codes unless lookup, paid byte indices and residuals, canonical Cartesian evaluation"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean gate misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known exception locations. Conditional codes have extra state information vs private. No natural language claim."
+  ]
+}
