@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-650
+H Bound momentum reaches within .02 NMSE of private, beats naive shared by .02 and halves state bytes.
+T [650011, 650012, 650013]. NMSE 1880.35034, private 0.00271, basis 0.00271. History 1160 vs private 8320 B. Stress NMSE 0.00000. Gate wins 0/3. Means (NMSE, inference B, history B, cross-talk, worst NMSE, train seconds, eval seconds) {('shared', 'aligned'): (0.000108835, 1152.0, 1152.0, 1.37233, 0.000391055, 0.00643992, 1.49334e-07), ('shared', 'stress'): (1.3084e-19, 1152.0, 1152.0, 5.71507, 1.39929e-19, 0.0063097, 1.72333e-07), ('private', 'aligned'): (0.00271153, 1152.0, 8320.0, 0.0, 0.00366079, 0.00657563, 9.60667e-07), ('private', 'stress'): (3.12621e-06, 1152.0, 8320.0, 0.0, 3.41647e-06, 0.00663659, 9.75667e-07), ('reset', 'aligned'): (0.0306486, 1152.0, 128.0, 1.0, 0.0456606, 0.00629998, 1.16133e-06), ('reset', 'stress'): (3.38769e-11, 1152.0, 128.0, 1.0, 5.57721e-11, 0.00696697, 1.15767e-06), ('mirror', 'aligned'): (1880.35, 1152.0, 1160.0, 1.45003, 6831.95, 0.00812346, 5.488e-06), ('mirror', 'stress'): (6.02243e-07, 1152.0, 1160.0, 1.38504, 1.20439e-06, 0.00824853, 5.43433e-06), ('scaled', 'aligned'): (1.33313, 1152.0, 1160.0, 0.901265, 4.97014, 0.00780145, 5.41667e-06), ('scaled', 'stress'): (6.19256e-07, 1152.0, 1160.0, 0.932205, 1.10046e-06, 0.00796453, 5.38933e-06), ('basis', 'aligned'): (0.00271153, 1152.0, 1152.0, 7.83108e-17, 0.00366079, 0.00740257, 2.33233e-06), ('basis', 'stress'): (2.60047e-08, 1152.0, 1152.0, 0.873144, 2.9785e-08, 0.00756476, 2.31867e-06)}
+D FAIL for momentum retrieval.
+C Sign binding preserves contaminating energy. Hard coordinate masking can recover disjoint private histories exactly.
+U Learned supports and redundant storage.
