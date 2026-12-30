@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-625",
+  "title": "Probabilistic function coordinates",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "386de7c45e8769b2e68512ef73ca19df314e13a0",
+  "hypothesis": "Four-dimensional Gaussian function code achieves marginal NLL within .05 of unrestricted posterior and 90% coverage within .03 at fewer serialized bytes per task.",
+  "physical_object": "shared 12-feature tanh regressor with Gaussian output noise .15",
+  "mirror_coordinate": "posterior over four shared feature directions",
+  "logical_multiplicity": "256 conditional functions",
+  "prior_art_refs": [
+    "PA130",
+    "PA41"
+  ],
+  "controls": [
+    "point",
+    "diagonal",
+    "mirror",
+    "full",
+    "rankone",
+    "cnp"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      625000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      625011,
+      625012,
+      625013
+    ],
+    "locked_before_access": true,
+    "selection": "256 Gaussian tasks, 8 observations, 32 test points each. Teacher Gaussian rank4 latent or stress full rank12. Exact posterior in known subspace vs full 12 Gaussian latent, diagonal covariance, rank-one output weight factors and learned DeepSets CNP width32 Adam .003 800 steps batch64 synthetic tasks. Median 7 warm loaded predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte model header, FP32 decoder and compact posterior mean plus packed lower covariance or learned context summary"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known subspace, synthetic Gaussian tasks. Marginal calibration only."
+  ]
+}
