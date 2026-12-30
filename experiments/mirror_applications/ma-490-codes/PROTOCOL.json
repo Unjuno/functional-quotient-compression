@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-490",
+  "title": "Ordered operator dictionary",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "cb1e27e3da6dd567a314785e75b215e4c76bc181",
+  "hypothesis": "Ordered two-atom transforms halve test MSE vs additive and reverse at equal bytes with maximum condition number <5 and fewer bytes than private.",
+  "physical_object": "16D identity plus eight rank-one shear atoms",
+  "mirror_coordinate": "two ordered IDs and fitted coefficients",
+  "logical_multiplicity": "56 ordered pairs",
+  "prior_art_refs": [
+    "PA93"
+  ],
+  "controls": [
+    "mirror",
+    "reverse",
+    "add",
+    "private",
+    "sequential"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      490000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      490011,
+      490012,
+      490013
+    ],
+    "locked_before_access": true,
+    "selection": "Eight Gaussian QR pairs define unit shears. All distinct ordered pairs, signed magnitudes uniform .4..8 tenths (0.4 to 0.8). Teacher product or stress sum. Fit two coefficients LS on 64 Gaussian probes noise SD .03 then 8 Gauss Newton iterations. Reverse refits swapped order. Private OLS. Audit 256 independent probes and frozen-code order swap. Median 11 warm reload predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 shear vectors and codes including IDs or private matrices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no aligned improvement vs additive or max condition >=5 or no private savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear maps with known dictionary and pair IDs. Sequential residual control algebraically identical."
+  ]
+}
