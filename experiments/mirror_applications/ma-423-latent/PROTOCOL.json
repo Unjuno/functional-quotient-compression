@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-423",
+  "title": "Task-free code inference",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f3e0a73011696886fbb0d80c3260e072d7745aa9",
+  "hypothesis": "From eight noisy observations, learned linear code encoder beats nearest task and direct ridge by 5% MSE and uses fewer bytes than direct.",
+  "physical_object": "rank4 SVD synthesis",
+  "mirror_coordinate": "inferred 4-vector",
+  "logical_multiplicity": "128 unseen signals",
+  "prior_art_refs": [
+    "PA68",
+    "PA76"
+  ],
+  "controls": [
+    "direct",
+    "nearest",
+    "oracle",
+    "solve",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      423000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      423011,
+      423012,
+      423013
+    ],
+    "locked_before_access": true,
+    "selection": "256 train and 128 held Gaussian signals 64D rank4 product /2 plus iid .05. Observe first 2,8,16 with noise SD .1, target last 48. Ridge penalty .1 learned on train. Solve ridge .01 from learned basis. Oracle projects target. Median 21 warm reload and predict."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 encoder, decoder or retrieval bank"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on primary mean and >=2 worlds",
+  "failure_gate": "FAIL if no improvement over best of direct and nearest or no bytes saved vs direct else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic signals. Oracle sees targets. Solve separately compared."
+  ]
+}
