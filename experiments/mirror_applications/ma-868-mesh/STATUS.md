@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-868
+H Four-agent context selection has MSE <=1.15x all precision fusion, <=.5x best fixed four and <=.4x all message bytes.
+T [868011, 868012, 868013]. MSE 0.0024874 vs all 0.0024142, fixed 0.018828, lookup 0.0024874, stress 0.19374. Wire 144.0 vs all 576.0 B. Batch ms 1.727 vs lookup 1.34. Gate wins 3/3. Means (MSE, policy bytes, agents, wire, address bytes, multiplications, selection seconds, batch seconds) {('mirror', 'aligned'): (0.00248741, 2176.0, 4.0, 144.0, 4.0, 0.0, 0.000561727, 0.001727224), ('mirror', 'stress'): (0.1937412, 2176.0, 4.0, 144.0, 4.0, 0.0, 0.0005282463, 0.002089688), ('all', 'aligned'): (0.002414223, 2176.0, 16.0, 576.0, 16.0, 128.0, 3.710667e-06, 0.006273897), ('all', 'stress'): (0.182661, 2176.0, 16.0, 576.0, 16.0, 128.0, 3.631666e-06, 0.007232316), ('fixed', 'aligned'): (0.0188283, 2192.0, 4.0, 144.0, 4.0, 32.0, 3.635666e-06, 0.001594251), ('fixed', 'stress'): (0.5746653, 2192.0, 4.0, 144.0, 4.0, 32.0, 3.846e-06, 0.001831573), ('lookup', 'aligned'): (0.002487409, 640.0, 4.0, 144.0, 4.0, 0.0, 5.5791e-05, 0.001340259), ('lookup', 'stress'): (0.1937412, 640.0, 4.0, 144.0, 4.0, 0.0, 5.320367e-05, 0.00139871), ('one', 'aligned'): (0.01002619, 2176.0, 1.0, 36.0, 1.0, 0.0, 0.0004677357, 0.0009896197), ('one', 'stress'): (0.8154605, 2176.0, 1.0, 36.0, 1.0, 0.0, 0.00052317, 0.0009935287), ('mean', 'aligned'): (0.04743573, 128.0, 16.0, 576.0, 16.0, 0.0, 3.642666e-06, 0.005318197), ('mean', 'stress'): (0.0470679, 128.0, 16.0, 576.0, 16.0, 0.0, 3.621333e-06, 0.005109573)}
+D PROMISING for context routing.
+C Simple lookup can realize the same coalitions with fewer bytes. Known precisions favor selection.
+U Learned reliability, decentralized discovery and transport delays.
