@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-687",
+  "title": "Hopfield reservoir for edit codes",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5803ead7c30f5a7df5107717c239d75bcb53f3a7",
+  "hypothesis": "At 256 edits retain >=95% of first 32 and all edits within .05 relative error, false activation <=.01 and <=half full bytes.",
+  "physical_object": "shared edit decoder and associative key bank",
+  "mirror_coordinate": "eight coefficients per edit",
+  "logical_multiplicity": "256 sequential edits",
+  "prior_art_refs": [
+    "PA44",
+    "PA139"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "hard",
+    "warm",
+    "linear",
+    "oracle"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      687000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      687011,
+      687012,
+      687013
+    ],
+    "locked_before_access": true,
+    "selection": "Eight batches of 32 random unit 32D keys. Stress later keys near first 32 with .02 Gaussian noise. Query noise .06 renormalized. Independent rank8 edits in 128D. Softmax beta32 vs beta8, hard full and hard code, additive outer-product linear memory and oracle. Defer below cosine .7 on 256 negatives except linear. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 keys, codes or values, decoder or outer product"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known decoder and synthetic independent base probes."
+  ]
+}
