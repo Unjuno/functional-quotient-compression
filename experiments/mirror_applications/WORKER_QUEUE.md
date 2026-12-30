@@ -2,7 +2,9 @@
 
 MA-1078 NOT ESTABLISHED Recommendation frontier intervention screen. MovieLens CPU subset only.
 
-Combination C01 (MA-014 and MA-029) plus outstanding hardware and baseline audit.
+C02 depth rotations with quantized frozen weights. See [47 pending baseline checks](PENDING_AUDIT.csv).
+
+[C01](c01-depth-private/STATUS.md) FAIL. Combining MA-014 and MA-029 principles in a one-expert LM did not beat rotation alone. Combination studies are tracked separately from registry IDs.
 
 ## Previous handoff — 2026-12-29, MA-1069
 
