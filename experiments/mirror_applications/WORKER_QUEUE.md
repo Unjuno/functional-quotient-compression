@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-525
+## Current handoff — 2026-12-29, MA-529
+
+MA-529 FAIL Conditional SAE steering intervention screen. Synthetic SAE steering only.
+
+MA-531 learn-many SAE behavior atoms then prune.
+
+## Previous handoff — 2026-12-29, MA-525
 
 MA-525 PROMISING Robust task vector addresses FV screen. Synthetic noisy task vectors only.
 
