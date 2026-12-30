@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-859
+H Quadratic surface keeps NLL and ECE within +.02 of 16 bootstrap models, >=50% disagreement and <=50% bytes.
+T [859011, 859012, 859013]. NLL/ECE/disagreement 1.0658/0.112/0.19803 vs full 1.0383/0.081034/0.32348. Payload 2432 vs full 6272 B. Gate wins 0/3. Means (NLL, ECE, disagreement, accuracy, bytes, MAC, seconds) {('mirror', 'aligned'): (1.065843, 0.1119961, 0.1980313, 0.5728353, 2432.0, 6300672.0, 0.008629067), ('mirror', 'stress'): (0.8389155, 0.1054738, 0.1980313, 0.6855469, 2432.0, 6300672.0, 0.008037417), ('full', 'aligned'): (1.038332, 0.0810338, 0.3234795, 0.5721029, 6272.0, 6291456.0, 0.008762833), ('full', 'stress'): (0.7766512, 0.0484061, 0.3234795, 0.6828613, 6272.0, 6291456.0, 0.008539997), ('soup', 'aligned'): (1.091408, 0.134028, 0.0, 0.5725098, 512.0, 393216.0, 0.0005084547), ('soup', 'stress'): (0.9383443, 0.1530422, 0.0, 0.6866048, 512.0, 393216.0, 0.000461396), ('simplex', 'aligned'): (1.080738, 0.1248053, 0.124412, 0.5725911, 1280.0, 6296064.0, 0.00821734), ('simplex', 'stress'): (0.893109, 0.1317889, 0.124412, 0.6862793, 1280.0, 6296064.0, 0.009592218), ('pca', 'aligned'): (1.061135, 0.106963, 0.2226976, 0.572347, 2304.0, 6297600.0, 0.007749308), ('pca', 'stress'): (0.8306899, 0.09494065, 0.2226976, 0.6850586, 2304.0, 6297600.0, 0.008179059), ('swag', 'aligned'): (1.055595, 0.1055795, 0.1083021, 0.5645345, 2432.0, 6297600.0, 0.00818133), ('swag', 'stress'): (0.8766733, 0.1278543, 0.1083021, 0.6766764, 2432.0, 6297600.0, 0.008337632)}
+D FAIL for bootstrap compression.
+C Chart projection shrinks bootstrap deviations. Ordinary PCA and weight averaging can also shift confidence.
+U Nonlinear charts, learned coordinates and real distribution shifts.
