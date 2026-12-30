@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-421",
+  "title": "Local tile codes",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ea3085d68fe879a4dbc213ce9e548b5c24f90570",
+  "hypothesis": "Local Fourier codes halve odd-sample MSE vs equal-byte global codes, with zero spill outside swapped tiles.",
+  "physical_object": "Shared deterministic Fourier synthesis",
+  "mirror_coordinate": "four coefficients per tile",
+  "logical_multiplicity": "eight tiles per signal",
+  "prior_art_refs": [
+    "PA69"
+  ],
+  "controls": [
+    "global4",
+    "global32",
+    "global64",
+    "local2",
+    "local8",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      421000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      421011,
+      421012,
+      421013
+    ],
+    "locked_before_access": true,
+    "selection": "32 signals x256. Gaussian coefficients divided by sqrt(harmonics), consecutive sin/cos from 1. Eight independent 32-point tiles with two harmonics or stress global 16 harmonics. Gaussian noise .03. Least squares even positions. Swap tiles 0 and 1. Median 21 warm full decodes."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte layout header",
+      "all FP32 coefficients"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no mean improvement or spill else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic only. Ordinary local representation identical, no uniqueness."
+  ]
+}
