@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-513",
+  "title": "Depth strength schedules",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ab2882c09df97006f6e1c99952c3771e2d7db553",
+  "hypothesis": "Linear depth ramp halves protected KL vs uniform and best flat interval at target gain >=1 nat while using fewer bytes than free schedule.",
+  "physical_object": "frozen nanoGPT four layers width24 context8 vocab16 two heads",
+  "mirror_coordinate": "two endpoint strengths interpolated over depth",
+  "logical_multiplicity": "eight steering behaviors",
+  "prior_art_refs": [
+    "PA97",
+    "PA100"
+  ],
+  "controls": [
+    "scalar",
+    "interval",
+    "mirror",
+    "free"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      513000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      513011,
+      513012,
+      513013
+    ],
+    "locked_before_access": true,
+    "selection": "Cyclic pretraining 200 batches32 Adam .005. Unit last-layer contrast per target 0..7. Fit global schedule on 32 random prefixes using 40 Adam .02 steps starting .1, objective protected KL + .01 relu(1.15-gain)^2. Positive if last token parity matches target parity, protected otherwise. Interval searches all 10 contiguous supports. Test 128 random prefixes or cyclic starts. Median 7 warm loaded predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch frozen state",
+      "128 byte header and FP32 directions and schedule; interval start and stop uint8"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if gain below 1 or no KL improvement vs best simple else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic steering and global schedules only, no natural behavior claim."
+  ]
+}
