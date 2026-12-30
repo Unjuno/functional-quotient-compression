@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-885
+H Overlap remapping keeps excess NLL <=.01, beats index pairing by .02 and serialized handoff <=2x target KV.
+T [885011, 885012, 885013]. Excess NLL 4.5349e-15 vs index 1.3444, nearest 1.3697e-15, stress 0.042601. Wire 3168.32 vs raw 96.3203 B. Batch ms 2.176 vs raw 1.375. Gate wins 3/3. Means (excess NLL, NLL, model B, wire B, provenance B, MAC, seconds) {('mirror', 'aligned'): (4.53486e-15, 2.128763, 2688.0, 3168.32, 96.32031, 33408.0, 0.002176213), ('mirror', 'stress'): (0.04260109, 2.493606, 2688.0, 3168.32, 96.32031, 33408.0, 0.002213099), ('native', 'aligned'): (0.0, 2.128763, 1664.0, 2144.32, 96.32031, 640.0, 0.001435077), ('native', 'stress'): (0.0, 2.451005, 1664.0, 2144.32, 96.32031, 640.0, 0.001484231), ('index', 'aligned'): (1.344427, 3.47319, 2688.0, 3168.32, 96.32031, 8832.0, 0.002158865), ('index', 'stress'): (0.6506253, 3.10163, 2688.0, 3168.32, 96.32031, 8832.0, 0.002291073), ('nearest', 'aligned'): (1.369732e-15, 2.128763, 2688.0, 3168.32, 96.32031, 8832.0, 0.00228703), ('nearest', 'stress'): (0.1344012, 2.585406, 2688.0, 3168.32, 96.32031, 8832.0, 0.002103349), ('raw', 'aligned'): (0.0, 2.128763, 1664.0, 96.32031, 96.32031, 640.0, 0.001374857), ('raw', 'stress'): (0.0, 2.451005, 1664.0, 96.32031, 96.32031, 640.0, 0.001327932), ('nomap', 'aligned'): (1.701103, 3.829867, 1664.0, 3168.32, 96.32031, 25216.0, 0.002059083), ('nomap', 'stress'): (0.8092195, 3.260224, 1664.0, 3168.32, 96.32031, 25216.0, 0.002457407)}
+D PROMISING for span alignment only.
+C Nearest overlap suffices on homogeneous spans. Raw recomputation is exact and cheaper.
+U Natural text, heterogeneous learned tokenizers and deep caches.
