@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-435 · PROMISING · 2026-12-29
+
+MA-435 PROMISING Factorized token and domain selective scan SSM screen.
+
+Synthetic selective scan only. [Report](../../experiments/mirror_applications/ma-435-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-435-ssm/VERIFICATION.json)
+
 ### MA-433 · FAIL · 2026-12-29
 
 MA-433 FAIL Equilibrium expert bank dynamics screen.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-433
+## Current handoff — 2026-12-29, MA-435
+
+MA-435 PROMISING Factorized token and domain selective scan SSM screen. Synthetic selective scan only.
+
+MA-438 frequency-band Mirror S4 views.
+
+## Previous handoff — 2026-12-29, MA-433
 
 MA-433 FAIL Equilibrium expert bank dynamics screen. Synthetic linear equilibria only.
 
