@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-668
+H Per-filter rotation search cuts relative RMSE by >=10% vs fixed signed Hadamard and plain int4 with <=5% extra bytes vs plain and FP32 drift <1e-5.
+T [668011, 668012, 668013]. Relative RMSE 0.073568, stress 0.083306. Fixed 0.089659, global 0.086193, plain 0.27477. Bytes 1312 vs plain 1280. FP32 drift 2.663e-07. Gate wins 3/3. Means (relative RMSE, drift, bytes, decode MAC, pack seconds, decode seconds, execution seconds) {('full', 'aligned'): (0.0, 0.0, 8320.0, 0.0, 4.491967e-05, 5.315666e-06, 0.003946195), ('full', 'stress'): (0.0, 0.0, 8320.0, 0.0, 1.672367e-05, 5.331667e-06, 0.003945309), ('plain', 'aligned'): (0.2747745, 0.0, 1280.0, 0.0, 0.00045238, 3.259233e-05, 0.003399268), ('plain', 'stress'): (0.1066619, 0.0, 1280.0, 0.0, 0.0003775787, 3.5146e-05, 0.002985218), ('fixed', 'aligned'): (0.08965935, 2.652963e-07, 1280.0, 131072.0, 0.0003816527, 0.0001877767, 0.002992014), ('fixed', 'stress'): (0.1085867, 2.668445e-07, 1280.0, 131072.0, 0.000549167, 0.000199574, 0.002982431), ('mirror', 'aligned'): (0.07356761, 2.663248e-07, 1312.0, 131072.0, 0.0007240963, 0.0002327273, 0.003804064), ('mirror', 'stress'): (0.08330631, 2.545984e-07, 1312.0, 131072.0, 0.000681114, 0.0003008987, 0.003940078), ('global', 'aligned'): (0.08619291, 2.634254e-07, 1281.0, 131072.0, 0.0005802213, 0.0001860757, 0.002955694), ('global', 'stress'): (0.102887, 1.793724e-07, 1281.0, 131072.0, 0.000650743, 0.0001908717, 0.002882465), ('int8', 'aligned'): (0.01521298, 0.0, 2304.0, 0.0, 0.000256751, 1.474467e-05, 0.003010602), ('int8', 'stress'): (0.005783508, 0.0, 2304.0, 0.0, 0.0003474693, 1.412667e-05, 0.0030668)}
+D PROMISING for weight quantization.
+C Ordinary rotation selection can explain the numerical advantage. No new functions are established.
+U End-to-end task quality and fused kernels.
