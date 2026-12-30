@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-489",
+  "title": "Learn many then physically compact",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "da910c237749cc82dae6f526192dd3f8ab82c842",
+  "hypothesis": "Pruning 32 learned atoms to 12 reduces test MSE by 10% vs 12 from scratch and random pruning at <=70% of unpruned bytes.",
+  "physical_object": "dictionary of 8x8 linear operators",
+  "mirror_coordinate": "two signed coefficients and indices",
+  "logical_multiplicity": "256 task maps",
+  "prior_art_refs": [
+    "PA93"
+  ],
+  "controls": [
+    "full",
+    "small",
+    "random",
+    "mirror",
+    "dense"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      489000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      489011,
+      489012,
+      489013
+    ],
+    "locked_before_access": true,
+    "selection": "256 mixtures of two distinct unit Gaussian atoms drawn from 12 or stress 32, signed magnitudes uniform .5..1.5. Estimate weights from 32 Gaussian inputs with output noise SD .05. OMP2 and MOD dictionary updates initialized by random task rows. Full 12 rounds, prune by coefficient energy or random subset then 8 rounds. Small 20 rounds. Test 128 clean Gaussian probes. Median 11 warm reload executions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 retained atoms and coefficients plus uint8 indices or dense FP32 maps"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no improvement vs small or no full savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear tasks. Same iteration count, unequal training cost."
+  ]
+}
