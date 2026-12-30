@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-542
+H Rank3 SVD replay recovers >=90% of full mean patch gain at smaller payload than int8; full gain >=.3.
+T [542011, 542012, 542013]. Accuracy wrong 0.05729, full 0.30208, rank3 0.26042, int8 0.30729. Payload 23712 vs int8 23744 B. Gate wins 0/3. Means (accuracy, NLL, bytes, ms per batch) {('clean', 'aligned'): (1.0, 0.00050095, 23520.0, 0.201666), ('clean', 'stress'): (1.0, 0.00050095, 23520.0, 0.193941), ('wrong', 'aligned'): (0.0572917, 10.9404, 23520.0, 0.169991), ('wrong', 'stress'): (0.0625, 11.0438, 23520.0, 0.164556), ('exact', 'aligned'): (1.0, 0.00050095, 23520.0, 0.362339), ('exact', 'stress'): (1.0, 0.00050095, 23520.0, 0.265476), ('full', 'aligned'): (0.302083, 4.06922, 24288.0, 0.178172), ('full', 'stress'): (0.302083, 4.06922, 24288.0, 0.208769), ('h0', 'aligned'): (0.270833, 6.2322, 23904.0, 0.262908), ('h0', 'stress'): (0.28125, 5.74462, 23904.0, 0.197109), ('h1', 'aligned'): (0.166667, 7.09922, 23904.0, 0.181454), ('h1', 'stress'): (0.171875, 6.82936, 23904.0, 0.214439), ('mirror', 'aligned'): (0.260417, 4.67871, 23712.0, 0.219271), ('mirror', 'stress'): (0.260417, 4.67871, 23712.0, 0.190437), ('int8', 'aligned'): (0.307292, 4.06807, 23744.0, 0.205528), ('int8', 'stress'): (0.307292, 4.06807, 23744.0, 0.184568), ('shuffle', 'aligned'): (0.135417, 6.06548, 24288.0, 0.238731), ('shuffle', 'stress'): (0.135417, 6.06548, 24288.0, 0.181023)}
+D NOT ESTABLISHED for synthetic head replay.
+C Averaging removes state dependence and truncation may discard discriminative directions. Direct quantization avoids truncation.
+U Natural function vectors, unseen tasks and larger banks.
