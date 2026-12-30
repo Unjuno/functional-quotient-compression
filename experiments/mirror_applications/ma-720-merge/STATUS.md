@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-720
+H Rank4 immutable code reconstruction achieves active relative output RMSE <=.01, zero reset drift and <=40% full bytes.
+T [720011, 720012, 720013]. Active relative RMSE 6.9812e-07, stress 0.88043. Reset drift 0.0 vs incremental 2.5749e-05. Bytes 21088 vs full 102624. Gate wins 3/3. Means (active error, max drift, max flip rate, bytes, cycle and read seconds) {('full', 'aligned'): (4.735927e-07, 0.0, 0.0, 102624.0, 0.0001296509, 1.049767e-05), ('full', 'stress'): (3.458042e-07, 0.0, 0.0, 102624.0, 0.0001250645, 1.042e-05), ('mirror', 'aligned'): (6.981216e-07, 0.0, 0.0, 21088.0, 0.0001340776, 1.136067e-05), ('mirror', 'stress'): (0.8804316, 0.0, 0.0, 21088.0, 0.0001478101, 1.107733e-05), ('half', 'aligned'): (0.599483, 0.0, 0.0, 12704.0, 0.0001321105, 1.1162e-05), ('half', 'stress'): (0.9331041, 0.0, 0.0, 12704.0, 0.0001354729, 1.0991e-05), ('increment', 'aligned'): (1.951074e-06, 2.574921e-05, 0.0, 106720.0, 0.00015313, 4.307e-06), ('increment', 'stress'): (1.506739e-06, 3.25044e-05, 0.0, 106720.0, 0.0001515482, 4.280334e-06), ('codeadd', 'aligned'): (1.139601e-06, 1.33117e-05, 0.0, 21104.0, 0.0001662018, 8.815e-06), ('codeadd', 'stress'): (0.8804316, 6.993612e-06, 0.0, 21104.0, 0.0001843934, 8.952333e-06), ('unaligned', 'aligned'): (1.27774, 0.0, 0.0, 21088.0, 0.0001379285, 1.1221e-05), ('unaligned', 'stress'): (1.089327, 0.0, 0.0, 21088.0, 0.0001273812, 1.125333e-05)}
+D PROMISING for aligned toggles.
+C Immutable full recomposition also resets exactly. Ordinary SVD accounts for compression.
+U Learned permutations, nonlinear task interference and low precision.
