@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-820 · PROMISING · 2026-12-29
+
+MA-820 PROMISING System regime equilibrium forecasts intervention screen.
+
+Synthetic forecast only. [Report](../../experiments/mirror_applications/ma-820-forecast/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-820-forecast/VERIFICATION.json)
+
 ### MA-815 · PROMISING · 2026-12-29
 
 MA-815 PROMISING Motor skill cost frontier intervention screen.

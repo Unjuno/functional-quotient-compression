@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-815
+## Current handoff — 2026-12-29, MA-820
+
+MA-820 PROMISING System regime equilibrium forecasts intervention screen. Synthetic forecast only.
+
+MA-825 context-generated GrapNet Mirror program.
+
+## Previous handoff — 2026-12-29, MA-815
 
 MA-815 PROMISING Motor skill cost frontier intervention screen. Synthetic policy only.
 
