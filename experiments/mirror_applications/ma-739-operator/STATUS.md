@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-739
+H Shared per-mode gauge cuts output relative RMSE >=10% vs fixed Hadamard and plain int4 at both 4 and 8 bits relative to matching precision controls, FP32 drift <=1e-5.
+T [739011, 739012, 739013]. Relative RMSE int4 0.070859 vs fixed 0.073996, int8 0.0039298 vs fixed 0.0040602. Drift 2.0688e-07. Bytes int4 41104 vs private 41216. Gate wins 0/3. Means (int4 error, int8 error, bytes 4/8, seconds 4/8) {('full', 'aligned'): (0.0, 0.0, 262272.0, 262272.0, 0.0003510023, 0.0003811957), ('full', 'stress'): (0.0, 0.0, 262272.0, 262272.0, 0.0003766027, 0.0004426567), ('mirror', 'aligned'): (0.07085887, 0.0039298, 41104.0, 73872.0, 0.000737678, 0.0006769357), ('mirror', 'stress'): (0.09448793, 0.005240788, 41104.0, 73872.0, 0.0007201827, 0.0006733117), ('fixed', 'aligned'): (0.073996, 0.004060212, 41088.0, 73856.0, 0.000559268, 0.0005173423), ('fixed', 'stress'): (0.09709716, 0.005330927, 41088.0, 73856.0, 0.0006019377, 0.0005147053), ('plain', 'aligned'): (0.2088044, 0.01147709, 41088.0, 73856.0, 0.0004839267, 0.0004389903), ('plain', 'stress'): (0.09711012, 0.005339924, 41088.0, 73856.0, 0.000531761, 0.000461977), ('private', 'aligned'): (0.06989793, 0.003851578, 41216.0, 73984.0, 0.000759686, 0.0006657397), ('private', 'stress'): (0.08991145, 0.004960678, 41216.0, 73984.0, 0.0007129677, 0.0006735677), ('global', 'aligned'): (0.07322262, 0.004025574, 41089.0, 73857.0, 0.0006350267, 0.0005879987), ('global', 'stress'): (0.09647056, 0.005331858, 41089.0, 73857.0, 0.0006595007, 0.0005378667)}
+D FAIL for numerical precision transfer.
+C Any improvement may come from fixed rotation alone. Pooled rounding at four bits need not transfer to eight.
+U Device runtimes, activation quantization and learned spectra.
