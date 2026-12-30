@@ -139,3 +139,112 @@ def corpus():
     return b"\n".join(raw.splitlines()[29:14566])
 
 
+def samples(seed, dev):
+    raw = corpus()
+    alpha = sorted(set(raw))
+    x = torch.tensor([alpha.index(a) for a in raw])
+    a, b = len(x) * 8 // 10, len(x) * 9 // 10
+    tr = x[:a].unfold(0, 33, 1)
+    gen = torch.Generator().manual_seed(seed)
+
+    def draw(z):
+        pool = tr if dev else z.unfold(0, 33, 1)
+        return pool[torch.randint(len(pool), (8 if dev else 256,), generator=gen)]
+
+    return (
+        alpha,
+        tr,
+        draw(x[a:b]),
+        draw(x[b:]),
+        torch.randint(len(tr), (5 if dev else 600, 16), generator=gen),
+    )
+
+
+def train(args):
+    seed, dev, m = args
+    alpha, tr, val, test, batches = samples(seed, dev)
+    torch.manual_seed(seed + 100)
+    f = make(m, len(alpha))
+    opt = torch.optim.AdamW(f.parameters(), lr=0.005)
+    out = []
+    start = time.perf_counter()
+    for step, i in enumerate(batches, 1):
+        b = tr[i]
+        loss = f(b[:, :32], b[:, 1:].contiguous())[1]
+        opt.zero_grad()
+        if m != "single":
+            loss = loss + 0.01 * sum(d.mlp.aux for d in f.transformer.h)
+        loss.backward()
+        opt.step()
+        if step in (50, 200, len(batches)):
+            out.append(
+                (
+                    seed,
+                    m,
+                    step,
+                    time.perf_counter() - start,
+                    serialize(f, m, alpha, True),
+                )
+            )
+    return out
+
+
+def loss(g, t):
+    return g(t[:, :32], t[:, 1:].contiguous())[1].item()
+
+
+def run(p, dev):
+    from concurrent.futures import ProcessPoolExecutor
+
+    jobs = [
+        (s, dev, m) for s in p["development" if dev else "fresh"] for m in p["controls"]
+    ]
+    with ProcessPoolExecutor(max_workers=3) as pool:
+        banks = [a for batch in pool.map(train, jobs) for a in batch]
+    for seed in sorted(set(a[0] for a in banks)):
+        _, _, v, t, _ = samples(seed, dev)
+        for step in sorted(set(a[2] for a in banks)):
+            group = [a for a in banks if a[0] == seed and a[2] == step]
+            scores = {m: loss(restore(raw), v) for _, m, _, _, raw in group}
+            selected = min(
+                (m for _, m, _, _, raw in group if len(raw) <= 13000), key=scores.get
+            )
+            for _, m, _, fit, raw in group:
+                g = restore(raw)
+                l = loss(g, t)
+                minority = (
+                    min(float(b.mlp.load.min()) for b in g.transformer.h)
+                    if m != "single"
+                    else 0.0
+                )
+                g(t[:32, :32])
+                times = []
+                for _ in range(31):
+                    start = time.perf_counter()
+                    g(t[:32, :32])
+                    times.append(time.perf_counter() - start)
+                yield dict(
+                    seed=seed,
+                    mode=m,
+                    step=step,
+                    selected=selected,
+                    validation=scores[m],
+                    nll=l,
+                    minority=minority,
+                    model=len(raw),
+                    fit_s=fit,
+                    eval_s=statistics.median(times),
+                    sha=hashlib.sha256(raw).hexdigest(),
+                )
+
+
+if __name__ == "__main__":
+    p = json.loads(Path("PROTOCOL.json").read_text())
+    stage = sys.argv[1]
+    rows = list(run(p, stage == "development"))
+    Path("runs/" + stage + ".json").write_text(json.dumps(rows, indent=2))
+    if stage == "fresh":
+        with open("RESULTS_CORE.csv", "w") as f:
+            w = csv.DictWriter(f, fieldnames=rows[0])
+            w.writeheader()
+            w.writerows(rows)
