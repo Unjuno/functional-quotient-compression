@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-717",
+  "title": "Model Stock interpolation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4203a8b34994b482e7ec7a9eeabc875c58ad40f0",
+  "hypothesis": "Four source cubic interpolation achieves <=.02 relative RMSE inside and outside source interval with <=25% independent bytes.",
+  "physical_object": "stock of four 32x16 heads",
+  "mirror_coordinate": "one scalar per target mapped to Lagrange coefficients",
+  "logical_multiplicity": "32 target domains",
+  "prior_art_refs": [
+    "PA179",
+    "PA26"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "two",
+    "three",
+    "nearest",
+    "affine"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      717000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      717011,
+      717012,
+      717013
+    ],
+    "locked_before_access": true,
+    "selection": "Equispaced sources on [-1,1], two to four models. 16 interior targets, 16 extrapolation targets abs 1.05 to 1.5. Random cubic weight trajectory or additional sinusoid in stress. 128 Gaussian probes. Nearest four-stock and four-stock affine regression. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 stock and coordinates, deterministic source grid"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic trajectories, supplied domain positions."
+  ]
+}
