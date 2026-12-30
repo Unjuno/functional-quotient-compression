@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-428",
+  "title": "Mode addressed equilibria",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "db6b0174cbb8c2eb465d86b7ddc60a75d401ab3a",
+  "hypothesis": "Eight signed Hadamard column addresses recover eight stable target sign patterns with >=99% success, within .01 of private and full bias and cheaper than both.",
+  "physical_object": "tanh recurrent map 16D diagonal 1.45 plus symmetric Gaussian coupling spectral norm .08",
+  "mirror_coordinate": "column index selects bias direction",
+  "logical_multiplicity": "eight fixed points across conditioned maps",
+  "prior_art_refs": [
+    "PA71"
+  ],
+  "controls": [
+    "shared",
+    "init",
+    "bias",
+    "private",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      428000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      428011,
+      428012,
+      428013
+    ],
+    "locked_before_access": true,
+    "selection": "Eight first Sylvester columns vs stress independent random signs. Bias .75; init adds .75 direction once; private copies map and uses full bias. 128 shared uniform starts [-1,1]. Iterate 100 max until batch delta <1e-6. Success exact signs, residual <1e-5 and Jacobian spectral radius <1. Report pairwise same-start target basin intersection and sign collisions. Median 5 warm reload solves."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including bias strength and iteration constants",
+      "FP32 map and addresses or full biases"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds and 8 distinct majority signs each",
+  "failure_gate": "FAIL if success below .9 or no bias savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Constructed target recall, no training. Conditioned maps differ by forcing."
+  ]
+}
