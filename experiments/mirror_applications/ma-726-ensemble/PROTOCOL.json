@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-726",
+  "title": "Packed ensemble boundaries",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "03391e456931549b01a9d991fc47cb4bdb2939cc",
+  "hypothesis": "Joint rank3 boundaries halve boundary bytes, preserve mean pairwise JS within .005 and ensemble NLL within .01 at lower total bytes.",
+  "physical_object": "12 private grouped 24x24 trunks with shared boundary atoms",
+  "mirror_coordinate": "joint input and output coefficients",
+  "logical_multiplicity": "12 packed members",
+  "prior_art_refs": [
+    "PA184"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "separate",
+    "shared",
+    "half",
+    "gate"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      726000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      726011,
+      726012,
+      726013
+    ],
+    "locked_before_access": true,
+    "selection": "12 members with 64x24 input and 24x16 output projections. Common rank3 variation or independent stress. Two tanh layers, private Gaussian trunks. Centered joint PCA vs separate rank3, rank1, shared mean and per-member scalar gains. 512 Gaussian probes, teacher mixture expected NLL. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 trunks and boundaries or factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic packed inference."
+  ]
+}
