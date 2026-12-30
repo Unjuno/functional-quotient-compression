@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-642",
+  "title": "Online consolidation and retirement",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b3295f91e76fa1ca05fec979c459a55c3cddfb74",
+  "hypothesis": "After retirement at 128 episodes online sufficient statistics retain >=95% within .05 relative error, old-batch NMSE <=.01 and reduce deployed bytes >=50% vs retained code memory.",
+  "physical_object": "16D query to 24D response with shared 6D code decoder",
+  "mirror_coordinate": "temporary six coefficients per episode consolidated by online ridge",
+  "logical_multiplicity": "128 episodes arriving in four batches",
+  "prior_art_refs": [
+    "PA152"
+  ],
+  "controls": [
+    "explicit",
+    "keep",
+    "mirror",
+    "direct",
+    "latest",
+    "erase"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      642000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      642011,
+      642012,
+      642013
+    ],
+    "locked_before_access": true,
+    "selection": "Four batches of 32 Gaussian queries. Base linear plus rank6 linear correction or independent stress codes. Exact-key temporary override. Ridge .001 on cumulative moments or latest batch; direct fits full response. Audit all seen and 128 unseen after every retirement. Median 7 warm loaded batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 model and live keys/values, separate online resume state including moments"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known decoder, no natural episodic recall claim."
+  ]
+}
