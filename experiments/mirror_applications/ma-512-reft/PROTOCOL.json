@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-512",
+  "title": "Depth-coded steering",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "cf0d084a95c088abaff66e797e2693593f74be8a",
+  "hypothesis": "Rank8 shared directions with depth coefficients preserve 95% of independent target log gain, halve KL to independent vs tied, and save 25% steering bytes.",
+  "physical_object": "frozen 4-layer nanoGPT width24 vocab16 heads2 context8",
+  "mirror_coordinate": "eight coefficients per layer and target",
+  "logical_multiplicity": "8 targets across four depths",
+  "prior_art_refs": [
+    "PA98",
+    "PA100"
+  ],
+  "controls": [
+    "private",
+    "tied",
+    "scale",
+    "rank4",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      512000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      512011,
+      512012,
+      512013
+    ],
+    "locked_before_access": true,
+    "selection": "Pretrain cyclic +1 200 batches32 Adam .005. Contrast next target 0..7 vs others per block on cyclic starts. Normalize directions to .1. Tied mean, per-target rank1 scale or global rank4/8 truncated SVD. Apply to last position after every block. Audit all 16 cyclic starts or stress 64 random prefixes. Median 7 warm loaded batches. Measure layer transfer KL per block."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch frozen state and config",
+      "serialized FP32 factors with header"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis with positive independent gain on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if gain below 95% or no KL improvement or no private savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic steering imitation. No natural behavior or unseen task claim."
+  ]
+}
