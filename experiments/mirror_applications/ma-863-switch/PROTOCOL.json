@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-863",
+  "title": "Task switching on a path",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "c5855158cf528d2795ae2e2769c4a3ca4d66eb86",
+  "hypothesis": "Quadratic path has relative output error <.001 at <=10% full bytes and lower median uncached latency than deserializing individual checkpoints.",
+  "physical_object": "three 128x64 control matrices",
+  "mirror_coordinate": "uniform position by ID",
+  "logical_multiplicity": "64 task switches",
+  "prior_art_refs": [
+    "PA231",
+    "PA232"
+  ],
+  "controls": [
+    "mirror",
+    "full",
+    "resident",
+    "linear",
+    "pca",
+    "lora"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      863000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      863011,
+      863012,
+      863013
+    ],
+    "locked_before_access": true,
+    "selection": "64 linear regression teachers on quadratic path or independent additive SD .4 stress. Fit LS charts, PCA rank2, rank2 residual adapters. 256 switches uniform random IDs and inputs, plus repeated blocks of eight for cache. Median 7 warm runs with and without single-entry materialization cache. Full decodes individual in-memory bytes. Resident directly indexes dense bank."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 controls, adapters or bank, individual files pay one header each"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic CPU RAM switching only."
+  ]
+}
