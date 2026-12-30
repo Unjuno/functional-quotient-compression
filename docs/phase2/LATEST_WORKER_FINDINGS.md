@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-644 · FAIL · 2026-12-29
+
+MA-644 FAIL Factorized layer GaLore Mirror projectors intervention screen.
+
+Synthetic optimizer only. [Report](../../experiments/mirror_applications/ma-644-optim/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-644-optim/VERIFICATION.json)
+
 ### MA-642 · PROMISING · 2026-12-29
 
 MA-642 PROMISING Online consolidation and retirement intervention screen.

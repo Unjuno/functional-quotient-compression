@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-642
+## Current handoff — 2026-12-29, MA-644
+
+MA-644 FAIL Factorized layer GaLore Mirror projectors intervention screen. Synthetic optimizer only.
+
+MA-645 input/task-conditioned gradient Mirror subspace.
+
+## Previous handoff — 2026-12-29, MA-642
 
 MA-642 PROMISING Online consolidation and retirement intervention screen. Synthetic consolidation only.
 
