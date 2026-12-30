@@ -1,0 +1,25 @@
+{
+  "experiment_id": "C20",
+  "parents": [
+    "C19"
+  ],
+  "development": [
+    1390000
+  ],
+  "fresh": [
+    1390011,
+    1390012,
+    1390013
+  ],
+  "controls": [
+    "joint",
+    "widepair",
+    "wideprex",
+    "widerand",
+    "full"
+  ],
+  "hypothesis": "For both gain and input vector, correct Q4 improves macro NLL by >=.002 vs each of stripped same backbone, pooled Q4, independently trained joint and wrong codes. At most 80 extra bytes over joint and within .03 of full.",
+  "gate": "PROMISING on mean and >=2/3 seeds else FAIL",
+  "training": "As C16, add Tiny Shakespeare as third domain. 500 mixed steps 8 windows/domain then 99 per domain alternating Alice, Pride, Shakespeare. Random gain cycles code indices using a shuffled vector of 33 shifts each of 0,1,2. AdamW .005 zero decay. 80/10/10 split test 256 windows each. Dev train only 4+3. No tuning. Compare correct code with average of both wrong codes. Pre and post vectors add 16 unrestricted channels to FFN input or output per layer respectively. C19 Q4 only, strip codes or replace by a single Q4 mean of the three learned FP32 codes, keeping the identical serialized backbone. Wrong codes averaged over both alternatives. Random remains a diagnostic.",
+  "metrics": "Mean of three test NLLs and 31-call median CPU batch times, fit wall seconds, serialized bytes including domain table. FP32 compute."
+}
