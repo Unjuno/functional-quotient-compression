@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-584 · FAIL · 2026-12-29
+
+MA-584 FAIL Adaptive latent rank and reconstruction intervention screen.
+
+Synthetic attention KV only. [Report](../../experiments/mirror_applications/ma-584-mla/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-584-mla/VERIFICATION.json)
+
 ### MA-580 · PROMISING · 2026-12-29
 
 MA-580 PROMISING Shared gauge for quantized experts intervention screen.

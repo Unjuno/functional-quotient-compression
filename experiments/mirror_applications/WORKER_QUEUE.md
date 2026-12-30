@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-580
+## Current handoff — 2026-12-29, MA-584
+
+MA-584 FAIL Adaptive latent rank and reconstruction intervention screen. Synthetic attention KV only.
+
+MA-587 task/domain-conditioned MLA reconstruction code.
+
+## Previous handoff — 2026-12-29, MA-580
 
 MA-580 PROMISING Shared gauge for quantized experts intervention screen. Synthetic quantization only.
 
