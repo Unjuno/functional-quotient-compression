@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-947
+## Current handoff — 2026-12-29, MA-949
+
+MA-949 FAIL Random access video intervention screen. Video seek only.
+
+MA-967 spike-budget threshold family after MA-950, MA-963, MA-965 native control blockers.
+
+## Previous handoff — 2026-12-29, MA-947
 
 MA-947 FAIL Group decoder compression intervention screen. Video decoder only.
 

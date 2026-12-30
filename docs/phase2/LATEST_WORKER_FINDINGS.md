@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-949 · FAIL · 2026-12-29
+
+MA-949 FAIL Random access video intervention screen.
+
+Video seek only. [Report](../../experiments/mirror_applications/ma-949-seek/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-949-seek/VERIFICATION.json)
+
 ### MA-947 · FAIL · 2026-12-29
 
 MA-947 FAIL Group decoder compression intervention screen.
