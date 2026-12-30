@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-747 · PROMISING · 2026-12-29
+
+MA-747 PROMISING Schema transfer coordinates intervention screen.
+
+Synthetic graph only. [Report](../../experiments/mirror_applications/ma-747-graph/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-747-graph/VERIFICATION.json)
+
 ### MA-745 · PROMISING · 2026-12-29
 
 MA-745 PROMISING Relation conditioned attention intervention screen.

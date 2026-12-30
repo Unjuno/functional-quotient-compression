@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-745
+## Current handoff — 2026-12-29, MA-747
+
+MA-747 PROMISING Schema transfer coordinates intervention screen. Synthetic graph only.
+
+MA-748 holographic superposition of relation Mirror codes.
+
+## Previous handoff — 2026-12-29, MA-745
 
 MA-745 PROMISING Relation conditioned attention intervention screen. Synthetic graph only.
 
