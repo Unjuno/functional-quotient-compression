@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-577
+## Current handoff — 2026-12-29, MA-579
+
+MA-579 FAIL One-parameter gauge search intervention screen. Synthetic quantization only.
+
+MA-580 quantized Mirror-MoE shared gauge.
+
+## Previous handoff — 2026-12-29, MA-577
 
 MA-577 FAIL Bitwidth-specific gauge intervention screen. Synthetic quantization only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-579 · FAIL · 2026-12-29
+
+MA-579 FAIL One-parameter gauge search intervention screen.
+
+Synthetic quantization only. [Report](../../experiments/mirror_applications/ma-579-gauge/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-579-gauge/VERIFICATION.json)
+
 ### MA-577 · FAIL · 2026-12-29
 
 MA-577 FAIL Bitwidth-specific gauge intervention screen.
