@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-854 · PROMISING · 2026-12-29
+
+MA-854 PROMISING Session state replay intervention screen.
+
+Synthetic replay only. [Report](../../experiments/mirror_applications/ma-854-replay/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-854-replay/VERIFICATION.json)
+
 ### MA-850 · PROMISING · 2026-12-29
 
 MA-850 PROMISING Plastic logical experts intervention screen.

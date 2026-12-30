@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-850
+## Current handoff — 2026-12-29, MA-854
+
+MA-854 PROMISING Session state replay intervention screen. Synthetic replay only.
+
+MA-859 Bezier-surface logical ensemble.
+
+## Previous handoff — 2026-12-29, MA-850
 
 MA-850 PROMISING Plastic logical experts intervention screen. Synthetic expert only.
 
