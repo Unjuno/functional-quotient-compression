@@ -44,7 +44,7 @@ def dominates(m, n):
 
 front = [n for n in modes if not any(dominates(m, n) for m in modes)]
 table = "\n".join(
-    f"| {m.replace("rank132","rank1 FP32").replace("rank18","rank1 INT8")} | {avg(m):.6f} | {avg(m, 'model')} | {avg(m, 'ram')} | {1000 * avg(m, 'eval_s'):.4f} | {1000 * avg(m, 'fold_s'):.4f} | {m in front} |"
+    f"| {m.replace('rank132', 'rank1 FP32').replace('rank18', 'rank1 INT8')} | {avg(m):.6f} | {avg(m, 'model')} | {avg(m, 'ram')} | {1000 * avg(m, 'eval_s'):.4f} | {1000 * avg(m, 'fold_s'):.4f} | {m in front} |"
     for m in modes
 )
 report = f"""# C02 | Folding after quantization
@@ -64,6 +64,7 @@ C — Ordinary quantization also compresses independent weights. Folding expands
 
 U — Quantized execution kernels, convergence and sequence scaling.
 """
+Path("STATUS.md").write_text(report)
 files = [
     "PROTOCOL.json",
     "RESULTS_CORE.csv",
