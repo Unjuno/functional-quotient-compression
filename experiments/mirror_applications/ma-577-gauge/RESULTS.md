@@ -1,0 +1,6 @@
+# MA-577
+H Common calibrated rotation plus one angle per bit reduces mean NMSE >=5% vs common alone and stays within 10% of independent with smaller aggregate payload.
+T [577011, 577012, 577013]. NMSE offsets 0.250969, common 0.252268, independent 0.248100. Bundle 3604 vs independent 3780 B. Gate wins 0/3. Means (NMSE, bytes, search seconds, ms per batch) {('identity', 'aligned'): (0.241169, 3520.0, 1.72927e-05, 0.0704671), ('identity', 'stress'): (0.245805, 3520.0, 9.63033e-06, 0.0721543), ('random', 'aligned'): (0.288316, 3524.0, 1.67523e-05, 0.0905097), ('random', 'stress'): (0.265719, 3524.0, 1.6683e-05, 0.0913983), ('common', 'aligned'): (0.252268, 3588.0, 0.0343577, 0.0875763), ('common', 'stress'): (0.233188, 3588.0, 0.0327347, 0.104241), ('mirror', 'aligned'): (0.250969, 3604.0, 0.0454814, 0.0880437), ('mirror', 'stress'): (0.235675, 3604.0, 0.0443777, 0.0875366), ('independent', 'aligned'): (0.2481, 3780.0, 0.0579385, 0.0897771), ('independent', 'stress'): (0.228283, 3780.0, 0.0577812, 0.0864409), ('tiny', 'aligned'): (0.277891, 3540.0, 0.0109284, 0.0890676), ('tiny', 'stress'): (0.267804, 3540.0, 0.0108156, 0.0859859)}
+D FAIL on synthetic MLP quantization.
+C Mean NMSE is dominated by 2-bit calibration. Common rotation already optimizes this regime. Single payloads need not save bytes.
+U Larger models, joint activation scales and native kernels.
