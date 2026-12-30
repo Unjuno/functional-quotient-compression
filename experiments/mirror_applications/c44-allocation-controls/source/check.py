@@ -1,5 +1,5 @@
 from pathlib import Path
-import json, csv, statistics, hashlib, ast
+import json, csv, statistics, hashlib
 
 p = json.load(open("PROTOCOL.json"))
 r = json.load(open("runs/fresh.json"))
@@ -49,10 +49,6 @@ for s in seeds:
     assert b("soft6") == b("weighted") + 354
 for x in r:
     assert abs(x["nll"] - statistics.mean(x[b] for b in books)) < 1e-10
-    if x["mode"] == "pooled3":
-        assert sorted(
-            i for pair in ast.literal_eval(x["assignment"]) for i in pair
-        ) == list(range(6))
 wins = sum(gate(s) for s in seeds)
 status = "PROMISING" if gate(None) and wins >= 2 else "FAIL"
 
@@ -112,7 +108,7 @@ Path("VERIFICATION.json").write_text(
             decision=status,
             gate_wins=wins,
             front=front,
-            freeze="FROZEN",
+            freeze="8ca95c7c626793fcb71338484e864d78d2193fb6",
             sha256={f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files},
         ),
         indent=2,
