@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-678 · PROMISING · 2026-12-29
+
+MA-678 PROMISING MoLE router distillation intervention screen.
+
+Synthetic LoRA only. [Report](../../experiments/mirror_applications/ma-678-lora/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-678-lora/VERIFICATION.json)
+
 ### MA-675 · FAIL · 2026-12-29
 
 MA-675 FAIL Signed LoRA code arithmetic intervention screen.

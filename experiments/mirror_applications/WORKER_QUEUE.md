@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-675
+## Current handoff — 2026-12-29, MA-678
+
+MA-678 PROMISING MoLE router distillation intervention screen. Synthetic LoRA only.
+
+MA-682 stream-specific leakage-aware private allocation redesign.
+
+## Previous handoff — 2026-12-29, MA-675
 
 MA-675 FAIL Signed LoRA code arithmetic intervention screen. Synthetic LoRA only.
 
