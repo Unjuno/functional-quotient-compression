@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-745",
+  "title": "Relation conditioned attention",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "8a02339ca75decdfa77c5fac98750d8402c16bc0",
+  "hypothesis": "Rank4 joint relation projections preserve final relative RMSE and rare edge first-layer message error <=.05 at half full bytes.",
+  "physical_object": "shared graph attention K,V dictionary and query",
+  "mirror_coordinate": "four coefficients per relation",
+  "logical_multiplicity": "24 relation types x four heads",
+  "prior_art_refs": [
+    "PA189",
+    "PA07"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "half",
+    "shared",
+    "gain",
+    "separate"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      745000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      745011,
+      745012,
+      745013
+    ],
+    "locked_before_access": true,
+    "selection": "256 Gaussian nodes width16, 8 incoming edges sampled with Zipf type frequencies. Six tied attention steps residual .5 tanh. Supplied joint rank4 K,V variation or independent stress. Rare types 16-23. Compare centered PCA, rank2, shared, output gain and separate rank4. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 query, projections or bases and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic graph and supplied projections."
+  ]
+}
