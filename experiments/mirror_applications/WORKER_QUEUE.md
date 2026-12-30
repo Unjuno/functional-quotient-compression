@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-544
+## Current handoff — 2026-12-29, MA-548
+
+MA-548 FAIL Compressed intervention placement intervention screen. Synthetic placement only.
+
+MA-549 robust code distance for hidden-state View bank.
+
+## Previous handoff — 2026-12-29, MA-544
 
 MA-544 PROMISING Sparse private residual execution intervention screen. Synthetic permutation only.
 
