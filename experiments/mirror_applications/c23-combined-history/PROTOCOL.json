@@ -1,0 +1,25 @@
+{
+  "experiment_id": "C23",
+  "parents": [
+    "C21",
+    "C22"
+  ],
+  "development": [
+    1420000
+  ],
+  "fresh": [
+    1420011,
+    1420012,
+    1420013
+  ],
+  "controls": [
+    "joint",
+    "widepair",
+    "wideprex",
+    "full"
+  ],
+  "hypothesis": "Combined routed Q4 gain plus logit correction beats both gain alone and corrected joint by .002 macro NLL each with <=80 bytes over corrected joint. Input vector combination secondary.",
+  "gate": "PROMISING on mean and >=2/3 seeds else FAIL",
+  "training": "C20 unchanged training except no shuffled branch. Test 256 windows per text with strictly preceding 256-byte history. Compare last 32 and 256 history bytes using Laplace-smoothed training batch counts, signed int8 log probabilities at scale 1/8. Route once per window, grouped CPU dispatch. No tuning. Same selector for separate models. For joint add selected domain log unigram minus average log unigram to logits. Pick multiplier from 0,.125,.25,.5,1 by macro validation NLL on 128 windows per book with 256 prefix, independent validation RNG. Store FP32 multiplier. Development trains only. Fit the same multiplier grid separately for each routed coded model on validation, sharing routing indices in inference.",
+  "metrics": "Mean of three test NLLs and 31-call median CPU batch times, fit wall seconds, serialized bytes including domain table. FP32 compute."
+}
