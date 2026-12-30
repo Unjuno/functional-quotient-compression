@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-620
+## Current handoff — 2026-12-29, MA-625
+
+MA-625 PROMISING Probabilistic function coordinates intervention screen. Synthetic Gaussian tasks only.
+
+MA-629 COIN++ shared/private modulation code.
+
+## Previous handoff — 2026-12-29, MA-620
 
 MA-620 FAIL Superposed function codes intervention screen. Synthetic function lookup only.
 
