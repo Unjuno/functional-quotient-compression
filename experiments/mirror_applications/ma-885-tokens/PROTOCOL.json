@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-885",
+  "title": "Cross-tokenizer handoff",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b5fa6003fcc4712a118b9f07c0274373bd4cfe3f",
+  "hypothesis": "Overlap remapping keeps excess NLL <=.01, beats index pairing by .02 and serialized handoff <=2x target KV.",
+  "physical_object": "source pair KV and target triple KV",
+  "mirror_coordinate": "byte interval overlap",
+  "logical_multiplicity": "32 target spans from 48 source spans",
+  "prior_art_refs": [
+    "PA239"
+  ],
+  "controls": [
+    "mirror",
+    "native",
+    "index",
+    "nearest",
+    "raw",
+    "nomap"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      885000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      885011,
+      885012,
+      885013
+    ],
+    "locked_before_access": true,
+    "selection": "256 contexts of 96 ASCII bytes from 16-symbol alphabet. Source nonoverlap pairs, target triples. Six-byte homogeneous runs or iid stress. Mean symbol embeddings followed by orthogonal KV maps. Query one target position per context using fixed positional logit bonus 8. Expected NLL of target next-symbol distribution. Median 7 warm runs including provenance construction and source prefill for transfers."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 model matrices",
+      "original bytes and uint8 endpoints both tokenizers",
+      "KV or raw handoff"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic ASCII span attention only."
+  ]
+}
