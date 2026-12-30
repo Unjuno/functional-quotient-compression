@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-535 · FAIL · 2026-12-29
+
+MA-535 FAIL Factorized transcoder feature programs intervention screen.
+
+Synthetic transcoder only. [Report](../../experiments/mirror_applications/ma-535-sae/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-535-sae/VERIFICATION.json)
+
 ### MA-532 · NOT ESTABLISHED · 2026-12-29
 
 MA-532 NOT ESTABLISHED Quantized sparse coefficients intervention screen.

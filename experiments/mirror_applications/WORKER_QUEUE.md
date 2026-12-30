@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-532
+## Current handoff — 2026-12-29, MA-535
+
+MA-535 FAIL Factorized transcoder feature programs intervention screen. Synthetic transcoder only.
+
+MA-536 shared/private transcoder circuits.
+
+## Previous handoff — 2026-12-29, MA-532
 
 MA-532 NOT ESTABLISHED Quantized sparse coefficients intervention screen. Synthetic SAE quantization only.
 
