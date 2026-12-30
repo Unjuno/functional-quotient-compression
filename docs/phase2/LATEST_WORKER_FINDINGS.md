@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-750 · PROMISING · 2026-12-29
+
+MA-750 PROMISING Robust relation addresses intervention screen.
+
+Synthetic graph only. [Report](../../experiments/mirror_applications/ma-750-graph/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-750-graph/VERIFICATION.json)
+
 ### MA-748 · FAIL · 2026-12-29
 
 MA-748 FAIL Bound relation codes intervention screen.

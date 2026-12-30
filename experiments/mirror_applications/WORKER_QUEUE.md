@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-748
+## Current handoff — 2026-12-29, MA-750
+
+MA-750 PROMISING Robust relation addresses intervention screen. Synthetic graph only.
+
+MA-754 IP-Adapter image-prompt roles as Mirror attention views.
+
+## Previous handoff — 2026-12-29, MA-748
 
 MA-748 FAIL Bound relation codes intervention screen. Synthetic graph only.
 
