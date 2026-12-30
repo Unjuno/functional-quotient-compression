@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-717
+## Current handoff — 2026-12-29, MA-720
+
+MA-720 PROMISING Reversible capability merging intervention screen. Synthetic model merge only.
+
+MA-723 task-conditioned subspace inference Mirror posterior.
+
+## Previous handoff — 2026-12-29, MA-717
 
 MA-717 PROMISING Model Stock interpolation intervention screen. Synthetic model merge only.
 

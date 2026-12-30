@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-720 · PROMISING · 2026-12-29
+
+MA-720 PROMISING Reversible capability merging intervention screen.
+
+Synthetic model merge only. [Report](../../experiments/mirror_applications/ma-720-merge/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-720-merge/VERIFICATION.json)
+
 ### MA-717 · PROMISING · 2026-12-29
 
 MA-717 PROMISING Model Stock interpolation intervention screen.
