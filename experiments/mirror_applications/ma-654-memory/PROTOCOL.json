@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-654",
+  "title": "Titans persistent memory Mirror bank",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5310943ad6fb207125a847b98113dcd7b3346715",
+  "hypothesis": "On held-out domains rank4 persistent views stay within .02 nats of full and improve .05 over shared while halving persistent bytes.",
+  "physical_object": "shared persistent logit dictionary and unchanged writable table",
+  "mirror_coordinate": "four coefficients per domain",
+  "logical_multiplicity": "24 domain priors",
+  "prior_art_refs": [
+    "PA147"
+  ],
+  "controls": [
+    "full",
+    "shared",
+    "mirror",
+    "half",
+    "gate",
+    "wrong"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      654000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      654011,
+      654012,
+      654013
+    ],
+    "locked_before_access": true,
+    "selection": "24 domains x 16 keys x 32 classes. Rank4 Gaussian latent or independent logit offsets. Fit centered PCA on 18 exact priors, project 6 held-out priors without refitting. Expected NLL over 32 causal updates, same .2 EMA one-hot innovation table per domain added to logits. Rank2, per-key gain and rolled-code controls. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 prior factors and separate writable state"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic persistent lookup with supplied transfer priors."
+  ]
+}
