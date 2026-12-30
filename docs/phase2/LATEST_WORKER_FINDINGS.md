@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-703 · PROMISING · 2026-12-29
+
+MA-703 PROMISING Projective completion of unseen reflection axes intervention screen.
+
+Synthetic reflection only. [Report](../../experiments/mirror_applications/ma-703-factor/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-703-factor/VERIFICATION.json)
+
 ### MA-700 · PROMISING · 2026-12-29
 
 MA-700 PROMISING Quantized canonical KV cache intervention screen.
