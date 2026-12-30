@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-888
+## Current handoff — 2026-12-29, MA-890
+
+MA-890 NOT ESTABLISHED Public character KV suite intervention screen. Public text CPU only.
+
+MA-901 camera x illumination Mirror view. MA-891–893 and MA-895–900 remain pending per existing execution reviews.
+
+## Previous handoff — 2026-12-29, MA-888
 
 MA-888 NOT ESTABLISHED Switching break even intervention screen. Synthetic CPU runtime only.
 

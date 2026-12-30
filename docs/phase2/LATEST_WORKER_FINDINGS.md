@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-890 · NOT ESTABLISHED · 2026-12-29
+
+MA-890 NOT ESTABLISHED Public character KV suite intervention screen.
+
+Public text CPU only. [Report](../../experiments/mirror_applications/ma-890-suite/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-890-suite/VERIFICATION.json)
+
 ### MA-888 · NOT ESTABLISHED · 2026-12-29
 
 MA-888 NOT ESTABLISHED Switching break even intervention screen.
