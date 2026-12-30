@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-559
+## Current handoff — 2026-12-29, MA-563
+
+MA-563 FAIL Task-conditioned elastic subnetwork intervention screen. Synthetic nested FFN only.
+
+MA-564 learn-many elastic configs then prune View codes.
+
+## Previous handoff — 2026-12-29, MA-559
 
 MA-559 PROMISING Nested shared and private neuron bands intervention screen. Synthetic nested FFN only.
 

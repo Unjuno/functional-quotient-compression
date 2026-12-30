@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-563 · FAIL · 2026-12-29
+
+MA-563 FAIL Task-conditioned elastic subnetwork intervention screen.
+
+Synthetic nested FFN only. [Report](../../experiments/mirror_applications/ma-563-elastic/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-563-elastic/VERIFICATION.json)
+
 ### MA-559 · PROMISING · 2026-12-29
 
 MA-559 PROMISING Nested shared and private neuron bands intervention screen.
