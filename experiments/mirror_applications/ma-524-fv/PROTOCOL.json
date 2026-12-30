@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-524",
+  "title": "Pre-attention vector superposition",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "8c05d591d3b89908691d9f84b3c13d953bfb9227",
+  "hypothesis": "MAP superposition at load four preserves accuracy within .05 of full and beats equal-byte int8 in NLL.",
+  "physical_object": "two-layer nanoGPT width32 four heads context2 vocab48",
+  "mirror_coordinate": "role binding per task embedding",
+  "logical_multiplicity": "32 task vectors",
+  "prior_art_refs": [
+    "PA99",
+    "PA11"
+  ],
+  "controls": [
+    "full",
+    "int8",
+    "map2",
+    "mirror",
+    "map8",
+    "hadamard",
+    "hrr"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      524000
+    ],
+    "selection_metric": "Smoke only, verify exact full injection"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      524011,
+      524012,
+      524013
+    ],
+    "locked_before_access": true,
+    "selection": "Train 32 task tokens and 16 queries, shifts task mod4 or stress task mod16. 500 Adam .005 batches128. Freeze. Inject task vectors before block one; check full logits vs original. MAP random signs load2/4/8, Walsh sign masks and unitary circular HRR load4. Seeded masks. int8 range [-1,1] step 1/127. Audit exhaustive trained pairs, median 7 warm loaded batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch frozen model excluding 32 task embedding rows with deterministic masked output classes",
+      "128 byte header including seed and FP32 bundles or quantized bank"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if accuracy gap >.05 or no int8 improvement else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic task embedding proxy, not extracted attention-head function vectors. Only first 16 logits scored and trained."
+  ]
+}
