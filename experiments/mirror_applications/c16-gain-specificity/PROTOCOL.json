@@ -1,0 +1,26 @@
+{
+  "experiment_id": "C16",
+  "parents": [
+    "C15"
+  ],
+  "development": [
+    1350000
+  ],
+  "fresh": [
+    1350011,
+    1350012,
+    1350013
+  ],
+  "controls": [
+    "joint",
+    "widepair",
+    "widebias",
+    "widerand",
+    "wideangles",
+    "full"
+  ],
+  "hypothesis": "Pair gains beat joint, pair shifts and shuffled gains by .002 mean test NLL each, swap penalty >=.002 for both books, trail full by <=.03 and use <=60% of full bytes.",
+  "gate": "PROMISING on mean and >=2/3 seeds else FAIL",
+  "training": "C13 architecture. Equal mixed pretraining 500 batches (8 windows per text), INT8 reload. 100 steps per domain for codes or full. Joint alternates the same 200 batches. AdamW .005 zero decay. Dev 4+2 train only. 80/10/10 contiguous split per book, final 10% test with 256 windows. No tuning. Same alphabet, known domain ID. Coded models co-train backbone and two private codes in the identical alternating order as joint, one optimizer, inactive code gradient None. Bias adds paired shifts instead of multiplication. Random gain uses a seeded balanced permutation of half swapped batch pairs and half correct, preserving text order and code counts. Evaluate canonical order.",
+  "metrics": "Mean of two test NLLs and 31-call median CPU batch times, fit wall seconds, serialized bytes including domain table. FP32 compute."
+}
