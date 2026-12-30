@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-572 · FAIL · 2026-12-29
+
+MA-572 FAIL Addressed equilibrium dynamics intervention screen.
+
+Synthetic equilibrium only. [Report](../../experiments/mirror_applications/ma-572-depth/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-572-depth/VERIFICATION.json)
+
 ### MA-570 · PROMISING · 2026-12-29
 
 MA-570 PROMISING State-conditioned recurrent Transformer intervention screen.

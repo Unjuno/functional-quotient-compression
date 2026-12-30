@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-570
+## Current handoff — 2026-12-29, MA-572
+
+MA-572 FAIL Addressed equilibrium dynamics intervention screen. Synthetic equilibrium only.
+
+MA-577 quantization-bitwidth-specific Mirror gauge.
+
+## Previous handoff — 2026-12-29, MA-570
 
 MA-570 PROMISING State-conditioned recurrent Transformer intervention screen. Synthetic recurrent Transformer only.
 
