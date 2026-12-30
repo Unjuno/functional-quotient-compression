@@ -56,7 +56,8 @@ const findings=[
 '3組の共有補正に34バイトの専用差分を追加しても平均NLLは改善せず、全作品別の4ビット補正に及びませんでした。',
 '分散の大きい文字に5ビットを配ると、均一4ビットより6作品中5作品で悪化。ランダム配分にも及びませんでした。',
 '出現頻度と量子化誤差を使った配分は均一4ビットより平均NLLが0.000612低下。6作品中5作品で改善しました。',
-'頻度だけの配分との平均NLL差は0.000121で、事前基準0.0005に届きませんでした。']
+'頻度だけの配分との平均NLL差は0.000121で、事前基準0.0005に届きませんでした。',
+'大きいノルム順では頻度上位49文字と平均4文字しか一致せず、15バイト削減でNLLが0.00205悪化しました。']
 const $=s=>document.querySelector(s)
 let idx=data.length-1
 function update(){
@@ -71,8 +72,8 @@ function update(){
    grid.innerHTML='<b>出力補正のみと比べたNLLの改善量</b><p>緑は0.002以上の改善、橙は悪化。色は品質だけを示します。</p><div class="scroll"><table><thead><tr><th>シード順</th><th>ゲイン</th><th>入力ベクトル</th></tr></thead><tbody id="paired">'+gains.map((v,i)=>'<tr><th>'+(i+1)+'</th>'+cell(v)+cell(offsets[i])+'</tr>').join('')+'</tbody></table></div>'
  }
  if(a.rows[0].books.length){
-   const ref=a.rows.find(r=>r.m===(a.id==='C44'?'frequency':['C42','C43'].includes(a.id)?'q4six':'pooled3'))
-   const target=a.rows.find(r=>r.m==='weighted')||a.rows.find(r=>r.m==='mixed')||a.rows.find(r=>r.m==='sparse')||a.rows.find(r=>r.m==='outlier')||a.rows.find(r=>r.m==='q4six')||a.rows.find(r=>r.m==='soft6')
+   const ref=a.rows.find(r=>r.m===(['C44','C45','C46'].includes(a.id)?'frequency':['C42','C43'].includes(a.id)?'q4six':'pooled3'))
+   const target=a.rows.find(r=>r.m===(a.id==='C46'?'inverse':'implicit'))||a.rows.find(r=>r.m==='weighted')||a.rows.find(r=>r.m==='mixed')||a.rows.find(r=>r.m==='sparse')||a.rows.find(r=>r.m==='outlier')||a.rows.find(r=>r.m==='q4six')||a.rows.find(r=>r.m==='soft6')
    const names=['フランケンシュタイン','ホームズ','白鯨','アリス','高慢と偏見','シェイクスピア']
    grid.innerHTML='<b>作品ごとのNLL改善量</b><p>'+ref.m+' と '+target.m+' を比較。正の値は '+target.m+' が優位です。</p><div class="scroll"><table><tbody id="books">'+ref.books.map((v,i)=>{const x=v-target.books[i];return '<tr><th>'+names[i]+'</th><td style="background:'+(x>0?'#d9f3ed':'#fce7d6')+'">'+(x>0?'+':'')+x.toFixed(6)+'</td></tr>'}).join('')+'</tbody></table></div>'
  }

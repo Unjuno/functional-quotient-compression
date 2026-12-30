@@ -7,9 +7,9 @@ assert list(csv.DictReader(open("RESULTS_CORE.csv"))) == [
     {k: str(v) for k, v in a.items()} for a in r
 ]
 seeds = p["fresh"]
-modes = ["frequency", "error", "soft6", "q4six", "mixed", "random", "weighted"]
+modes = ["frequency", "implicit", "inverse", "q4six", "static", "weighted"]
 books = ["book" + str(i) for i in range(6)]
-assert len(r) == 21 and {(a["seed"], a["mode"]) for a in r} == {
+assert len(r) == 18 and {(a["seed"], a["mode"]) for a in r} == {
     (s, m) for s in seeds for m in modes
 }
 
@@ -20,11 +20,11 @@ def avg(m, k, s=None):
 
 def gate(s):
     v = lambda m: avg(m, "nll", s)
+
     return (
-        v("weighted") + 0.0005
-        <= min(v("frequency"), v("error"), v("random"), v("q4six"))
-        and sum(avg("weighted", k, s) < avg("q4six", k, s) for k in books) >= 4
-        and avg("weighted", "eval_s", s) <= 1.2 * avg("q4six", "eval_s", s)
+        v("implicit") <= min(v("frequency") + 0.0005, v("weighted") + 0.001)
+        and avg("implicit", "eval_s", s) <= 1.2 * avg("frequency", "eval_s", s)
+        and avg("frequency", "model", s) - avg("implicit", "model", s) >= 15
     )
 
 
@@ -32,21 +32,14 @@ for s in seeds:
     assert len({a["base_sha"] for a in r if a["seed"] == s}) == 1
     b = lambda m: avg(m, "model", s)
     assert (
-        avg("weighted", "distortion", s)
-        <= min(
-            avg(k, "distortion", s) for k in ("mixed", "random", "frequency", "error")
-        )
-        + 1e-7
-    )
-    assert (
-        b("weighted")
-        == b("mixed")
-        == b("random")
+        b("frequency")
+        == b("weighted")
         == b("q4six")
-        == b("frequency")
-        == b("error")
+        == b("implicit") + 15
+        == b("inverse") + 15
+        == b("static") + 15
     )
-    assert b("soft6") == b("weighted") + 354
+    assert avg("frequency", "overlap", s) == 49
 for x in r:
     assert abs(x["nll"] - statistics.mean(x[b] for b in books)) < 1e-10
 wins = sum(gate(s) for s in seeds)
@@ -63,28 +56,26 @@ lines = []
 for m in modes:
     v = lambda k: avg(m, k)
     lines.append(
-        f"| {m} | {v('model')} | {v('nll'):.7f} | {v('single_s') * 1000:.3f} | {v('eval_s') * 1000:.3f} | {v('p95_32') * 1000:.3f} | {m in front} |"
+        f"| {m} | {v('model')} | {v('nll'):.7f} | {v('single_s') * 1000:.3f} | {v('eval_s') * 1000:.3f} | {v('p95_32') * 1000:.3f} | {1000 * v('load_s'):.3f} | {v('overlap'):.1f} | {m in front} |"
     )
 report = (
-    f"""# C44 | Allocation controls
+    f"""# C45 | Implicit allocation
 
 H — {p["hypothesis"]}
 
 T — {seeds}. Uniform mean over six books. CPU ms. All arms use the same checkpoint per seed.
 
-| mode | bytes | NLL | B1 | B32 | B32 P95 | Pareto |
-|---|---:|---:|---:|---:|---:|---|
+| mode | bytes | NLL | B1 | B32 | B32 P95 | load | overlap of 49 (-1 for Q4) | Pareto |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
 """
     + "\n".join(lines)
     + f"""
 
 D — {status}. {wins}/3 gates.
 
-NLL reduction from q4six to weighted in book order {[round(avg("q4six", k) - avg("weighted", k), 6) for k in books]}.
+Fact — NLL difference implicit minus frequency by book {[round(avg("implicit", k) - avg("frequency", k), 6) for k in books]}.
 
-Weighted log-score MSE {[(m, round(avg(m, "distortion"), 8)) for m in ["q4six", "mixed", "random", "frequency", "error", "weighted"]]}.
-
-C — Quantization clipping may erase rare informative tokens. Variance can prioritize rare characters with little impact on average likelihood.
+C — Embedding norm may reflect contextual diversity instead of frequency. Static character classes could explain any benefit.
 
 U — Independent capacity and cross-corpus transfer.
 """
@@ -108,7 +99,7 @@ Path("VERIFICATION.json").write_text(
             decision=status,
             gate_wins=wins,
             front=front,
-            freeze="8ca95c7c626793fcb71338484e864d78d2193fb6",
+            freeze="a3a905c1209735e5f5eae7cec9cd1fce76bbb2d0",
             sha256={f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files},
         ),
         indent=2,
