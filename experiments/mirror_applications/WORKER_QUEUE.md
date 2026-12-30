@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-820
+## Current handoff — 2026-12-29, MA-825
+
+MA-825 FAIL Context generated graph programs intervention screen. Synthetic graph only.
+
+MA-831 context-generated KAN edge Mirror code.
+
+## Previous handoff — 2026-12-29, MA-820
 
 MA-820 PROMISING System regime equilibrium forecasts intervention screen. Synthetic forecast only.
 

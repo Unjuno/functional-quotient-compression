@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-825 · FAIL · 2026-12-29
+
+MA-825 FAIL Context generated graph programs intervention screen.
+
+Synthetic graph only. [Report](../../experiments/mirror_applications/ma-825-program/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-825-program/VERIFICATION.json)
+
 ### MA-820 · PROMISING · 2026-12-29
 
 MA-820 PROMISING System regime equilibrium forecasts intervention screen.
