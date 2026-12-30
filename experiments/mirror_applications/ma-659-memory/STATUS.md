@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-659
+H Error gated codes stay within .01 final MSE of gated full, halve payload and cut writes by >=60% vs always writing codes.
+T [659011, 659012, 659013]. MSE 4.2535e-05 vs gated full 0.00062754. Writes 40 vs always 1024. Bytes 5376 vs full 16640. Stress writes 256, MSE 0.23345. Gate wins 3/3. Means (MSE, stable, changed, online, writes, bytes, stream seconds, read seconds) {('full', 'aligned'): (0.000627543, 0.00252712, 0.00245933, 0.0465212, 40.0, 16640.0, 0.00913335, 9.11633e-06), ('full', 'stress'): (0.000629397, 0.00253005, 0.0024802, 0.0497932, 40.0, 16640.0, 0.00874288, 8.69967e-06), ('mirror', 'aligned'): (4.25355e-05, 0.000164633, 0.000186669, 0.0460021, 40.0, 5376.0, 0.0103672, 1.15187e-05), ('mirror', 'stress'): (0.233447, 0.930065, 0.944964, 0.238764, 256.0, 5376.0, 0.0117798, 1.24957e-05), ('always', 'aligned'): (0.00015939, 0.000167356, 0.000161153, 0.0460921, 1024.0, 8832.0, 0.0147606, 1.9724e-05), ('always', 'stress'): (0.233568, 0.930065, 0.944964, 0.238867, 1024.0, 8832.0, 0.0157463, 2.52443e-05), ('zero', 'aligned'): (0.239694, 0.905012, 1.12007, 0.237, 0.0, 128.0, 0.00927351, 6.415e-06), ('zero', 'stress'): (0.24928, 0.994205, 1.00587, 0.251549, 0.0, 128.0, 0.00909944, 6.43233e-06), ('half', 'aligned'): (0.110306, 0.402441, 0.557578, 0.133841, 256.0, 2816.0, 0.0139414, 1.163e-05), ('half', 'stress'): (0.240611, 0.958036, 0.975667, 0.244434, 256.0, 2816.0, 0.0103953, 1.1645e-05), ('dense', 'aligned'): (0.00251106, 0.00251984, 0.00259418, 0.0481456, 1024.0, 66176.0, 0.00791212, 1.42007e-05), ('dense', 'stress'): (0.00252508, 0.00251003, 0.00248311, 0.0514468, 1024.0, 66176.0, 0.00790162, 1.44753e-05)}
+D PROMISING for known-span responses.
+C Gating alone cuts writes. Orthogonal projection removes noise but off-span residuals repeatedly trigger writes.
+U Learned span, eviction and private residuals.
