@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-799
+## Current handoff — 2026-12-29, MA-808
+
+MA-808 PROMISING Observation-conditioned actions intervention screen. Synthetic policy only.
+
+MA-812 precompose motor-option Mirror codes before execution.
+
+## Previous handoff — 2026-12-29, MA-799
 
 MA-799 FAIL Perturbation-guided recurrent coordinates intervention screen. Synthetic recurrent intervention only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-808 · PROMISING · 2026-12-29
+
+MA-808 PROMISING Observation-conditioned actions intervention screen.
+
+Synthetic policy only. [Report](../../experiments/mirror_applications/ma-808-policy/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-808-policy/VERIFICATION.json)
+
 ### MA-799 · FAIL · 2026-12-29
 
 MA-799 FAIL Perturbation-guided recurrent coordinates intervention screen.
