@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-532
+H Four-bit quantized sparse coefficients preserve target accuracy within .01 of FP32, NLL within .02, and save bytes vs folded FP32 steering.
+T [532011, 532012, 532013]. Aligned NLL / accuracy / steering B mirror 1.22353/0.59790/1000, full 1.21491/0.60547/1216, folded 1.21491/0.60547/1664, fold8 1.21513/0.60417/520 Gate wins 1/3. Means (NLL, accuracy, bytes, steering bytes, ms per bank) {('full', 'aligned'): (1.21491, 0.605469, 35388.0, 1216.0, 2.77942), ('full', 'stress'): (1.21569, 0.602865, 35388.0, 1216.0, 2.84401), ('scalar8', 'aligned'): (1.21503, 0.605062, 35204.0, 1032.0, 2.91167), ('scalar8', 'stress'): (1.21581, 0.601562, 35204.0, 1032.0, 2.76854), ('mirror', 'aligned'): (1.22353, 0.5979, 35172.0, 1000.0, 2.85938), ('mirror', 'stress'): (1.22428, 0.59375, 35172.0, 1000.0, 2.77565), ('scalar2', 'aligned'): (1.15715, 0.627116, 35156.0, 984.0, 2.75147), ('scalar2', 'stress'): (1.1574, 0.625, 35156.0, 984.0, 2.86472), ('vq', 'aligned'): (1.26714, 0.581462, 35208.0, 1036.0, 2.97274), ('vq', 'stress'): (1.2681, 0.576823, 35208.0, 1036.0, 2.77991), ('folded', 'aligned'): (1.21491, 0.605469, 35836.0, 1664.0, 2.7811), ('folded', 'stress'): (1.21569, 0.602865, 35836.0, 1664.0, 2.75218), ('fold8', 'aligned'): (1.21513, 0.604167, 34692.0, 520.0, 2.65813), ('fold8', 'stress'): (1.21588, 0.601562, 34692.0, 520.0, 2.67842)}
+D NOT ESTABLISHED on synthetic nanoGPT.
+C Folded int8 avoids dictionary overhead and can match FP32 closely. No Mirror-specific claim.
+U Break-even task count, natural prompts and different supports.
