@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-870
+H Shared bit policy plus private flip list is exact with <=40% total bytes vs packed private policies and no extra wire bytes.
+T [870011, 870012, 870013]. Error 0. Total 480 vs packed 2176 B, stress 4320. Unique fractions 0.11979 and 1. Budget false allows 64.667. Gate wins 3/3. Means (error, additional agents, false allows, total bytes, private bytes, wire, short unique, long unique, MAC, seconds) {('mirror', 'aligned'): (0.0, 0.0, 0.0, 480.0, 5.0, 65634.67, 0.1197917, 1.0, 0.0, 0.0003155497), ('mirror', 'stress'): (0.0, 0.0, 0.0, 4320.0, 65.0, 65522.67, 0.9583333, 1.0, 0.0, 0.000334684), ('packed', 'aligned'): (0.0, 0.0, 0.0, 2176.0, 32.0, 65634.67, 0.1197917, 1.0, 0.0, 5.511133e-05), ('packed', 'stress'): (0.0, 0.0, 0.0, 2176.0, 32.0, 65522.67, 0.9583333, 1.0, 0.0, 0.000100838), ('shared', 'aligned'): (0.015625, 0.015625, 126.3333, 160.0, 0.0, 65621.33, 0.0, 0.0, 0.0, 5.506067e-05), ('shared', 'stress'): (0.25, 0.25, 2060.333, 160.0, 0.0, 65621.33, 0.0, 0.0, 0.0, 5.8224e-05), ('zlib', 'aligned'): (0.0, 0.0, 0.0, 539.3333, 5.927083, 65634.67, 0.1197917, 1.0, 0.0, 7.805333e-05), ('zlib', 'stress'): (0.0, 0.0, 0.0, 1930.667, 27.66667, 65522.67, 0.9583333, 1.0, 0.0, 0.0001186767), ('hyper', 'aligned'): (0.01464844, 0.01554362, 122.0, 6272.0, 16.0, 65650.67, 0.01041667, 0.06770833, 65536.0, 0.0001787383), ('hyper', 'stress'): (0.2272949, 0.2501628, 1861.333, 6272.0, 16.0, 65517.33, 0.1770833, 0.7604167, 65536.0, 0.0001746533), ('budget', 'aligned'): (0.0078125, 0.0078125, 64.66667, 352.0, 3.0, 65640.0, 0.1197917, 0.9895833, 0.0, 0.000257396), ('budget', 'stress'): (0.2421875, 0.2421875, 1987.667, 352.0, 3.0, 65552.0, 0.4479167, 0.4791667, 0.0, 0.0002450393)}
+D PROMISING for sparse policy differences.
+C Ordinary sparse XOR compression accounts for savings. Exact behavior remains distinguishable.
+U Federated fitting, distribution cost and naturally occurring exception density.
