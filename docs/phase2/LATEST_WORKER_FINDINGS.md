@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-531 · FAIL · 2026-12-29
+
+MA-531 FAIL Validation pruning of SAE steering atoms intervention screen.
+
+Synthetic SAE pruning only. [Report](../../experiments/mirror_applications/ma-531-sae/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-531-sae/VERIFICATION.json)
+
 ### MA-529 · FAIL · 2026-12-29
 
 MA-529 FAIL Conditional SAE steering intervention screen.

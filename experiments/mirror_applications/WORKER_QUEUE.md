@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-529
+## Current handoff — 2026-12-29, MA-531
+
+MA-531 FAIL Validation pruning of SAE steering atoms intervention screen. Synthetic SAE pruning only.
+
+MA-532 quantized SAE Mirror coefficients.
+
+## Previous handoff — 2026-12-29, MA-529
 
 MA-529 FAIL Conditional SAE steering intervention screen. Synthetic SAE steering only.
 
