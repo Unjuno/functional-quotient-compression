@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-629 · FAIL · 2026-12-29
+
+MA-629 FAIL Shared and private modulation storage intervention screen.
+
+Synthetic modulation only. [Report](../../experiments/mirror_applications/ma-629-meta/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-629-meta/VERIFICATION.json)
+
 ### MA-625 · PROMISING · 2026-12-29
 
 MA-625 PROMISING Probabilistic function coordinates intervention screen.

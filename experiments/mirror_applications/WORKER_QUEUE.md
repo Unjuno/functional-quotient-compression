@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-625
+## Current handoff — 2026-12-29, MA-629
+
+MA-629 FAIL Shared and private modulation storage intervention screen. Synthetic modulation only.
+
+MA-630 function-code interpolation and arithmetic.
+
+## Previous handoff — 2026-12-29, MA-625
 
 MA-625 PROMISING Probabilistic function coordinates intervention screen. Synthetic Gaussian tasks only.
 
