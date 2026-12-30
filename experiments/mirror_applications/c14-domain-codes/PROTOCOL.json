@@ -1,0 +1,8 @@
+{
+"experiment_id":"C14","parents":["C13"],"development":[1330000],"fresh":[1330011,1330012,1330013],
+"controls":["wide","widepair","wideangles","full","joint"],
+"hypothesis":"Two independent domain angle codes improve mean NLL by .002 over pair gains and continued joint training, beat swapped codes by .002 in each domain, trail full by <=.03 and cost <=60% of two exports.",
+"gate":"PROMISING on mean and >=2/3 seeds else FAIL",
+"training":"C13 architecture. Equal mixed pretraining 500 batches (8 windows per text), INT8 reload. 100 steps per domain for codes or full. Joint alternates the same 200 batches. AdamW .005 zero decay. Dev 4+2 train only. 80/10/10 contiguous split per book, final 10% test with 256 windows. No tuning. Same alphabet, known domain ID.",
+"metrics":"Mean of two test NLLs and 31-call median CPU batch times, fit wall seconds, serialized bytes including domain table. FP32 compute."
+}
