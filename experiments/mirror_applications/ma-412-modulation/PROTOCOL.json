@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-412",
+  "title": "Sparse binding refinement",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f17b2d7765dfbebdf85bc4c02d77f783f536df61",
+  "hypothesis": "Four learned disjoint shear entries per role reduce NMSE by .01 vs bare signed binding and diagonal correction, within .005 of dense at <=15% dense bytes.",
+  "physical_object": "16 externally addressed roles on shared 32D frozen expert",
+  "mirror_coordinate": "seeded sign binding then four disjoint off-diagonal corrections clipped to unit magnitude",
+  "logical_multiplicity": "16 addressed functions",
+  "prior_art_refs": [
+    "PA78",
+    "PA11"
+  ],
+  "controls": [
+    "bare binding first",
+    "diagonal",
+    "rank one",
+    "dense",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      412000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      412011,
+      412012,
+      412013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian 32x32 shared projection SD 1/sqrt32 then sign binding seed 412. Four disjoint random shears per role magnitude .4 to .9 random signs, stress dense iid SD .05. Fit via least squares 256 samples, retain four largest disjoint off-diagonal entries greedily. Audit 512 samples per role. Median 31 warm forwards including key regeneration."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "fp32 projection, optional corrections and uint8 indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats both on >=2 seeds",
+  "failure_gate": "FAIL if no improvement over better of bare and diagonal or above cap else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known synthetic addresses and frozen projection."
+  ]
+}
