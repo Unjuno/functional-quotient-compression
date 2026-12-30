@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-782
+H Rank4 layer by expert router achieves <=.01 excess NLL and <=.02 mean load TV at <=40% independent router bytes.
+T [782011, 782012, 782013]. NLL gap 0, load TV 0, stress hit 0.31681. Router 8512 vs full 24704 B. Total 41408 vs full 57600 B. Gate wins 3/3. Means (NLL, TV, hit, CV, router bytes, total bytes, seconds) {('full', 'aligned'): (2.366458, 0.0, 1.0, 0.3127697, 24704.0, 57600.0, 0.01014355), ('full', 'stress'): (2.365115, 0.0, 1.0, 0.3640995, 24704.0, 57600.0, 0.0108167), ('mirror', 'aligned'): (2.366458, 0.0, 1.0, 0.3127697, 8512.0, 41408.0, 0.01034888), ('mirror', 'stress'): (2.948325, 0.1660156, 0.3168132, 0.3769163, 8512.0, 41408.0, 0.01052856), ('half', 'aligned'): (2.789812, 0.1131185, 0.5037706, 0.3098477, 4320.0, 37216.0, 0.007367754), ('half', 'stress'): (3.041084, 0.1904839, 0.2084418, 0.3620032, 4320.0, 37216.0, 0.009779861), ('shared', 'aligned'): (3.037035, 0.1573893, 0.2118598, 0.2914371, 2176.0, 35072.0, 0.007493068), ('shared', 'stress'): (3.102325, 0.2024468, 0.1373698, 0.3776121, 2176.0, 35072.0, 0.0101416), ('input', 'aligned'): (3.012774, 0.3532444, 0.2450087, 0.9483786, 3712.0, 36608.0, 0.008718298), ('input', 'stress'): (3.034871, 0.3850098, 0.2194824, 1.07611, 3712.0, 36608.0, 0.01011805), ('gain', 'aligned'): (2.99679, 0.291531, 0.2608236, 0.7783061, 2944.0, 35840.0, 0.01067304), ('gain', 'stress'): (3.073501, 0.3663194, 0.1700575, 0.9505999, 2944.0, 35840.0, 0.009950097)}
+D PROMISING for aligned routing.
+C Standard layer SVD matches the assumed structure. Preserving native load can preserve imbalance.
+U Trained routers, sequential effects and dispatch overhead.
