@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-766
+## Current handoff — 2026-12-29, MA-768
+
+MA-768 FAIL Superposed NCA goals intervention screen. Synthetic NCA only.
+
+MA-769 Bayesian Mirror NCA rule ensemble.
+
+## Previous handoff — 2026-12-29, MA-766
 
 MA-766 FAIL Damage-regime recovery intervention screen. Synthetic NCA only.
 

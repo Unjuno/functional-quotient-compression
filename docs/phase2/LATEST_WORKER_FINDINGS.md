@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-768 · FAIL · 2026-12-29
+
+MA-768 FAIL Superposed NCA goals intervention screen.
+
+Synthetic NCA only. [Report](../../experiments/mirror_applications/ma-768-nca/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-768-nca/VERIFICATION.json)
+
 ### MA-766 · FAIL · 2026-12-29
 
 MA-766 FAIL Damage-regime recovery intervention screen.
