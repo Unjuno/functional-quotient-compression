@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-687
+H At 256 edits retain >=95% of first 32 and all edits within .05 relative error, false activation <=.01 and <=half full bytes.
+T [687011, 687012, 687013]. Recall 1, old 1, false 0.0026042. Bytes 45184 vs full 163968. Stress old 0 vs hard 0.23958. Gate wins 3/3. Means (relative error, recall, first 32, false activation, bytes, read seconds) {('full', 'aligned'): (0.0, 1.0, 1.0, 0.002604167, 163968.0, 0.0003950357), ('full', 'stress'): (0.5829668, 0.6054688, 0.2395833, 0.0, 163968.0, 0.000403827), ('mirror', 'aligned'): (5.773554e-06, 1.0, 1.0, 0.002604167, 45184.0, 0.0008651973), ('mirror', 'stress'): (0.9022465, 0.0, 0.0, 0.0, 45184.0, 0.0009642067), ('hard', 'aligned'): (0.0, 1.0, 1.0, 0.002604167, 45184.0, 0.0003410733), ('hard', 'stress'): (0.5829668, 0.6054688, 0.2395833, 0.0, 45184.0, 0.000355293), ('warm', 'aligned'): (0.2593551, 0.0, 0.0, 0.002604167, 45184.0, 0.000824125), ('warm', 'stress'): (0.9316561, 0.0, 0.0, 0.0, 45184.0, 0.0009222097), ('linear', 'aligned'): (2.902573, 0.0, 0.0, 1.0, 5248.0, 1.6869e-05), ('linear', 'stress'): (4.079785, 0.0, 0.0, 1.0, 5248.0, 1.573833e-05), ('oracle', 'aligned'): (0.0, 1.0, 1.0, 0.0, 45184.0, 2.421333e-05), ('oracle', 'stress'): (0.0, 1.0, 1.0, 0.0, 45184.0, 2.301367e-05)}
+D PROMISING for separated edit keys.
+C Hard code retrieval has the same storage. Near duplicates mix values and impair soft recall.
+U Real editing locality, learned addresses and private residuals.
