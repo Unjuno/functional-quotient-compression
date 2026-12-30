@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-423
+## Current handoff — 2026-12-29, MA-426
+
+MA-426 PROMISING Factorized time and task dynamics latent screen. Synthetic rotation only.
+
+MA-428 multiple Mirror equilibria from one physical DEQ.
+
+## Previous handoff — 2026-12-29, MA-423
 
 MA-423 NOT ESTABLISHED Task-free code inference latent screen. Synthetic latent routing only.
 

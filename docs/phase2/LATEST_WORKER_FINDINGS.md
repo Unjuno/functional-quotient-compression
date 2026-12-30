@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-426 · PROMISING · 2026-12-29
+
+MA-426 PROMISING Factorized time and task dynamics latent screen.
+
+Synthetic rotation only. [Report](../../experiments/mirror_applications/ma-426-dynamics/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-426-dynamics/VERIFICATION.json)
+
 ### MA-423 · NOT ESTABLISHED · 2026-12-29
 
 MA-423 NOT ESTABLISHED Task-free code inference latent screen.
