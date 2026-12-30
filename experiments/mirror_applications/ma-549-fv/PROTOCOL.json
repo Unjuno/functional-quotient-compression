@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-549",
+  "title": "Robust address distance",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "359ac8aef7f567ec66f1373c38d6a7cbf4b6bbde",
+  "hypothesis": "Seven-bit simplex addresses improve noisy accuracy >=.05 over best random, repeated or one-hot addresses with <=1 point clean loss and no more bytes than random.",
+  "physical_object": "MA548 frozen nanoGPT with eight cue interventions",
+  "mirror_coordinate": "separated task addresses selecting shared intervention rows",
+  "logical_multiplicity": "eight permutation tasks",
+  "prior_art_refs": [
+    "PA96",
+    "PA95"
+  ],
+  "controls": [
+    "binary",
+    "repeat",
+    "random",
+    "onehot",
+    "mirror",
+    "triple"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      549000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      549011,
+      549012,
+      549013
+    ],
+    "locked_before_access": true,
+    "selection": "MA548 clean training 500 steps, fixed site 0 fit 150 steps on states 0..7. Test 8..15, 32 repeats. Independent 10% bit flips or stress 25% wrong valid address. Nearest Hamming lowest index ties. Median 7 warm batches. Repeat 3+2+2, triple 9 bits."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 executor and bank, packed address book for all modes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic address channel. Standard error correction."
+  ]
+}
