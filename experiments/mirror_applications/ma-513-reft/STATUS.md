@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-513
+H Linear depth ramp halves protected KL vs uniform and best flat interval at target gain >=1 nat while using fewer bytes than free schedule.
+T [513011, 513012, 513013]. Protected KL 0.000292886 vs scalar 0.000357357, interval 0.00026453. Gain 1.07996 vs scalar 1.08013. Schedule 8 vs free 16 B. Gate wins 0/3. Means (protected KL, gain, total bytes, schedule bytes, fit seconds, ms per batch) {('scalar', 'aligned'): (0.000357357, 1.08013, 125257.0, 4.0, 1.19698, 52.591), ('scalar', 'stress'): (0.000349192, 1.07593, 125257.0, 4.0, 0.866201, 5.45003), ('interval', 'aligned'): (0.00026453, 1.06303, 125259.0, 6.0, 9.20119, 33.6913), ('interval', 'stress'): (0.000261971, 1.06186, 125259.0, 6.0, 9.27149, 6.86293), ('mirror', 'aligned'): (0.000292886, 1.07996, 125261.0, 8.0, 0.80394, 35.2766), ('mirror', 'stress'): (0.000288817, 1.07724, 125261.0, 8.0, 0.948244, 8.74158), ('free', 'aligned'): (0.000276147, 1.07837, 125269.0, 16.0, 0.834837, 35.2945), ('free', 'stress'): (0.00027371, 1.07651, 125269.0, 16.0, 0.941685, 6.13738)}
+D FAIL on synthetic nanoGPT.
+C A simple interval can already concentrate the intervention. The global schedule cannot selectively abstain based on context.
+U Natural behaviors, gain-matched comparisons and deeper networks.
