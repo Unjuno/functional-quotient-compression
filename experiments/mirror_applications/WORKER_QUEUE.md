@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-868
+## Current handoff — 2026-12-29, MA-870
+
+MA-870 PROMISING Private protocol exceptions intervention screen. Synthetic policy only.
+
+MA-875 stable-state vs writable-weight adaptation frontier.
+
+## Previous handoff — 2026-12-29, MA-868
 
 MA-868 PROMISING Dynamic coalition topology intervention screen. Synthetic mesh only.
 

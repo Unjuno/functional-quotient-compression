@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-870 · PROMISING · 2026-12-29
+
+MA-870 PROMISING Private protocol exceptions intervention screen.
+
+Synthetic policy only. [Report](../../experiments/mirror_applications/ma-870-policy/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-870-policy/VERIFICATION.json)
+
 ### MA-868 · PROMISING · 2026-12-29
 
 MA-868 PROMISING Dynamic coalition topology intervention screen.
