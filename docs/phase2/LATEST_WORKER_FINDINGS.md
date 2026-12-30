@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-774 · PROMISING · 2026-12-29
+
+MA-774 PROMISING Channel mixing gauge audit intervention screen.
+
+Synthetic channel mixing only. [Report](../../experiments/mirror_applications/ma-774-flow/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-774-flow/VERIFICATION.json)
+
 ### MA-769 · PROMISING · 2026-12-29
 
 MA-769 PROMISING Bayesian NCA failure prediction intervention screen.

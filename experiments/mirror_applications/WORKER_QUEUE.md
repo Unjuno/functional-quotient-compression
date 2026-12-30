@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-769
+## Current handoff — 2026-12-29, MA-774
+
+MA-774 PROMISING Channel mixing gauge audit intervention screen. Synthetic channel mixing only.
+
+MA-778 shared invertible chart + sparse private steering residual.
+
+## Previous handoff — 2026-12-29, MA-769
 
 MA-769 PROMISING Bayesian NCA failure prediction intervention screen. Synthetic NCA only.
 
