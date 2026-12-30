@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-542
+## Current handoff — 2026-12-29, MA-543
+
+MA-543 FAIL Dynamic function-vector update as fast state intervention screen. Synthetic online cue only.
+
+MA-544 function-vector + sparse private residual execution.
+
+## Previous handoff — 2026-12-29, MA-542
 
 MA-542 NOT ESTABLISHED Attention-head function vector compression intervention screen. Synthetic permutation only.
 

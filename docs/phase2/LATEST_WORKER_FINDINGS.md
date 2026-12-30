@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-543 · FAIL · 2026-12-29
+
+MA-543 FAIL Dynamic function-vector update as fast state intervention screen.
+
+Synthetic online cue only. [Report](../../experiments/mirror_applications/ma-543-fv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-543-fv/VERIFICATION.json)
+
 ### MA-542 · NOT ESTABLISHED · 2026-12-29
 
 MA-542 NOT ESTABLISHED Attention-head function vector compression intervention screen.
