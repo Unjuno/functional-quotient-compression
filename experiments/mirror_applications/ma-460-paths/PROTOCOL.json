@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-460",
+  "title": "Module merging after specialization",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f980af2a334f599f6cfa2ddc0250e575e92d465f",
+  "hypothesis": "Signed cosine merging 16 to four modules beats unsigned and small-from-start by 5% MSE at <=40% of private bytes and within .001 of private MSE.",
+  "physical_object": "16 to four linear 16x8 modules",
+  "mirror_coordinate": "signed module index",
+  "logical_multiplicity": "16 role functions",
+  "prior_art_refs": [
+    "PA80"
+  ],
+  "controls": [
+    "private",
+    "unsigned",
+    "small",
+    "oracle",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      460000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      460011,
+      460012,
+      460013
+    ],
+    "locked_before_access": true,
+    "selection": "Four Gaussian prototypes SD .25 repeated four times with random signs and permutation, private Gaussian deviations SD .003 or stress .10. Shared Gaussian 64 train inputs, label noise SD .15, 256 clean test inputs. Private LS then signed or unsigned cosine farthest-first clustering with 12 Lloyd rounds. Small clusters training responses before fitting only four modules. Oracle true groups. Refit pooled LS. Median 11 warm reload predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 module bank and signed one-based indices if shared"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if aligned no improvement vs small or unsigned or no private savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic supervised role IDs and linear modules, no learned router."
+  ]
+}
