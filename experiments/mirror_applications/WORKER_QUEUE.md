@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-656
+## Current handoff — 2026-12-29, MA-657
+
+MA-657 PROMISING Hopfield reservoir of writable Mirror states intervention screen. Synthetic memory only.
+
+MA-659 surprise-gated Mirror state allocation.
+
+## Previous handoff — 2026-12-29, MA-656
 
 MA-656 PROMISING Product-key Mirror program memory intervention screen. Synthetic memory only.
 
