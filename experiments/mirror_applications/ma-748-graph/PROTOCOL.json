@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-748",
+  "title": "Bound relation codes",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "d62d073fe10bdc123000b43fd086e24e12f8cb56",
+  "hypothesis": "Four-way sign-bound relation codes recover >=95% nearest identities at <=.25 relative message RMSE and <=40% full bytes.",
+  "physical_object": "shared diagonal relation executor and bundled codes",
+  "mirror_coordinate": "deterministic per-slot sign vector",
+  "logical_multiplicity": "1024 relations",
+  "prior_art_refs": [
+    "PA189",
+    "PA11"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "pair",
+    "mean",
+    "project",
+    "int8"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      748000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      748011,
+      748012,
+      748013
+    ],
+    "locked_before_access": true,
+    "selection": "1024 Gaussian 128D relation codes in a shared rank16 subspace or independent stress. Group consecutive codes. Unbind then project onto learned rank16 subspace for mirror and pair. Compare mean, direct PCA codes and symmetric int8. 16 Gaussian entity probes each, nearest cosine identity and same-bundle confusion. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 bundles and learned basis, deterministic fixed sign rule seed 748, or int8 plus scales"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic diagonal relation functions."
+  ]
+}
