@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-940",
+  "title": "Continuous time decoder",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5787bb2cd67e92e8696e45d1a3117e048619160a",
+  "hypothesis": "Cubic spline phase improves held-out PSNR by >=.5 dB over sinusoidal and linear latent with <=5% extra bytes.",
+  "physical_object": "shared subpixel RGB decoder",
+  "mirror_coordinate": "continuous cubic phase across learned temporal knots",
+  "logical_multiplicity": "132 timestamps",
+  "prior_art_refs": [
+    "PA266",
+    "PA267"
+  ],
+  "controls": [
+    "mirror",
+    "sin",
+    "linear",
+    "content",
+    "nearest",
+    "blend"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      940000
+    ],
+    "selection_metric": "smoke only on generated noise"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      940011,
+      940012,
+      940013
+    ],
+    "locked_before_access": true,
+    "selection": "OpenCV vtest first 132 frames RGB 32x24 SHA ebb4c92a71f5a023b982e0eee19e062e04abccb13a63d352f45f52ec134ce872. Hold out indices 2 mod4 or stress 48..63. Train only remaining frames. 34x16 knots or sinusoidal frequencies 1..128 powers two, content PCA16 fitted on training only and interpolated, nearest knot and raw linear frame blend. 400 Adam .006 updates batch16 for neural decoders. Median 7 warm held-out batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 decoder and knots or PCA scores or uint8 observed frames"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "One downsampled video."
+  ]
+}
