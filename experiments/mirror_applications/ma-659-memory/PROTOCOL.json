@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-659",
+  "title": "Surprise-gated Mirror state allocation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b53e288c2e80b1b47365a215e3754285389ad840",
+  "hypothesis": "Error gated codes stay within .01 final MSE of gated full, halve payload and cut writes by >=60% vs always writing codes.",
+  "physical_object": "shared 8x128 decoder and sparse key table",
+  "mirror_coordinate": "allocated coefficient per surprising key",
+  "logical_multiplicity": "128 mutable responses",
+  "prior_art_refs": [
+    "PA147"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "always",
+    "zero",
+    "half",
+    "dense"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      659000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      659011,
+      659012,
+      659013
+    ],
+    "locked_before_access": true,
+    "selection": "8 shuffled sweeps of 128 keys. First 32 active, first 8 change at halfway. Unit expected variance rank8 responses or independent stress. Observation noise .05. Replace if observed MSE >.04. Final clean MSE and stable active retention. Median 7 warm reads."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 sparse IDs, values, decoder"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Supplied basis and key identity."
+  ]
+}
