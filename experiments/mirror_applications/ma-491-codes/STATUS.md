@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-491
+H Signed dictionary halves task MSE vs 16-center VQ and PCA4 at fewer bytes than VQ32 while within .002 of VQ32.
+T [491011, 491012, 491013]. MSE 0.000294249 vs VQ32 0.000284404. Stress 0.0419417 vs VQ32 0.000284204. 4800 vs VQ32 8896 B. Gate wins 3/3. Means (task MSE, delta MSE, bytes, amortized bits, ms per 512 tasks) {('dense', 'aligned'): (1.45801e-15, 2.38281e-17, 131456.0, 2048.0, 0.524332), ('dense', 'stress'): (1.46483e-15, 2.44976e-17, 131456.0, 2048.0, 0.526273), ('vq16', 'aligned'): (0.0426317, 0.0141819, 4736.0, 68.0, 0.535023), ('vq16', 'stress'): (0.04415, 0.0148064, 4736.0, 68.0, 0.501682), ('vq32', 'aligned'): (0.000284404, 9.37344e-05, 8896.0, 133.0, 0.551123), ('vq32', 'stress'): (0.000284204, 9.37344e-05, 8896.0, 133.0, 0.492531), ('pca4', 'aligned'): (0.0620957, 0.0210669, 9856.0, 148.0, 0.552654), ('pca4', 'stress'): (0.0768075, 0.0262806, 9856.0, 148.0, 0.487517), ('mirror', 'aligned'): (0.000294249, 9.69867e-05, 4800.0, 69.0, 0.605329), ('mirror', 'stress'): (0.0419417, 0.0140894, 4800.0, 69.0, 0.626023)}
+D PROMISING on CPU for sign-paired tasks.
+C Ordinary antipodal vector quantization is identical. Halving centroid storage accounts for all savings relative to VQ32.
+U Natural task-vector symmetry and unseen tasks.
