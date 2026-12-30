@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-668",
+  "title": "Implicit filter quantization gauge View",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "67e8169ba30c7694c3a24b7c90220b67789e47aa",
+  "hypothesis": "Per-filter rotation search cuts relative RMSE by >=10% vs fixed signed Hadamard and plain int4 with <=5% extra bytes vs plain and FP32 drift <1e-5.",
+  "physical_object": "32 implicit filters with 64 damped cosine coefficients",
+  "mirror_coordinate": "one byte per row selecting orthogonal basis",
+  "logical_multiplicity": "32 numerical representations",
+  "prior_art_refs": [
+    "PA146",
+    "PA112"
+  ],
+  "controls": [
+    "full",
+    "plain",
+    "fixed",
+    "mirror",
+    "global",
+    "int8"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      668000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      668011,
+      668012,
+      668013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian rows with one +12 outlier each or dense stress. Search identity and 15 deterministic signed Hadamards by coefficient squared error per row or globally. Fixed candidate 1. Symmetric nearest per-row signed int4 or int8. 8 Gaussian probes length1024, gated causal convolution. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header packed nibbles or signed bytes and FP32 row scales plus selected indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic weight-only quantization."
+  ]
+}
