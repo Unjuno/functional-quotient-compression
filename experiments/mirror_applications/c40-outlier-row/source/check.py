@@ -73,6 +73,8 @@ D — {status}. {wins}/3 gates.
 
 NLL reduction from pooled3 to outlier in book order {[round(avg("pooled3", k) - avg("outlier", k), 6) for k in books]}.
 
+Forced singleton first, zero-based book indices {[(x["seed"], x["mode"], x["assignment"]) for x in r if x["mode"] in ("central", "outlier")]}.
+
 C — Any singleton could help regardless of divergence. Pooling can lose signal even if the network has no extra independent functions.
 
 U — Independent capacity and cross-corpus transfer.
@@ -97,7 +99,7 @@ Path("VERIFICATION.json").write_text(
             decision=status,
             gate_wins=wins,
             front=front,
-            freeze="FROZEN",
+            freeze="ae0bc3d7e3bcaf13373d5478734d5ced64163b38",
             sha256={f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files},
         ),
         indent=2,
