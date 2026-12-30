@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-572
+## Current handoff — 2026-12-29, MA-577
+
+MA-577 FAIL Bitwidth-specific gauge intervention screen. Synthetic quantization only.
+
+MA-579 Mirror gauge search without retraining.
+
+## Previous handoff — 2026-12-29, MA-572
 
 MA-572 FAIL Addressed equilibrium dynamics intervention screen. Synthetic equilibrium only.
 

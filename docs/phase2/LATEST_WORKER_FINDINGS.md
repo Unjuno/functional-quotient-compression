@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-577 · FAIL · 2026-12-29
+
+MA-577 FAIL Bitwidth-specific gauge intervention screen.
+
+Synthetic quantization only. [Report](../../experiments/mirror_applications/ma-577-gauge/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-577-gauge/VERIFICATION.json)
+
 ### MA-572 · FAIL · 2026-12-29
 
 MA-572 FAIL Addressed equilibrium dynamics intervention screen.
