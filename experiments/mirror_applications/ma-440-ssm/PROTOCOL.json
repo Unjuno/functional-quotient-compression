@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-440",
+  "title": "Continual SSM skill codes",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "d2d7d2bb557607a6d19a8536c24ac6ae47b78e78",
+  "hypothesis": "Two decay offsets retain all 16 skills with final MSE within .0001 of private, below scalar and overwrite at <half private bytes.",
+  "physical_object": "16 channel diagonal retention scan",
+  "mirror_coordinate": "two log-rate shifts per skill",
+  "logical_multiplicity": "16 sequential skills",
+  "prior_art_refs": [
+    "PA73",
+    "PA30"
+  ],
+  "controls": [
+    "overwrite",
+    "scalar",
+    "mirror",
+    "four",
+    "private"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      440000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      440011,
+      440012,
+      440013
+    ],
+    "locked_before_access": true,
+    "selection": "Fixed supplied base log rates uniform [-3,-.5]. Sequential skills with Gaussian .6 shifts per half or stress per channel. Fit means of 32 observed log-rate samples SD .1 without replay. Private stores full log rates. Overwrite stores latest only. Audit 128 steps iid Gaussian drives per skill after acquisition and after all. Median 9 warm reload scans."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 base if used and all persisted codes or rates"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds with max absolute MSE change <1e-9",
+  "failure_gate": "FAIL if aligned no scalar improvement, forgetting >=1e-9 or no private savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic observed log rates, supplied skill ID, no routing claim."
+  ]
+}
