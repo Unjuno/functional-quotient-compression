@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-505 · PROMISING · 2026-12-29
+
+MA-505 PROMISING Sparse private representation corrections intervention screen.
+
+Synthetic sparse interventions only. [Report](../../experiments/mirror_applications/ma-505-reft/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-505-reft/VERIFICATION.json)
+
 ### MA-500 · PROMISING · 2026-12-29
 
 MA-500 PROMISING Adaptive address redundancy address screen.

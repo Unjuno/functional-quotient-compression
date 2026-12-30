@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-500
+## Current handoff — 2026-12-29, MA-505
+
+MA-505 PROMISING Sparse private representation corrections intervention screen. Synthetic sparse interventions only.
+
+MA-506 orthogonal Mirror-ReFT subspace.
+
+## Previous handoff — 2026-12-29, MA-500
 
 MA-500 PROMISING Adaptive address redundancy address screen. Synthetic adaptive redundancy only.
 
