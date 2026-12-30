@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-619",
+  "title": "Product key routing",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f269fe89d42f959f9123bfe91ca9db46f8c94874",
+  "hypothesis": "Product keys match dense recall within .01 and output NMSE within .02 at >=8x fewer routing MACs and smaller payload.",
+  "physical_object": "shared 16D interpreter and 1024 eight-dimensional codes",
+  "mirror_coordinate": "two 32-way keys",
+  "logical_multiplicity": "1024 addressed programs, audit per-program success",
+  "prior_art_refs": [
+    "PA43",
+    "PA128"
+  ],
+  "controls": [
+    "dense",
+    "mirror",
+    "half",
+    "random",
+    "oracle",
+    "flat"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      619000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      619011,
+      619012,
+      619013
+    ],
+    "locked_before_access": true,
+    "selection": "Concatenate two unit 12D keys per program or independent stress. Fit factor centroids by averaging. Four queries per program Gaussian noise .10. Independent Gaussian program codes. Compare dense FP32/16, flat materialized centroid scores, random and oracle. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 matrices codes and keys unless FP16 dense keys"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known labels. Count only empirically correct routes."
+  ]
+}
