@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-421 · PROMISING · 2026-12-29
+
+MA-421 PROMISING Local tile codes latent screen.
+
+Synthetic local signals only. [Report](../../experiments/mirror_applications/ma-421-latent/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-421-latent/VERIFICATION.json)
+
 ### MA-420 · PROMISING · 2026-12-29
 
 MA-420 PROMISING Domain rotary attention latent screen.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-420
+## Current handoff — 2026-12-29, MA-421
+
+MA-421 PROMISING Local tile codes latent screen. Synthetic local signals only.
+
+MA-422 learned Mirror latent manifold plus sparse private residual.
+
+## Previous handoff — 2026-12-29, MA-420
 
 MA-420 PROMISING Domain rotary attention latent screen. Synthetic rotary attention only.
 
