@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-868",
+  "title": "Dynamic coalition topology",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a9d7b0a1e0b88b0978b32a5d69e74349a2b60cc9",
+  "hypothesis": "Four-agent context selection has MSE <=1.15x all precision fusion, <=.5x best fixed four and <=.4x all message bytes.",
+  "physical_object": "16 private observation providers",
+  "mirror_coordinate": "context to four edges",
+  "logical_multiplicity": "32 context coalitions",
+  "prior_art_refs": [
+    "PA233",
+    "PA220"
+  ],
+  "controls": [
+    "mirror",
+    "all",
+    "fixed",
+    "lookup",
+    "one",
+    "mean"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      868000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      868011,
+      868012,
+      868013
+    ],
+    "locked_before_access": true,
+    "selection": "4096 8D Gaussian targets, 32 equiprobable contexts. Four good agents SD .1 per context, others SD 1. Stress rotates actual context by one. Known public precision router. Exhaustive best static four by expected variance. Typed 2-byte request and 34-byte response. Median 7 warm batch calls including selection and message assembly."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 public routing state",
+      "serialized requests and observations"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Simulated star protocol only."
+  ]
+}
