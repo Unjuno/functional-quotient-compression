@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-934
+H Two bridge directions shared across four clients achieve >=95% next-token agreement and NLL within .02 of private MLP at <=60% specialist bytes.
+T [934011, 934012, 934013]. NLL 3.231 vs private 2.7204. Agreement 0.44141 vs affine 0.83171, skip 0.039388. Pool 14880 vs private 32896 B. Gate wins 0/3. Means (NLL, agreement, pool bytes, round trip bytes per request, MAC, seconds) {('mirror', 'aligned'): (3.231003, 0.4414062, 14880.0, 128.0, 2592.0, 0.0007688497), ('mirror', 'stress'): (3.484702, 0.3053385, 14880.0, 128.0, 2592.0, 0.0007276713), ('private', 'aligned'): (2.720406, 1.0, 32896.0, 0.0, 2048.0, 0.0003339553), ('private', 'stress'): (2.720406, 1.0, 32896.0, 0.0, 2048.0, 0.0004392947), ('affine', 'aligned'): (2.778389, 0.8317057, 17024.0, 128.0, 2592.0, 0.0008453477), ('affine', 'stress'): (3.178025, 0.4586589, 17024.0, 128.0, 2592.0, 0.0007592987), ('mean', 'aligned'): (3.808424, 0.09309896, 10496.0, 128.0, 2592.0, 0.0008516683), ('mean', 'stress'): (3.844712, 0.05924479, 10496.0, 128.0, 2592.0, 0.0008420457), ('direct', 'aligned'): (4.314229, 0.1074219, 8320.0, 128.0, 2048.0, 0.0005847013), ('direct', 'stress'): (4.229127, 0.1123047, 8320.0, 128.0, 2048.0, 0.0005501203), ('skip', 'aligned'): (4.373178, 0.03938802, 128.0, 0.0, 0.0, 0.0002240137), ('skip', 'stress'): (4.373178, 0.03938802, 128.0, 0.0, 0.0, 0.0002251537)}
+D FAIL for final-pool character MLP replacement.
+C Residual bypass preserves predictions independently of donor transfer. PCA can also lose client-specific bridge directions.
+U Semantic transfer, distributed latency and native StitchLLM.
