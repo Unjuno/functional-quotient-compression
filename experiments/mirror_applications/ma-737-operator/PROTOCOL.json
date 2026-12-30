@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-737",
+  "title": "Operator interpolation audit",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "657f09f19e00e0027301d7dea7a8c4fa18e66569",
+  "hypothesis": "Rank3 spectral coordinates achieve <=.02 interpolation relative RMSE and >=.95 Pearson correlation between code and operator distances. Extrapolation separately requires <=.05.",
+  "physical_object": "shared spectral response dictionary",
+  "mirror_coordinate": "three PCA coefficients interpolated by natural cubic splines",
+  "logical_multiplicity": "16 interior and 16 exterior diffusivities",
+  "prior_art_refs": [
+    "PA186",
+    "PA187"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "linear",
+    "native",
+    "log",
+    "nearest"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      737000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      737011,
+      737012,
+      737013
+    ],
+    "locked_before_access": true,
+    "selection": "Learn diagonal spectral maps from 64 Gaussian functions at nine diffusivities .02 to .10. Heat or heat with oscillatory modulation in stress. Evaluate 128 new inputs with 16 harmonics. Test .0225 to .0975 and .11 to .26. Natural spline extend terminal polynomial. Compare raw spline, linear, log-linear and nearest. Distances across interior pairs. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 anchors or factors, deterministic grid, diffusivity supplied as input"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if interior hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic diagonal spectral operators only."
+  ]
+}
