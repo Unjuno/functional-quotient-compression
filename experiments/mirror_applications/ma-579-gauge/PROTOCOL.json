@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-579",
+  "title": "One-parameter gauge search",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1fa8f5f5229ae797302a738ec53a73ca16edb88e",
+  "hypothesis": "One angle 17-point search cuts 4-bit NMSE 5% vs best of 17 random signs, within 10% of learned 16-angle rotation at fewer evaluations.",
+  "physical_object": "MA577 pretrained MLP frozen",
+  "mirror_coordinate": "one shared pair angle on signed Hadamard",
+  "logical_multiplicity": "one gauge chosen from 17",
+  "prior_art_refs": [
+    "PA112",
+    "PA113"
+  ],
+  "controls": [
+    "identity",
+    "random",
+    "best",
+    "mirror",
+    "zero",
+    "learned"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      579000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      579011,
+      579012,
+      579013
+    ],
+    "locked_before_access": true,
+    "selection": "MA577 training and quantization at 4 bits. Calibrate 16 examples or zero via weight MSE. 17 angles [-.785,.785] vs 17 sign draws. Learned coordinate descent two sweeps .25 .1. Test 1024 Gaussian or shifted +1. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 first layer, packed signs and weights, FP32 scales and selected angles"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "No weight retraining after initial fit. Compression only."
+  ]
+}
