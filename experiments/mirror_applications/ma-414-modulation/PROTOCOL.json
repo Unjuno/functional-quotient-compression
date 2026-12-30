@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-414",
+  "title": "Continuous attribute rotation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "34184513050c986350a942f6a55c5e95e6c84fa2",
+  "hypothesis": "Affine pair angles from two coordinates reduce aligned off-manifold NMSE by .005 vs nearest, linear and quadratic matrix fits with interpolation and radial extrapolation NMSE below .01. Smaller than lookup.",
+  "physical_object": "Eight planar channel pairs on supplied features",
+  "mirror_coordinate": "two attributes drive eight affine angles",
+  "logical_multiplicity": "continuous attribute queries",
+  "prior_art_refs": [
+    "PA79"
+  ],
+  "controls": [
+    "nearest",
+    "linear matrix",
+    "quadratic matrix",
+    "affine angles",
+    "quadratic angles"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      414000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      414011,
+      414012,
+      414013
+    ],
+    "locked_before_access": true,
+    "selection": "Train 16 unit-circle attributes, observe rotation coefficients with iid .01 noise. Audit 16 interleaved angles at radii 1, 1.6 and .4 separately, 256 Gaussian inputs. True affine angle slopes uniform [-1,1], intercept uniform [-.3,.3]. Stress adds (radius squared minus one) times Gaussian SD .8 per pair. Fit least squares minimum norm. Median 31 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including grid",
+      "FP32 coefficients"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats three matrix controls at radius .4 on >=2 seeds",
+  "failure_gate": "FAIL if no improvement over best matrix at .4 or above lookup bytes else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic rotation observations, no universal extrapolation claims."
+  ]
+}
