@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-538",
+  "title": "Feature-space address memory",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e6a26013431847e340abb27831c761f7e3c4b87a",
+  "hypothesis": "Sparse address memory saves bytes vs direct int8 values at NMSE within .01 of direct FP32, recall >=.95 and false retrieval <=.01.",
+  "physical_object": "48 SAE decoder atoms width32 and 256 32D keys",
+  "mirror_coordinate": "3 uint8 IDs plus FP32 gains",
+  "logical_multiplicity": "256 behavior addresses",
+  "prior_art_refs": [
+    "PA44",
+    "PA90",
+    "PA102"
+  ],
+  "controls": [
+    "direct",
+    "int8",
+    "mirror",
+    "half",
+    "soft",
+    "open"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      538000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      538011,
+      538012,
+      538013
+    ],
+    "locked_before_access": true,
+    "selection": "MA531 SAE on 512 Gaussian states 250 steps. Random signed Gaussian triple programs. Cosine threshold .65. Four queries per key with iid noise .12 or stress .21, 1024 null uniform unit queries. Softmax beta20. Median 7 warm loaded forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 keys, values or dictionary/IDs/gains, per-row FP32 scale for int8"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean gate misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known sparse programs. No causal language transfer."
+  ]
+}
