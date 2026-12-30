@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-1069
+## Current handoff — 2026-12-29, MA-1078
+
+MA-1078 NOT ESTABLISHED Recommendation frontier intervention screen. MovieLens CPU subset only.
+
+Combination C01 (MA-014 and MA-029) plus outstanding hardware and baseline audit.
+
+## Previous handoff — 2026-12-29, MA-1069
 
 MA-1069 FAIL Session objective switch intervention screen. MovieLens session only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1078 · NOT ESTABLISHED · 2026-12-29
+
+MA-1078 NOT ESTABLISHED Recommendation frontier intervention screen.
+
+MovieLens CPU subset only. [Report](../../experiments/mirror_applications/ma-1078-frontier/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1078-frontier/VERIFICATION.json)
+
 ### MA-1069 · FAIL · 2026-12-29
 
 MA-1069 FAIL Session objective switch intervention screen.
