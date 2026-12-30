@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-808
+## Current handoff — 2026-12-29, MA-812
+
+MA-812 PROMISING Ordered motor option composition intervention screen. Synthetic policy only.
+
+MA-814 online motor adaptation in Mirror-code space.
+
+## Previous handoff — 2026-12-29, MA-808
 
 MA-808 PROMISING Observation-conditioned actions intervention screen. Synthetic policy only.
 
