@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-654
+## Current handoff — 2026-12-29, MA-656
+
+MA-656 PROMISING Product-key Mirror program memory intervention screen. Synthetic memory only.
+
+MA-657 Hopfield reservoir of writable Mirror states.
+
+## Previous handoff — 2026-12-29, MA-654
 
 MA-654 PROMISING Titans persistent memory Mirror bank intervention screen. Synthetic memory only.
 

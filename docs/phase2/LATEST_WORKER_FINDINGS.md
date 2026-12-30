@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-656 · PROMISING · 2026-12-29
+
+MA-656 PROMISING Product-key Mirror program memory intervention screen.
+
+Synthetic memory only. [Report](../../experiments/mirror_applications/ma-656-memory/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-656-memory/VERIFICATION.json)
+
 ### MA-654 · PROMISING · 2026-12-29
 
 MA-654 PROMISING Titans persistent memory Mirror bank intervention screen.
