@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-536
+H Eight shared and two private atoms per task reduce unseen input NMSE by 10% vs best gated shared transcoder at fewer bytes than wide and independent.
+T [536011, 536012, 536013]. NMSE 0.03534 vs best shared 0.04320. Rare 0.07972 vs wide 0.11298. Payload 2784 vs wide 3296 B. Gate wins 2/3. Means (NMSE, rare, common, bytes, ms per batch) {('small', 'aligned'): (0.182435, 0.459603, 0.0329382, 1184.0, 0.108202), ('small', 'stress'): (0.0605243, 0.176694, 0.024374, 1184.0, 0.111449), ('wide', 'aligned'): (0.0431981, 0.112982, 0.00694635, 3296.0, 0.189411), ('wide', 'stress'): (7.0048e-05, 8.17645e-05, 6.44225e-05, 3296.0, 0.179717), ('matched', 'aligned'): (0.0836857, 0.224739, 0.00896324, 2768.0, 0.168059), ('matched', 'stress'): (0.000118898, 0.000103163, 0.000128093, 2768.0, 0.188118), ('private', 'aligned'): (0.0143539, 0.0250556, 0.0091917, 8128.0, 0.102407), ('private', 'stress'): (0.0180673, 0.0442607, 0.0112624, 8128.0, 0.093829), ('one', 'aligned'): (0.0959353, 0.235009, 0.0208566, 1984.0, 0.130025), ('one', 'stress'): (0.0467429, 0.137115, 0.0188811, 1984.0, 0.142584), ('mirror', 'aligned'): (0.0353353, 0.0797182, 0.0116246, 2784.0, 0.154243), ('mirror', 'stress'): (0.0226683, 0.0554635, 0.00941021, 2784.0, 0.141668)}
+D PROMISING on synthetic transcoder.
+C Private routing encodes the teacher partition. Extra shared features can also specialize through learned gains. Fixed steps confound optimization with representation.
+U Natural circuits, other private fractions and convergence.
