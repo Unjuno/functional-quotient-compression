@@ -1,0 +1,26 @@
+{
+  "experiment_id": "C12",
+  "parents": [
+    "C11"
+  ],
+  "hypothesis": "Shared angle over eight adjacent planes beats single-plane rotation, scalar gain and unchanged wide by .002 test NLL each and trails continued full training by <=.03. Same bytes as gain.",
+  "development": [
+    1310000
+  ],
+  "fresh": [
+    1310011,
+    1310012,
+    1310013
+  ],
+  "locked_before_access": true,
+  "controls": [
+    "wide",
+    "widegain",
+    "widerotate",
+    "wideall",
+    "full"
+  ],
+  "training": "Same text split and evaluation as C09. Each seed trains wide for 500 steps, INT8 reload once, then 100 matched training steps on the next batches. AdamW lr .005 weight decay zero for adaptation, unmodified gets zero steps. Full updates all weights. Development 4+1. Charge common base time separately. No tuning.",
+  "metrics": "NLL, minority load, serialized bytes, model fit time excluding evaluation, 31 warm batch timings in serial after training. Minimize NLL, bytes, latency within budget.",
+  "gate": "PROMISING on mean and >=2/3 seeds else FAIL."
+}
