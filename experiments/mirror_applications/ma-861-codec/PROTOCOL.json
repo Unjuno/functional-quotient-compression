@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-861",
+  "title": "Quantized chart coordinates",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "2078d4e35ab4da42d4f823583333a50f9c3465ea",
+  "hypothesis": "Four-bit scalar coordinates keep >=95% mean label agreement, <=40 coded bits per model and <=45% total bytes vs float coordinates.",
+  "physical_object": "shared eight-dimensional orthonormal chart of 16x4 logits",
+  "mirror_coordinate": "entropy coded grid",
+  "logical_multiplicity": "1024 linear classifiers",
+  "prior_art_refs": [
+    "PA231",
+    "PA92"
+  ],
+  "controls": [
+    "mirror",
+    "float",
+    "two",
+    "eight",
+    "rvq",
+    "random"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      861000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      861011,
+      861012,
+      861013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian 8D coordinates or stress 3x scale. Fixed scalar grids [-3,3] 2/4/8 bits. RVQ four 256-entry stages trained 12 Lloyd steps each on 4096 independent unit samples. Random orthogonal subspace projection control. zlib level9 byte symbols. 128 Gaussian probes, useful if >=95% agreement. Median 7 warm decode and predict."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 chart and any codebooks plus actual zlib stream or float coordinates"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known linear chart only."
+  ]
+}
