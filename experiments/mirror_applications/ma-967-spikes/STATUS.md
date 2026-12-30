@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-967
+H Rank one threshold schedule preserves mean mAP within .01 of independent temporal control with <=5% more hidden spikes and <=40% schedule bytes.
+T [967011, 967012, 967013]. mAP 0.88396 vs table 0.88597, scalar 0.8832. Hidden spikes 413.75 vs table 413.41. Rule 80 vs table 384 and scalar 32 B. Gate wins 3/3. Means (classification mAP, accuracy, hidden spikes, simulated pJ, total bytes, rule bytes, seconds) {('mirror', 'aligned'): (0.8839606, 0.8111881, 413.7526, 18130.1, 19152.0, 80.0, 0.01012542), ('mirror', 'stress'): (0.8838972, 0.8174853, 385.0254, 17845.19, 19152.0, 80.0, 0.01103349), ('table', 'aligned'): (0.8859706, 0.8129723, 413.407, 18126.64, 19456.0, 384.0, 0.01015829), ('table', 'stress'): (0.8852151, 0.8200042, 383.1959, 17826.89, 19456.0, 384.0, 0.01029022), ('scalar', 'aligned'): (0.8832009, 0.8083543, 413.8809, 18131.38, 19104.0, 32.0, 0.0101572), ('scalar', 'stress'): (0.8833239, 0.8165407, 385.5998, 17850.93, 19104.0, 32.0, 0.0111044), ('fixed', 'aligned'): (0.9060171, 0.8547439, 432.8682, 18321.25, 19076.0, 4.0, 0.01226634), ('fixed', 'stress'): (0.8964577, 0.8438287, 398.288, 17977.81, 19076.0, 4.0, 0.01029898), ('gain', 'aligned'): (0.8896577, 0.81822, 411.2208, 18104.78, 19456.0, 384.0, 0.01034501), ('gain', 'stress'): (0.8875453, 0.8212636, 381.9655, 17814.59, 19456.0, 384.0, 0.01054618), ('rank2', 'aligned'): (0.8859706, 0.8129723, 413.4071, 18126.64, 19232.0, 160.0, 0.01096307), ('rank2', 'stress'): (0.8852151, 0.8200042, 383.1959, 17826.89, 19232.0, 160.0, 0.01031266)}
+D PROMISING for rate-coded digit scheduling.
+C Ordinary scalar thresholds are cheaper and the ramp family is low rank by design.
+U Physical energy, native event detectors and full learned temporal normalization.
