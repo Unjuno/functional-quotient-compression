@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-493 · NOT ESTABLISHED · 2026-12-29
+
+MA-493 NOT ESTABLISHED Online functional codebook growth quantization screen.
+
+Synthetic online codebooks only. [Report](../../experiments/mirror_applications/ma-493-codes/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-493-codes/VERIFICATION.json)
+
 ### MA-491 · PROMISING · 2026-12-29
 
 MA-491 PROMISING Quantized signed task vectors quantization screen.

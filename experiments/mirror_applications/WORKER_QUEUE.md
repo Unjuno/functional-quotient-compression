@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-491
+## Current handoff — 2026-12-29, MA-493
+
+MA-493 NOT ESTABLISHED Online functional codebook growth quantization screen. Synthetic online codebooks only.
+
+MA-495 ECOC factorized task View code.
+
+## Previous handoff — 2026-12-29, MA-491
 
 MA-491 PROMISING Quantized signed task vectors quantization screen. Synthetic task vectors only.
 
