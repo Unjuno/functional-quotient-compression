@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-584",
+  "title": "Adaptive latent rank and reconstruction",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "eab29ea2bac029baca13d6cdcb0a52679132f732",
+  "hypothesis": "Adaptive 4/12 latent with rank-specific gains reduces excess NLL by 10% vs fixed8 and 5% vs adaptive no gains at equal serialized cache bytes.",
+  "physical_object": "two-head attention width16, 16 history tokens, one query",
+  "mirror_coordinate": "rank-specific gains on shared latent decoder",
+  "logical_multiplicity": "two reconstruction ranks",
+  "prior_art_refs": [
+    "PA115"
+  ],
+  "controls": [
+    "fixed",
+    "adaptive",
+    "mirror",
+    "random",
+    "high",
+    "full"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      584000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      584011,
+      584012,
+      584013
+    ],
+    "locked_before_access": true,
+    "selection": "Teacher random K,V and vocabulary projection. Histories half high energy and half scaled .15 or stress uniform. Top eight by input norm get rank12 rest rank4. 8 byte common cache header includes 16-bit mask. FP16 cache. Fit shared encoder/decoder Adam .02 300 steps batch64 from 512 examples via soft CE. Test 256 new histories. Median 7 warm decode batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte model header, FP32 projections and gains, separate per-sequence cache header and active FP16 data"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic single query. Whole-prefix prefill selection, no incremental eviction claim."
+  ]
+}
