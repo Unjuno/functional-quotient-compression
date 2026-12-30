@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-605",
+  "title": "Input-conditioned low-rank update",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "352622d43a048803abe0dbb2763cf57d38f8674d",
+  "hypothesis": "Four dynamic diagonal coefficients yield residual NMSE <=.05 and within .01 of generated rank4 LoRA with fewer bytes and generator MACs.",
+  "physical_object": "fixed 16D linear backbone with dynamic additive update",
+  "mirror_coordinate": "four linear coefficients from four context channels",
+  "logical_multiplicity": "continuous per-example modulation",
+  "prior_art_refs": [
+    "PA121",
+    "PA05"
+  ],
+  "controls": [
+    "static",
+    "film",
+    "mirror",
+    "basis",
+    "generated",
+    "one"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      605000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      605011,
+      605012,
+      605013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian features and context. Teacher shared rank4 diagonal or stress affine-generated rank4 factors. Compare affine-generated both factors, one generated factor, four full basis matrices, FiLM and static. Adam .02 500 updates batch128 from 4096 examples. Test 1024. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header and FP32 base, bases, generator weights and biases"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic conditional maps. Fixed-budget learning only."
+  ]
+}
