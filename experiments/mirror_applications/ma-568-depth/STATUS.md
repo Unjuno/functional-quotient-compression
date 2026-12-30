@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-568
+H Shared plus rank2 layer router improves exact path agreement by .10 vs tied, within .05 of untied, residual NMSE within .03 of untied at fewer bytes.
+T [568011, 568012, 568013]. Exact paths 1.00000, tied 0.33765, rank3 1.00000, FP16 0.99967. Router 336 vs half 288 B. Gate wins 3/3. Means (residual NMSE, path accuracy, HHI, bytes, ms per batch) {('tied', 'aligned'): (0.458275, 0.337646, 0.345895, 14048.0, 3.26717), ('tied', 'stress'): (0.773308, 0.0327962, 0.340795, 14048.0, 3.94029), ('rank2', 'aligned'): (0.203642, 0.584391, 0.125025, 14192.0, 3.52775), ('rank2', 'stress'): (0.562706, 0.150065, 0.0848809, 14192.0, 3.61809), ('mirror', 'aligned'): (0.0, 1.0, 0.0813021, 14288.0, 3.42098), ('mirror', 'stress'): (0.449732, 0.235921, 0.0453319, 14288.0, 3.22284), ('rank3', 'aligned'): (0.0, 1.0, 0.0813021, 14312.0, 3.55613), ('rank3', 'stress'): (0.431033, 0.258708, 0.0436045, 14312.0, 3.57228), ('untied', 'aligned'): (0.0, 1.0, 0.0813021, 14528.0, 3.26002), ('untied', 'stress'): (0.0, 1.0, 0.0187558, 14528.0, 4.2053), ('half', 'aligned'): (0.000106511, 0.999674, 0.0812698, 14240.0, 4.11253), ('half', 'stress'): (0.0, 1.0, 0.0187558, 14240.0, 3.81514)}
+D PROMISING relative to tied and FP32 untied on synthetic routing.
+C The teacher has rank at most three by construction. Ordinary factorization or half precision can explain storage gains.
+U Real path distributions, end-to-end training and downstream task quality.
