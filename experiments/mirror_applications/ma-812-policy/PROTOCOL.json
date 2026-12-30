@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-812",
+  "title": "Ordered motor option composition",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1020b263a8c878ba878bafea52b91320d61ab01e",
+  "hypothesis": "Ordered latent composition matches >=.99 sequential endpoints within .01 RMSE and uses <=50% execution MAC at equal bank bytes.",
+  "physical_object": "shared orthonormal 32x6 motor subspace",
+  "mirror_coordinate": "ordered six-dimensional affine option updates",
+  "logical_multiplicity": "128 four-option sequences",
+  "prior_art_refs": [
+    "PA216"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "sum",
+    "reverse",
+    "dense",
+    "first"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      812000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      812011,
+      812012,
+      812013
+    ],
+    "locked_before_access": true,
+    "selection": "16 Gaussian affine residual options scale .15/sqrt(6) and bias .15. 128 random length4 programs x 64 initial states. Sequential physical updates, stress inserts tanh after each. Compare ordered composition, summed residuals, reverse, dense affine composition and first only. Median 7 warm calls separating composition and application."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 frame, options and program indices. Compiled state counted separately."
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic endpoint equivalence only."
+  ]
+}
