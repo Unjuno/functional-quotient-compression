@@ -1,0 +1,24 @@
+{
+  "experiment_id": "C21",
+  "parents": [
+    "C20"
+  ],
+  "development": [
+    1400000
+  ],
+  "fresh": [
+    1400011,
+    1400012,
+    1400013
+  ],
+  "controls": [
+    "joint",
+    "widepair",
+    "wideprex",
+    "full"
+  ],
+  "hypothesis": "Both 256-byte unigram routed codes beat joint and their own pooled control by .002 macro NLL, trail oracle by <=.003, achieve >=70% routing accuracy and add <=450 bytes vs joint.",
+  "gate": "PROMISING on mean and >=2/3 seeds else FAIL",
+  "training": "C20 unchanged training except no shuffled branch. Test 256 windows per text with strictly preceding 256-byte history. Compare last 32 and 256 history bytes using Laplace-smoothed training batch counts, signed int8 log probabilities at scale 1/8. Route once per window, grouped CPU dispatch. No tuning. Same selector for separate models.",
+  "metrics": "Mean of three test NLLs and 31-call median CPU batch times, fit wall seconds, serialized bytes including domain table. FP32 compute."
+}
