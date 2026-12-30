@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-559",
+  "title": "Nested shared and private neuron bands",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "94f38507d82d6c5aaa8a3ec3ea1c7dfdb85038d5",
+  "hypothesis": "A shared 16-unit prefix and private 4-unit tails cut full-width NMSE 20% vs same active width nested FiLM while losing <=.02 small-prefix NMSE and using fewer bytes than fully private.",
+  "physical_object": "8 task nested ReLU FFNs 12D",
+  "mirror_coordinate": "task gain vectors plus selected outer band",
+  "logical_multiplicity": "8 tasks at two widths",
+  "prior_art_refs": [
+    "PA107"
+  ],
+  "controls": [
+    "nested",
+    "gain",
+    "wide",
+    "mirror",
+    "private",
+    "one"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      559000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      559011,
+      559012,
+      559013
+    ],
+    "locked_before_access": true,
+    "selection": "Shared teacher 16 ReLU neurons and 4 private per task or shared stress with task gains. Joint equal small/full MSE on same targets. Adam .025 400 steps, train 128 and test 512 Gaussian inputs per task. Nested 16/20 with input task bias or gains, wide gain 16/48, private 16/20, one private 16/17. Median 7 warm loaded batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 weights and task modulation"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic FFN mechanism only, no Transformer transfer."
+  ]
+}
