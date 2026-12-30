@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-815",
+  "title": "Motor skill cost frontier",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "0588d38a89c66000c49c1b2451b7d78ae5eaefb1",
+  "hypothesis": "Four-coordinate policy adds skills at <=32 bytes each with >=.95 successful episodes and <=half full bank bytes.",
+  "physical_object": "identity plus 16D motor residual policy",
+  "mirror_coordinate": "four signed option weights",
+  "logical_multiplicity": "16 held-out skills",
+  "prior_art_refs": [
+    "PA216",
+    "PA202",
+    "PA04"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "lora",
+    "option",
+    "coupling",
+    "native"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      815000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      815011,
+      815012,
+      815013
+    ],
+    "locked_before_access": true,
+    "selection": "Learn rank4 SVD basis from 32 source skills. 16 test skills in span or independent stress. Gaussian 64 demonstrations per skill. Eight-step simulated correction episodes, 128 initial errors per skill. Dynamics x_next=x-.5 action+ .5 x D. Target action x+xD. Success final RMS <=.02. Dense OLS, direct latent fit, rank2 LoRA SVD, nearest option, triangular linear coupling and projected OLS. Median 7 rollouts."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 policy factors and shared state, marginal measured by append"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear feedback suite, no robot hardware."
+  ]
+}
