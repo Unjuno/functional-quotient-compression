@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-726
+H Joint rank3 boundaries halve boundary bytes, preserve mean pairwise JS within .005 and ensemble NLL within .01 at lower total bytes.
+T [726011, 726012, 726013]. NLL gap 7.9473e-08, JS 0.17925 vs full 0.17925. Bytes 58640 vs full 119936. Stress NLL gap 0.023496. Gate wins 3/3. Means (NLL, pair JS, bytes, boundary B, batch seconds) {('full', 'aligned'): (2.723258, 0.1792526, 119936.0, 92288.0, 0.001047176), ('full', 'stress'): (2.724389, 0.1816055, 119936.0, 92288.0, 0.0006869433), ('mirror', 'aligned'): (2.723259, 0.1792526, 58640.0, 30992.0, 0.000757687), ('mirror', 'stress'): (2.747885, 0.1464008, 58640.0, 30992.0, 0.0009676397), ('separate', 'aligned'): (2.723258, 0.1792526, 58784.0, 31136.0, 0.0007514507), ('separate', 'stress'): (2.747795, 0.144594, 58784.0, 31136.0, 0.000781226), ('shared', 'aligned'): (2.751571, 0.1268343, 35456.0, 7808.0, 0.00080527), ('shared', 'stress'): (2.754483, 0.1284393, 35456.0, 7808.0, 0.0007417807), ('half', 'aligned'): (2.738853, 0.156015, 43184.0, 15536.0, 0.0007596607), ('half', 'stress'): (2.75286, 0.1348282, 43184.0, 15536.0, 0.0008249907), ('gate', 'aligned'): (2.751274, 0.1278923, 35504.0, 7856.0, 0.0007591157), ('gate', 'stress'): (2.754436, 0.128449, 35504.0, 7856.0, 0.000718856)}
+D PROMISING for matched boundary geometry.
+C Joint PCA reconstructs the teacher by construction. Private trunks can sustain diversity even with tied projections.
+U Independently trained ensemble calibration and task accuracy.
