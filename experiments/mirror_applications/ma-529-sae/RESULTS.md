@@ -1,0 +1,6 @@
+# MA-529
+H Four sparse behavior atoms with conditional gate achieve within .05 of dense CAST conditional accuracy, false trigger <=.1 and fewer bytes across 16 behaviors.
+T [529011, 529012, 529013]. Conditional accuracy 0.82222 vs dense 1.00000, random 0.31711. False trigger 0.00000. 35872 vs dense 35936 B. Gate wins 0/3. Means (accuracy, false triggers, collateral, full bytes, intervention bytes, ms per 256) {('dense', 'aligned'): (1.0, 0.0, 0.0, 35936.0, 1764.0, 3.17434), ('dense', 'stress'): (1.0, 0.0, 0.0, 35936.0, 1764.0, 3.16818), ('always', 'aligned'): (1.0, 1.0, 0.9375, 35836.0, 1664.0, 3.1597), ('always', 'stress'): (1.0, 1.0, 0.9375, 35836.0, 1664.0, 3.11111), ('mirror', 'aligned'): (0.822219, 0.0, 0.0, 35872.0, 1700.0, 3.21135), ('mirror', 'stress'): (0.822917, 0.0, 0.0, 35872.0, 1700.0, 3.00535), ('random', 'aligned'): (0.317113, 0.0, 0.0, 35872.0, 1700.0, 3.10082), ('random', 'stress'): (0.315104, 0.0, 0.0, 35872.0, 1700.0, 3.0506), ('eight', 'aligned'): (0.934484, 0.0, 0.0, 36192.0, 2020.0, 3.13152), ('eight', 'stress'): (0.9375, 0.0, 0.0, 36192.0, 2020.0, 2.99413)}
+D FAIL on synthetic nanoGPT.
+C Gate behavior is shared. Reconstructing hidden states does not optimize steering directions and the dictionary cost amortizes over only sixteen targets.
+U Larger feature banks, natural triggers and learned behavior codes.
