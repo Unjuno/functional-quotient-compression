@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-678",
+  "title": "MoLE router distillation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "905567e83fa0ded32e7494484bd4e9979485ae9c",
+  "hypothesis": "Distilled rank8 code predictor achieves <=.05 NMSE and <=.01 teacher KL with <=25% full MoLE MAC and bytes.",
+  "physical_object": "four layer-specific shared rank8 adapter pairs",
+  "mirror_coordinate": "context predicted eight coefficients per layer",
+  "logical_multiplicity": "input-dependent mixtures of 16 experts per layer",
+  "prior_art_refs": [
+    "PA149"
+  ],
+  "controls": [
+    "full",
+    "fused",
+    "mirror",
+    "linear",
+    "mean",
+    "top1"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      678000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      678011,
+      678012,
+      678013
+    ],
+    "locked_before_access": true,
+    "selection": "Four parallel 64D layer probes. 16 rank8 LoRAs per layer with shared directions and random signed scales. 12D Gaussian context softmax linear gates logit std .4 or 3 stress. Distill code via 32 hidden tanh Adam .02 300 updates on 2048 contexts; linear least squares, mean, exact fused and top1. 512 test examples. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 adapters and router or predictor"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known shared directions, KL over adapter output logits."
+  ]
+}
