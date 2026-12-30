@@ -1,0 +1,44 @@
+{
+  "experiment_id": "C31",
+  "parents": [
+    "C30"
+  ],
+  "development": [
+    1500000
+  ],
+  "fresh": [
+    1500011,
+    1500012,
+    1500013,
+    1500014,
+    1500015,
+    1500016
+  ],
+  "controls": [
+    "joint"
+  ],
+  "hypothesis": "Top 128 bigram features raise macro routing accuracy by >=.05 and lower macro NLL by >=.001 vs unigram at <=700 extra bytes and <=1.20x CPU median batch32.",
+  "gate": "PROMISING on mean and >=4/6 seeds else FAIL. Top32 diagnostic.",
+  "training": "C30 joint only. Same fixed grids. Keep output logit correction and validation multiplier of unigram unchanged. Add adjacent pair scores for routing. Add-one joint counts, subtract marginal logs, center across books, rank by pooled count times variance. Signed int8 units 1/8 and uint16 feature IDs. History 256. Test 32 and 128 features.",
+  "metrics": "NLL, max logit discrepancy, serialized bytes, fit wall seconds, latency median and p95. Primary batch 32.",
+  "books": [
+    [
+      "pg84",
+      "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+      28,
+      7390
+    ],
+    [
+      "pg1661",
+      "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+      27,
+      11959
+    ],
+    [
+      "pg2701",
+      "b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d",
+      27,
+      21980
+    ]
+  ]
+}
