@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-967",
+  "title": "Spike budget control",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7b04b32874eb19bb4425d4da73dd5288dd3b0f75",
+  "hypothesis": "Rank one threshold schedule preserves mean mAP within .01 of independent temporal control with <=5% more hidden spikes and <=40% schedule bytes.",
+  "physical_object": "shared 64-64-10 integrate and fire classifier",
+  "mirror_coordinate": "time by budget threshold factors",
+  "logical_multiplicity": "eight spike operating points",
+  "prior_art_refs": [
+    "PA282",
+    "PA283"
+  ],
+  "controls": [
+    "mirror",
+    "table",
+    "scalar",
+    "fixed",
+    "gain",
+    "rank2"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      967000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      967011,
+      967012,
+      967013
+    ],
+    "locked_before_access": true,
+    "selection": "sklearn digits 12 steps Bernoulli rate encoding. First 1200 train 64 hidden ReLU no bias Adam .01 400 steps batch128. Next 200 calibrate 8 thresholds .2 to 1.6 times median positive activation with 3 temporal ramps choose minimum CE plus budget-index spike penalty. Remaining 397 test, stress reversed temporal gain (.5 to 1.5 ramp vs 1.5 to .5). Hard reset by subtraction. Mean one-vs-rest AP. Simulate 1 pJ per active synaptic add. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 weights and schedule"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Rate encoded digits only. No physical energy or detector claim."
+  ]
+}
