@@ -73,3 +73,23 @@ def run(seed, kind, gate=False):
             nfe=n,
             mac=512 * 256 * k * (1 if m in ["independent", "sequential"] else n),
         )
+
+
+if __name__ == "__main__":
+    stage = sys.argv[1]
+    p = json.loads(Path("PROTOCOL.json").read_text())
+    rows = [
+        r
+        for seed in p[stage]["worlds_or_seeds"]
+        for k in ("aligned", "stress")
+        for r in run(seed, k)
+    ]
+    Path("runs/" + stage + ".json").write_text(json.dumps(rows, indent=2))
+    if stage == "fresh":
+        with open("RESULTS_CORE.csv", "w") as f:
+            w = csv.DictWriter(f, fieldnames=rows[0])
+            w.writeheader()
+            w.writerows(rows)
+    for r in rows:
+        if r["mode"] == "mirror":
+            print(r)
