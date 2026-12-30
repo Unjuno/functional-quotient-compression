@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-687 · PROMISING · 2026-12-29
+
+MA-687 PROMISING Hopfield reservoir for edit codes intervention screen.
+
+Synthetic edit only. [Report](../../experiments/mirror_applications/ma-687-edit/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-687-edit/VERIFICATION.json)
+
 ### MA-684 · PROMISING · 2026-12-29
 
 MA-684 PROMISING Stream-specific writable memory intervention screen.

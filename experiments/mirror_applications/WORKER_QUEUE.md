@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-684
+## Current handoff — 2026-12-29, MA-687
+
+MA-687 PROMISING Hopfield reservoir for edit codes intervention screen. Synthetic edit only.
+
+MA-696 CLSA shared index + Mirror layer reads.
+
+## Previous handoff — 2026-12-29, MA-684
 
 MA-684 PROMISING Stream-specific writable memory intervention screen. Synthetic stream only.
 
