@@ -1,0 +1,6 @@
+# MA-579
+H One angle 17-point search cuts 4-bit NMSE 5% vs best of 17 random signs, within 10% of learned 16-angle rotation at fewer evaluations.
+T [579011, 579012, 579013]. 4-bit NMSE scalar 0.016760, signs 0.016448, learned 0.015631, identity 0.016286. Scalar payload 2504 B. Gate wins 0/3. Means (NMSE, bytes, search seconds, ms per batch) {('identity', 'aligned'): (0.0162858, 2496.0, 3.1632e-05, 0.0740177), ('identity', 'stress'): (0.0181972, 2496.0, 1.27703e-05, 0.0757563), ('random', 'aligned'): (0.0186217, 2500.0, 1.999e-05, 0.0933233), ('random', 'stress'): (0.0201641, 2500.0, 1.625e-05, 0.092871), ('best', 'aligned'): (0.0164477, 2500.0, 0.00325109, 0.086313), ('best', 'stress'): (0.0208149, 2500.0, 0.00282824, 0.0883983), ('mirror', 'aligned'): (0.0167597, 2504.0, 0.00270709, 0.086949), ('mirror', 'stress'): (0.0199715, 2504.0, 0.00310571, 0.104243), ('zero', 'aligned'): (0.0172165, 2504.0, 0.00209684, 0.087469), ('zero', 'stress'): (0.0209273, 2504.0, 0.0024523, 0.09367), ('learned', 'aligned'): (0.0156309, 2564.0, 0.013427, 0.0845167), ('learned', 'stress'): (0.0174195, 2564.0, 0.0139718, 0.0966843)}
+D FAIL on synthetic MLP quantization.
+C A tied angle explores only one direction. Random signs explore different channel mixtures. A small calibration set may also misrank candidates.
+U Larger models, joint activation scales and native kernels.
