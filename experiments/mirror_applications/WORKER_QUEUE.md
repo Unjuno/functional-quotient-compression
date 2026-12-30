@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-496
+## Current handoff — 2026-12-29, MA-497
+
+MA-497 PROMISING Protected packet branch address screen. Synthetic packet branches only.
+
+MA-499 hierarchical error-correcting functional address.
+
+## Previous handoff — 2026-12-29, MA-496
 
 MA-496 FAIL Robust bound addresses address screen. Synthetic bound address retrieval only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-497 · PROMISING · 2026-12-29
+
+MA-497 PROMISING Protected packet branch address screen.
+
+Synthetic packet branches only. [Report](../../experiments/mirror_applications/ma-497-address/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-497-address/VERIFICATION.json)
+
 ### MA-496 · FAIL · 2026-12-29
 
 MA-496 FAIL Robust bound addresses address screen.
