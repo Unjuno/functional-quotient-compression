@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-432
+H Parallel relaxation attains >=99% joint accuracy on four slots faster than sequential at fewer bytes than independent transitions.
+T [432011, 432012, 432013]. Joint 1.000000 vs sequential 1.000000. ms 0.889 vs 0.143. Bytes 1152 vs sequential 1152. Half budget stress joint 0.000000. Gate wins 0/3. Means (joint, slot, bytes, NFE, MAC, ms per 512 packets) {('half', 'aligned'): (1.0, 1.0, 1152, 8, 4194304, 0.5402783), ('half', 'stress'): (0.0, 0.687717, 1152, 8, 12582912, 3.009368), ('independent', 'aligned'): (1.0, 1.0, 4224, 1, 524288, 0.1109817), ('independent', 'stress'): (1.0, 1.0, 12416, 1, 1572864, 0.3344253), ('mirror', 'aligned'): (1.0, 1.0, 1152, 16, 8388608, 0.8892207), ('mirror', 'stress'): (1.0, 1.0, 1152, 16, 25165824, 4.5765673), ('sequential', 'aligned'): (1.0, 1.0, 1152, 4, 524288, 0.142582), ('sequential', 'stress'): (1.0, 1.0, 1152, 12, 1572864, 0.382242), ('synchronous', 'aligned'): (1.0, 1.0, 1152, 4, 2097152, 0.166396), ('synchronous', 'stress'): (1.0, 1.0, 1152, 12, 18874368, 0.9444823)}
+D FAIL on CPU.
+C Argmax ignores attenuation. Each sweep advances the causal boundary by one slot and recomputes earlier slots.
+U Nonlinear packet states, fused kernels and language decoding.
