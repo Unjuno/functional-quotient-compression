@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-588
+## Current handoff — 2026-12-29, MA-590
+
+MA-590 FAIL Structured prefix generation intervention screen. Synthetic prefix only.
+
+MA-593 holographically compressed prompt pool.
+
+## Previous handoff — 2026-12-29, MA-588
 
 MA-588 FAIL Prune latent reconstruction factors intervention screen. Synthetic attention KV only.
 

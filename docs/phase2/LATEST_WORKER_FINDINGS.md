@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-590 · FAIL · 2026-12-29
+
+MA-590 FAIL Structured prefix generation intervention screen.
+
+Synthetic prefix only. [Report](../../experiments/mirror_applications/ma-590-prefix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-590-prefix/VERIFICATION.json)
+
 ### MA-588 · FAIL · 2026-12-29
 
 MA-588 FAIL Prune latent reconstruction factors intervention screen.
