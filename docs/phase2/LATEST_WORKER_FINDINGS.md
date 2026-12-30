@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-524 · FAIL · 2026-12-29
+
+MA-524 FAIL Pre-attention vector superposition FV screen.
+
+Synthetic task vector superposition only. [Report](../../experiments/mirror_applications/ma-524-fv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-524-fv/VERIFICATION.json)
+
 ### MA-523 · NOT ESTABLISHED · 2026-12-29
 
 MA-523 NOT ESTABLISHED Private correction of function vectors FV screen.

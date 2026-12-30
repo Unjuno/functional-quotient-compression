@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-523
+## Current handoff — 2026-12-29, MA-524
+
+MA-524 FAIL Pre-attention vector superposition FV screen. Synthetic task vector superposition only.
+
+MA-525 error-correcting function-vector addresses.
+
+## Previous handoff — 2026-12-29, MA-523
 
 MA-523 NOT ESTABLISHED Private correction of function vectors FV screen. Synthetic nanoGPT function vectors only.
 
