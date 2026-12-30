@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-863 · FAIL · 2026-12-29
+
+MA-863 FAIL Task switching on a path intervention screen.
+
+Synthetic switch only. [Report](../../experiments/mirror_applications/ma-863-switch/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-863-switch/VERIFICATION.json)
+
 ### MA-861 · FAIL · 2026-12-29
 
 MA-861 FAIL Quantized chart coordinates intervention screen.

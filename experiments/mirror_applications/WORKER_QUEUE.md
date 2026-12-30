@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-861
+## Current handoff — 2026-12-29, MA-863
+
+MA-863 FAIL Task switching on a path intervention screen. Synthetic switch only.
+
+MA-868 dynamic coalition Mirror topology.
+
+## Previous handoff — 2026-12-29, MA-861
 
 MA-861 FAIL Quantized chart coordinates intervention screen. Synthetic codec only.
 
