@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-768",
+  "title": "Superposed NCA goals",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "0cf5cab8644656e18e4a0e3bf49ca871c134e163",
+  "hypothesis": "Four-way sign binding of spread rule codes retains >=.95 correct goals at <=.20 final relative error with <=.5 full bytes.",
+  "physical_object": "shared recurrent goal attraction and 16x128 spreading frame",
+  "mirror_coordinate": "slot sign and decoded 16D goal",
+  "logical_multiplicity": "128 goal dynamics",
+  "prior_art_refs": [
+    "PA196",
+    "PA11"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "pair",
+    "direct",
+    "solve",
+    "mean"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      768000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      768011,
+      768012,
+      768013
+    ],
+    "locked_before_access": true,
+    "selection": "128 random Gaussian goals, or correlated goals around common prototype plus .1 noise. Eight by eight torus. 16 steps of .5 state plus .2 neighbor average plus .3 tanh goal. Random orthonormal spread and deterministic signs seed768. Compare direct latent, full spread, two-way, mean and joint pseudoinverse. Closest final centroid. Median 7 calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 stored vectors and frame when needed"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Constructed attractor dynamics."
+  ]
+}
