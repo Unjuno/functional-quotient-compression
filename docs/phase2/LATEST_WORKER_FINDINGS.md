@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-638 · PROMISING · 2026-12-29
+
+MA-638 PROMISING Key-conditioned nonlinear edit addresses intervention screen.
+
+Synthetic GRACE only. [Report](../../experiments/mirror_applications/ma-638-edit/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-638-edit/VERIFICATION.json)
+
 ### MA-630 · FAIL · 2026-12-29
 
 MA-630 FAIL Function code arithmetic intervention screen.

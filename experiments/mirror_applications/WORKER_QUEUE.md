@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-630
+## Current handoff — 2026-12-29, MA-638
+
+MA-638 PROMISING Key-conditioned nonlinear edit addresses intervention screen. Synthetic GRACE only.
+
+MA-642 fast episode View to slow consolidation.
+
+## Previous handoff — 2026-12-29, MA-630
 
 MA-630 FAIL Function code arithmetic intervention screen. Synthetic composition only.
 
