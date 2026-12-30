@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-662",
+  "title": "Mamba domain View of state dynamics",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "fc878d38c0ac7a83424fbf651d4e21fa7c3b67ab",
+  "hypothesis": "Rank4 views stay within .005 expected nats of full, improve .001 over tying, keep max sampled transition radius <1 and halve total bytes.",
+  "physical_object": "32-state diagonal selective recurrence",
+  "mirror_coordinate": "four coefficients over log decay and B,C,Delta input projections",
+  "logical_multiplicity": "24 domain dynamics",
+  "prior_art_refs": [
+    "PA145"
+  ],
+  "controls": [
+    "full",
+    "shared",
+    "mirror",
+    "half",
+    "separate",
+    "gate"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      662000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      662011,
+      662012,
+      662013
+    ],
+    "locked_before_access": true,
+    "selection": "24 supplied parameter sets. Rank4 Gaussian variation or independent stress. Joint rank4 PCA vs rank2, per-field rank4 and per-field scalar gains. 512 Gaussian tokens width8, 16 classes. Expected teacher cross entropy. Track maximum discrete eigenvalue modulus and state magnitude. Median 7 warm scans."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 decoder, projections or bases and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic selective scan. Supplied teacher parameters."
+  ]
+}
