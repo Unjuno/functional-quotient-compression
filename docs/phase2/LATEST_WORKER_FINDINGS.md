@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-859 · FAIL · 2026-12-29
+
+MA-859 FAIL Bezier surface ensemble intervention screen.
+
+Synthetic surface only. [Report](../../experiments/mirror_applications/ma-859-surface/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-859-surface/VERIFICATION.json)
+
 ### MA-854 · PROMISING · 2026-12-29
 
 MA-854 PROMISING Session state replay intervention screen.

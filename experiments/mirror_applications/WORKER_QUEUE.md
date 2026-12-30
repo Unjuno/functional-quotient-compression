@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-854
+## Current handoff — 2026-12-29, MA-859
+
+MA-859 FAIL Bezier surface ensemble intervention screen. Synthetic surface only.
+
+MA-861 quantized/entropy-coded model-manifold coordinate.
+
+## Previous handoff — 2026-12-29, MA-854
 
 MA-854 PROMISING Session state replay intervention screen. Synthetic replay only.
 
