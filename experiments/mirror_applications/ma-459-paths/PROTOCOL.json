@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-459",
+  "title": "Adaptive signed program routing",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b3c961cb313f19f57e2cd8ffdfd3b924029d8833",
+  "hypothesis": "Joint module, sign and stop routing cuts active MAC >=20% vs fixed signed, halves MSE vs unsigned adaptive and beats matched top-k depth by .001 at MSE <.02.",
+  "physical_object": "four frozen 16D QR modules",
+  "mirror_coordinate": "per-step sign and continue decision",
+  "logical_multiplicity": "up to four executed stages",
+  "prior_art_refs": [
+    "PA81",
+    "PA49"
+  ],
+  "controls": [
+    "fixed",
+    "unsigned",
+    "mod",
+    "mirror",
+    "expanded"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      459000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      459011,
+      459012,
+      459013
+    ],
+    "locked_before_access": true,
+    "selection": "2048 train and 1024 audit Gaussian 12D contexts with independent 16D Gaussian states. Joint LS distillation of Gaussian teacher linear scores (SD 1/sqrt12 weights) for four module logits per stage, sign per stage and one depth score. Depth 1+count above [-.67,0,.67]. Stress adds .5 SD noise to training scores. Fixed executes four stages. MoD top 75/50/25% continue by depth score. Expanded stores signed copies. Median 11 warm reload predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including thresholds",
+      "FP32 router and physical bank"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if aligned MSE >=.02 or no MAC savings or no improvement vs unsigned else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic supervised scores, fixed modules, no end-to-end routing claim."
+  ]
+}
