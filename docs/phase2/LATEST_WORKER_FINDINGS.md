@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-642 · PROMISING · 2026-12-29
+
+MA-642 PROMISING Online consolidation and retirement intervention screen.
+
+Synthetic consolidation only. [Report](../../experiments/mirror_applications/ma-642-edit/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-642-edit/VERIFICATION.json)
+
 ### MA-638 · PROMISING · 2026-12-29
 
 MA-638 PROMISING Key-conditioned nonlinear edit addresses intervention screen.

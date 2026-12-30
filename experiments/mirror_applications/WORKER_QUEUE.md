@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-638
+## Current handoff — 2026-12-29, MA-642
+
+MA-642 PROMISING Online consolidation and retirement intervention screen. Synthetic consolidation only.
+
+MA-644 factorized layer GaLore Mirror projectors.
+
+## Previous handoff — 2026-12-29, MA-638
 
 MA-638 PROMISING Key-conditioned nonlinear edit addresses intervention screen. Synthetic GRACE only.
 
