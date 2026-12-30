@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-432 · FAIL · 2026-12-29
+
+MA-432 FAIL Continuous-depth packet executor dynamics screen.
+
+Synthetic linear packets only. [Report](../../experiments/mirror_applications/ma-432-dynamics/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-432-dynamics/VERIFICATION.json)
+
 ### MA-430 · PROMISING · 2026-12-29
 
 MA-430 PROMISING Adaptive-depth Mirror recurrence dynamics screen.

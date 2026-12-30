@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-430
+## Current handoff — 2026-12-29, MA-432
+
+MA-432 FAIL Continuous-depth packet executor dynamics screen. Synthetic linear packets only.
+
+MA-433 equilibrium expert bank from one shared map.
+
+## Previous handoff — 2026-12-29, MA-430
 
 MA-430 PROMISING Adaptive-depth Mirror recurrence dynamics screen. Synthetic adaptive recurrence only.
 
