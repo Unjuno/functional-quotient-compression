@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-552 · PROMISING · 2026-12-29
+
+MA-552 PROMISING FiLM generator with sparse residual codes intervention screen.
+
+Synthetic FiLM only. [Report](../../experiments/mirror_applications/ma-552-film/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-552-film/VERIFICATION.json)
+
 ### MA-549 · PROMISING · 2026-12-29
 
 MA-549 PROMISING Robust address distance intervention screen.
