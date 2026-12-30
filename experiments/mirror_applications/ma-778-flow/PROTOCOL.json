@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-778",
+  "title": "Sparse private steering residual",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "72634ba633b1a0f166529acda2b68de5590d1da9",
+  "hypothesis": "Four private entries per behavior reach <=.05 relative steering error at <=half full bytes for four exceptions and improve over zero private state.",
+  "physical_object": "shared additive coupling chart and 4D latent basis",
+  "mirror_coordinate": "latent coefficients plus sparse private residual",
+  "logical_multiplicity": "64 steering behaviors",
+  "prior_art_refs": [
+    "PA201",
+    "PA18"
+  ],
+  "controls": [
+    "full",
+    "zero",
+    "two",
+    "mirror",
+    "eight",
+    "linear"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      778000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      778011,
+      778012,
+      778013
+    ],
+    "locked_before_access": true,
+    "selection": "64D activation vectors, tanh coupling via 32x32 shared matrix. Orthonormal dictionary. 4 or 16 independent exceptions per behavior. Fit latent shifts from 16 pairs and test on 128 new activations. Alternate top-k selection and coefficient refit 8 iterations. Compare private budgets 0,2,4,8 and full latent or direct mean activation shift. Median 7 calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 chart, basis, coefficients, residual values and int16 indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Supplied nonlinear chart and dictionary."
+  ]
+}
