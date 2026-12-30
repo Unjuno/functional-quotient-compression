@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-747
+## Current handoff — 2026-12-29, MA-748
+
+MA-748 FAIL Bound relation codes intervention screen. Synthetic graph only.
+
+MA-750 error-correcting relation Mirror addresses.
+
+## Previous handoff — 2026-12-29, MA-747
 
 MA-747 PROMISING Schema transfer coordinates intervention screen. Synthetic graph only.
 
