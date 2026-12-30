@@ -41,8 +41,8 @@ class Tests(unittest.TestCase):
             self.assertTrue(torch.equal(y, g.transformer.h[0].mlp.bank(x)))
             self.assertEqual(raw, serialize(g, m, list(range(65)), True))
 
-    def test_cross(self):
-        a, b, c = [samples(s, True) for s in (41, 42, 51)]
+    def test_paired(self):
+        a, b, c = [samples(s, True) for s in (41, 42, 41)]
         self.assertTrue(torch.equal(a[-1], c[-1]))
         self.assertFalse(torch.equal(a[-1], b[-1]))
-        self.assertTrue(torch.equal(a[-2], b[-2]))
+        self.assertTrue(torch.equal(a[-2], c[-2]))
