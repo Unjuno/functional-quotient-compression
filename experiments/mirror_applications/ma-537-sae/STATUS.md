@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-537
+H Three tied LISTA steps cut decoded NMSE 10% vs best one-step, softmax and MLP at no more bytes than MLP.
+T [537011, 537012, 537013]. NMSE 0.11170 vs best simple 0.20311, untied 0.08538, ISTA 0.16353. Payload 4832 vs MLP 6112 B. Gate wins 3/3. Means (NMSE, recall, bytes, router MAC, ms per batch) {('linear', 'aligned'): (0.203112, 0.823351, 2528.0, 288.0, 0.354822), ('linear', 'stress'): (0.405927, 0.678711, 2528.0, 288.0, 0.346274), ('softmax', 'aligned'): (0.240591, 0.81543, 2580.0, 300.0, 0.53064), ('softmax', 'stress'): (0.439635, 0.674696, 2580.0, 300.0, 0.560988), ('mlp', 'aligned'): (0.359401, 0.541233, 6112.0, 1152.0, 0.327047), ('mlp', 'stress'): (0.530407, 0.464084, 6112.0, 1152.0, 0.310336), ('mirror', 'aligned'): (0.111702, 0.902995, 4832.0, 1440.0, 0.442382), ('mirror', 'stress'): (0.367718, 0.705838, 4832.0, 1440.0, 0.375124), ('untied', 'aligned'): (0.0853753, 0.923286, 9632.0, 2016.0, 0.556084), ('untied', 'stress'): (0.365744, 0.705946, 9632.0, 2016.0, 0.454515), ('ista', 'aligned'): (0.163526, 0.914062, 2432.0, 11520.0, 1.51316), ('ista', 'stress'): (0.328824, 0.749783, 2432.0, 11520.0, 1.3215)}
+D PROMISING on synthetic sparse recovery.
+C Extra iterations and dictionary-based initialization could explain gains. LISTA is established prior art.
+U Unobserved dictionaries, natural activations and matched runtime.
