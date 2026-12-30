@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-609",
+  "title": "AdapterDrop hierarchy",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "13350d4609b7d9bb5a6b42fcbc1c7737e6631e5f",
+  "hypothesis": "Shared rank4 adapter with layer and activity gains stays within .02 NMSE of independent AdapterDrop and beats plain tying by 10% at fewer bytes than independent.",
+  "physical_object": "four frozen residual 16D maps with droppable adapters",
+  "mirror_coordinate": "layer and active-count dependent gains",
+  "logical_multiplicity": "four retained depth budgets",
+  "prior_art_refs": [
+    "PA126"
+  ],
+  "controls": [
+    "drop",
+    "tied",
+    "layer",
+    "mirror",
+    "always",
+    "off"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      609000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      609011,
+      609012,
+      609013
+    ],
+    "locked_before_access": true,
+    "selection": "Shared rank4 teacher with layer gains or stress independent adapters. Target always full. Train Gaussian 1024, Adam .02 500 batches128 cycling 1..4 upper adapters, always control fits all. Test 512 new inputs per budget. Median 7 warm batches. Equal mean across budgets."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 frozen weights, adapters and all gain codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Residual MLP mechanism only. No language model claim."
+  ]
+}
