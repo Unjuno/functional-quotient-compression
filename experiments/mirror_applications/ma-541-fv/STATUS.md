@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-541
+H Rank4 function vectors selected by schedule retain >=95% final accuracy within .01 of learned full vectors on unseen pairs and save bytes, with >=90% on order-sensitive pairs.
+T [541011, 541012, 541013]. Pair accuracy 0.99512 vs native 0.99479, order-sensitive 0.99516, four steps 0.99056. Payload 23392 vs native 23648 vs table 384 B. Gate wins 3/3. Means (accuracy, order-sensitive, bytes, ms per batch) {('native', 'aligned'): (0.994792, 0.994754, 23648.0, 4.23198), ('native', 'stress'): (0.989583, 0.989782, 23776.0, 8.3032), ('time', 'aligned'): (1.0, 1.0, 23840.0, 4.16692), ('time', 'stress'): (1.0, 1.0, 23968.0, 8.50988), ('mirror', 'aligned'): (0.995117, 0.995157, 23392.0, 4.14706), ('mirror', 'stress'): (0.99056, 0.990486, 23520.0, 8.56429), ('table', 'aligned'): (1.0, 1.0, 384.0, 0.038807), ('table', 'stress'): (1.0, 1.0, 512.0, 0.0651727), ('reverse', 'aligned'): (0.189453, 0.000403551, 23392.0, 4.09891), ('reverse', 'stress'): (0.0634766, 0.000352361, 23520.0, 8.55984)}
+D PROMISING for learned operator storage relative to native.
+C Ordinary low-rank embedding and discrete state passing can explain composition. Exact lookup dominates cost on finite states.
+U Extracted vectors, larger domains and continuous feedback.
