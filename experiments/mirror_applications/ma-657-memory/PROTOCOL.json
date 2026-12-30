@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-657",
+  "title": "Hopfield reservoir of writable Mirror states",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "cc1180a2883906c1d3927452b0925ac04f6e934b",
+  "hypothesis": "Soft recall retains >=95% sessions within .05 relative output RMSE and <=1% catastrophic errors (> .5), at half full bytes.",
+  "physical_object": "shared 8x256 orthonormal decoder",
+  "mirror_coordinate": "writable eight-dimensional code",
+  "logical_multiplicity": "128 session functions",
+  "prior_art_refs": [
+    "PA147",
+    "PA44"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "hard",
+    "oracle",
+    "warm",
+    "half"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      657000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      657011,
+      657012,
+      657013
+    ],
+    "locked_before_access": true,
+    "selection": "Append 128 unit Gaussian 32D keys then overwrite even slots with fresh rank8 maps. Query each with Gaussian .08 noise and 32 probes. Stress duplicates keys in pairs. Softmax beta24, warm beta6, hard top1, oracle slots, half rank4. Median 7 warm reads."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 keys, values and decoder"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known decoder and write addresses."
+  ]
+}
