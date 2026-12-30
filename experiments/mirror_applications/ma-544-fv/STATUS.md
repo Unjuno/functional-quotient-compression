@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-544
+H Two private hidden directions per exception restore pair accuracy within .02 of private vectors and >=.05 above shared at fewer bytes than private.
+T [544011, 544012, 544013]. Pair accuracy rank2 0.94859, shared 0.76644, private 0.90975, output patch 1.00000. Payload 24288 vs private 26592 B. Gate wins 3/3. Means (accuracy, exception, common, bytes, ms per batch) {('shared', 'aligned'): (0.766439, 0.0046858, 1.0, 23520.0, 68.865), ('shared', 'stress'): (0.398641, 0.0146673, 1.0, 23520.0, 68.4587), ('mirror', 'aligned'): (0.948588, 0.781027, 1.0, 24288.0, 71.5599), ('mirror', 'stress'): (0.731771, 0.560499, 1.0, 25440.0, 77.6311), ('dense', 'aligned'): (0.998698, 0.994467, 1.0, 29728.0, 79.6212), ('dense', 'stress'): (0.994792, 0.991469, 1.0, 42144.0, 76.5427), ('private', 'aligned'): (0.909749, 0.62047, 0.998435, 26592.0, 76.8965), ('private', 'stress'): (0.577799, 0.345795, 0.941197, 26592.0, 74.246), ('lookup', 'aligned'): (1.0, 1.0, 1.0, 640.0, 0.153226), ('lookup', 'stress'): (1.0, 1.0, 1.0, 640.0, 0.181757), ('patch', 'aligned'): (1.0, 1.0, 1.0, 23648.0, 78.256), ('patch', 'stress'): (1.0, 1.0, 1.0, 23904.0, 74.8872)}
+D PROMISING relative to private and shared embeddings on synthetic permutations.
+C The exception mask supplies explicit state conditioning. Output patching and lookup avoid learning hidden corrections.
+U Unknown exception positions, continuous outputs and larger tasks.
