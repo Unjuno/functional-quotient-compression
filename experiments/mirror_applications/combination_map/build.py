@@ -16,11 +16,17 @@ for item in csv.DictReader((root / "COMBINATION_LEDGER.csv").open()):
         rows = [
             r for r in rows if r["mode"] not in ("full", "widepair@4", "wideprex@4")
         ]
+    if item["id"] == "C29":
+        rows = [
+            r
+            for r in rows
+            if r["mode"] in ("joint", "widepair@4-group", "widepair@4-batch")
+        ]
     key = "mae" if "mae" in rows[0] else "nll"
     summary = []
     for m in sorted({r["mode"] for r in rows}):
         s = [r for r in rows if r["mode"] == m]
-        if item["id"] in ("C25", "C26", "C27", "C28"):
+        if item["id"] in ("C25", "C26", "C27", "C28", "C29"):
             s.sort(key=lambda r: r["seed"])
             assert [r["seed"] for r in s] == json.loads(
                 (d / "PROTOCOL.json").read_text()
@@ -29,7 +35,9 @@ for item in csv.DictReader((root / "COMBINATION_LEDGER.csv").open()):
             s.sort(key=lambda r: r["seed"])
             assert [r["seed"] for r in s] == [11, 12, 13, 21, 22, 23, 31, 32, 33]
         else:
-            assert len(s) == (6 if item["id"] in ("C25", "C26", "C27", "C28") else 3)
+            assert len(s) == (
+                6 if item["id"] in ("C25", "C26", "C27", "C28", "C29") else 3
+            )
         summary.append(
             dict(
                 m=m,
