@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-868 · PROMISING · 2026-12-29
+
+MA-868 PROMISING Dynamic coalition topology intervention screen.
+
+Synthetic mesh only. [Report](../../experiments/mirror_applications/ma-868-mesh/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-868-mesh/VERIFICATION.json)
+
 ### MA-863 · FAIL · 2026-12-29
 
 MA-863 FAIL Task switching on a path intervention screen.

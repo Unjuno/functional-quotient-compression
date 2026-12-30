@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-863
+## Current handoff — 2026-12-29, MA-868
+
+MA-868 PROMISING Dynamic coalition topology intervention screen. Synthetic mesh only.
+
+MA-870 shared protocol + private agent exceptions.
+
+## Previous handoff — 2026-12-29, MA-863
 
 MA-863 FAIL Task switching on a path intervention screen. Synthetic switch only.
 
