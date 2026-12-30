@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-439
+## Current handoff — 2026-12-29, MA-440
+
+MA-440 PROMISING Continual SSM skill codes SSM screen. Synthetic continual SSM only.
+
+MA-441 state-space address memory for Mirror codes.
+
+## Previous handoff — 2026-12-29, MA-439
 
 MA-439 PROMISING Packet plan state-space decoder SSM screen. Synthetic binary packet scoring only.
 
