@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-739
+## Current handoff — 2026-12-29, MA-745
+
+MA-745 PROMISING Relation conditioned attention intervention screen. Synthetic graph only.
+
+MA-747 schema/domain Mirror coordinate over one graph model.
+
+## Previous handoff — 2026-12-29, MA-739
 
 MA-739 FAIL Spectral quantization gauges intervention screen. Synthetic operator only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-745 · PROMISING · 2026-12-29
+
+MA-745 PROMISING Relation conditioned attention intervention screen.
+
+Synthetic graph only. [Report](../../experiments/mirror_applications/ma-745-graph/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-745-graph/VERIFICATION.json)
+
 ### MA-739 · FAIL · 2026-12-29
 
 MA-739 FAIL Spectral quantization gauges intervention screen.
