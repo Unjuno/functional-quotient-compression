@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-619 · PROMISING · 2026-12-29
+
+MA-619 PROMISING Product key routing intervention screen.
+
+Synthetic function lookup only. [Report](../../experiments/mirror_applications/ma-619-modules/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-619-modules/VERIFICATION.json)
+
 ### MA-615 · PROMISING · 2026-12-29
 
 MA-615 PROMISING Compressed module paths intervention screen.
