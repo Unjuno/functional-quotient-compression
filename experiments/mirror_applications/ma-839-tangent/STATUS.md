@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-839
+H Rank four additive layer/task tangent reconstruction on unseen pairs has relative delta error <.3, beats random by .15 and saves 40% total vs dense.
+T [839011, 839012, 839013]. Missing delta error 0.23281 vs random 0.96789, task 0.24469, stress 0.73084. Output error 0.087098, linear residual 0.10999. Payload 2976 vs full 20096 B. Gate wins 3/3. Means (error, output, linear, bytes, MAC, seconds) {('full', 'aligned'): (0.0, 0.0, 0.1099864, 20096.0, 1179648.0, 0.0002511923), ('full', 'stress'): (0.0, 0.0, 0.05102227, 20096.0, 1179648.0, 0.000235399), ('mirror', 'aligned'): (0.232812, 0.08709751, 0.1099864, 2976.0, 1198080.0, 0.000353436), ('mirror', 'stress'): (0.7308423, 0.7023258, 0.05102227, 2976.0, 1198080.0, 0.0002942), ('random', 'aligned'): (0.9678866, 0.9681501, 0.1099864, 2976.0, 1198080.0, 0.000293904), ('random', 'stress'): (0.9678087, 0.966717, 0.05102227, 2976.0, 1198080.0, 0.0002793687), ('add', 'aligned'): (0.2515428, 0.07448994, 0.1099864, 6272.0, 1179648.0, 0.0002589577), ('add', 'stress'): (0.2886294, 0.08643536, 0.05102227, 6272.0, 1179648.0, 0.0002538157), ('task', 'aligned'): (0.2446888, 0.07837472, 0.1099864, 4736.0, 1179648.0, 0.0003475993), ('task', 'stress'): (0.2723099, 0.08471938, 0.05102227, 4736.0, 1179648.0, 0.0002561933), ('base', 'aligned'): (1.0, 1.0, 0.1099864, 1664.0, 1179648.0, 0.0003086527), ('base', 'stress'): (1.0, 1.0, 0.05102227, 1664.0, 1179648.0, 0.0002274653)}
+D PROMISING for synthetic delta recovery.
+C Shared teacher perturbations favor task pooling and ordinary PCA. No evidence for unique View capacity.
+U Pretrained models, independent private residual budget and downstream task quality.
