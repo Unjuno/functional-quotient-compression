@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-537",
+  "title": "LISTA-like atom routing",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ae977d512851426b95e5f8b961efa8795a6daaea",
+  "hypothesis": "Three tied LISTA steps cut decoded NMSE 10% vs best one-step, softmax and MLP at no more bytes than MLP.",
+  "physical_object": "fixed 24 atom context and intervention dictionaries",
+  "mirror_coordinate": "input dependent sparse program",
+  "logical_multiplicity": "three nonnegative active atoms per context",
+  "prior_art_refs": [
+    "PA93",
+    "PA102",
+    "PA103"
+  ],
+  "controls": [
+    "linear",
+    "softmax",
+    "mlp",
+    "mirror",
+    "untied",
+    "ista"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      537000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      537011,
+      537012,
+      537013
+    ],
+    "locked_before_access": true,
+    "selection": "12D noisy Gaussian mixture of 3 distinct unit atoms with uniform .5 to 1.5 gains, noise .03 or .25 stress. Decode via second 12D unit dictionary. Train 2048 examples Adam .003 600 steps batch128 output MSE only, test 1024. ReLU top3 final all, softmax top3 with learned mass. MLP width32. ISTA 20 steps. Median 7 warm loaded batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header plus FP32 output dictionary and router weights, input dictionary only for ISTA"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no mean improvement or more bytes than MLP else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic sparse recovery. Compute premium reported separately."
+  ]
+}
