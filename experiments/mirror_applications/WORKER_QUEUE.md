@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-839
+## Current handoff — 2026-12-29, MA-849
+
+MA-849 FAIL Context dependent plasticity intervention screen. Synthetic plastic only.
+
+MA-850 plastic logical experts from one physical expert.
+
+## Previous handoff — 2026-12-29, MA-839
 
 MA-839 PROMISING Layer task tangent compression intervention screen. Synthetic tangent only.
 

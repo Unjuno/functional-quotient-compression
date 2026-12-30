@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-849 · FAIL · 2026-12-29
+
+MA-849 FAIL Context dependent plasticity intervention screen.
+
+Synthetic plastic only. [Report](../../experiments/mirror_applications/ma-849-plastic/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-849-plastic/VERIFICATION.json)
+
 ### MA-839 · PROMISING · 2026-12-29
 
 MA-839 PROMISING Layer task tangent compression intervention screen.
