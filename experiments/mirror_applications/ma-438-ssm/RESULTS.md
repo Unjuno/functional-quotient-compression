@@ -1,0 +1,6 @@
+# MA-438
+H Four band gains achieve tail NRMSE below .02 and within .01 of independent at <=60% of shared-pole full-readout bytes and beat scalar and interleaved.
+T [438011, 438012, 438013]. Tail NRMSE 0.001984 vs full 0.006161, interleaved 0.925992. Stress 0.929811 vs full 0.005283. 512 vs full 1408 B. Gate wins 3/3. Means (tail and spectral errors, bytes, ms per bank) {('scalar', 'aligned'): (0.9300731, 0.789779, 416, 2.260103), ('scalar', 'stress'): (0.9875896, 0.9011456, 416, 2.0091937), ('interleaved', 'aligned'): (0.9259916, 0.7887018, 512, 2.176695), ('interleaved', 'stress'): (0.9272289, 0.802372, 512, 2.0570757), ('full', 'aligned'): (0.0061614, 0.0060304, 1408, 2.1555957), ('full', 'stress'): (0.005283, 0.0052139, 1408, 2.043177), ('independent', 'aligned'): (0.0061614, 0.0060304, 3200, 18.0722003), ('independent', 'stress'): (0.005283, 0.0052139, 3200, 18.031663), ('mirror', 'aligned'): (0.0019841, 0.0019448, 512, 2.0264627), ('mirror', 'stress'): (0.9298113, 0.7816766, 512, 2.0620377)}
+D PROMISING on CPU for matched structure only.
+C Ordinary grouped readouts average noise under a correctly specified partition. Equal bytes with interleaving isolate the grouping effect.
+U Learned poles, imperfect grouping and natural sequences.
