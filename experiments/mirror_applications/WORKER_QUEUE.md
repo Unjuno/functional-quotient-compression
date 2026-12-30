@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-923
+## Current handoff — 2026-12-29, MA-934
+
+MA-934 FAIL Shared MLP with paired bridges intervention screen. Character MLP only.
+
+MA-935 StitchLLM program graph as Mirror composition code.
+
+## Previous handoff — 2026-12-29, MA-923
 
 MA-923 FAIL Adaptive flow solver intervention screen. Digit flow only.
 

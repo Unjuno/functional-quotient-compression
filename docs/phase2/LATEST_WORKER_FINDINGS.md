@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-934 · FAIL · 2026-12-29
+
+MA-934 FAIL Shared MLP with paired bridges intervention screen.
+
+Character MLP only. [Report](../../experiments/mirror_applications/ma-934-pool/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-934-pool/VERIFICATION.json)
+
 ### MA-923 · FAIL · 2026-12-29
 
 MA-923 FAIL Adaptive flow solver intervention screen.
