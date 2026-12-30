@@ -1,0 +1,24 @@
+{
+  "experiment_id": "C22",
+  "parents": [
+    "C21"
+  ],
+  "development": [
+    1410000
+  ],
+  "fresh": [
+    1410011,
+    1410012,
+    1410013
+  ],
+  "controls": [
+    "joint",
+    "widepair",
+    "wideprex",
+    "full"
+  ],
+  "hypothesis": "Both routed codes with 256 history beat joint and validation-selected history logit correction by .002 macro NLL each, trail oracle by <=.003 and add <=450 bytes over joint.",
+  "gate": "PROMISING on mean and >=2/3 seeds else FAIL",
+  "training": "C20 unchanged training except no shuffled branch. Test 256 windows per text with strictly preceding 256-byte history. Compare last 32 and 256 history bytes using Laplace-smoothed training batch counts, signed int8 log probabilities at scale 1/8. Route once per window, grouped CPU dispatch. No tuning. Same selector for separate models. For joint add selected domain log unigram minus average log unigram to logits. Pick multiplier from 0,.125,.25,.5,1 by macro validation NLL on 128 windows per book with 256 prefix, independent validation RNG. Store FP32 multiplier. Development trains only.",
+  "metrics": "Mean of three test NLLs and 31-call median CPU batch times, fit wall seconds, serialized bytes including domain table. FP32 compute."
+}
