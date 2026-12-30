@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-814",
+  "title": "Online motor code adaptation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "0ccdecd39724262608646f61860ec2fc99acf79f",
+  "hypothesis": "Four adaptive coefficients halve cumulative tracking loss vs dense normalized LMS, use <=25% mutable bytes and restore baseline exactly on reset.",
+  "physical_object": "identity 16D motor command plus four matrix corrections",
+  "mirror_coordinate": "online residual coefficients",
+  "logical_multiplicity": "64 transient environments",
+  "prior_art_refs": [
+    "PA216",
+    "PA144"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "random",
+    "frozen",
+    "diag",
+    "oracle"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      814000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      814011,
+      814012,
+      814013
+    ],
+    "locked_before_access": true,
+    "selection": "64 parallel environments, 32 Gaussian commands, realized action is policy plus command-dependent disturbance. Rank4 matrix span or independent disturbance. Online normalized LMS step .8 with .01 stabilizer. No observation noise. Loss mean squared action discrepancy. First step below 10% initial mean loss. Test clean return with state retained and reset. Median 7 rollouts."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 shared basis and separate serialized mutable state across environments"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Simulated one-step command tracking only."
+  ]
+}
