@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-839",
+  "title": "Layer task tangent compression",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "01a444e23f3ef6c0b5c74290409ab867cce7b385",
+  "hypothesis": "Rank four additive layer/task tangent reconstruction on unseen pairs has relative delta error <.3, beats random by .15 and saves 40% total vs dense.",
+  "physical_object": "six residual tanh layers width 8",
+  "mirror_coordinate": "SVD layer plus task coordinates",
+  "logical_multiplicity": "12 task adaptations across six layers",
+  "prior_art_refs": [
+    "PA226",
+    "PA33"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "random",
+    "add",
+    "task",
+    "base"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      839000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      839011,
+      839012,
+      839013
+    ],
+    "locked_before_access": true,
+    "selection": "Fine tune all layers on 128 Gaussian examples per task, 50 SGD steps lr 1 summed task MSE. Teacher adds shared across depth rank four task family or independent per-layer noise stress SD .08. Hide layer+task mod3 zero from fits. SVD and random projection of seen deltas then additive OLS. Test 256 new examples per task, first-order residual vs full tuned change. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 base, basis and codes or deltas"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic residual regression only."
+  ]
+}
