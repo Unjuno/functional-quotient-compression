@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-766 · FAIL · 2026-12-29
+
+MA-766 FAIL Damage-regime recovery intervention screen.
+
+Synthetic NCA only. [Report](../../experiments/mirror_applications/ma-766-nca/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-766-nca/VERIFICATION.json)
+
 ### MA-763 · PROMISING · 2026-12-29
 
 MA-763 PROMISING Task and role NCA modulation intervention screen.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-763
+## Current handoff — 2026-12-29, MA-766
+
+MA-766 FAIL Damage-regime recovery intervention screen. Synthetic NCA only.
+
+MA-768 superposed NCA goal/rule code memory.
+
+## Previous handoff — 2026-12-29, MA-763
 
 MA-763 PROMISING Task and role NCA modulation intervention screen. Synthetic NCA only.
 
