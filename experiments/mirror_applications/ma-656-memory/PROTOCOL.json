@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-656",
+  "title": "Product-key Mirror program memory",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7b4c4c33c93a26cf3ab0a9c4f7105f6ad8abf519",
+  "hypothesis": "Product keys plus rank8 program codes recover >=95% programs at relative output RMSE <=.05 with <=25% product-full bytes and <=10% flat lookup MAC.",
+  "physical_object": "shared program basis mapping 16 inputs to 16 outputs",
+  "mirror_coordinate": "product retrieved rank8 code",
+  "logical_multiplicity": "256 tested linear programs",
+  "prior_art_refs": [
+    "PA134",
+    "PA43"
+  ],
+  "controls": [
+    "flat",
+    "full",
+    "mirror",
+    "half",
+    "flatcode",
+    "add"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      656000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      656011,
+      656012,
+      656013
+    ],
+    "locked_before_access": true,
+    "selection": "16x16 keys of two 16D unit vectors. One query per program with .07 Gaussian key noise, 32 Gaussian input probes each. Rank8 or independent Gaussian programs. Truncated SVD rank8 or 4. Additive row plus column control. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 keys, program values or codes plus basis"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Supplied program matrices. One noisy route per program."
+  ]
+}
