@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-514",
+  "title": "Validation pruning of activation atoms",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "2d2d4436236220273398025fcabc053090dcaedd",
+  "hypothesis": "Validation pruning 24 to 6 atoms beats random and small by 5% NLL, with Jaccard >=.6 between validation sets and fewer total bytes than full.",
+  "physical_object": "frozen nanoGPT 1 layer width24 context8 heads2 vocab16",
+  "mirror_coordinate": "task weights on learned rank-one activation residuals",
+  "logical_multiplicity": "eight task rules",
+  "prior_art_refs": [
+    "PA96",
+    "PA98"
+  ],
+  "controls": [
+    "full",
+    "random",
+    "small",
+    "mirror",
+    "energy"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      514000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      514011,
+      514012,
+      514013
+    ],
+    "locked_before_access": true,
+    "selection": "Pretrain cyclic +1 200 batches32 Adam .005. Eight shifts 2..9 or stress independent permutations. Random 8-token prefixes 128 train, two validation sets of 64, audit 256. Train Adam .03 80 steps then choose six by leave-one-out NLL increase on first validation; second set only stability. Energy by mean squared contribution. Refit 40 steps reset optimizer all controls including small from start. Median 11 warm loaded predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch frozen state and config",
+      "FP32 retained factors and codes only"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no improvement vs small or random or no savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic task adaptation only. Equal updates not compute."
+  ]
+}
