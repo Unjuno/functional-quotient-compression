@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-720",
+  "title": "Reversible capability merging",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6cb86d87daa1bab4ac1d8633e32c05d0868b1134",
+  "hypothesis": "Rank4 immutable code reconstruction achieves active relative output RMSE <=.01, zero reset drift and <=40% full bytes.",
+  "physical_object": "32x32 base plus joint SVD task dictionary",
+  "mirror_coordinate": "signed task coefficients and binary active mask",
+  "logical_multiplicity": "24 toggled capabilities",
+  "prior_art_refs": [
+    "PA180",
+    "PA37",
+    "PA26"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "half",
+    "increment",
+    "codeadd",
+    "unaligned"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      720000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      720011,
+      720012,
+      720013
+    ],
+    "locked_before_access": true,
+    "selection": "24 random rank4-span or independent Gaussian deltas scale .2 with supplied row permutations. 128 cycles add six distinct tasks then remove in random order. Audit peak active set and reset on 64 probes every cycle. FP32 incremental weights and codes, rank2 and unaligned controls. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 base, deltas or SVD factors, active mask and incremental state if used"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known alignments."
+  ]
+}
