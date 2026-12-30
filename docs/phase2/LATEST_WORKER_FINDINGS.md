@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-675 · FAIL · 2026-12-29
+
+MA-675 FAIL Signed LoRA code arithmetic intervention screen.
+
+Synthetic LoRA only. [Report](../../experiments/mirror_applications/ma-675-lora/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-675-lora/VERIFICATION.json)
+
 ### MA-668 · PROMISING · 2026-12-29
 
 MA-668 PROMISING Implicit filter quantization gauge View intervention screen.

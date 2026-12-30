@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-668
+## Current handoff — 2026-12-29, MA-675
+
+MA-675 FAIL Signed LoRA code arithmetic intervention screen. Synthetic LoRA only.
+
+MA-678 LoRA composition router distilled to Mirror code.
+
+## Previous handoff — 2026-12-29, MA-668
 
 MA-668 PROMISING Implicit filter quantization gauge View intervention screen. Synthetic SSM only.
 
