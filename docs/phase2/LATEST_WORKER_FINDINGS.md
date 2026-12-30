@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-509 · FAIL · 2026-12-29
+
+MA-509 FAIL Matched contrast steering intervention screen.
+
+Synthetic nanoGPT steering only. [Report](../../experiments/mirror_applications/ma-509-reft/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-509-reft/VERIFICATION.json)
+
 ### MA-507 · FAIL · 2026-12-29
 
 MA-507 FAIL Butterfly representation intervention intervention screen.

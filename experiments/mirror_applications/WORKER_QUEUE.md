@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-507
+## Current handoff — 2026-12-29, MA-509
+
+MA-509 FAIL Matched contrast steering intervention screen. Synthetic nanoGPT steering only.
+
+MA-512 layer-shared steering basis and depth Mirror code.
+
+## Previous handoff — 2026-12-29, MA-507
 
 MA-507 FAIL Butterfly representation intervention intervention screen. Synthetic nanoGPT butterfly only.
 
