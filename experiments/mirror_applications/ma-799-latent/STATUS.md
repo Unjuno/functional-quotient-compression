@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-799
+H Four directions discovered by finite perturbations retain causal output effects with relative RMSE <=.25 and >=20% lower error than activation PCA at clean accuracy >=.85.
+T [799011, 799012, 799013]. Effect error 0.51607, PCA 0.61751, weight 0.4527. Accuracy 0.97347. Large perturbations 0.70702. Gate wins 0/3. Means (effect error, clean accuracy, decision disagreement, bytes, basis bytes, seconds) {('full', 'aligned'): (0.0, 0.9734701, 0.0, 5376.0, 0.0, 0.000129075), ('full', 'stress'): (0.0, 0.9734701, 0.0, 5376.0, 0.0, 0.0001223963), ('mirror', 'aligned'): (0.5160741, 0.9734701, 0.0004882812, 6016.0, 640.0, 0.0001346143), ('mirror', 'stress'): (0.7070169, 0.9734701, 0.06591797, 6016.0, 640.0, 0.0001305813), ('pca', 'aligned'): (0.6175127, 0.9734701, 0.0006510417, 6016.0, 640.0, 0.0001334623), ('pca', 'stress'): (0.7371908, 0.9734701, 0.07080078, 6016.0, 640.0, 0.0001438313), ('random', 'aligned'): (1.000822, 0.9734701, 0.001302083, 6016.0, 640.0, 0.000137189), ('random', 'stress'): (0.9748469, 0.9734701, 0.09521484, 6016.0, 640.0, 0.0001411023), ('half', 'aligned'): (0.7993542, 0.9734701, 0.0009765625, 5760.0, 384.0, 0.0001334853), ('half', 'stress'): (0.8656598, 0.9734701, 0.07958984, 5760.0, 384.0, 0.0001330503), ('weight', 'aligned'): (0.4527046, 0.9734701, 0.0009765625, 6016.0, 640.0, 0.0001537923), ('weight', 'stress'): (0.4724516, 0.9734701, 0.03792318, 6016.0, 640.0, 0.00014514)}
+D FAIL for local intervention recovery.
+C Dominant Jacobian directions need not be independently interpretable components.
+U Reuse across tasks and nonlocal perturbations.
