@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-727",
+  "title": "Snapshot trajectory compression",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "2e009a2d4516024b843629fb3033aed1d1e3e6dc",
+  "hypothesis": "Rank4 checkpoint coordinates halve bytes while retaining snapshot NLL within .01 and centered trajectory relative error <=.35.",
+  "physical_object": "16-32-6 tanh classifier trajectory",
+  "mirror_coordinate": "four PCA coordinates per cycle",
+  "logical_multiplicity": "16 snapshots",
+  "prior_art_refs": [
+    "PA185"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "half",
+    "swa",
+    "swag",
+    "last"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      727000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      727011,
+      727012,
+      727013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian nonlinear six-class teacher. 2048 training, 1024 test, stress 40 percent random train labels. SGD momentum .9 batch64 cosine .08 to zero 32 updates per cycle 16 cycles. Compare PCA rank4/2, SWA, diagonal plus low rank SWAG and last. Median 7 warm inference calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 snapshots or mean, factors, scores or SWAG deviations and standard deviations. Fixed sampling seed 727."
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic nonlinear classification only."
+  ]
+}
