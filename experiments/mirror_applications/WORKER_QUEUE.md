@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-584
+## Current handoff — 2026-12-29, MA-587
+
+MA-587 PROMISING Task-conditioned MLA reconstruction intervention screen. Synthetic attention KV only.
+
+MA-588 MLA reconstruction learn-many-prune.
+
+## Previous handoff — 2026-12-29, MA-584
 
 MA-584 FAIL Adaptive latent rank and reconstruction intervention screen. Synthetic attention KV only.
 
