@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-1069
+H Two gain views on one history improve mean nDCG@10 by .003 vs common readout while within .003 of private heads and using less state than dual encoders.
+T [1069011, 1069012, 1069013]. Mean nDCG 0.018289 vs common 0.018226, heads 0.018685, bias 0.018755. Retention 1360 vs dual 2640 B. Gate wins 0/3. Means (nDCG, HR, AUC, users, model B, retention B, P99 seconds), aligned next rated, stress next liked {('mirror', 'aligned'): (0.01652694, 0.03528115, 0.7699989, 907.0, 113216.0, 1360.0, 0.001065021), ('mirror', 'stress'): (0.02005047, 0.04226387, 0.7938146, 907.0, 113216.0, 1360.0, 0.001065021), ('common', 'aligned'): (0.01593985, 0.03454612, 0.7694052, 907.0, 113088.0, 1360.0, 0.0006740337), ('common', 'stress'): (0.020513, 0.04226387, 0.7920136, 907.0, 113088.0, 1360.0, 0.0006740337), ('heads', 'aligned'): (0.01709239, 0.03454612, 0.7740871, 907.0, 115136.0, 1360.0, 0.0007452687), ('heads', 'stress'): (0.0202774, 0.04410143, 0.8024638, 907.0, 115136.0, 1360.0, 0.0007452687), ('dual', 'aligned'): (0.01322872, 0.02829842, 0.7668055, 907.0, 117440.0, 2640.0, 0.001811645), ('dual', 'stress'): (0.02190509, 0.04557148, 0.7938831, 907.0, 117440.0, 2640.0, 0.001811645), ('bias', 'aligned'): (0.01629676, 0.03417861, 0.7790158, 907.0, 113216.0, 1360.0, 0.0007412407), ('bias', 'stress'): (0.02121261, 0.04336641, 0.8056927, 907.0, 113216.0, 1360.0, 0.0007412407), ('last', 'aligned'): (0.004583148, 0.01176038, 0.5959277, 907.0, 113088.0, 1360.0, 0.0008564907), ('last', 'stress'): (0.004844704, 0.01286292, 0.608699, 907.0, 113088.0, 1360.0, 0.0008564907)}
+D FAIL for two MovieLens objectives.
+C The targets often coincide and shared history may already capture most of the signal.
+U Native HSTU throughput, timestamp conditioning and incremental cache reuse.
