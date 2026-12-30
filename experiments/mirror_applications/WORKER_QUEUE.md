@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-609
+## Current handoff — 2026-12-29, MA-615
+
+MA-615 PROMISING Compressed module paths intervention screen. Synthetic module paths only.
+
+MA-619 product-key routing of Mirror functions.
+
+## Previous handoff — 2026-12-29, MA-609
 
 MA-609 PROMISING AdapterDrop hierarchy intervention screen. Synthetic residual adapters only.
 
