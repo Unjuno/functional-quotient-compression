@@ -50,7 +50,8 @@ const findings=[
 '群内で比較。識別スコア差の小さい下位25%で混合補正によるNLL改善はAで0.00250、Bで0.00021。AはC33、BはC34と同じ作品群です。',
 '補正強度0.5、温度4に固定した場合、混合の平均NLL改善はAで0.000060、Bで0.000455でした。',
 '確信度に応じて補正を弱める対照と比較。混合の改善はAで0.000460、Bで0.000042と基準未達でした。',
-'6作品の補正を個別に持つと3組にまとめた場合より平均NLLは0.001924低下。改善は3作品で、354バイト増えました。']
+'6作品の補正を個別に持つと3組にまとめた場合より平均NLLは0.001924低下。改善は3作品で、354バイト増えました。',
+'同じ13,448バイトで6作品別の4ビット補正は3組の8ビット補正より平均NLLが0.001739低下。改善はシェイクスピアに集中しました。']
 const $=s=>document.querySelector(s)
 let idx=data.length-1
 function update(){
@@ -63,6 +64,12 @@ function update(){
    const gains=diff('widepair@4-batch'),offsets=diff('wideprex@4-batch')
    const cell=x=>'<td style="background:'+(x>=.002?'#d9f3ed':x<0?'#fce7d6':'#f5f7f6')+'">'+(x>0?'+':'')+x.toFixed(5)+'</td>'
    grid.innerHTML='<b>出力補正のみと比べたNLLの改善量</b><p>緑は0.002以上の改善、橙は悪化。色は品質だけを示します。</p><div class="scroll"><table><thead><tr><th>シード順</th><th>ゲイン</th><th>入力ベクトル</th></tr></thead><tbody id="paired">'+gains.map((v,i)=>'<tr><th>'+(i+1)+'</th>'+cell(v)+cell(offsets[i])+'</tr>').join('')+'</tbody></table></div>'
+ }
+ if(a.rows[0].books.length){
+   const ref=a.rows.find(r=>r.m==='pooled3')
+   const target=a.rows.find(r=>r.m==='q4six')||a.rows.find(r=>r.m==='soft6')
+   const names=['フランケンシュタイン','ホームズ','白鯨','アリス','高慢と偏見','シェイクスピア']
+   grid.innerHTML='<b>作品ごとのNLL改善量</b><p>3組にまとめた補正と '+target.m+' を比較。正の値は作品別の補正が優位です。</p><div class="scroll"><table><tbody id="books">'+ref.books.map((v,i)=>{const x=v-target.books[i];return '<tr><th>'+names[i]+'</th><td style="background:'+(x>0?'#d9f3ed':'#fce7d6')+'">'+(x>0?'+':'')+x.toFixed(6)+'</td></tr>'}).join('')+'</tbody></table></div>'
  }
  if(a.rows.some(r=>r.m.startsWith('A-'))){
    const suffix=a.id==='C36'?'-fixed':''

@@ -43,6 +43,9 @@ for item in csv.DictReader((root / "COMBINATION_LEDGER.csv").open()):
                 e=statistics.mean(r[key] for r in s),
                 t=1000 * statistics.mean(r["eval_s"] for r in s),
                 per=[r[key] for r in s],
+                books=[statistics.mean(r["book" + str(i)] for r in s) for i in range(6)]
+                if "book5" in s[0]
+                else [],
             )
         )
     for a in summary:
