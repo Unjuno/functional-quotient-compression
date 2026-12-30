@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-659
+## Current handoff — 2026-12-29, MA-662
+
+MA-662 PROMISING Mamba domain View of state dynamics intervention screen. Synthetic SSM only.
+
+MA-666 Hyena shared filter atoms + Mirror composition.
+
+## Previous handoff — 2026-12-29, MA-659
 
 MA-659 PROMISING Surprise-gated Mirror state allocation intervention screen. Synthetic memory only.
 
