@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-441 · FAIL · 2026-12-29
+
+MA-441 FAIL Persistent address state SSM screen.
+
+Synthetic address retention only. [Report](../../experiments/mirror_applications/ma-441-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-441-ssm/VERIFICATION.json)
+
 ### MA-440 · PROMISING · 2026-12-29
 
 MA-440 PROMISING Continual SSM skill codes SSM screen.

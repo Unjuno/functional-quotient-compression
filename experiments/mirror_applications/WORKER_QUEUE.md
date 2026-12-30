@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-440
+## Current handoff — 2026-12-29, MA-441
+
+MA-441 FAIL Persistent address state SSM screen. Synthetic address retention only.
+
+MA-443 MAML-generated Mirror code initialization.
+
+## Previous handoff — 2026-12-29, MA-440
 
 MA-440 PROMISING Continual SSM skill codes SSM screen. Synthetic continual SSM only.
 
