@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-782 · PROMISING · 2026-12-29
+
+MA-782 PROMISING Layer by expert router compression intervention screen.
+
+Synthetic expert routing only. [Report](../../experiments/mirror_applications/ma-782-moe/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-782-moe/VERIFICATION.json)
+
 ### MA-779 · PROMISING · 2026-12-29
 
 MA-779 PROMISING Reversible task switching intervention screen.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-779
+## Current handoff — 2026-12-29, MA-782
+
+MA-782 PROMISING Layer by expert router compression intervention screen. Synthetic expert routing only.
+
+MA-793 one physical expert + routing-free dynamic Mirror views.
+
+## Previous handoff — 2026-12-29, MA-779
 
 MA-779 PROMISING Reversible task switching intervention screen. Synthetic channel mixing only.
 
