@@ -10,6 +10,8 @@ for item in csv.DictReader((root / "COMBINATION_LEDGER.csv").open()):
         assert hashlib.sha256((d / f).read_bytes()).hexdigest() == h, (d, f)
     assert v["decision"] == item["decision"]
     rows = json.loads((d / "runs/fresh.json").read_text())
+    if item["id"] == "C08":
+        rows = [r for r in rows if r["step"] == 600]
     key = "mae" if "mae" in rows[0] else "nll"
     summary = []
     for m in sorted({r["mode"] for r in rows}):

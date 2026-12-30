@@ -1,19 +1,38 @@
 {
-  "experiment_id": "MA-XXX",
-  "commit": "<sha>",
-  "tests": {
-    "command": "<command>",
-    "passed": null,
-    "failed": null
+  "decision": "FAIL",
+  "freeze": "86258963e3ce9043f240ae2b928aa65aec6243cf",
+  "reload_checks": 54,
+  "gate_wins": 0,
+  "front": {
+    "50": [
+      "tie",
+      "gain",
+      "untied",
+      "single"
+    ],
+    "200": [
+      "tie",
+      "untied",
+      "single"
+    ],
+    "600": [
+      "tie",
+      "gain",
+      "rank1",
+      "untied",
+      "single"
+    ]
   },
-  "serialization": {
-    "roundtrip_checked": false,
-    "byte_exact": false
-  },
-  "metric_replay": {
-    "checked": false,
-    "max_difference": null
-  },
-  "fresh_split_integrity_checked": false,
-  "notes": []
+  "sha256": {
+    "PROTOCOL.json": "e8bd1d85eae334b97b1f5590ba8f71ae2710f9ba7a988fb79a994ff757aa44e4",
+    "RESULTS_CORE.csv": "50187263404349220da0b52c2479a627a914655f2e4aeff64acb0bbf53c66a0b",
+    "source/run.py": "a3d87b4962bf27a0e5c428a0db37c0bee319b839b4a300bd112e1b246698d70b",
+    "source/check.py": "ee8a2ddf72a84e3ebfac73d753f586a3089fab1371aa5abe76129163b7821b7a",
+    "source/preflight.py": "5dbada97c69accadbb5cbf519752ab7cf1226edb521a328fb9e31b499efbc8eb",
+    "runs/preflight.json": "1672d83045052f64f6b1d64fc766ce2e69023faa88738524c17afb8af3600239",
+    "tests/test_model.py": "f9714f858af599b44080793cf32af385e2427bbc80381d3362efa5288fff5f7f",
+    "runs/development.json": "30dba94ffade05ddd0bf443a7b3488ac81ac866a10816960c9295c4f663e884a",
+    "runs/fresh.json": "5027d8492887bf942831f545b52d568716a01e08c56fc7a13061ed27314ae55d",
+    "STATUS.md": "f6eb03c28589b690e9ac4027eefe1e441db52f0c4b1218c4449571b8c8fa556e"
+  }
 }
