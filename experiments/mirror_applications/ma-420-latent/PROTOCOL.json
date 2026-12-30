@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-420",
+  "title": "Domain rotary attention",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "83c057403f4d82512d33f1510242ac178148d01b",
+  "hypothesis": "Domain-specific two-band frequency offsets lower length-64 last-query attention NLL by .01 vs fixed RoPE, shared offsets and domain scalar scaling, within .01 of independent domain frequencies at fewer bytes.",
+  "physical_object": "Frozen 16D single head causal attention four domains",
+  "mirror_coordinate": "two additive angular velocities per domain, four adjacent frequencies each",
+  "logical_multiplicity": "four positional rules",
+  "prior_art_refs": [
+    "PA69",
+    "PA105"
+  ],
+  "controls": [
+    "fixed RoPE",
+    "shared per-frequency offsets",
+    "domain scalar scaling",
+    "private per-domain frequencies",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      420000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      420011,
+      420012,
+      420013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs and frozen QK SD .25. Standard base 10000, teacher two band offsets uniform [-.09,.09], stress velocity reverses after position 15. Adam .01 160 steps batch64 length16 last query soft targets. Audit 256 sequences each length 16/32/64/128. Median 21 warm length64 forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including RoPE constants",
+      "FP32 QK and all frequency codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met and beats all three on >=2 seeds",
+  "failure_gate": "FAIL if no improvement vs best simple at 64 or no private savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic attention distribution only, supplied domain, no LM claim."
+  ]
+}
