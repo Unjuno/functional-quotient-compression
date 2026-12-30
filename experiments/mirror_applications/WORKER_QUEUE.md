@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-458
+## Current handoff — 2026-12-29, MA-459
+
+MA-459 PROMISING Adaptive signed program routing routing screen. Synthetic supervised routing only.
+
+MA-460 module-merging after Mirror specialization.
+
+## Previous handoff — 2026-12-29, MA-458
 
 MA-458 FAIL Holographic path address routing screen. Synthetic path binding only.
 

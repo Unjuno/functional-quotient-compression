@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-459 · PROMISING · 2026-12-29
+
+MA-459 PROMISING Adaptive signed program routing routing screen.
+
+Synthetic supervised routing only. [Report](../../experiments/mirror_applications/ma-459-paths/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-459-paths/VERIFICATION.json)
+
 ### MA-458 · FAIL · 2026-12-29
 
 MA-458 FAIL Holographic path address routing screen.
