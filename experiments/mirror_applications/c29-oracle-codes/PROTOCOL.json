@@ -1,0 +1,45 @@
+{
+  "experiment_id": "C29",
+  "parents": [
+    "C28"
+  ],
+  "development": [
+    1480000
+  ],
+  "fresh": [
+    1480011,
+    1480012,
+    1480013,
+    1480014,
+    1480015,
+    1480016
+  ],
+  "controls": [
+    "joint",
+    "widepair"
+  ],
+  "hypothesis": "Correct book gain addresses recover >=.002 macro NLL vs inferred addresses and beat corrected joint by >=.002 with identical gain backbone and output correction.",
+  "gate": "PROMISING on mean and >=4/6 seeds else FAIL. Diagnostic only, known addresses outside unlabeled frontier.",
+  "training": "C28 unchanged except no input vector. Fixed target grids. Only change the hidden gain address to true, either of two cyclic wrong codes or identity. Output correction always uses inferred label. Known label supplied externally. Report micro routing accuracy per book and macro average. Timings use same mixed batches.",
+  "metrics": "NLL, max logit discrepancy, serialized bytes, fit wall seconds, latency median and p95. Primary batch 32.",
+  "books": [
+    [
+      "pg84",
+      "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+      28,
+      7390
+    ],
+    [
+      "pg1661",
+      "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+      27,
+      11959
+    ],
+    [
+      "pg2701",
+      "b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d",
+      27,
+      21980
+    ]
+  ]
+}
