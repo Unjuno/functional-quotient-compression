@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-477",
+  "title": "Product compressed edit keys",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5c50141afc97fe6ebaf2f88a4cb067aade0c5ac5",
+  "hypothesis": "Product key memory saves >=50% key bytes vs FP32 at <=1% false triggers and >=95% correct hits with unchanged edit values.",
+  "physical_object": "256 key-value edits, cosine threshold .8",
+  "mirror_coordinate": "two 4-bit subkey IDs",
+  "logical_multiplicity": "16 by 16 addresses",
+  "prior_art_refs": [
+    "PA90",
+    "PA43"
+  ],
+  "controls": [
+    "full",
+    "half",
+    "int8",
+    "mirror",
+    "flat"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      477000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      477011,
+      477012,
+      477013
+    ],
+    "locked_before_access": true,
+    "selection": "16+16 independent unit Gaussian 32D subkeys, Cartesian concat normalized and perturbed by iid SD .012 or stress .08 then unit normalized. Two 16-center kmeans halves or flat 32 centers, 20 iterations farthest-first. 1024 positive queries cosine .9, 2048 hard negatives cosine .78 to source. Unchanged Gaussian FP32 16D edit values. Median 11 warm reload searches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header and threshold",
+      "serialized keys or centers and byte indices",
+      "all FP32 values"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if false triggers >.01 or recall below .95 or no full savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic cosine edit retrieval only. Fixed threshold, no LM."
+  ]
+}
