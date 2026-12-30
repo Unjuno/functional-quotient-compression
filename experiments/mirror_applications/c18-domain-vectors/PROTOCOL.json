@@ -1,0 +1,26 @@
+{
+  "experiment_id": "C18",
+  "parents": [
+    "C17"
+  ],
+  "development": [
+    1370000
+  ],
+  "fresh": [
+    1370011,
+    1370012,
+    1370013
+  ],
+  "controls": [
+    "joint",
+    "widepair",
+    "wideprex",
+    "widepost",
+    "widerand",
+    "full"
+  ],
+  "hypothesis": "Pair gain beats both 16-channel FFN input and output domain vectors, joint and shuffled gains by .002 macro NLL each, has >=.002 wrong-code penalty per domain, trails full by <=.03 and costs <=40% of full.",
+  "gate": "PROMISING on mean and >=2/3 seeds else FAIL",
+  "training": "As C16, add Tiny Shakespeare as third domain. 500 mixed steps 8 windows/domain then 99 per domain alternating Alice, Pride, Shakespeare. Random gain cycles code indices using a shuffled vector of 33 shifts each of 0,1,2. AdamW .005 zero decay. 80/10/10 split test 256 windows each. Dev train only 4+3. No tuning. Compare correct code with average of both wrong codes. Pre and post vectors add 16 unrestricted channels to FFN input or output per layer respectively.",
+  "metrics": "Mean of two test NLLs and 31-call median CPU batch times, fit wall seconds, serialized bytes including domain table. FP32 compute."
+}
