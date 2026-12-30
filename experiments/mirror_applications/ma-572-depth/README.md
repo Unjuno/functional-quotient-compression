@@ -1,87 +1,9 @@
-# MA-XXX — <short title>
+# MA-572
 
-Status: SCREENING
-Evidence lane: <MECHANISM | LANGUAGE | STORAGE | RUNTIME | CAPACITY>
-Base commit: <sha>
-Doctrine: `docs/phase2/MIRROR_PARAMETER_INTEGRATION_DOCTRINE.md`
-Integration map: `docs/phase2/MIRROR_PARAMETER_INTEGRATION_MATRIX.md`
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/bench.py development and fresh from a scratch copy with CPU PyTorch and NumPy.
 
-## Hypothesis
+Fit all 128 task-symbol transitions, with a learned input lookup held constant through the recurrence. Initial-only models use either four projected coordinates or a full vector. Persistent adds the projected address to the drive on every iteration. Independent duplicates all weights. None has no task cue. MLP applies tanh once to the addressed drive and ignores the noisy initial state. Its convergence fields represent a trivial one-pass output, not evidence of attraction.
 
-H: <one falsifiable sentence>
+Training uses final CE at step 12 plus 0.1 times mean squared state change. Audit stops when every example meets tolerance or at 100. Count success per case from the final update, including failures in the denominator. Report raw final accuracy separately. Clean versus perturbed state proximity measures local retention, not global stability. Identical seeds in both conditions reproduce training. One noise draw per input and level. Timing includes synchronized stopping checks for 128 cases. MAC per case excludes indexing and activation. This is an unrolled equilibrium mechanism probe.
 
-## Mirror insertion
-
-> **Mirror insertion:** this experiment adds `m` to <exact object/interface> so that <claimed logical variation> can be expressed without <targeted physical duplication/cost>.
-
-- Native method before adding `m`:
-- Exact insertion point for `m`:
-- Persistent or dynamic `m`:
-- Mirror resources to sweep (`d_m`, `K`, `rho`, factorization, private residual as applicable):
-- Cheapest ordinary parameter that might provide the same freedom:
-
-## Physical-to-logical claim
-
-- Physical object being shared:
-- Mirror/View coordinate:
-- Claimed logical multiplicity:
-- Why this could save storage:
-- Why it might fail:
-
-## Prior-art delta
-
-Read the registry row and referenced PA items first.
-
-- Closest prior art:
-- What prior art already establishes:
-- Exact Mirror-specific delta tested here:
-- Cheapest simpler control that could explain the result:
-
-## Comparisons
-
-Primary:
-1. ordinary baseline;
-2. existing non-Mirror method being replaced;
-3. byte-near low-rank/gate/shared-basis control;
-4. Mirror candidate;
-5. unrestricted independent-object upper control when practical.
-
-## Gates
-
-### PASS
-<predeclared useful-quality / byte / compute condition>
-
-### FAIL
-<condition that falsifies the hypothesis>
-
-### NOT ESTABLISHED
-<conditions where the run is informative but cannot decide the claim>
-
-## Tuning boundary
-
-Development:
-- worlds/seeds:
-- hyperparameters allowed to change:
-
-Fresh/audit:
-- worlds/seeds:
-- never used for tuning.
-
-## Storage contract
-
-List every paid inference object. Actual serialized payload is authoritative.
-
-## Compute contract
-
-Record tokens/examples, optimizer updates, active-compute proxy, isolated wall-clock, and inference throughput if relevant.
-
-## Results
-
-Do not write conclusions until RESULTS_CORE.csv and VERIFICATION.json exist.
-
-## Decision
-
-FACT:
-INTERPRETATION:
-HYPOTHESIS:
-BOUNDARY:
+Exploratory diagnostic via PYTHONPATH=source python tests/basins.py replays unchanged fits. Across clean mirror runs, 216 of 1136 jointly converged same-symbol task pairs ended within .001 max distance. Clean raw accuracy averaged 53.39% at step 12 and 32.29% at the audit endpoint. Coincident states can also be appropriate when two permutations agree. No change to the gate.
