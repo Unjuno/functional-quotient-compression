@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-439 · PROMISING · 2026-12-29
+
+MA-439 PROMISING Packet plan state-space decoder SSM screen.
+
+Synthetic binary packet scoring only. [Report](../../experiments/mirror_applications/ma-439-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-439-ssm/VERIFICATION.json)
+
 ### MA-438 · PROMISING · 2026-12-29
 
 MA-438 PROMISING Frequency-band S4D views SSM screen.

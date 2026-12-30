@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-438
+## Current handoff — 2026-12-29, MA-439
+
+MA-439 PROMISING Packet plan state-space decoder SSM screen. Synthetic binary packet scoring only.
+
+MA-440 continual SSM skill codes.
+
+## Previous handoff — 2026-12-29, MA-438
 
 MA-438 PROMISING Frequency-band S4D views SSM screen. Synthetic S4D kernels only.
 
