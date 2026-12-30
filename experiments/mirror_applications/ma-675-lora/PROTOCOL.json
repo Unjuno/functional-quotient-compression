@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-675",
+  "title": "Signed LoRA code arithmetic",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e71a3c540f43d265b257a4e262115e0a67a39615",
+  "hypothesis": "Code TIES cuts mean output NMSE >=20% vs uniform sum and weight TIES, using < half dense TIES bytes.",
+  "physical_object": "16 shared orthonormal rank-one adapter atoms in 64x64",
+  "mirror_coordinate": "signed merged coefficients",
+  "logical_multiplicity": "32 target adapters each from five sources",
+  "prior_art_refs": [
+    "PA148",
+    "PA27"
+  ],
+  "controls": [
+    "mean",
+    "ties",
+    "mirror",
+    "median",
+    "weighted",
+    "untrimmed"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      675000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      675011,
+      675012,
+      675013
+    ],
+    "locked_before_access": true,
+    "selection": "Eight random active coefficients +/-1 per target. Five noisy sources with .1 Gaussian noise and .2 independent sign flips. Aligned target clean consensus, stress target source average. TIES top half by magnitude then sum-sign election and aligned mean. Scalar weights via least squares on four support probes. 128 fresh Gaussian test probes. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 shared atoms and merged codes or dense merged weights"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic adapter deltas with known basis."
+  ]
+}
