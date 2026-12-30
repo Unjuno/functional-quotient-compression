@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-737
+H Rank3 spectral coordinates achieve <=.02 interpolation relative RMSE and >=.95 Pearson correlation between code and operator distances. Extrapolation separately requires <=.05.
+T [737011, 737012, 737013]. Interior 0.0017098, correlation 0.99995, exterior 3.1938 vs log 6.5003e-07. Stress interior 0.056118. Gate wins 3/3. Means (interior, exterior, correlation, bytes, seconds) {('full', 'aligned'): (0.0, 0.0, 1.0, 2176.0, 1.821067e-05), ('full', 'stress'): (0.0, 0.0, 0.9999999, 2176.0, 1.815467e-05), ('mirror', 'aligned'): (0.001709773, 3.193795, 0.9999458, 492.0, 0.0002725167), ('mirror', 'stress'): (0.0561177, 478.9478, 0.9933765, 492.0, 0.0003310903), ('linear', 'aligned'): (0.003195841, 0.2927929, 0.9999763, 704.0, 5.8827e-05), ('linear', 'stress'): (0.09949275, 8.013708, 0.9604614, 704.0, 5.455733e-05), ('native', 'aligned'): (0.001000862, 3.241996, 0.9999458, 704.0, 0.0002739257), ('native', 'stress'): (0.02687808, 484.3247, 0.9932358, 704.0, 0.0002801397), ('log', 'aligned'): (7.745022e-08, 6.500335e-07, 1.0, 704.0, 7.9414e-05), ('log', 'stress'): (0.09959302, 29840.02, 0.9691072, 704.0, 5.968933e-05), ('nearest', 'aligned'): (0.0240313, 0.3492007, 0.9755208, 704.0, 3.091367e-05), ('nearest', 'stress'): (0.1583674, 0.8882353, 0.8170849, 704.0, 2.9895e-05)}
+D PROMISING for interpolation. Extrapolation FAIL.
+C A log response is affine for the heat equation. Local distance agreement cannot constrain spline tails.
+U Non-diagonal operators and noisy spectra.
