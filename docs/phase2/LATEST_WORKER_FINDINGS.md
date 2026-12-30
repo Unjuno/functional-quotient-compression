@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-479 · PROMISING · 2026-12-29
+
+MA-479 PROMISING Reversible edit codes editing screen.
+
+Synthetic reversible edits only. [Report](../../experiments/mirror_applications/ma-479-edits/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-479-edits/VERIFICATION.json)
+
 ### MA-477 · PROMISING · 2026-12-29
 
 MA-477 PROMISING Product compressed edit keys editing screen.

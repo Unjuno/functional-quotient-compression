@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-477
+## Current handoff — 2026-12-29, MA-479
+
+MA-479 PROMISING Reversible edit codes editing screen. Synthetic reversible edits only.
+
+MA-480 continual edit clustering and Mirror codebook compaction.
+
+## Previous handoff — 2026-12-29, MA-477
 
 MA-477 PROMISING Product compressed edit keys editing screen. Synthetic edit retrieval only.
 
