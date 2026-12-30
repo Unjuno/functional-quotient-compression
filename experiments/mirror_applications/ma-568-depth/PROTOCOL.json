@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-568",
+  "title": "Layer-specific routing coordinates",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "27220f52ff342a5f50190f8fd59c6eee0df46897",
+  "hypothesis": "Shared plus rank2 layer router improves exact path agreement by .10 vs tied, within .05 of untied, residual NMSE within .03 of untied at fewer bytes.",
+  "physical_object": "six residual FFNs width24 top8 of 16 tokens",
+  "mirror_coordinate": "rank2 additive layer address on shared linear router",
+  "logical_multiplicity": "6 depth decisions per token",
+  "prior_art_refs": [
+    "PA111",
+    "PA02"
+  ],
+  "controls": [
+    "tied",
+    "rank2",
+    "mirror",
+    "rank3",
+    "untied",
+    "half"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      568000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      568011,
+      568012,
+      568013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs. Fixed residual tanh maps. Teacher router common plus rank2 variations or independent stress. Distill scores on teacher trajectories 128 sequences Adam .04 300 steps. Test 256 sequences free-running. Compare low rank without common term and FP16 untied. Median 7 warm loaded passes."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 maps and router factors, FP16 for half router. Materialize at load."
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic score distillation, no autoregressive claim."
+  ]
+}
