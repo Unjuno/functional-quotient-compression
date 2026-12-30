@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-662
+H Rank4 views stay within .005 expected nats of full, improve .001 over tying, keep max sampled transition radius <1 and halve total bytes.
+T [662011, 662012, 662013]. NLL 2.66666 vs full 2.66666, tied 2.73716. Bytes 18560 vs full 78976. Stress excess 0.0700934. Max sampled radius 0.99615091. Gate wins 3/3. Means (NLL, radius max, state peak, bytes, fit seconds, scan seconds) {('full', 'aligned'): (2.666661, 0.9936159, 3.95606, 78976.0, 9.799333e-05, 0.01241165), ('full', 'stress'): (2.649693, 0.9943145, 4.058369, 78976.0, 7.943867e-05, 0.01184443), ('shared', 'aligned'): (2.737156, 0.9781437, 2.713854, 5376.0, 8.400667e-05, 0.01204295), ('shared', 'stress'): (2.734351, 0.9827655, 2.735214, 5376.0, 7.081233e-05, 0.01211627), ('mirror', 'aligned'): (2.666661, 0.9936159, 3.95606, 18560.0, 0.001049866, 0.01168811), ('mirror', 'stress'): (2.719786, 0.9887447, 2.94552, 18560.0, 0.000982268, 0.01214387), ('half', 'aligned'): (2.689175, 0.9922927, 3.892579, 11968.0, 0.000874395, 0.01256586), ('half', 'stress'): (2.727123, 0.9854202, 2.976226, 11968.0, 0.0008494977, 0.01209958), ('separate', 'aligned'): (2.666661, 0.9936159, 3.956061, 19712.0, 0.001505738, 0.0115342), ('separate', 'stress'): (2.717544, 0.9880079, 3.116136, 19712.0, 0.001512246, 0.01189506), ('gate', 'aligned'): (2.736032, 0.9782518, 2.997394, 5760.0, 0.000224266, 0.01201322), ('gate', 'stress'): (2.734013, 0.9835296, 2.781374, 5760.0, 0.000189278, 0.01232738)}
+D PROMISING for synthetic dynamics.
+C Standard joint PCA matches the teacher. Stability stems from the exponential parameterization.
+U Trained selective blocks and unseen domains.
