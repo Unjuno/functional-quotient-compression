@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-568 · PROMISING · 2026-12-29
+
+MA-568 PROMISING Layer-specific routing coordinates intervention screen.
+
+Synthetic routing only. [Report](../../experiments/mirror_applications/ma-568-depth/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-568-depth/VERIFICATION.json)
+
 ### MA-566 · FAIL · 2026-12-29
 
 MA-566 FAIL Compensating unseen layer omissions intervention screen.

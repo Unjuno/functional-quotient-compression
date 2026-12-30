@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-566
+## Current handoff — 2026-12-29, MA-568
+
+MA-568 PROMISING Layer-specific routing coordinates intervention screen. Synthetic routing only.
+
+MA-570 input-conditioned Universal Transformer Mirror step.
+
+## Previous handoff — 2026-12-29, MA-566
 
 MA-566 FAIL Compensating unseen layer omissions intervention screen. Synthetic LayerDrop only.
 
