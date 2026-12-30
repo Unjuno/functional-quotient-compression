@@ -1,0 +1,11 @@
+{
+"experiment_id":"C01","base_commit":"fe16ad4888a79590e301030c3ef6547aef9caa4a","prior_art_refs":["PA01","PA02","PA03","PA04","PA05","PA06"],"parents":["MA-014","MA-029"],
+"hypothesis":"Depth-specific input/output rotations and rank-one private updates together lower NLL by .005 vs both single arms and rank two, with negative factorial interaction and at most 80% of independent bytes.",
+"controls":["tie","rotate","rank1","both","rank2","independent","gain1"],
+"model":"Two-layer nanoGPT width 16 one head length 32. Replace FFNs with tied 16-64-16 GELU plus optional first-pair rotation, rank r layer-local linear residual, or channel gain plus rank one. One expert. No learned routing.",
+"data":"MA-890 Tiny Shakespeare, first 80% train, last 10% test. 256 fixed random prefixes per seed. Mean all 32 next-character losses.",
+"development":[1200000],"fresh":[1200011,1200012,1200013],"locked_before_access":true,
+"training":"Matched initialization and minibatches, AdamW lr .005 batch 16, 300 updates. Development 5 steps and 8 examples on training data only. No selection.",
+"metrics":"Raw FP32 unique parameter stream with fixed 2048 byte metadata incl alphabet. 31 warm timings on 32 prefixes for final position logits. Pareto minimize mean NLL, bytes, median time. Interaction both minus rotate minus rank1 plus tie.",
+"gate":"PROMISING on means and at least two worlds meeting hypothesis, otherwise FAIL. No capacity claim."
+}
