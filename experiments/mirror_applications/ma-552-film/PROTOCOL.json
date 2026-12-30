@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-552",
+  "title": "FiLM generator with sparse residual codes",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "10bc8af51bd6fcd6fc598e98de0af283416521c8",
+  "hypothesis": "Rank2 residual on 8 known exceptions cuts NMSE by 20% vs best plain generator at less storage than width12 and full FiLM.",
+  "physical_object": "16-channel frozen residual MLP, 32 tasks with 4D descriptors",
+  "mirror_coordinate": "two coefficients per exception and shared 2x32 residual basis",
+  "logical_multiplicity": "32 modulations",
+  "prior_art_refs": [
+    "PA106",
+    "PA118"
+  ],
+  "controls": [
+    "small",
+    "wide",
+    "matched",
+    "mirror",
+    "direct",
+    "full"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      552000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      552011,
+      552012,
+      552013
+    ],
+    "locked_before_access": true,
+    "selection": "Width8 tanh teacher plus 8 random rank2 exceptions or independent dense stress. Fit width8/12/10 generators, width8 + rank2 or direct residual, full per-task FiLM. Adam .025 350 full steps, 32 inputs per task, test 128. Record step75. Median 7 warm loaded batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 frozen backbone, generator weights and descriptors unless full, byte exception IDs, FP32 codes and basis"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known exception IDs, fixed training budget. No task transfer."
+  ]
+}
