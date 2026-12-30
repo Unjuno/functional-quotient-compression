@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-629
+## Current handoff — 2026-12-29, MA-630
+
+MA-630 FAIL Function code arithmetic intervention screen. Synthetic composition only.
+
+MA-638 GRACE key + View joint factorization, redesign required before replay.
+
+## Previous handoff — 2026-12-29, MA-629
 
 MA-629 FAIL Shared and private modulation storage intervention screen. Synthetic modulation only.
 

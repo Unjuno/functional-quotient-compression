@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-630 · FAIL · 2026-12-29
+
+MA-630 FAIL Function code arithmetic intervention screen.
+
+Synthetic composition only. [Report](../../experiments/mirror_applications/ma-630-meta/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-630-meta/VERIFICATION.json)
+
 ### MA-629 · FAIL · 2026-12-29
 
 MA-629 FAIL Shared and private modulation storage intervention screen.
