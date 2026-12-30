@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-739",
+  "title": "Spectral quantization gauges",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4ad6ce6bd33656cfce1447a98d0f113160c484dd",
+  "hypothesis": "Shared per-mode gauge cuts output relative RMSE >=10% vs fixed Hadamard and plain int4 at both 4 and 8 bits relative to matching precision controls, FP32 drift <=1e-5.",
+  "physical_object": "8 regimes x 16 spectral modes with 32x16 channel kernels",
+  "mirror_coordinate": "one signed Hadamard selector per mode shared across regimes and precisions",
+  "logical_multiplicity": "eight numerical kernel banks",
+  "prior_art_refs": [
+    "PA186",
+    "PA112"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "fixed",
+    "plain",
+    "private",
+    "global"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      739000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      739011,
+      739012,
+      739013
+    ],
+    "locked_before_access": true,
+    "selection": "Correlated kernels across regimes with one outlier input channel per mode or independent dense stress. 128 real Fourier probes. Select identity or 15 signed Hadamards by pooled int4 squared weight error. Per-output symmetric quantization. Private per-regime-mode-per-bit and global selector controls. Median 7 warm unpack and apply calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 full weights or packed signed 4/8 bit values, FP32 scales and uint8 selectors. Separate deployment files."
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Spectral linear layer only."
+  ]
+}
