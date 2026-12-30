@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-648",
+  "title": "Learned optimizer with scale code",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "2f8ac4b63c41a08584e44500423131641a5e344b",
+  "hypothesis": "On unseen scales conditioned RNN reduces final normalized loss at least 20% vs shared and scalar conditioned SGD, within .01 of nearest specialist with half bank bytes.",
+  "physical_object": "8 hidden tanh recurrent step controller",
+  "mirror_coordinate": "one log scale input",
+  "logical_multiplicity": "four training scales and three held-out",
+  "prior_art_refs": [
+    "PA150"
+  ],
+  "controls": [
+    "shared",
+    "independent",
+    "scalar",
+    "mirror",
+    "wrong",
+    "oracle"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      648000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      648011,
+      648012,
+      648013
+    ],
+    "locked_before_access": true,
+    "selection": "Train diagonal quadratics scales 1,2,4,8 uniform relative curvature .2 to 1. Test sqrt2 multiples of 1,2,4 with same distribution or stress log uniform .01 to 1. 8 updates. Adam .03 120 meta steps mean log normalized trajectory loss. Specialists lower adjacent. Wrong reversed context. 7 warm evaluations."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 optimizer parameters plus current scale and bank labels as applicable"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known scale, synthetic separable quadratics."
+  ]
+}
