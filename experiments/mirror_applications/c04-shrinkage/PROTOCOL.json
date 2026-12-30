@@ -1,0 +1,8 @@
+{
+"experiment_id":"C04","parents":["C03","MA-839","MA-029"],"hypothesis":"Validation-selected rank-one shrinkage improves MAE by 0.5% over shared two-direction, fixed quarter shrinkage and validation-selected dense shrinkage while saving 75% vs dense shrinkage.",
+"development":[1230000],"fresh":[1230011,1230012,1230013],"locked_before_access":true,
+"task":"C03 same data definitions and normalization, later disjoint 12 blocks of 720 hours per plant starting at row 8640. Fit 256 random windows from first 432 hours. Select shrinkage per task on four 24h forecasts at 432,456,480,504. Last 192 hours score eight forecasts. Base and PCA from source only. Ridge 10, plus ridge1000 control. No refit.",
+"controls":"shared2, base, full, ridge1000, shared2 plus rank one or dense residual with fixed 1 or .25 or validation chosen 0/.125/.25/.5/1, selected dense from base, random2. Record selected factors even when zero.",
+"metrics":"C03 serialized bytes and runtime convention, selection distribution and normalized MAE. Minimize bytes, MAE and latency.",
+"gate":"PROMISING on mean and >=2 worlds, FAIL otherwise. Other studies used these series, no independent corpus claim."
+}
