@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-940 · FAIL · 2026-12-29
+
+MA-940 FAIL Continuous time decoder intervention screen.
+
+Video interpolation only. [Report](../../experiments/mirror_applications/ma-940-time/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-940-time/VERIFICATION.json)
+
 ### MA-935 · PROMISING · 2026-12-29
 
 MA-935 PROMISING Factored route programs intervention screen.

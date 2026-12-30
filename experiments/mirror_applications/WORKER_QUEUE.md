@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-935
+## Current handoff — 2026-12-29, MA-940
+
+MA-940 FAIL Continuous time decoder intervention screen. Video interpolation only.
+
+MA-947 SIEDD group decoders after MA-941–944 and MA-946 native codec blockers.
+
+## Previous handoff — 2026-12-29, MA-935
 
 MA-935 PROMISING Factored route programs intervention screen. Character program only.
 
