@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-620
+H Sign-permute superposition achieves output NMSE <=.05, within .01 of equal-size FP16, using half FP32 code bytes.
+T [620011, 620012, 620013]. Output NMSE bound 0.805748, FP16 0.00000001, int8 0.000022. Verified 2.0/1024. Code 16384 B. Gate wins 0/3. Means (NMSE, corruption, verified, total B, routing and joint ms) {('raw', 'aligned'): (0.0, 0.0, 1024.0, 33920.0, 0.000341333, 0.665218), ('raw', 'stress'): (0.0, 0.0, 1024.0, 33920.0, 0.000362333, 0.596625), ('half', 'aligned'): (1.13909e-08, 4.25853e-08, 1024.0, 17536.0, 0.002073, 0.624823), ('half', 'stress'): (1.13909e-08, 4.25853e-08, 1024.0, 17536.0, 0.00208333, 0.634338), ('int8', 'aligned'): (2.2448e-05, 1.55608e-05, 1024.0, 13440.0, 0.00708733, 0.747325), ('int8', 'stress'): (2.2448e-05, 1.55608e-05, 1024.0, 13440.0, 0.008258, 0.616168), ('mirror', 'aligned'): (0.805748, 1.0, 2.0, 17536.0, 0.0729387, 0.805881), ('mirror', 'stress'): (1.49259, 3.01252, 0.0, 9344.0, 0.065736, 0.745711), ('map', 'aligned'): (0.812319, 1.0, 4.0, 17536.0, 0.0745573, 0.796464), ('map', 'stress'): (1.49577, 3.02444, 0.333333, 9344.0, 0.0705347, 0.742636), ('hadamard', 'aligned'): (0.813403, 1.0, 2.33333, 17536.0, 0.0701173, 0.766958), ('hadamard', 'stress'): (1.50721, 2.95958, 0.0, 9344.0, 0.066617, 0.717365), ('shrink', 'aligned'): (0.580705, 0.492669, 2.0, 17536.0, 0.072747, 0.816623), ('shrink', 'stress'): (0.839409, 0.748434, 0.0, 9344.0, 0.073195, 0.810263)}
+D FAIL on synthetic function lookup.
+C Orthogonal pair binding preserves the energy of the interfering partner. Quantization avoids cross-talk.
+U Learned denoising and structured code distributions.
