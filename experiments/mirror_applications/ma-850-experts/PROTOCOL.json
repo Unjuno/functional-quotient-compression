@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-850",
+  "title": "Plastic logical experts",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "63b763936ea6a9333d7e4eee75098aa60416b330",
+  "hypothesis": "Private projected fast state reaches relative residual error <.1 with zero inactive contamination, <=25% dense writable bytes and <=50% total vs dense private.",
+  "physical_object": "shared 16x16 linear expert",
+  "mirror_coordinate": "expert ID indexes private 16x4 write buffer",
+  "logical_multiplicity": "16 interleaved tasks",
+  "prior_art_refs": [
+    "PA228",
+    "PA01"
+  ],
+  "controls": [
+    "mirror",
+    "dense",
+    "tied",
+    "pooled",
+    "hash",
+    "adapter"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      850000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      850011,
+      850012,
+      850013
+    ],
+    "locked_before_access": true,
+    "selection": "Known orthogonal four-output subspace or independent stress. 24 rounds of shuffled tasks, each visit gets 8 Gaussian examples and normalized LMS gain .8 per sample. Relative residual norm on 64 probes per task. Audit inactive predicted changes per write. Adapter uses sufficient statistics OLS. Median 7 warm replays."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 base and basis plus raw persistent session buffers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Oracle routed linear tasks only."
+  ]
+}
