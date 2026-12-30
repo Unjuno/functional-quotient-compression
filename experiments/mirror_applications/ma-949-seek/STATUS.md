@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-949
+H Additive chunk and phase embeddings save >=50% latent bytes, lose <=.5 dB vs private frame and reduce warm seek time by >=10%.
+T [949011, 949012, 949013]. PSNR 28.441 vs frame 26.706. Latent 1258.7 vs 6092.7 B. Warm random ms 13.47 vs 13.13. Gate wins 1/3. Means (PSNR, total bytes, latent bytes, cold seconds, warm seconds) {('mirror', 'aligned'): (28.44109, 22682.67, 1258.667, 0.01483237, 0.01347027), ('mirror', 'stress'): (28.44109, 22682.67, 1258.667, 0.01499116, 0.01434632), ('frame', 'aligned'): (26.70623, 27516.67, 6092.667, 0.01855274, 0.01313198), ('frame', 'stress'): (26.70623, 27516.67, 6092.667, 0.0127308, 0.01259735), ('affine', 'aligned'): (28.55974, 23386.0, 1962.0, 0.01657264, 0.01734199), ('affine', 'stress'): (28.55974, 23386.0, 1962.0, 0.02147063, 0.01650697), ('chunk', 'aligned'): (28.14265, 21978.0, 554.0, 0.01140597, 0.01160503), ('chunk', 'stress'): (28.14265, 21978.0, 554.0, 0.01731121, 0.01334916), ('sin', 'aligned'): (28.57074, 21428.0, 4.0, 0.01634035, 0.01660355), ('sin', 'stress'): (28.57074, 21428.0, 4.0, 0.02120828, 0.02140218), ('joint', 'aligned'): (26.70623, 25832.0, 4408.0, 0.01753745, 0.01782437), ('joint', 'stress'): (26.70623, 25832.0, 4408.0, 0.01568654, 0.01332063)}
+D FAIL for CPU GOP queries.
+C Shared decoder runtime dominates tiny record lookups. Global phases constrain group-specific motion.
+U Native DCVC-UF, large frames and cold storage.
