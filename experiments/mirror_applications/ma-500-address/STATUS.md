@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-500
+H Adaptive lengths reduce output MSE 20% vs fixed Walsh and fixed random at equal total wire bits when high impact tasks get longer addresses.
+T [500011, 500012, 500013]. MSE 0.00787 vs fixed 0.03827, split 0.03430. Miss 0.05013 vs fixed 0.03678. Stress 0.09527 vs split 0.06329. 25 bits average. Gate wins 3/3. Means (MSE, miss, high group miss, low group miss, bytes, ms per 8192) {('fixed', 'aligned'): (0.0382683, 0.0367839, 0.0441895, 0.0293783, 2276.0, 1.33246), ('fixed', 'stress'): (0.0738872, 0.0367839, 0.0441895, 0.0293783, 2276.0, 1.37554), ('random', 'aligned'): (0.0536786, 0.0535482, 0.0641276, 0.0429688, 2276.0, 1.50218), ('random', 'stress'): (0.103619, 0.0535482, 0.0641276, 0.0429688, 2276.0, 1.42715), ('mirror', 'aligned'): (0.00786537, 0.0501302, 0.00675456, 0.0935059, 2276.0, 1.31504), ('mirror', 'stress'): (0.0952699, 0.0501302, 0.00675456, 0.0935059, 2276.0, 1.20713), ('reverse', 'aligned'): (0.0998807, 0.0489502, 0.0914714, 0.00642904, 2276.0, 1.24851), ('reverse', 'stress'): (0.105756, 0.0489502, 0.0914714, 0.00642904, 2276.0, 1.18395), ('shuffle', 'aligned'): (0.0504188, 0.0495199, 0.0696615, 0.0293783, 2276.0, 1.32784), ('shuffle', 'stress'): (0.0992341, 0.0495199, 0.0696615, 0.0293783, 2276.0, 1.25037), ('split', 'aligned'): (0.0343027, 0.0313314, 0.031901, 0.0307617, 2276.0, 1.24909), ('split', 'stress'): (0.0632888, 0.0313314, 0.031901, 0.0307617, 2276.0, 1.20083)}
+D PROMISING on CPU for distortion.
+C Impact labels and reliable framing are supplied. Unequal protection can increase total errors even when output MSE falls.
+U Unreliable headers, variable demand and learned impact.
