@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-629",
+  "title": "Shared and private modulation storage",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4f0f4df938ca5c585cadea9d3690b5696da5890c",
+  "hypothesis": "VQ16 plus two private updates halves signal NMSE vs VQ16 and beats direct 4-bit at smaller total bytes for 512 signals.",
+  "physical_object": "16 sinusoidal feature shared implicit decoder",
+  "mirror_coordinate": "prototype and top two residual coordinates",
+  "logical_multiplicity": "512 length64 signals",
+  "prior_art_refs": [
+    "PA133"
+  ],
+  "controls": [
+    "vq",
+    "mirror",
+    "dense",
+    "four",
+    "eight",
+    "pq"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      629000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      629011,
+      629012,
+      629013
+    ],
+    "locked_before_access": true,
+    "selection": "16 Gaussian modulation centers plus 2 random deviations or dense stress. Fit codes by least squares. Lloyd 30 iterations farthest first on 1024 separate signals. Test 32,128,512 signals. FP16 dictionaries; 4-bit IDs and positions; sparse int8 residual with FP16 scale; dense and direct per-row symmetric. PQ four VQ16 groups. Median 7 loaded synthesis runs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 frequencies and phases, dictionaries, indices, scales, private values"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic sinusoidal decoder. No learned backbone claim."
+  ]
+}
