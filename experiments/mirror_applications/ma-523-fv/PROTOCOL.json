@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-523",
+  "title": "Private correction of function vectors",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "66a8d14bffeb6f14faa9fb6cb8f65c3836f0693a",
+  "hypothesis": "Rank4 plus top quarter residuals lowers NLL vs rank8 and random by .02 at no more bytes than rank9 and fewer than full.",
+  "physical_object": "two-layer nanoGPT width32 four heads vocab48 context2",
+  "mirror_coordinate": "task activation coefficients with selected private rows",
+  "logical_multiplicity": "32 input-output mappings",
+  "prior_art_refs": [
+    "PA99"
+  ],
+  "controls": [
+    "full",
+    "rank4",
+    "rank8",
+    "rank9",
+    "random",
+    "eighth",
+    "mirror",
+    "half",
+    "replace"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      523000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      523011,
+      523012,
+      523013
+    ],
+    "locked_before_access": true,
+    "selection": "Train [task,query] final token classifier for 32 tasks x16 queries Adam .005 500 batches128. First character is a task token 16..47. Cyclic shifts task mod 4 except last eight random permutations or stress all random. Freeze, inject first-position residual after block one, extracted with query zero. Rank4 SVD plus largest residual rows, packed bitmap, replace drops redundant coefficients. Audit queries 1..15. Median 7 warm loaded forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch frozen LM state and config",
+      "128 byte header plus FP32 factors and residuals, bitmap for private rows"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no gain vs rank8 or random or no full savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic previously trained tasks. Base still contains task embeddings. No claim of net compression vs supplying original task token."
+  ]
+}
