@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-531
+## Current handoff — 2026-12-29, MA-532
+
+MA-532 NOT ESTABLISHED Quantized sparse coefficients intervention screen. Synthetic SAE quantization only.
+
+MA-535 factorized transcoder feature programs.
+
+## Previous handoff — 2026-12-29, MA-531
 
 MA-531 FAIL Validation pruning of SAE steering atoms intervention screen. Synthetic SAE pruning only.
 

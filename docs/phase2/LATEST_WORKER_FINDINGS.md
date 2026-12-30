@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-532 · NOT ESTABLISHED · 2026-12-29
+
+MA-532 NOT ESTABLISHED Quantized sparse coefficients intervention screen.
+
+Synthetic SAE quantization only. [Report](../../experiments/mirror_applications/ma-532-sae/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-532-sae/VERIFICATION.json)
+
 ### MA-531 · FAIL · 2026-12-29
 
 MA-531 FAIL Validation pruning of SAE steering atoms intervention screen.
