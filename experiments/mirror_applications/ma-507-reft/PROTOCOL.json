@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-507",
+  "title": "Butterfly representation intervention",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7403e5cba1ab5d59f48825e05e7cb75396f9f149",
+  "hypothesis": "Shared learned rank8 butterfly reaches within .05 NLL of both LoReFT and full activation BOFT with fewer bytes than both and faster transform than dense orthogonal.",
+  "physical_object": "frozen nanoGPT one layer two heads width24 context8 vocab16 no bias",
+  "mirror_coordinate": "12 rotation angles per task in rank8",
+  "logical_multiplicity": "four simultaneous rules",
+  "prior_art_refs": [
+    "PA96",
+    "PA21"
+  ],
+  "controls": [
+    "loreft",
+    "boft",
+    "dense",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      507000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      507011,
+      507012,
+      507013
+    ],
+    "locked_before_access": true,
+    "selection": "Pretrain +1 cyclic sequences Adam .005 200 batches32. Joint shifts 2..5 or stress random permutations on all starts final token. Adam .03 120 updates. LoReFT rank8 shared QR basis and free task input projection, dense rank8 skew exponential, full BOFT-style three blocks of eight butterfly rotations. Median 21 warm transform and full predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch serialized nanoGPT state and config",
+      "FP32 basis where used and all task parameters"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if gap >.05 or no byte savings over either LoReFT or BOFT else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic exhaustive training set fit only, activation BOFT analogue."
+  ]
+}
