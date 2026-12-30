@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-563
+H Task-selected widths plus gains cut NMSE 20% vs architecture alone and 10% vs fixed mean-width gains at identical average MAC.
+T [563011, 563012, 563013]. NMSE gain+width 0.10783, architecture 0.37356, fixed 0.07306, random 0.16151. Payload 2945 vs fixed 2176 B. Gate wins 0/3. Means (NMSE, assignment match, bytes, MAC, ms per batch) {('arch', 'aligned'): (0.373556, 1.0, 2433.0, 384.0, 0.182749), ('arch', 'stress'): (0.207602, -1.0, 2433.0, 384.0, 0.188496), ('fixed', 'aligned'): (0.0730607, -1.0, 2176.0, 384.0, 0.0865677), ('fixed', 'stress'): (0.00321075, -1.0, 2176.0, 384.0, 0.07365), ('mirror', 'aligned'): (0.107831, 0.916667, 2945.0, 384.0, 0.301181), ('mirror', 'stress'): (0.078104, -1.0, 2945.0, 384.0, 0.212736), ('random', 'aligned'): (0.16151, 0.333333, 2945.0, 384.0, 0.237059), ('random', 'stress'): (0.0833553, -1.0, 2945.0, 384.0, 0.27817), ('large', 'aligned'): (0.0161222, -1.0, 3200.0, 576.0, 0.130029), ('large', 'stress'): (7.23856e-05, -1.0, 3200.0, 576.0, 0.155732), ('bias', 'aligned'): (0.175728, 0.916667, 2817.0, 384.0, 0.242243), ('bias', 'stress'): (0.12154, -1.0, 2817.0, 384.0, 0.253359)}
+D FAIL on synthetic elastic FFN.
+C Task gains directly encode task identity. Joint training over two widths can impair specialization. Dispatch can dominate latency.
+U Learned per-input routing and equal training FLOPs.
