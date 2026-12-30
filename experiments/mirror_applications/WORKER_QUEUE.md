@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-884
+## Current handoff — 2026-12-29, MA-885
+
+MA-885 PROMISING Cross-tokenizer handoff intervention screen. Synthetic span only.
+
+MA-888 model-switch break-even under Mirror translator reuse.
+
+## Previous handoff — 2026-12-29, MA-884
 
 MA-884 PROMISING Target trajectory correction intervention screen. Synthetic correction only.
 

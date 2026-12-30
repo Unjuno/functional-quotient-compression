@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-885 · PROMISING · 2026-12-29
+
+MA-885 PROMISING Cross-tokenizer handoff intervention screen.
+
+Synthetic span only. [Report](../../experiments/mirror_applications/ma-885-tokens/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-885-tokens/VERIFICATION.json)
+
 ### MA-884 · PROMISING · 2026-12-29
 
 MA-884 PROMISING Target trajectory correction intervention screen.
