@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-1068",
+  "title": "Cold catalog transfer",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "38747b6818ac2635395ad77e2c2c50e39895d74d",
+  "hypothesis": "Rank two context adapter improves nDCG@10 by .005 vs plain VQ on both unseen items and unseen genre with fewer bytes than dense adapter.",
+  "physical_object": "shared product codebook and history transform",
+  "mirror_coordinate": "history genre profile to multiplicative item score weights",
+  "logical_multiplicity": "user-specific catalog rankings",
+  "prior_art_refs": [
+    "PA341"
+  ],
+  "controls": [
+    "mirror",
+    "plain",
+    "dense",
+    "raw",
+    "last",
+    "uniform"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1068000
+    ],
+    "selection_metric": "smoke only training catalog"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      1068011,
+      1068012,
+      1068013
+    ],
+    "locked_before_access": true,
+    "selection": "MovieLens100K ml.zip SHA 50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229. Ratings >=4. Hold out all comedy movies (stress) and remaining IDs divisible by 5 (aligned). Train on first 80% positives per user excluding all held items. Predict final positive if held using last five earlier training items. Full held catalog ranking. Features 19 genres plus year. Four 5D subcodes with 16 centroids each, 20 Lloyd steps. Learn shared history transform and optional profile adapter by 300 Adam .01 steps batch128 full training softmax. Median seven warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 codebook and transform plus packed 16-bit catalog codes or raw features"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on both means and >=2 paired worlds",
+  "failure_gate": "FAIL if either mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "MovieLens genre proxy only. No official VQ-Rec."
+  ]
+}
