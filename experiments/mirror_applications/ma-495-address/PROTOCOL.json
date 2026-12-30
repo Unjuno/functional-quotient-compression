@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-495",
+  "title": "Redundant task addresses",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ad242a6609a5083f97e7f865b38caf298c0110d6",
+  "hypothesis": "32-bit Walsh addresses halve misrouting and output MSE vs random and repeated IDs at equal bytes and recover >=98% at 10% bit noise.",
+  "physical_object": "shared 16D tanh projection with 32 task offsets",
+  "mirror_coordinate": "redundant binary task address",
+  "logical_multiplicity": "32 task functions",
+  "prior_art_refs": [
+    "PA95"
+  ],
+  "controls": [
+    "raw",
+    "random",
+    "repeat",
+    "mirror",
+    "greedy"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      495000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      495011,
+      495012,
+      495013
+    ],
+    "locked_before_access": true,
+    "selection": "8192 uniform requests per seed. Gaussian inputs, offsets, W SD .25. Independent bit flips .10 or stress .25. Store explicit packed lookup tables. Walsh 32 columns vs seeded random, cyclic repetition, greedy maximin from 1024 random words, raw 5 bits. Nearest Hamming first tie. Median 11 warm reload predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 projection and offsets",
+      "packed task address table; report request bits separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no improvement vs random or accuracy below .95 else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic noisy task channel only. IDs known to sender."
+  ]
+}
