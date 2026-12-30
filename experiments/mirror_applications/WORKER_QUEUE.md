@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-849
+## Current handoff — 2026-12-29, MA-850
+
+MA-850 PROMISING Plastic logical experts intervention screen. Synthetic expert only.
+
+MA-854 session-state compression and replay via Mirror code.
+
+## Previous handoff — 2026-12-29, MA-849
 
 MA-849 FAIL Context dependent plasticity intervention screen. Synthetic plastic only.
 

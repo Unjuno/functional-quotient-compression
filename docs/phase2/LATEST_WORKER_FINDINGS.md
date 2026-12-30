@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-850 · PROMISING · 2026-12-29
+
+MA-850 PROMISING Plastic logical experts intervention screen.
+
+Synthetic expert only. [Report](../../experiments/mirror_applications/ma-850-experts/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-850-experts/VERIFICATION.json)
+
 ### MA-849 · FAIL · 2026-12-29
 
 MA-849 FAIL Context dependent plasticity intervention screen.
