@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-849",
+  "title": "Context dependent plasticity",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "0a5a50e2fc405ad3e92d0939d11f6b0ef9192b14",
+  "hypothesis": "Context affine sigmoid gain cuts tracking MSE by 30% vs learned constant, within 10% of MLP with fewer bytes.",
+  "physical_object": "16 plastic bias synapses",
+  "mirror_coordinate": "binary context to gain",
+  "logical_multiplicity": "two noise regimes",
+  "prior_art_refs": [
+    "PA228",
+    "PA150"
+  ],
+  "controls": [
+    "mirror",
+    "fixed",
+    "mlp",
+    "lookup",
+    "copy",
+    "zero"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      849000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      849011,
+      849012,
+      849013
+    ],
+    "locked_before_access": true,
+    "selection": "Random walk SD .2, observation SD .05 or 1 iid regimes. Stress reverses context. Meta train fixed, affine, lookup and 4-hidden tanh optimizer (context and abs innovation) with 100 Adam steps lr .08 on independent aligned 16-step streams batch 32. Test 128 new streams 64 steps. Post-update MSE. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 rule parameters and separate 16 floats per stream"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic filtering only."
+  ]
+}
