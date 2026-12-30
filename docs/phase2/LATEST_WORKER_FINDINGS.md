@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-730 · FAIL · 2026-12-29
+
+MA-730 FAIL Matched ensemble geometry frontier intervention screen.
+
+Synthetic ensemble only. [Report](../../experiments/mirror_applications/ma-730-ensemble/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-730-ensemble/VERIFICATION.json)
+
 ### MA-728 · FAIL · 2026-12-29
 
 MA-728 FAIL Predictive mode pruning intervention screen.

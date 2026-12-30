@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-728
+## Current handoff — 2026-12-29, MA-730
+
+MA-730 FAIL Matched ensemble geometry frontier intervention screen. Synthetic ensemble only.
+
+MA-735 DeepONet sensor-layout Mirror code.
+
+## Previous handoff — 2026-12-29, MA-728
 
 MA-728 FAIL Predictive mode pruning intervention screen. Synthetic ensemble only.
 
