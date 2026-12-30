@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-465
+H Distilling four stochastic adapter codes into one halves ensemble imitation MSE vs code averaging, within .001 task MSE of ensemble at fewer bytes and better imitation than weight averaging.
+T [465011, 465012, 465013]. Imitation MSE 2.3792e-09 vs weight 1.5927e-09. Task 0.000544122 vs single 0.000529395. 2208 vs ensemble 2304 B. Gate wins 0/3. Means (task and imitation MSE, bytes, MAC, ms per 1024) {('ensemble', 'aligned'): (0.0005440282, 0.0, 2304.0, 917504.0, 0.1861447), ('ensemble', 'stress'): (0.0179033, 0.0, 2304.0, 917504.0, 0.169911), ('average', 'aligned'): (0.0005441099, 1.592694e-09, 2208.0, 524288.0, 0.08524167), ('average', 'stress'): (0.01793899, 7.698262e-07, 2208.0, 524288.0, 0.08902367), ('weight', 'aligned'): (0.0005441099, 1.592694e-09, 2208.0, 524288.0, 0.08609), ('weight', 'stress'): (0.01793899, 7.698262e-07, 2208.0, 524288.0, 0.08353767), ('single', 'aligned'): (0.0005293951, 4.526279e-05, 2208.0, 524288.0, 0.081813), ('single', 'stress'): (0.01861754, 0.0009910405, 2208.0, 524288.0, 0.084225), ('mirror', 'aligned'): (0.0005441215, 2.379214e-09, 2208.0, 524288.0, 0.08306633), ('mirror', 'stress'): (0.01794067, 7.552919e-07, 2208.0, 524288.0, 0.082226)}
+D FAIL on CPU for the fixed training budget.
+C Shared projections make bias averaging identical to weight merging. Small ensemble discrepancy leaves little practical room for calibration, and single training needs no merge.
+U Independently learned projections, heterogeneous tasks and text.
