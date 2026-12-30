@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-870",
+  "title": "Private protocol exceptions",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "0d1faccaab6da4c766ea8b66c5fa7c11d72dbaba",
+  "hypothesis": "Shared bit policy plus private flip list is exact with <=40% total bytes vs packed private policies and no extra wire bytes.",
+  "physical_object": "common 256-bit admission policy",
+  "mirror_coordinate": "agent local exceptions",
+  "logical_multiplicity": "64 agents including 16 unseen at shared fit",
+  "prior_art_refs": [
+    "PA233",
+    "PA40"
+  ],
+  "controls": [
+    "mirror",
+    "packed",
+    "shared",
+    "zlib",
+    "hyper",
+    "budget"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      870000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      870011,
+      870012,
+      870013
+    ],
+    "locked_before_access": true,
+    "selection": "Random common mask and four or stress 64 distinct exceptions per client. Majority fit on first 48. Local calibration from complete private masks. Rank4 affine hypernetwork via SVD, 2-exception budget control. Exhaustive queries plus uniqueness fraction for 16 and 256 response bits. One byte request, one byte flag and four bytes per admission. Median 7 warm decode and reply calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header packed masks or FP32 generator with local codes or count-prefixed uint8 exception lists"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic admission masks only."
+  ]
+}
