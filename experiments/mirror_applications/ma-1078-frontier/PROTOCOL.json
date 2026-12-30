@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-1078",
+  "title": "Recommendation frontier",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "01b781962216a98fedc33e0416ff73d0108c6c0d",
+  "hypothesis": "Shared QR with role-specific gains stays within .005 AUC of independent QR on seen and cold movies at lower bytes and equal or higher QPS.",
+  "physical_object": "two categorical fields and one interaction MLP",
+  "mirror_coordinate": "16 gains per role",
+  "logical_multiplicity": "user and movie roles",
+  "prior_art_refs": [
+    "PA337",
+    "PA338",
+    "PA339",
+    "PA340",
+    "PA341",
+    "PA343"
+  ],
+  "controls": [
+    "mirror",
+    "qr",
+    "dense",
+    "tied",
+    "dhe",
+    "tt"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1078000
+    ],
+    "selection_metric": "smoke on synthetic data"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      1078011,
+      1078012,
+      1078013
+    ],
+    "locked_before_access": true,
+    "selection": "MovieLens100K MA-1068 zip. User IDs 943, movies 1682. Binary rating >=4. Hold out movie IDs divisible by 10 (stress), remaining latest 20% per user (aligned). Tail <=20 training events. Cold evaluation on all held movie events. Adam .01 batch512 800 steps. Shared MLP on concatenation and products. QR radix 42, TT two cores rank4, DHE 16 modular features. Median 31 single CPU thread batches of 512 including sigmoid."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 all parameters and fixed arithmetic layout"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING only if hypothesis on both splits and full native GPU benchmark available",
+  "failure_gate": "NOT ESTABLISHED without native suite and GPU",
+  "boundaries": [
+    "CPU interaction subset. No native optimized TT-Rec."
+  ]
+}
