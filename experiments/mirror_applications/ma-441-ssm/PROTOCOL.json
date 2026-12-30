@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-441",
+  "title": "Persistent address state",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ad3ea5c86890535310fb2ba1ec3cc4093b5551d8",
+  "hypothesis": "Leaky recurrent address reaches MSE <=.01 after 4096 distractors, using less live state than a table and adapting faster than delta fast weights.",
+  "physical_object": "shared linear decoder and persistent state",
+  "mirror_coordinate": "16D current address",
+  "logical_multiplicity": "eight sequentially selected codes",
+  "prior_art_refs": [
+    "PA73",
+    "PA25"
+  ],
+  "controls": [
+    "table",
+    "delta",
+    "latch",
+    "mirror",
+    "reset"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      441000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      441011,
+      441012,
+      441013
+    ],
+    "locked_before_access": true,
+    "selection": "32 sessions x8 sequential Gaussian 16D writes, normalized Gaussian 16x16 readout SD .25. Query current address after 0/64/512/4096 steps. Mirror h=.9999h+leak*x, Gaussian distractors leak 0 or stress .01. Latch exact. Delta outer product updates using normalized Gaussian keys. Table indexed by integer slot. Reset zero. Median 11 warm writes+first reads, total rollout timed separately."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header and FP32 readout",
+      "serialized live FP32 memory per session separately; query key or index supplied"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on clean mean and >=2 worlds",
+  "failure_gate": "FAIL if clean final MSE exceeds .01 or no live savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic streaming context. Latest address only. No earlier recall claim."
+  ]
+}
