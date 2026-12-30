@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-645",
+  "title": "Task-conditioned gradient subspace",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9a5a5ffa1eb294bc9fff2682fd2d57f896da35da",
+  "hypothesis": "Task-indexed rank4 projection lowers step8 NMSE by .05 vs both SGD and pooled, within .02 of task basis bank at half bank geometry bytes.",
+  "physical_object": "single 48x16 weight reset per episode",
+  "mirror_coordinate": "task selects four consecutive columns of shared frame modulo 12",
+  "logical_multiplicity": "12 adaptation geometries",
+  "prior_art_refs": [
+    "PA142",
+    "PA151"
+  ],
+  "controls": [
+    "full",
+    "independent",
+    "pooled",
+    "mirror",
+    "wrong",
+    "wide"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      645000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      645011,
+      645012,
+      645013
+    ],
+    "locked_before_access": true,
+    "selection": "12 tasks x 8 episodes. Gaussian 24 support 256 query. Known rank4 task span sliding in rank12 frame or independent stress. SGD .2 for 8 steps from zero on support MSE gradient divided by 2/sample convention (X.T@residual/24). Pooled top4 and wide top12 from bank SVD. Wrong shifts by 6. Warm 7 evaluations."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte headers FP32 adapted weights and separate geometry including int32 current task"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Oracle context and frame."
+  ]
+}
