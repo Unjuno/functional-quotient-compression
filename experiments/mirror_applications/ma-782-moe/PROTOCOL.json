@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-782",
+  "title": "Layer by expert router compression",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1350ece74da783185870f1d85815ac908ff5537d",
+  "hypothesis": "Rank4 layer by expert router achieves <=.01 excess NLL and <=.02 mean load TV at <=40% independent router bytes.",
+  "physical_object": "one shared pool of sixteen 32x16 experts",
+  "mirror_coordinate": "four layer scores mixing shared expert router vectors",
+  "logical_multiplicity": "12 routing policies",
+  "prior_art_refs": [
+    "PA204"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "half",
+    "shared",
+    "input",
+    "gain"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      782000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      782011,
+      782012,
+      782013
+    ],
+    "locked_before_access": true,
+    "selection": "12 supplied layer routers over 16 reused experts. Rank4 Gaussian layer variation or independent stress. Uncentered rank4 or rank2 layer SVD, shared mean, rank4 input unfolding, per-expert scalar gains. 1024 Gaussian tokens per layer. Top1 execution, expected expert-output NLL and routing load. Median 7 calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 expert pool plus separate 128 header router file and all factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic independent layer probes and supplied routers."
+  ]
+}
