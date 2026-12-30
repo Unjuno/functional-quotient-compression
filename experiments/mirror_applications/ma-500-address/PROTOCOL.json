@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-500",
+  "title": "Adaptive address redundancy",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "bc4cda645e0018a730bcdbe5d60f5036852d5da1",
+  "hypothesis": "Adaptive lengths reduce output MSE 20% vs fixed Walsh and fixed random at equal total wire bits when high impact tasks get longer addresses.",
+  "physical_object": "32 task response offsets in 16D",
+  "mirror_coordinate": "variable length Walsh address",
+  "logical_multiplicity": "16 low and 16 high impact tasks",
+  "prior_art_refs": [
+    "PA95",
+    "PA92"
+  ],
+  "controls": [
+    "fixed",
+    "random",
+    "mirror",
+    "reverse",
+    "shuffle",
+    "split"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      500000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      500011,
+      500012,
+      500013
+    ],
+    "locked_before_access": true,
+    "selection": "256 requests per task shuffled. Gaussian offsets SD .1 or 1; stress equal SD 1. Transmit fixed 25-bit punctured Walsh or random vs 16/32 Walsh with 16 IDs per length. Known packet length from reliable framing: charge one side bit on every variable packet and give fixed 25 noisy bits instead. Independent flips .15. Compare reversed and shuffled allocation. Median 7 warm receiver passes including unpacking and length grouping. Split control same reliable class bit and fixed 24 noisy Walsh bits. Report separately to isolate framing."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 responses and packed address tables",
+      "variable assignment bitmap",
+      "wire bits separately including reliable one-bit framing"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no gain vs better fixed or unequal wire budget else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic impact classes known to sender. Reliable length is side information."
+  ]
+}
