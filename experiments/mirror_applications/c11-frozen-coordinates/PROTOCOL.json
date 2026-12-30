@@ -1,0 +1,26 @@
+{
+  "experiment_id": "C11",
+  "parents": [
+    "C09",
+    "C10"
+  ],
+  "hypothesis": "Frozen rotation beats unmodified shared and equal-byte gain by .002 NLL each and is within .03 of continued full training.",
+  "development": [
+    1300000
+  ],
+  "fresh": [
+    1300011,
+    1300012,
+    1300013
+  ],
+  "locked_before_access": true,
+  "controls": [
+    "wide",
+    "widegain",
+    "widerotate",
+    "full"
+  ],
+  "training": "Same text split and evaluation as C09. Each seed trains wide for 500 steps, INT8 reload once, then 100 matched training steps on the next batches. AdamW lr .005 weight decay zero for adaptation, unmodified gets zero steps. Full updates all weights. Development 4+1. Charge common base time separately. No tuning.",
+  "metrics": "NLL, minority load, serialized bytes, model fit time excluding evaluation, 31 warm batch timings in serial after training. Minimize NLL, bytes, latency within budget.",
+  "gate": "PROMISING on mean and >=2/3 seeds else FAIL."
+}
