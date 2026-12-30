@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-682
+H At 48 private entries per eight streams, enforce leakage <=.01 per stream and reduce aggregate MSE >=10% vs best feasible native uniform, magnitude, utility or leakage-first allocator.
+T [682011, 682012, 682013]. MSE 0.035525 vs safe 0.088429. Mean max leakage 0.008673 vs safe zero. 768 B for 48/512 overrides. Native constrained allocation reproduced dev counts. Gate wins 3/3. Means (MSE, max forbidden energy, bytes, allocation seconds, execution seconds) {('uniform', 'aligned'): (0.04274403, 0.02643334, 768.0, 0.0003452207, 0.000195251), ('uniform', 'stress'): (0.02983542, 0.02291119, 768.0, 0.0003689523, 0.0002019263), ('magnitude', 'aligned'): (0.04297291, 0.02318465, 768.0, 0.0001049153, 0.0001819883), ('magnitude', 'stress'): (0.02816413, 0.02318465, 768.0, 0.00011182, 0.000186102), ('utility', 'aligned'): (0.03086002, 0.02505835, 768.0, 9.697667e-05, 0.0001920853), ('utility', 'stress'): (0.02816413, 0.02318465, 768.0, 0.0001036467, 0.000185565), ('safe', 'aligned'): (0.0884288, 0.0, 768.0, 0.0001480853, 0.0001980253), ('safe', 'stress'): (0.06193004, 0.0, 768.0, 0.0003024137, 0.000176936), ('mirror', 'aligned'): (0.03552499, 0.008672984, 768.0, 0.000483838, 0.00016967), ('mirror', 'stress'): (0.03104519, 0.008672984, 768.0, 0.0005007107, 0.0001963223), ('full', 'aligned'): (0.0, 0.0, 2176.0, 3.616233e-05, 0.0002024733), ('full', 'stress'): (0.0, 0.0, 2176.0, 3.3085e-05, 0.000179192)}
+D PROMISING for budgeted allocation only. No Mirror-specific improvement established.
+C Relaxing strict isolation frees slots. Native constrained greedy can implement the same rule.
+U Real stream interactions, cumulative leakage and stricter constraints.
