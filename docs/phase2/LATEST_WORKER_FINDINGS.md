@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-739 · FAIL · 2026-12-29
+
+MA-739 FAIL Spectral quantization gauges intervention screen.
+
+Synthetic operator only. [Report](../../experiments/mirror_applications/ma-739-operator/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-739-operator/VERIFICATION.json)
+
 ### MA-737 · PROMISING · 2026-12-29
 
 MA-737 PROMISING Operator interpolation audit intervention screen.
