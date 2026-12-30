@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-778 · PROMISING · 2026-12-29
+
+MA-778 PROMISING Sparse private steering residual intervention screen.
+
+Synthetic channel mixing only. [Report](../../experiments/mirror_applications/ma-778-flow/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-778-flow/VERIFICATION.json)
+
 ### MA-774 · PROMISING · 2026-12-29
 
 MA-774 PROMISING Channel mixing gauge audit intervention screen.

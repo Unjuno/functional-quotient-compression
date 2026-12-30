@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-774
+## Current handoff — 2026-12-29, MA-778
+
+MA-778 PROMISING Sparse private steering residual intervention screen. Synthetic channel mixing only.
+
+MA-779 cycle-consistent Mirror function switching.
+
+## Previous handoff — 2026-12-29, MA-774
 
 MA-774 PROMISING Channel mixing gauge audit intervention screen. Synthetic channel mixing only.
 
