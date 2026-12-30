@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-870
+## Current handoff — 2026-12-29, MA-875
+
+MA-875 PROMISING Gain vs writable matrix intervention screen. Synthetic gain only.
+
+MA-884 target trajectory corrective Mirror code.
+
+## Previous handoff — 2026-12-29, MA-870
 
 MA-870 PROMISING Private protocol exceptions intervention screen. Synthetic policy only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-875 · PROMISING · 2026-12-29
+
+MA-875 PROMISING Gain vs writable matrix intervention screen.
+
+Synthetic gain only. [Report](../../experiments/mirror_applications/ma-875-gain/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-875-gain/VERIFICATION.json)
+
 ### MA-870 · PROMISING · 2026-12-29
 
 MA-870 PROMISING Private protocol exceptions intervention screen.
