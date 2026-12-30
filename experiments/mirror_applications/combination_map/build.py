@@ -12,6 +12,8 @@ for item in csv.DictReader((root / "COMBINATION_LEDGER.csv").open()):
     rows = json.loads((d / "runs/fresh.json").read_text())
     if item["id"] in ("C08", "C09"):
         rows = [r for r in rows if r["step"] == 600]
+    if item["id"] in ("C21","C22"):
+        rows = [r for r in rows if r["mode"] not in ("full","widepair@4","wideprex@4")]
     key = "mae" if "mae" in rows[0] else "nll"
     summary = []
     for m in sorted({r["mode"] for r in rows}):
