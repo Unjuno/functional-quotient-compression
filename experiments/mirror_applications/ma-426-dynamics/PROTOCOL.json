@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-426",
+  "title": "Factorized time and task dynamics",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "c2d5cf067e87ed10d1e640b29640f4211a7f43f2",
+  "hypothesis": "Product of task and time speeds halves held interval endpoint MSE vs additive and task means at fewer bytes than table; within .0001 of rank1 ALS.",
+  "physical_object": "2D piecewise rotational ODE",
+  "mirror_coordinate": "positive speed factors",
+  "logical_multiplicity": "16 task trajectories over 12 intervals",
+  "prior_art_refs": [
+    "PA70",
+    "PA79"
+  ],
+  "controls": [
+    "task",
+    "additive",
+    "table",
+    "als",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      426000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      426011,
+      426012,
+      426013
+    ],
+    "locked_before_access": true,
+    "selection": "Independent task/time log speeds uniform [-.65,.65]. Product or additive stress (arithmetic mean). Log noise SD .02. Hold (task+interval)%4==0. Table missing uses task mean. Log LS product vs raw additive LS and 40 ALS sweeps. RK4 four steps per .25 interval from unit x, exact teacher endpoints. Median 21 warm reload and 192 interval solves."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte solver header",
+      "all FP32 factors or table"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on product mean and >=2 worlds",
+  "failure_gate": "FAIL if no improvement vs additive or no table savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic angular velocity observations; rank1 factorization equivalent class."
+  ]
+}
