@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-683
+## Current handoff — 2026-12-29, MA-684
+
+MA-684 PROMISING Stream-specific writable memory intervention screen. Synthetic stream only.
+
+MA-687 Hopfield reservoir for Mirror edit codes.
+
+## Previous handoff — 2026-12-29, MA-683
 
 MA-683 PROMISING Dynamic stream creation intervention screen. Synthetic stream only.
 

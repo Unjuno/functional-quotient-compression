@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-684 · PROMISING · 2026-12-29
+
+MA-684 PROMISING Stream-specific writable memory intervention screen.
+
+Synthetic stream only. [Report](../../experiments/mirror_applications/ma-684-stream/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-684-stream/VERIFICATION.json)
+
 ### MA-683 · PROMISING · 2026-12-29
 
 MA-683 PROMISING Dynamic stream creation intervention screen.
