@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-432
+## Current handoff — 2026-12-29, MA-433
+
+MA-433 FAIL Equilibrium expert bank dynamics screen. Synthetic linear equilibria only.
+
+MA-435 factorized token x domain SSM View.
+
+## Previous handoff — 2026-12-29, MA-432
 
 MA-432 FAIL Continuous-depth packet executor dynamics screen. Synthetic linear packets only.
 

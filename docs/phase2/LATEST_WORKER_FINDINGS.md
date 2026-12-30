@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-433 · FAIL · 2026-12-29
+
+MA-433 FAIL Equilibrium expert bank dynamics screen.
+
+Synthetic linear equilibria only. [Report](../../experiments/mirror_applications/ma-433-dynamics/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-433-dynamics/VERIFICATION.json)
+
 ### MA-432 · FAIL · 2026-12-29
 
 MA-432 FAIL Continuous-depth packet executor dynamics screen.
