@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-491 · PROMISING · 2026-12-29
+
+MA-491 PROMISING Quantized signed task vectors quantization screen.
+
+Synthetic task vectors only. [Report](../../experiments/mirror_applications/ma-491-codes/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-491-codes/VERIFICATION.json)
+
 ### MA-490 · PROMISING · 2026-12-29
 
 MA-490 PROMISING Ordered operator dictionary quantization screen.

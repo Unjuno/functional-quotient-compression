@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-490
+## Current handoff — 2026-12-29, MA-491
+
+MA-491 PROMISING Quantized signed task vectors quantization screen. Synthetic task vectors only.
+
+MA-493 online functional codebook growth.
+
+## Previous handoff — 2026-12-29, MA-490
 
 MA-490 PROMISING Ordered operator dictionary quantization screen. Synthetic ordered transforms only.
 
