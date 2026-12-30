@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-590
+H Task x layer x KV x channel rank8 prefixes reach >=80% accuracy within .05 of private and MLP, with fewer bytes than both.
+T [590011, 590012, 590013]. Accuracy factor 0.39583, private 0.60417, hypernetwork 0.52083. Prefix payload 1152 vs private 3072 B. Gate wins 0/3. Means (accuracy, NLL, bytes, generation and decode ms) {('shared', 'aligned'): (0.15625, 5.77627, 58880.0, 0.002847, 0.333241), ('shared', 'stress'): (0.03125, 7.98701, 58880.0, 0.00292167, 0.388792), ('private', 'aligned'): (0.604167, 2.18308, 61568.0, 0.00219433, 0.515325), ('private', 'stress'): (0.0520833, 8.55731, 61568.0, 0.00220633, 0.397773), ('linear', 'aligned'): (0.46875, 3.3561, 60160.0, 0.00336667, 0.423824), ('linear', 'stress'): (0.0208333, 8.34972, 60160.0, 0.00328167, 0.402313), ('mlp', 'aligned'): (0.520833, 3.23204, 60224.0, 0.00622, 0.376341), ('mlp', 'stress'): (0.0208333, 7.89505, 60224.0, 0.00593833, 0.383127), ('mirror', 'aligned'): (0.395833, 3.46993, 59648.0, 0.018702, 0.364883), ('mirror', 'stress'): (0.0520833, 8.10098, 59648.0, 0.01996, 0.427106), ('oracle', 'aligned'): (0.979167, 0.0355954, 58496.0, 0.423696, 0.373316), ('oracle', 'stress'): (0.0729167, 10.2454, 58496.0, 0.443681, 0.362666)}
+D FAIL on synthetic nanoGPT.
+C The pretrained cue is already a task address. Separable factors constrain the relationship between keys, values and layers.
+U Longer contexts and natural tasks.
