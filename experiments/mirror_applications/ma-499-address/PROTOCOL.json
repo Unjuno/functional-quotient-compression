@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-499",
+  "title": "Hierarchical robust routing",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "4bdc78af8c0ddadd94202b8548085435b1c8bf44",
+  "hypothesis": "24+8 hierarchical allocation reduces family errors and output MSE by 20% vs balanced and flat random at 256 roles and fewer bytes than flat.",
+  "physical_object": "16D tanh with family and member offsets",
+  "mirror_coordinate": "32-bit family/member address",
+  "logical_multiplicity": "64 and 256 roles",
+  "prior_art_refs": [
+    "PA95"
+  ],
+  "controls": [
+    "flat",
+    "balanced",
+    "mirror",
+    "reverse"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      499000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      499011,
+      499012,
+      499013
+    ],
+    "locked_before_access": true,
+    "selection": "8 or 16 families with equal number members each. Gaussian family offsets SD 1, member SD .1 or stress 1. 8192 Gaussian inputs and uniform IDs. 15% iid flips. Flat random vs Walsh16 halves, 24+8 and reverse using first eight Walsh bits plus complement row signs to distinguish 16. Nearest Hamming. Median 7 warm reload predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 offsets and explicit packed tables",
+      "32 wire bits per request"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no primary MSE gain vs better control or no family gain vs balanced else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic supplied sender ID, fixed bit budget."
+  ]
+}
