@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-904
+## Current handoff — 2026-12-29, MA-915
+
+MA-915 FAIL Speaker conditioned acoustic RVQ intervention screen. FSDD acoustic feature only.
+
+MA-918 speech factorization eligibility, then MA-923 adaptive solver per existing reviews.
+
+## Previous handoff — 2026-12-29, MA-904
 
 MA-904 FAIL Equivariant action response intervention screen. MuJoCo impulse only.
 

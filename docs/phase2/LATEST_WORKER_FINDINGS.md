@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-915 · FAIL · 2026-12-29
+
+MA-915 FAIL Speaker conditioned acoustic RVQ intervention screen.
+
+FSDD acoustic feature only. [Report](../../experiments/mirror_applications/ma-915-rvq/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-915-rvq/VERIFICATION.json)
+
 ### MA-904 · FAIL · 2026-12-29
 
 MA-904 FAIL Equivariant action response intervention screen.
