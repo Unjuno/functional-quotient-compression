@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-563",
+  "title": "Task-conditioned elastic subnetwork",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1d49eff23bf459db44adf94d8b46c1fe77149144",
+  "hypothesis": "Task-selected widths plus gains cut NMSE 20% vs architecture alone and 10% vs fixed mean-width gains at identical average MAC.",
+  "physical_object": "12D nested ReLU FFN with 8 or 24 hidden units",
+  "mirror_coordinate": "task gain vector and width bit",
+  "logical_multiplicity": "eight tasks",
+  "prior_art_refs": [
+    "PA109"
+  ],
+  "controls": [
+    "arch",
+    "fixed",
+    "mirror",
+    "random",
+    "large",
+    "bias"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      563000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      563011,
+      563012,
+      563013
+    ],
+    "locked_before_access": true,
+    "selection": "Four narrow and four wide teacher tasks with uniform .3..1.7 gains or stress all width16. Train 128 examples per task jointly over both widths 350 Adam .025 steps. Assign wide to four largest MSE reductions on 64 validation examples. Fixed width controls train same steps at 16 or 24. Test 512 new examples. Median 7 warm loaded runs including dispatch."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 weights and active task gains or input biases, packed width bits for elastic networks"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic tasks with external IDs, matrix MAC excludes gain multiplies."
+  ]
+}
