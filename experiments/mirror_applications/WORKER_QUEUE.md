@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-535
+## Current handoff — 2026-12-29, MA-536
+
+MA-536 PROMISING Shared/private transcoder circuits intervention screen. Synthetic transcoder only.
+
+MA-537 SAE/transcoder atom routing via LISTA-like inference.
+
+## Previous handoff — 2026-12-29, MA-535
 
 MA-535 FAIL Factorized transcoder feature programs intervention screen. Synthetic transcoder only.
 

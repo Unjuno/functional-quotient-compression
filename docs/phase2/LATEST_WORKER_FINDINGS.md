@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-536 · PROMISING · 2026-12-29
+
+MA-536 PROMISING Shared/private transcoder circuits intervention screen.
+
+Synthetic transcoder only. [Report](../../experiments/mirror_applications/ma-536-sae/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-536-sae/VERIFICATION.json)
+
 ### MA-535 · FAIL · 2026-12-29
 
 MA-535 FAIL Factorized transcoder feature programs intervention screen.
