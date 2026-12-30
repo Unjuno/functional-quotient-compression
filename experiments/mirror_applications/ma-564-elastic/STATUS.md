@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-564
+H Validation-selected four gains retain >=75% budget coverage within .02 NMSE of all, mean NMSE within .01 of four trained directly and save >=10% bytes vs all.
+T [564011, 564012, 564013]. Coverage 0.5833. NMSE pruned 0.18471, all 0.15504, direct 0.18647. Payload 3462.6666666666665 vs all 3792 B. Gate wins 0/3. Means (NMSE, coverage, bytes, MAC, ms per batch) {('all', 'aligned'): (0.155042, 1.0, 3792.0, 432.0, 0.0286239), ('all', 'stress'): (0.175979, 1.0, 3792.0, 432.0, 0.0300085), ('mirror', 'aligned'): (0.184709, 0.583333, 3462.67, 356.0, 0.0263065), ('mirror', 'stress'): (0.212459, 0.583333, 3462.67, 356.0, 0.0264515), ('even', 'aligned'): (0.192467, 0.583333, 3500.0, 372.0, 0.0274947), ('even', 'stress'): (0.201447, 0.625, 3500.0, 372.0, 0.0267636), ('random', 'aligned'): (0.209276, 0.583333, 3505.33, 356.0, 0.027932), ('random', 'stress'): (0.231643, 0.625, 3505.33, 356.0, 0.027822), ('direct', 'aligned'): (0.18647, 0.625, 3500.0, 372.0, 0.0270111), ('direct', 'stress'): (0.217791, 0.458333, 3500.0, 372.0, 0.0270961), ('nested', 'aligned'): (0.167524, 0.833333, 3216.0, 432.0, 0.020434), ('nested', 'stress'): (0.177574, 0.833333, 3216.0, 432.0, 0.0206928)}
+D FAIL on synthetic nested FFN.
+C The shared matrices remain at full size. Removing half the configurations need not substantially reduce total storage.
+U Larger banks, true latency budgets and natural data.
