@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-548",
+  "title": "Compressed intervention placement",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "eff663e9b9052fa023caa9fe7e85fa71a9060258",
+  "hypothesis": "Rank3 intervention bank with selected layer and token improves accuracy by .05 vs best global site at lower bytes than full selected vectors.",
+  "physical_object": "two-layer frozen nanoGPT width24 context2 heads2",
+  "mirror_coordinate": "SVD factors and packed two-bit site IDs",
+  "logical_multiplicity": "eight synthetic tasks",
+  "prior_art_refs": [
+    "PA96"
+  ],
+  "controls": [
+    "off",
+    "global",
+    "full",
+    "mirror",
+    "int8",
+    "random"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      548000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      548011,
+      548012,
+      548013
+    ],
+    "locked_before_access": true,
+    "selection": "Train clean next-token task permutations 500 Adam .005 full steps. Replace task token by token24. Fit one additive vector per task per pre-block layer/token site Adam .05 150 steps using states 0..7. Select per-task and global sites by NLL states 8..11. Test 12..15, stress same states with wrong task cue. Median 7 warm loaded batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 executor, FP32 vectors or FP16 factors or int8 with FP32 scales, packed site IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known tasks. Held out from intervention fitting only. No placement transfer claim."
+  ]
+}
