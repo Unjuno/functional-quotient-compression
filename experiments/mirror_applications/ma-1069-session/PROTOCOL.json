@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-1069",
+  "title": "Session objective switch",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "657009ae6ccd0bdab57e8713b32ad16fc6df4a6a",
+  "hypothesis": "Two gain views on one history improve mean nDCG@10 by .003 vs common readout while within .003 of private heads and using less state than dual encoders.",
+  "physical_object": "single gated attention history",
+  "mirror_coordinate": "objective selects diagonal readout",
+  "logical_multiplicity": "next rated vs next liked",
+  "prior_art_refs": [
+    "PA342"
+  ],
+  "controls": [
+    "mirror",
+    "common",
+    "heads",
+    "dual",
+    "bias",
+    "last"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1069000
+    ],
+    "selection_metric": "smoke on training samples"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      1069011,
+      1069012,
+      1069013
+    ],
+    "locked_before_access": true,
+    "selection": "MovieLens100K MA-1068 zip. First 80% timestamp sorted per user train. Last 10 events at cutoff predict next and first future rating>=4, users with both only. Train stride3 histories within train slice. Width16 one gated SiLU attention layer, item and rating inputs. Adam .005 400 steps batch128. Full 1682 candidates. Mean ranking metrics and P99 over 101 calls including history and both logits on 64 users."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 weights and raw per-user 10-event history plus KV"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "CPU simplified HSTU-style gate."
+  ]
+}
