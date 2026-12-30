@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-923
+H Initial-state solver code cuts endpoint MSE by 10% vs learned global coefficients with no higher pixel Frechet distance and P95 <=1.5x at four NFEs.
+T [923011, 923012, 923013]. MSE 0.0080882 vs global 0.0082344, Heun 0.0052486. Pixel FD 2.5665 vs global 2.566. P95 ms 3.193 vs global 2.576. Gate wins 0/3. Means (endpoint MSE, pixel FD, bytes, NFE, median seconds, P95 seconds) {('mirror', 'aligned'): (0.008088209, 2.566502, 134032.0, 4.0, 0.002111706, 0.003193457), ('mirror', 'stress'): (0.01289581, 6.774535, 134032.0, 4.0, 0.00180086, 0.002183402), ('global', 'aligned'): (0.008234426, 2.566027, 133008.0, 4.0, 0.001897733, 0.002575569), ('global', 'stress'): (0.01265046, 6.670283, 133008.0, 4.0, 0.001893452, 0.003085963), ('euler', 'aligned'): (0.009618578, 2.641598, 132992.0, 4.0, 0.002078852, 0.00429399), ('euler', 'stress'): (0.01443353, 6.08777, 132992.0, 4.0, 0.002005047, 0.003087103), ('heun', 'aligned'): (0.005248631, 3.307843, 132992.0, 4.0, 0.001801993, 0.002528431), ('heun', 'stress'): (0.009808833, 10.20686, 132992.0, 4.0, 0.001815468, 0.00229052), ('adaptive', 'aligned'): (0.01082716, 2.615073, 132992.0, 4.0, 0.00193282, 0.002552436), ('adaptive', 'stress'): (0.01669413, 5.810444, 132992.0, 4.0, 0.001975404, 0.002556095), ('teacher', 'aligned'): (0.0, 2.515052, 132992.0, 32.0, 0.0152561, 0.0193461), ('teacher', 'stress'): (0.0, 8.55503, 132992.0, 32.0, 0.01491728, 0.01768027)}
+D FAIL on the trained digit flow.
+C Extra coefficient parameters may fit calibration noise. Shared coefficients already capture common discretization error.
+U Official S4S-Alt, perceptual FID, large image models and other controllers.
