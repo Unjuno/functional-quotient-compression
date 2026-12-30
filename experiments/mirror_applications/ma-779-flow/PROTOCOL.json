@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-779",
+  "title": "Reversible task switching",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b75361c47db6e2ec71fcf7376285289210d66495",
+  "hypothesis": "Shared two-stage signed coupling matches full forward relative error <=1e-5 and peak reset relative drift <=1e-4 across 1024 cycles at <=25% full bytes.",
+  "physical_object": "two shared 16x16 nonlinear coupling maps",
+  "mirror_coordinate": "two signed stage gains per task",
+  "logical_multiplicity": "24 reversible switches",
+  "prior_art_refs": [
+    "PA199",
+    "PA200"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "wrong",
+    "tied",
+    "double",
+    "identity"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      779000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      779011,
+      779012,
+      779013
+    ],
+    "locked_before_access": true,
+    "selection": "64 Gaussian 32D probes. Random task per cycle, tanh additive coupling with signed gains uniform [-1,1]. Reverse order for inverse vs wrong same order. Stress rounds state through FP16 after forward and inverse. FP64 arithmetic diagnostic. Median 7 warm forward calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 shared maps and gains or independent copies, explicit FP64 diagnostic storage"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic invertible family only."
+  ]
+}
