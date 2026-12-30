@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-524
+## Current handoff — 2026-12-29, MA-525
+
+MA-525 PROMISING Robust task vector addresses FV screen. Synthetic noisy task vectors only.
+
+MA-529 conditional SAE Mirror steering.
+
+## Previous handoff — 2026-12-29, MA-524
 
 MA-524 FAIL Pre-attention vector superposition FV screen. Synthetic task vector superposition only.
 
