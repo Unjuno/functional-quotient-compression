@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-559
+H A shared 16-unit prefix and private 4-unit tails cut full-width NMSE 20% vs same active width nested FiLM while losing <=.02 small-prefix NMSE and using fewer bytes than fully private.
+T [559011, 559012, 559013]. Full/prefix NMSE private tails 0.03579/0.15446, gain 0.10636/0.14479. Payload 5248 vs gain 2688 B. Gate wins 3/3. Means (full NMSE, prefix NMSE, bytes, full MAC, full and prefix ms per batch) {('nested', 'aligned'): (0.173059, 0.184473, 2432.0, 480.0, 0.153677, 0.0884783), ('nested', 'stress'): (0.0409019, 0.0487271, 2432.0, 480.0, 0.171055, 0.095767), ('gain', 'aligned'): (0.106356, 0.144787, 2688.0, 480.0, 0.178117, 0.0733577), ('gain', 'stress'): (0.0123233, 0.0210271, 2688.0, 480.0, 0.141525, 0.0707167), ('wide', 'aligned'): (0.0460836, 0.149166, 6272.0, 1152.0, 0.326721, 0.0705267), ('wide', 'stress'): (0.00622366, 0.0313766, 6272.0, 1152.0, 0.377115, 0.119536), ('mirror', 'aligned'): (0.0357876, 0.154462, 5248.0, 480.0, 0.130723, 0.0793987), ('mirror', 'stress'): (0.0156582, 0.025829, 5248.0, 480.0, 0.132867, 0.08321), ('private', 'aligned'): (0.0272952, 0.0316829, 15488.0, 480.0, 0.114345, 0.0482547), ('private', 'stress'): (0.0315354, 0.0354225, 15488.0, 480.0, 0.102495, 0.0500983), ('one', 'aligned'): (0.0827831, 0.15452, 2944.0, 408.0, 0.125412, 0.117373), ('one', 'stress'): (0.0207739, 0.0247245, 2944.0, 408.0, 0.141371, 0.0681257)}
+D PROMISING on synthetic nested FFN.
+C Private tails match the planted teacher and increase storage vs same active width. Wide uses as many physical neurons with more active compute.
+U Transformer transfer, other width distributions and convergence.
