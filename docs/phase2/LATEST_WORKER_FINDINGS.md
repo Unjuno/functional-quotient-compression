@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-650 · FAIL · 2026-12-29
+
+MA-650 FAIL Optimizer-state superposition with task Mirrors intervention screen.
+
+Synthetic optimizer only. [Report](../../experiments/mirror_applications/ma-650-optim/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-650-optim/VERIFICATION.json)
+
 ### MA-648 · PROMISING · 2026-12-29
 
 MA-648 PROMISING Learned optimizer with scale code intervention screen.
