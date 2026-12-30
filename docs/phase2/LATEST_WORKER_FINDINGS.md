@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-537 · PROMISING · 2026-12-29
+
+MA-537 PROMISING LISTA-like atom routing intervention screen.
+
+Synthetic sparse recovery only. [Report](../../experiments/mirror_applications/ma-537-sae/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-537-sae/VERIFICATION.json)
+
 ### MA-536 · PROMISING · 2026-12-29
 
 MA-536 PROMISING Shared/private transcoder circuits intervention screen.

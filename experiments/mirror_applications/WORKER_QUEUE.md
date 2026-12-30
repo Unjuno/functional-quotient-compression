@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-536
+## Current handoff — 2026-12-29, MA-537
+
+MA-537 PROMISING LISTA-like atom routing intervention screen. Synthetic sparse recovery only.
+
+MA-538 feature-space address memory.
+
+## Previous handoff — 2026-12-29, MA-536
 
 MA-536 PROMISING Shared/private transcoder circuits intervention screen. Synthetic transcoder only.
 
