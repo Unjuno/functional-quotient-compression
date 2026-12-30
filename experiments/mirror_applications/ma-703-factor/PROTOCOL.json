@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-703",
+  "title": "Projective completion of unseen reflection axes",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a20d9e76b74302a8b4256a1cc44278198e7da467",
+  "hypothesis": "Projective sign synchronization on anchor axes then additive completion achieves held-out relative RMSE <=.05 and beats native multiplicative orthogonal completion by .1 with <=25% independent axis bytes.",
+  "physical_object": "32D reflection axis field with anchor row and column",
+  "mirror_coordinate": "sign-invariant projective chart completion from two observed boundary axes and origin",
+  "logical_multiplicity": "8x8 layer-task grid with 49 unseen pairs",
+  "prior_art_refs": [
+    "PA171"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "product",
+    "raw",
+    "nearest",
+    "sync"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      703000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      703011,
+      703012,
+      703013
+    ],
+    "locked_before_access": true,
+    "selection": "Random unit origin, tangent layer/task offsets norm .9 or independent stress axes. Random sign per observed axis. Only first row and column available except full oracle. Divide axes by dot with origin before additive completion. Native three-reflection product, raw addition, sign-aligned unit addition and layer only. 128 Gaussian probes per pair. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 axes including anchors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic projective completion, no claim of new reflection operator."
+  ]
+}
