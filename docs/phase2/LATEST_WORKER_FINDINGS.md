@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-412 · PROMISING · 2026-12-29
+
+MA-412 PROMISING Sparse binding refinement modulation screen.
+
+Synthetic feature modulation only. [Report](../../experiments/mirror_applications/ma-412-modulation/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-412-modulation/VERIFICATION.json)
+
 ### MA-410 · NOT ESTABLISHED · 2026-12-29
 
 MA-410 NOT ESTABLISHED Dynamic attention modulation screen.

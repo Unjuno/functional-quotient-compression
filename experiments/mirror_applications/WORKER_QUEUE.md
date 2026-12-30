@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-410
+## Current handoff — 2026-12-29, MA-412
+
+MA-412 PROMISING Sparse binding refinement modulation screen. Synthetic feature modulation only.
+
+MA-414 continuous Mirror attribute interpolation and extrapolation.
+
+## Previous handoff — 2026-12-29, MA-410
 
 MA-410 NOT ESTABLISHED Dynamic attention modulation screen. Synthetic dynamic attention only.
 
