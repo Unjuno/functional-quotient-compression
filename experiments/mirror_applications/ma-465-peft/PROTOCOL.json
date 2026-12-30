@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-465",
+  "title": "Distill stochastic adapter views",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6c1f036647008f2bc7754e0f35e50a704d3ed86c",
+  "hypothesis": "Distilling four stochastic adapter codes into one halves ensemble imitation MSE vs code averaging, within .001 task MSE of ensemble at fewer bytes and better imitation than weight averaging.",
+  "physical_object": "frozen 16x16 base and Gaussian 16x8 shared down basis, trained 8x16 up projection",
+  "mirror_coordinate": "eight hidden preactivation offsets",
+  "logical_multiplicity": "four stochastic adapters merged for deployment",
+  "prior_art_refs": [
+    "PA83"
+  ],
+  "controls": [
+    "ensemble",
+    "average",
+    "weight",
+    "single",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      465000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      465011,
+      465012,
+      465013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian teacher and base SD .25. Teacher tanh adapter offsets SD .5, train noise .1 or stress .8. 512 train, 256 unlabeled calibration, 1024 test. Adam .03 200 batches of 64 stochastic per-example branch or single. Distill mean output 80 Adam .01 steps updating mean code only. Weight average folds offsets as biases. Median 11 warm reload predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "all FP32 base, basis, up and codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if aligned imitation no better than weight or task gap >.001 or no ensemble savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic AdaMix-style stochastic routing, shared projections. Code and bias averaging algebraically identical."
+  ]
+}
