@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-497
+## Current handoff — 2026-12-29, MA-499
+
+MA-499 PROMISING Hierarchical robust routing address screen. Synthetic hierarchical routing only.
+
+MA-500 adaptive redundancy by View difficulty.
+
+## Previous handoff — 2026-12-29, MA-497
 
 MA-497 PROMISING Protected packet branch address screen. Synthetic packet branches only.
 

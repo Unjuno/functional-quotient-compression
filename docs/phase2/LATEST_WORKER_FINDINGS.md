@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-499 · PROMISING · 2026-12-29
+
+MA-499 PROMISING Hierarchical robust routing address screen.
+
+Synthetic hierarchical routing only. [Report](../../experiments/mirror_applications/ma-499-address/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-499-address/VERIFICATION.json)
+
 ### MA-497 · PROMISING · 2026-12-29
 
 MA-497 PROMISING Protected packet branch address screen.
