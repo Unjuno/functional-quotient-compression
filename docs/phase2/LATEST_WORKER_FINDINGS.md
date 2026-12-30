@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-682 · PROMISING · 2026-12-29
+
+MA-682 PROMISING Leakage constrained private stream allocation intervention screen.
+
+Synthetic stream only. [Report](../../experiments/mirror_applications/ma-682-stream/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-682-stream/VERIFICATION.json)
+
 ### MA-678 · PROMISING · 2026-12-29
 
 MA-678 PROMISING MoLE router distillation intervention screen.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-678
+## Current handoff — 2026-12-29, MA-682
+
+MA-682 PROMISING Leakage constrained private stream allocation intervention screen. Synthetic stream only.
+
+MA-683 dynamic stream creation by Mirror code.
+
+## Previous handoff — 2026-12-29, MA-678
 
 MA-678 PROMISING MoLE router distillation intervention screen. Synthetic LoRA only.
 
