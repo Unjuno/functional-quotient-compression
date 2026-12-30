@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-825",
+  "title": "Context generated graph programs",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "c648ffd540aee451fdc10ece460ecd2debe470f2",
+  "hypothesis": "Routing plus signed gain yields relative error <.1, beats route and gain alone by .1 and halves dense bank bytes.",
+  "physical_object": "8 reusable 16x16 nodes",
+  "mirror_coordinate": "context argmax selects wiring and gain",
+  "logical_multiplicity": "16 dynamic two-node programs",
+  "prior_art_refs": [
+    "PA220",
+    "PA25"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "route",
+    "gain",
+    "static",
+    "fast"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      825000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      825011,
+      825012,
+      825013
+    ],
+    "locked_before_access": true,
+    "selection": "1024 steps, 16 one-hot program cues held 8 steps plus Gaussian noise .2 or .6 stress. Independent Gaussian inputs. Known graph and signed unit gains. Full stores fused linear maps. Fast outer product cue to fused map. Gain-only and static use best pooled least squares on true maps. Route drops signs. Median 7 warm calls, churn and flip under extra .05 noise."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 matrices gains and uint8 node pairs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known graph replay only."
+  ]
+}
