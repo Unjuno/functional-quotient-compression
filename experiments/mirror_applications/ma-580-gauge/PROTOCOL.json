@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-580",
+  "title": "Shared gauge for quantized experts",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1a3c6c5c25c76e674374ad88a061c79c433f83cb",
+  "hypothesis": "Common learned rotation after expert gain cuts NMSE >=5% vs specialization alone and rotation alone at smaller bytes than four folded independently calibrated outputs.",
+  "physical_object": "16-32-16 shared ReLU expert with fixed top1 linear router",
+  "mirror_coordinate": "per-expert channel gains then common pair rotation",
+  "logical_multiplicity": "4 logical experts",
+  "prior_art_refs": [
+    "PA113",
+    "PA01"
+  ],
+  "controls": [
+    "tied",
+    "rotation",
+    "gain",
+    "mirror",
+    "folded",
+    "fp"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      580000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      580011,
+      580012,
+      580013
+    ],
+    "locked_before_access": true,
+    "selection": "Train tied and gain models on 1024 Gaussian samples from gain teacher Adam .02 350 updates. Calibrate 256 inputs by task MSE, identity or signed Hadamard then 16 pair rotations two sweeps .25 .1. Fold gain into separate output matrices for independent calibration. W4A4 second projection. Test 1024 Gaussian or mean +1. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 input matrix and router, gains where used, packed 4-bit weights with FP32 scales, rotation flags signs and angles when used"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic routed FFN. Sequential specialization and calibration."
+  ]
+}
