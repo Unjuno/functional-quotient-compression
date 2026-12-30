@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-1068
+## Current handoff — 2026-12-29, MA-1069
+
+MA-1069 FAIL Session objective switch intervention screen. MovieLens session only.
+
+MA-1078 recommendation frontier, then unresolved control audit and combination studies.
+
+## Previous handoff — 2026-12-29, MA-1068
 
 MA-1068 FAIL Cold catalog transfer intervention screen. MovieLens catalog only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1069 · FAIL · 2026-12-29
+
+MA-1069 FAIL Session objective switch intervention screen.
+
+MovieLens session only. [Report](../../experiments/mirror_applications/ma-1069-session/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1069-session/VERIFICATION.json)
+
 ### MA-1068 · FAIL · 2026-12-29
 
 MA-1068 FAIL Cold catalog transfer intervention screen.
