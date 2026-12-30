@@ -1,0 +1,48 @@
+{
+  "experiment_id": "C40",
+  "parents": [
+    "C39"
+  ],
+  "development": [
+    1590000
+  ],
+  "fresh": [
+    1590011,
+    1590012,
+    1590013
+  ],
+  "controls": [
+    "joint"
+  ],
+  "hypothesis": "Private outlier row beats paired pooling by .001 macro NLL, trails Q4 six by <=.0005 at identical bytes, improves >=4 books over paired and takes <=1.2x paired latency.",
+  "gate": "PROMISING on mean and >=2/3 seeds else FAIL.",
+  "training": "C37 six texts combined in listed order. 500 mixed batches of 48 then 99 alternating updates per book. Same C37 splits and validation grid. Exhaust all 15 perfect matchings of six books, pool counts before smoothing. Hard six secondary. No bigrams. Domain labels excluded at inference. Development train-only 4+3. Q4 subtracts each column mean, rounds residual to multiples of .25 log units and clips to [-8,7] integer. Decode before validation. Fixed format, no learned scale. Outlier maximizes Jensen-Shannon divergence to pooled other five on add-one training counts. Validate all 15 unordered bipartitions of remaining five. Diagnostic use least divergent singleton with same search budget.",
+  "metrics": "Macro and book NLL, serialized bytes, fit wall seconds and B1/B32 latency median and p95.",
+  "books": {
+    "A": [
+      [
+        "pg84",
+        "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+        28,
+        7390
+      ],
+      [
+        "pg1661",
+        "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+        27,
+        11959
+      ],
+      [
+        "pg2701",
+        "b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d",
+        27,
+        21980
+      ]
+    ],
+    "B": [
+      "pg11",
+      "pg1342",
+      "shake890"
+    ]
+  }
+}
