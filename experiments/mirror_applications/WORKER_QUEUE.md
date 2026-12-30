@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-467
+## Current handoff — 2026-12-29, MA-472
+
+MA-472 FAIL Compositional rank-one edits editing screen. Synthetic associative edits only.
+
+MA-474 factorized subject x relation Mirror edit code.
+
+## Previous handoff — 2026-12-29, MA-467
 
 MA-467 PROMISING PEFT mechanism gate adapter screen. Synthetic PEFT mixture only.
 

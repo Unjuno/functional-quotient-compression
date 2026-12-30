@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-472 · FAIL · 2026-12-29
+
+MA-472 FAIL Compositional rank-one edits editing screen.
+
+Synthetic associative edits only. [Report](../../experiments/mirror_applications/ma-472-edits/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-472-edits/VERIFICATION.json)
+
 ### MA-467 · PROMISING · 2026-12-29
 
 MA-467 PROMISING PEFT mechanism gate adapter screen.
