@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-538
+H Sparse address memory saves bytes vs direct int8 values at NMSE within .01 of direct FP32, recall >=.95 and false retrieval <=.01.
+T [538011, 538012, 538013]. NMSE 0.00031, recall 0.99967, false 0.00358, stress recall 0.49805. Payload 42880 vs int8 42112 B. Gate wins 0/3. Means (NMSE, recall, wrong, false, bytes, ms per batch) {('direct', 'aligned'): (0.000311843, 0.999674, 0.0, 0.00358073, 65664.0, 1.18255), ('direct', 'stress'): (0.5145, 0.498047, 0.00390625, 0.00358073, 65664.0, 1.12194), ('int8', 'aligned'): (0.00033746, 0.999674, 0.0, 0.00358073, 42112.0, 1.29292), ('int8', 'stress'): (0.514509, 0.498047, 0.00390625, 0.00358073, 42112.0, 1.16881), ('mirror', 'aligned'): (0.000311843, 0.999674, 0.0, 0.00358073, 42880.0, 1.57673), ('mirror', 'stress'): (0.5145, 0.498047, 0.00390625, 0.00358073, 42880.0, 1.53089), ('half', 'aligned'): (0.000311884, 0.999674, 0.0, 0.00358073, 41344.0, 1.47664), ('half', 'stress'): (0.514499, 0.498047, 0.00390625, 0.00358073, 41344.0, 1.45397), ('soft', 'aligned'): (0.000778817, 0.999674, 0.0, 0.00358073, 42880.0, 3.28692), ('soft', 'stress'): (0.513349, 0.498047, 0.00390625, 0.00358073, 42880.0, 3.2426), ('open', 'aligned'): (0.0, 1.0, 0.0, 1.0, 42880.0, 1.5603), ('open', 'stress'): (0.156507, 0.923503, 0.0764974, 1.0, 42880.0, 1.48518)}
+D FAIL on synthetic memory.
+C Retrieval is shared by direct and sparse modes. Sparse storage depends on amortizing the 6144 B dictionary. At 15 vs 36 bytes per value, strict savings require 293 entries under this format. Half gains need 228.
+U Natural key collisions and learned program approximation.
