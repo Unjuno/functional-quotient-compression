@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-485",
+  "title": "Product expert addresses",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b3e5c8150fa2e105c39acf5e72407891913248c8",
+  "hypothesis": "Two 4-bit product indices halve held expert MSE vs flat16 and residual16x2 with MSE below .005 at less than half dense bytes.",
+  "physical_object": "shared tanh decoder with 16D expert bias",
+  "mirror_coordinate": "two subspace centroids",
+  "logical_multiplicity": "256 addressable expert roles",
+  "prior_art_refs": [
+    "PA92",
+    "PA43"
+  ],
+  "controls": [
+    "dense",
+    "flat",
+    "residual",
+    "mirror",
+    "int8"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      485000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      485011,
+      485012,
+      485013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian 16x8 books concatenated on Cartesian grid, stress apply random orthogonal rotation. Gaussian calibration noise .03. Hold (i+j)%4=0 out of book fitting. Encode all noisy descriptors including held via nearest assignment. Farthest-first Lloyd 20 rounds. Test clean tanh(xW+b) on 64 Gaussian probes W SD .25. int8 scale 1/32. Median 11 warm reload evaluations."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 decoder and books",
+      "all packed IDs or dense descriptors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if held MSE >=.005 or no gain vs residual or no dense savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic descriptor quantization. Held descriptors supplied at encoding, no zero-shot ID inference."
+  ]
+}
