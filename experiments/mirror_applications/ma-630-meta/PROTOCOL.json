@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-630",
+  "title": "Function code arithmetic",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e878b8d5a63c5d8bddffed2178ae9f334c84d23e",
+  "hypothesis": "Summed learned codes give residual NMSE <=.05 on held-out ordered compositions and <=.01 on midpoint interpolation.",
+  "physical_object": "shared rank8 linear residual decoder in 8D",
+  "mirror_coordinate": "sum or mean of two learned codes",
+  "logical_multiplicity": "56 distinct ordered pairs from eight primitives",
+  "prior_art_refs": [
+    "PA131",
+    "PA129",
+    "PA26"
+  ],
+  "controls": [
+    "mirror",
+    "sequential",
+    "delta",
+    "reverse",
+    "midpoint",
+    "product"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      630000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      630011,
+      630012,
+      630013
+    ],
+    "locked_before_access": true,
+    "selection": "Eight random residual matrices Gaussian std .5/sqrt(8) or stress 1/sqrt(8). Learn PCA basis by SVD of least squares primitive fits on 128 Gaussian samples. Test 256 new inputs on all different ordered pairs. Composition target apply first then second. Midpoint target mean outputs. Product adds matrix cross term. Median 7 warm runs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 basis and codes or full primitive residual maps"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear operators. No composition supervision."
+  ]
+}
