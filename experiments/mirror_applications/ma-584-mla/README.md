@@ -1,87 +1,9 @@
-# MA-XXX — <short title>
+# MA-584
 
-Status: SCREENING
-Evidence lane: <MECHANISM | LANGUAGE | STORAGE | RUNTIME | CAPACITY>
-Base commit: <sha>
-Doctrine: `docs/phase2/MIRROR_PARAMETER_INTEGRATION_DOCTRINE.md`
-Integration map: `docs/phase2/MIRROR_PARAMETER_INTEGRATION_MATRIX.md`
+Run PYTHONPATH=source python -m unittest discover -s tests then python source/bench.py development and fresh in a scratch copy with CPU PyTorch and NumPy.
 
-## Hypothesis
+Distill one query over 16 history states from a random two-head attention teacher. The task is next-symbol distribution matching over 32 symbols. Error is soft-target NLL minus teacher entropy. Fit in FP32 and audit via actual serialized FP16 caches. Mixed-energy and uniform worlds train separately. Each run scores 256 new histories.
 
-H: <one falsifiable sentence>
+Adaptive stores four coordinates for every token and eight extra for the eight largest input norms. Mirror learns separate gains on the shared four coordinates for each group and eight gains on the extension. Random uses random slots without gains. One common eight-byte record header reserves two bytes for a token mask even in fixed mode. A dedicated fixed layout could save those two bytes. Cache sizes are per sequence, model sizes are separate. Training uses both ranks with a whole-prefix decision. No per-token future access is assumed beyond the available prefix.
 
-## Mirror insertion
-
-> **Mirror insertion:** this experiment adds `m` to <exact object/interface> so that <claimed logical variation> can be expressed without <targeted physical duplication/cost>.
-
-- Native method before adding `m`:
-- Exact insertion point for `m`:
-- Persistent or dynamic `m`:
-- Mirror resources to sweep (`d_m`, `K`, `rho`, factorization, private residual as applicable):
-- Cheapest ordinary parameter that might provide the same freedom:
-
-## Physical-to-logical claim
-
-- Physical object being shared:
-- Mirror/View coordinate:
-- Claimed logical multiplicity:
-- Why this could save storage:
-- Why it might fail:
-
-## Prior-art delta
-
-Read the registry row and referenced PA items first.
-
-- Closest prior art:
-- What prior art already establishes:
-- Exact Mirror-specific delta tested here:
-- Cheapest simpler control that could explain the result:
-
-## Comparisons
-
-Primary:
-1. ordinary baseline;
-2. existing non-Mirror method being replaced;
-3. byte-near low-rank/gate/shared-basis control;
-4. Mirror candidate;
-5. unrestricted independent-object upper control when practical.
-
-## Gates
-
-### PASS
-<predeclared useful-quality / byte / compute condition>
-
-### FAIL
-<condition that falsifies the hypothesis>
-
-### NOT ESTABLISHED
-<conditions where the run is informative but cannot decide the claim>
-
-## Tuning boundary
-
-Development:
-- worlds/seeds:
-- hyperparameters allowed to change:
-
-Fresh/audit:
-- worlds/seeds:
-- never used for tuning.
-
-## Storage contract
-
-List every paid inference object. Actual serialized payload is authoritative.
-
-## Compute contract
-
-Record tokens/examples, optimizer updates, active-compute proxy, isolated wall-clock, and inference throughput if relevant.
-
-## Results
-
-Do not write conclusions until RESULTS_CORE.csv and VERIFICATION.json exist.
-
-## Decision
-
-FACT:
-INTERPRETATION:
-HYPOTHESIS:
-BOUNDARY:
+Decode timing starts after cache load and includes reconstruction, scatter, attention and vocabulary projection. MACs per sequence omit routing norm computation, top-k, gain scaling and softmax. Full stores K/V directly, so rank 32 means the uncompressed combined dimension.
