@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-410 · NOT ESTABLISHED · 2026-12-29
+
+MA-410 NOT ESTABLISHED Dynamic attention modulation screen.
+
+Synthetic dynamic attention only. [Report](../../experiments/mirror_applications/ma-410-modulation/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-410-modulation/VERIFICATION.json)
+
 ### MA-409 · PROMISING · 2026-12-29
 
 MA-409 PROMISING CondConv kernel rotations modulation screen.
