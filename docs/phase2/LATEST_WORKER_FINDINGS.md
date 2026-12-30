@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-564 · FAIL · 2026-12-29
+
+MA-564 FAIL Pruning elastic configuration codes intervention screen.
+
+Synthetic nested FFN only. [Report](../../experiments/mirror_applications/ma-564-elastic/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-564-elastic/VERIFICATION.json)
+
 ### MA-563 · FAIL · 2026-12-29
 
 MA-563 FAIL Task-conditioned elastic subnetwork intervention screen.

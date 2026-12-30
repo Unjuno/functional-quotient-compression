@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-563
+## Current handoff — 2026-12-29, MA-564
+
+MA-564 FAIL Pruning elastic configuration codes intervention screen. Synthetic nested FFN only.
+
+MA-566 Mirror code for skipped-layer compensation.
+
+## Previous handoff — 2026-12-29, MA-563
 
 MA-563 FAIL Task-conditioned elastic subnetwork intervention screen. Synthetic nested FFN only.
 
