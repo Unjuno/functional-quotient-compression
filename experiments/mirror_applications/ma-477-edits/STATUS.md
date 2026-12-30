@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-477
+H Product key memory saves >=50% key bytes vs FP32 at <=1% false triggers and >=95% correct hits with unchanged edit values.
+T [477011, 477012, 477013]. False trigger 0.000651, recall 1.000000, stress recall 0.219076 vs int8 1.000000. Keys 4352 B, total 20864 vs full 82048 B. Gate wins 3/3. Means (false trigger, recall, wrong positive triggers, key and total bytes, ms per 3072) {('full', 'aligned'): (0.0, 1.0, 0.0, 65536.0, 82048.0, 1.937019), ('full', 'stress'): (0.0, 1.0, 0.0, 65536.0, 82048.0, 2.055004), ('half', 'aligned'): (0.0, 1.0, 0.0, 32768.0, 49280.0, 1.939324), ('half', 'stress'): (0.0, 1.0, 0.0, 32768.0, 49280.0, 1.97593), ('int8', 'aligned'): (0.0, 1.0, 0.0, 16384.0, 32896.0, 2.125891), ('int8', 'stress'): (0.0, 1.0, 0.0, 16384.0, 32896.0, 1.958198), ('mirror', 'aligned'): (0.0006510417, 1.0, 0.0, 4352.0, 20864.0, 2.073758), ('mirror', 'stress'): (0.0004882812, 0.2190755, 0.0, 4352.0, 20864.0, 1.94435), ('flat', 'aligned'): (0.0, 0.001627604, 0.01269531, 8448.0, 24960.0, 1.937769), ('flat', 'stress'): (0.0, 0.0009765625, 0.00390625, 8448.0, 24960.0, 1.976932)}
+D PROMISING on CPU for nearly Cartesian keys.
+C Conventional product quantization fits the generator. Quantization can suppress both true and false matches when keys deviate from this geometry.
+U Real edit neighborhoods and online codebook updates.
