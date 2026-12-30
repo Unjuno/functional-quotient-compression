@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-859",
+  "title": "Bezier surface ensemble",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "0624c25217e38d0abaae402c8848eedf9491559c",
+  "hypothesis": "Quadratic surface keeps NLL and ECE within +.02 of 16 bootstrap models, >=50% disagreement and <=50% bytes.",
+  "physical_object": "six quadratic triangular control weights",
+  "mirror_coordinate": "barycentric lattice",
+  "logical_multiplicity": "16 predictions",
+  "prior_art_refs": [
+    "PA232",
+    "PA181",
+    "PA231"
+  ],
+  "controls": [
+    "mirror",
+    "full",
+    "soup",
+    "simplex",
+    "pca",
+    "swag"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      859000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      859011,
+      859012,
+      859013
+    ],
+    "locked_before_access": true,
+    "selection": "4-class Gaussian input 24D logistic teacher. 256 train, 4096 test, stress x2 inputs. 16 bootstrap linear classifiers trained jointly SGD 160 steps lr .3. Fit quadratic and linear chart by LS to bootstrap bank on fixed 15 degree4 lattice points plus centroid. PCA rank4. SWAG mean diagonal rank4 from last 80 SGD steps of separate full-data model, 16 draws seed 7. 10-bin top-label ECE and pairwise disagreement. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 controls or checkpoints including PCA coordinates. Fixed lattice and seed in common decoder."
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Post hoc linear surface only."
+  ]
+}
