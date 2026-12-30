@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-506
+H Orthogonal rank8 task views reduce mean old-task NLL drift by .01 vs unrestricted learned basis while final NLL is within .05 and beats random basis.
+T [506011, 506012, 506013]. Old NLL drift 4.3092 vs free 2.5712. Final NLL 3.5478 vs free 2.9267, random 1.7650. 36469 vs private 38773 B. Gate wins 0/3. Means (acquisition and final NLL, drift, overlap, bytes, ms per bank) {('base', 'aligned'): (8.314224362373352, 8.314224362373352, 0.0, None, 34172, 0.41533633338985965), ('base', 'stress'): (7.893132368723552, 7.893132368723552, 0.0, None, 34172, 0.3791973331317422), ('random', 'aligned'): (1.7649783591429393, 1.7649783591429393, 0.0, 0.9999998410542806, 36469, 0.49686999985472846), ('random', 'stress'): (1.7404416004816692, 1.7404416004816692, 0.0, 0.9999998410542806, 36469, 0.42122499993032153), ('free', 'aligned'): (0.9982510724415382, 2.926658349732558, 2.571209703054693, 0.6342498958110809, 36469, 0.42638666673155967), ('free', 'stress'): (0.5305994289616743, 3.8864613448580108, 4.474482554528448, 0.5957485702302721, 36469, 0.4736879999048445), ('mirror', 'aligned'): (0.3159275595098734, 3.547826717297236, 4.309198877049817, 0.51776123046875, 36469, 1.643849666834285), ('mirror', 'stress'): (0.26356529754896957, 3.233864196886619, 3.960398532450199, 0.5707672370804681, 36469, 1.600665333323074), ('private', 'aligned'): (0.8703590563187996, 0.8703590563187996, 0.0, 0.5543167061275907, 38773, 0.44471033334048116), ('private', 'stress'): (0.7884540570278963, 0.7884540570278963, 0.0, 0.5007556974887848, 38773, 0.3917510001277454)}
+D FAIL on frozen synthetic nanoGPT.
+C Within-task norm preservation does not constrain movement of the shared basis between tasks. A frozen basis prevents drift. Different acquisition quality influences the drift comparison.
+U Natural text and explicit basis anchoring.
