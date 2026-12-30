@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-515 · FAIL · 2026-12-29
+
+MA-515 FAIL Quantized task interventions intervention screen.
+
+Synthetic nanoGPT code quantization only. [Report](../../experiments/mirror_applications/ma-515-reft/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-515-reft/VERIFICATION.json)
+
 ### MA-514 · FAIL · 2026-12-29
 
 MA-514 FAIL Validation pruning of activation atoms intervention screen.

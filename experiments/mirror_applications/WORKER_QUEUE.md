@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-514
+## Current handoff — 2026-12-29, MA-515
+
+MA-515 FAIL Quantized task interventions intervention screen. Synthetic nanoGPT code quantization only.
+
+MA-523 function-vector residual private correction.
+
+## Previous handoff — 2026-12-29, MA-514
 
 MA-514 FAIL Validation pruning of activation atoms intervention screen. Synthetic nanoGPT pruning only.
 
