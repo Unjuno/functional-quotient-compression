@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-750",
+  "title": "Robust relation addresses",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5919c34afa5632fd0be27d06843f1541c57f28ab",
+  "hypothesis": "Sixteen-bit orthogonal addresses cut catastrophic relation output errors by >=80% vs raw IDs at 5% independent bit noise and beat 15-bit triplication.",
+  "physical_object": "32 relation diagonal message operators",
+  "mirror_coordinate": "signed Walsh row as redundant relation address",
+  "logical_multiplicity": "32 relation roles",
+  "prior_art_refs": [
+    "PA188",
+    "PA95"
+  ],
+  "controls": [
+    "raw",
+    "mirror",
+    "repeat",
+    "random",
+    "gray",
+    "clean"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      750000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      750011,
+      750012,
+      750013
+    ],
+    "locked_before_access": true,
+    "selection": "8192 random edges, Gaussian 32D entities and relation gains. Independent bit noise .05 or cyclic contiguous four-bit burst on 20% of edges. Nearest Hamming tie first. Catastrophic relative output norm >.5. Random fixed systematic 16-bit table. Median seven warm decode calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 operators, packed address stream and packed codebook"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic channel noise after ID selection."
+  ]
+}
