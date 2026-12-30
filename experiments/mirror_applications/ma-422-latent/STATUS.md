@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-422
+H At 12.5% outliers, rank4 plus top16 private rows halves MSE vs rank4, rank9 and random16 within .002 of dense at half bytes or less.
+T [422011, 422012, 422013]. 16 exceptions MSE 0.003873 vs rank9 0.055116, random 0.090992, dense 0.000900. Replacement 0.003873 at 7104 vs 7360 B. Gate wins 1/3. Means (MSE at 0/4/16/32/64 exceptions, bytes, primary microseconds per 512 probes, MAC) {'dense': (0.00089954, 0.00089954, 0.00089954, 0.00089954, 0.00089954, 32896, 80.05033336, 4194304), 'mirror': (0.00021462, 0.00096044, 0.00387275, 0.09982199, 0.31262234, 7360, 105.95033336, 4227072), 'random16': (0.00018531, 0.02829793, 0.09099249, 0.19300124, 0.39074402, 7360, 101.20400005, 4227072), 'rank4': (8.079e-05, 0.03117245, 0.11215845, 0.22429449, 0.45043185, 3200, 86.93633333, 4227072), 'rank9': (0.00024538, 0.00019479, 0.05511622, 0.14771841, 0.33021444, 7040, 86.60600001, 4268032), 'replace': (0.00021462, 0.00096044, 0.00387275, 0.09982199, 0.31262234, 7104, 119.52, 4222976)}
+D NOT ESTABLISHED for targeted correction on CPU. No Mirror-specific advantage.
+C Direct storage of selected rows omits 16 x 4 redundant FP32 coefficients. Adding exact residuals recovers those same rows up to rounding.
+U Nonlinear decoders and adaptive exception budgets.
