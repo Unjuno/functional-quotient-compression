@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-793",
+  "title": "Routing-free dynamic expert views",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "fb6e73b93f9bf118f499f18742cefcfe9215a6a5",
+  "hypothesis": "Continuous self-activation plus shared rank4 kernel codes reproduces mixture output within .05 relative error at half full bytes, with at least 8 views individually contributing >=.03 relative ablation change.",
+  "physical_object": "shared linear expert dictionary",
+  "mirror_coordinate": "token-conditioned signed mixture of kernel coordinates",
+  "logical_multiplicity": "16 candidate self-activated roles",
+  "prior_art_refs": [
+    "PA210",
+    "PA121"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "fused",
+    "static",
+    "top1",
+    "half"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      793000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      793011,
+      793012,
+      793013
+    ],
+    "locked_before_access": true,
+    "selection": "16 supplied 32x32 expert maps with rank4 shared variation or independent stress. ReLU activations of independent input projections, divide sum by 8. 1024 Gaussian probes. Compare explicit mixture, per-token synthesis, shared basis response mixing, static mean gate, top1 and rank2. Ablate one activation at a time without renormalizing. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 activation projections, maps or SVD dictionary and coefficients"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "No top-k in candidate. Continuous gates still charged."
+  ]
+}
