@@ -1,0 +1,58 @@
+{
+  "experiment_id": "MA-1061",
+  "title": "Forecast horizon frontier",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "acfb36a30d75a0a2c1a1fedd34eb69a9dcc096d1",
+  "hypothesis": "Rank eight horizon coordinates plus shared decomposition achieve WQL within 2% of dense DLinear at <=50% bytes across both plants.",
+  "physical_object": "channel shared decomposition forecast head",
+  "mirror_coordinate": "low rank horizon rows",
+  "logical_multiplicity": "24,48,96 hour forecasts over 7 channels",
+  "prior_art_refs": [
+    "PA327",
+    "PA328",
+    "PA329",
+    "PA332",
+    "PA336"
+  ],
+  "controls": [
+    "mirror",
+    "dense",
+    "linear",
+    "patch",
+    "seasonal",
+    "rank16"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      1061000
+    ],
+    "selection_metric": "smoke only generated noise"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      1061011,
+      1061012,
+      1061013
+    ],
+    "locked_before_access": true,
+    "selection": "ETTh1 first 8640 hourly rows fit, next 2880 calibrate per lead residual quantiles .1/.5/.9. ETTh1 and ETTh2 test origins 11520 through 14304 inclusive stride24. Raw units, 96-hour context mean/std normalization only, seasonal MASE denominator lag24 pre-test per plant. Channel independent DLinear moving average25, direct linear, shared patch16 transformer width16, seasonal repeat, truncated SVD of stacked decomposition weights rank8 or 16. Adam .003 500 steps batch128 MSE. Median 7 warm CPU batches. No GPU."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 tensors with calibrated quantiles"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING only if hypothesis and mandatory full native comparison with GPU timing available",
+  "failure_gate": "NOT ESTABLISHED if native foundation models or GPU unavailable",
+  "boundaries": [
+    "CPU forecast subset only."
+  ]
+}
