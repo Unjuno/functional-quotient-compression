@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-698
+## Current handoff — 2026-12-29, MA-700
+
+MA-700 PROMISING Quantized canonical KV cache intervention screen. Synthetic KV only.
+
+MA-703 held-out layer-task reflection factorization redesign review (MA-706 also paused). Next unrestricted MA-717.
+
+## Previous handoff — 2026-12-29, MA-698
 
 MA-698 PROMISING Known vs learned KV translation intervention screen. Synthetic KV only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-700 · PROMISING · 2026-12-29
+
+MA-700 PROMISING Quantized canonical KV cache intervention screen.
+
+Synthetic KV only. [Report](../../experiments/mirror_applications/ma-700-kv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-700-kv/VERIFICATION.json)
+
 ### MA-698 · PROMISING · 2026-12-29
 
 MA-698 PROMISING Known vs learned KV translation intervention screen.
