@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-904 · FAIL · 2026-12-29
+
+MA-904 FAIL Equivariant action response intervention screen.
+
+MuJoCo impulse only. [Report](../../experiments/mirror_applications/ma-904-dynamics/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-904-dynamics/VERIFICATION.json)
+
 ### MA-901 · PROMISING · 2026-12-29
 
 MA-901 PROMISING Camera and illumination intervention screen.

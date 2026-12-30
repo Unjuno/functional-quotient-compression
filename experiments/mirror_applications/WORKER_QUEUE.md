@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-901
+## Current handoff — 2026-12-29, MA-904
+
+MA-904 FAIL Equivariant action response intervention screen. MuJoCo impulse only.
+
+MA-905 neural graphics benchmark feasibility, then MA-906 onward per existing execution reviews.
+
+## Previous handoff — 2026-12-29, MA-901
 
 MA-901 PROMISING Camera and illumination intervention screen. Synthetic lighting only.
 
