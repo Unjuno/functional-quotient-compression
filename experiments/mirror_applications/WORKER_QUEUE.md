@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-480
+## Current handoff — 2026-12-29, MA-485
+
+MA-485 PROMISING Product expert addresses quantization screen. Synthetic product addresses only.
+
+MA-489 learn-many functional dictionary then sparse compact.
+
+## Previous handoff — 2026-12-29, MA-480
 
 MA-480 NOT ESTABLISHED Continual signed edit clustering editing screen. Synthetic continual edit clustering only.
 

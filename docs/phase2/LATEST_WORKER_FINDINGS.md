@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-485 · PROMISING · 2026-12-29
+
+MA-485 PROMISING Product expert addresses quantization screen.
+
+Synthetic product addresses only. [Report](../../experiments/mirror_applications/ma-485-codes/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-485-codes/VERIFICATION.json)
+
 ### MA-480 · NOT ESTABLISHED · 2026-12-29
 
 MA-480 NOT ESTABLISHED Continual signed edit clustering editing screen.
