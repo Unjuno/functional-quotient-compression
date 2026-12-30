@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-525
+H Walsh32 reduces wrong-vector and answer errors by 20% vs random32 and repeat32 at 15% bit flips.
+T [525011, 525012, 525013]. Answer error 0.010417 vs random32 0.015299, repeat32 0.025553, class 0.000732. ID error 0.012858. Stress answer 0.148519. Gate wins 3/3. Means (answer error, ID error, wrong shift, NLL, bytes, request bits, routing and full ms per 4096) {('raw5', 'aligned'): (0.285075, 0.560465, 0.285075, 3.15057, 111421.0, 5.0, 0.484393, 30.7569), ('raw5', 'stress'): (0.444824, 0.769043, 0.444824, 4.87689, 111421.0, 5.0, 0.501476, 29.1524), ('random16', 'aligned'): (0.150309, 0.188558, 0.150309, 1.62813, 111465.0, 16.0, 0.612602, 35.4122), ('random16', 'stress'): (0.39388, 0.507406, 0.39388, 4.25819, 111465.0, 16.0, 0.655129, 29.3232), ('walsh16', 'aligned'): (0.112874, 0.139242, 0.112874, 1.2553, 111465.0, 16.0, 0.577075, 35.7481), ('walsh16', 'stress'): (0.373128, 0.4646, 0.373128, 4.1268, 111465.0, 16.0, 0.585017, 30.3647), ('random32', 'aligned'): (0.0152995, 0.0200195, 0.0152995, 0.166282, 111529.0, 32.0, 0.773278, 35.7112), ('random32', 'stress'): (0.169108, 0.216878, 0.169108, 1.8545, 111529.0, 32.0, 0.68981, 30.5229), ('repeat32', 'aligned'): (0.0255534, 0.103109, 0.0255534, 0.293683, 111529.0, 32.0, 0.707623, 31.5304), ('repeat32', 'stress'): (0.136475, 0.377604, 0.136475, 1.50535, 111529.0, 32.0, 0.624238, 28.8927), ('mirror', 'aligned'): (0.0104167, 0.0128581, 0.0104167, 0.121066, 111529.0, 32.0, 0.704591, 30.8925), ('mirror', 'stress'): (0.148519, 0.190674, 0.148519, 1.64869, 111529.0, 32.0, 0.646933, 28.1095), ('class32', 'aligned'): (0.000732422, 0.875081, 0.000732422, 0.0112318, 111529.0, 32.0, 0.534086, 32.4532), ('class32', 'stress'): (0.0314128, 0.879232, 0.0314128, 0.356361, 111529.0, 32.0, 0.545483, 30.1447), ('clean', 'aligned'): (0.0, 0.0, 0.0, 0.00122097, 111421.0, 5.0, 0.434314, 30.0264), ('clean', 'stress'): (0.0, 0.0, 0.0, 0.00122097, 111421.0, 5.0, 0.385103, 30.7924)}
+D PROMISING on synthetic nanoGPT.
+C Standard Walsh coding explains robustness. Known function equivalence permits protecting only the shift while sacrificing vector identity.
+U Natural function vectors and learned noisy selectors.
