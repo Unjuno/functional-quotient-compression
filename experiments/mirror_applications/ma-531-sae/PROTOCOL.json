@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-531",
+  "title": "Validation pruning of SAE steering atoms",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "eb3c390da058e636c7077c7c5c0fcbbc66b70c86",
+  "hypothesis": "Validation pruning from 48 to 8 atoms reduces target NLL 10% vs frequency and random, stays within .05 accuracy of full at fewer bytes.",
+  "physical_object": "frozen nanoGPT one layer width24 heads2 context8 vocab16",
+  "mirror_coordinate": "task coefficients on eight selected SAE atoms",
+  "logical_multiplicity": "16 steering targets",
+  "prior_art_refs": [
+    "PA102"
+  ],
+  "controls": [
+    "full",
+    "frequency",
+    "random",
+    "small",
+    "mirror",
+    "folded"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      531000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      531011,
+      531012,
+      531013
+    ],
+    "locked_before_access": true,
+    "selection": "MA529 cyclic training and ReLU SAE objective, widths 48 and 8. Train coefficients Adam .03 on 128 random prefixes 60 steps then 40 after pruning, reset optimizer. Validation 128 prefixes top8 by NLL after individual removal. Frequency by active fraction. Fold full into dense vectors. Test 256 random or cyclic prefixes. Median 7 warm loaded predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch frozen model",
+      "128 byte header and FP32 retained dictionary and coefficients or folded vectors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no improvement vs better random or frequency, accuracy gap >.05 or no full savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic target steering. Compare folded dense separately for deployment."
+  ]
+}
