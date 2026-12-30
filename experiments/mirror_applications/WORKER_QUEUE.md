@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-768
+## Current handoff — 2026-12-29, MA-769
+
+MA-769 PROMISING Bayesian NCA failure prediction intervention screen. Synthetic NCA only.
+
+MA-774 Glow-style channel-mixing Mirror views.
+
+## Previous handoff — 2026-12-29, MA-768
 
 MA-768 FAIL Superposed NCA goals intervention screen. Synthetic NCA only.
 
