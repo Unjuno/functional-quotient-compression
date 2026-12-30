@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-580 · PROMISING · 2026-12-29
+
+MA-580 PROMISING Shared gauge for quantized experts intervention screen.
+
+Synthetic quantization only. [Report](../../experiments/mirror_applications/ma-580-gauge/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-580-gauge/VERIFICATION.json)
+
 ### MA-579 · FAIL · 2026-12-29
 
 MA-579 FAIL One-parameter gauge search intervention screen.

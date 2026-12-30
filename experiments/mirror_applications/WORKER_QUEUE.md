@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-579
+## Current handoff — 2026-12-29, MA-580
+
+MA-580 PROMISING Shared gauge for quantized experts intervention screen. Synthetic quantization only.
+
+MA-584 adaptive latent rank + Mirror reconstruction.
+
+## Previous handoff — 2026-12-29, MA-579
 
 MA-579 FAIL One-parameter gauge search intervention screen. Synthetic quantization only.
 
