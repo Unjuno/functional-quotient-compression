@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-496",
+  "title": "Robust bound addresses",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "3d402f44e89af62cf730f8a0bcbe6c44eb6d40fd",
+  "hypothesis": "Walsh item binding at 64 bits reduces slot errors by 20% vs random binding and stays within .02 of separate Walsh at equal channel rate.",
+  "physical_object": "16 shared 8D response vectors",
+  "mirror_coordinate": "four role-bound binary addresses",
+  "logical_multiplicity": "four simultaneous role queries",
+  "prior_art_refs": [
+    "PA95",
+    "PA11"
+  ],
+  "controls": [
+    "random",
+    "separate",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      496000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      496011,
+      496012,
+      496013
+    ],
+    "locked_before_access": true,
+    "selection": "2048 uniform four-slot messages, Gaussian responses, random bipolar roles, positive majority tie, nearest dot score first tie. 64/128/256 total bits. Walsh repeated or random items. Separate disjoint Walsh blocks. Clean vs 10% iid flips. Median 7 warm receiver reloads."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 response bank and packed role and item tables",
+      "channel bytes separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis at 10% noise mean and >=2 worlds",
+  "failure_gate": "FAIL if primary no gain vs random or >.02 worse than separate else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic functional lookup only."
+  ]
+}
