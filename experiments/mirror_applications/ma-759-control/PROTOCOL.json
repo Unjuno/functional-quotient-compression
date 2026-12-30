@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-759",
+  "title": "Patch routed control experts",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "5128af0549fb1495d3ddf4f780f1f2f1f4e5bf84",
+  "hypothesis": "Patch-selected rank3 views keep global relative error <=.1, boundary error <=.2 and maximum route share <=.25 at half full payload.",
+  "physical_object": "shared linear patch controller and nearest prototype router",
+  "mirror_coordinate": "three coefficients per spatial expert",
+  "logical_multiplicity": "12 localized controllers",
+  "prior_art_refs": [
+    "PA193",
+    "PA02"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "shared",
+    "half",
+    "oracle",
+    "soft"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      759000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      759011,
+      759012,
+      759013
+    ],
+    "locked_before_access": true,
+    "selection": "64x64 patch grid partitioned by 12 jittered lattice centers. Gaussian 16D control features, 32D outputs, rank3 variation. Router sees unit 16D prototypes with .07 Gaussian noise and 20 percent neighboring prototype mixing on boundary. Stress adds dominant prototype bias 1.3. Hard vs soft temperature .1. Median 7 calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 prototypes and full matrices or factors. Oracle also pays for int64 route IDs."
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic patch controller only."
+  ]
+}
