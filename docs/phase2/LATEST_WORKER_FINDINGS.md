@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-495 · PROMISING · 2026-12-29
+
+MA-495 PROMISING Redundant task addresses address screen.
+
+Synthetic task routing only. [Report](../../experiments/mirror_applications/ma-495-address/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-495-address/VERIFICATION.json)
+
 ### MA-493 · NOT ESTABLISHED · 2026-12-29
 
 MA-493 NOT ESTABLISHED Online functional codebook growth quantization screen.

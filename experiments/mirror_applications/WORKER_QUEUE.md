@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-493
+## Current handoff — 2026-12-29, MA-495
+
+MA-495 PROMISING Redundant task addresses address screen. Synthetic task routing only.
+
+MA-496 error-correcting holographic address.
+
+## Previous handoff — 2026-12-29, MA-493
 
 MA-493 NOT ESTABLISHED Online functional codebook growth quantization screen. Synthetic online codebooks only.
 
