@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-644
+H Shared rank8 basis with local rank4 rotations cuts optimizer bytes by >=15% vs independent rank4 GaLore within .01 final NMSE and beats pooled rank4 by .005.
+T [644011, 644012, 644013]. NMSE 0.01057, independent 0.01895, pooled 0.01402. Optimizer 6788 vs independent 10372 B. Stress NMSE 0.06550. Gate wins 2/3. Means (NMSE, inference B, optimizer B, projector B, train seconds, eval seconds) {('full', 'aligned'): (1.86494e-05, 24704.0, 49284.0, 0.0, 0.00571308, 3.06963e-05), ('full', 'stress'): (1.76266e-05, 24704.0, 49284.0, 0.0, 0.00556363, 3.08887e-05), ('independent', 'aligned'): (0.0189486, 24704.0, 10372.0, 6144.0, 0.00941101, 3.1681e-05), ('independent', 'stress'): (0.0192566, 24704.0, 10372.0, 6144.0, 0.0087894, 3.02663e-05), ('pooled', 'aligned'): (0.0140151, 24704.0, 4996.0, 768.0, 0.0105141, 3.31427e-05), ('pooled', 'stress'): (0.142786, 24704.0, 4996.0, 768.0, 0.00986866, 3.06383e-05), ('mirror', 'aligned'): (0.0105717, 24704.0, 6788.0, 2560.0, 0.01063, 3.0731e-05), ('mirror', 'stress'): (0.0654974, 24704.0, 6788.0, 2560.0, 0.012097, 3.1033e-05), ('random', 'aligned'): (0.639939, 24704.0, 10372.0, 6144.0, 0.00694948, 3.26823e-05), ('random', 'stress'): (0.63554, 24704.0, 10372.0, 6144.0, 0.00687956, 3.08827e-05), ('wide', 'aligned'): (0.00326038, 24704.0, 9860.0, 1536.0, 0.00952422, 3.0592e-05), ('wide', 'stress'): (0.0222914, 24704.0, 9860.0, 1536.0, 0.010017, 3.0628e-05)}
+D FAIL for population regression.
+C Shared span matches teacher. Refresh rotates Adam slots and may penalize independent SVD.
+U Coupled layers, slot transport and long-run quality.
