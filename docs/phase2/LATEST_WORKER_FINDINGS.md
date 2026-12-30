@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-415 · PROMISING · 2026-12-29
+
+MA-415 PROMISING Scale rotation shear composition modulation screen.
+
+Synthetic feature modulation only. [Report](../../experiments/mirror_applications/ma-415-modulation/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-415-modulation/VERIFICATION.json)
+
 ### MA-414 · PROMISING · 2026-12-29
 
 MA-414 PROMISING Continuous attribute rotation modulation screen.

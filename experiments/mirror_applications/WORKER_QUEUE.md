@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-414
+## Current handoff — 2026-12-29, MA-415
+
+MA-415 PROMISING Scale rotation shear composition modulation screen. Synthetic feature modulation only.
+
+MA-420 Mirror modulation of sinusoidal and RoPE channels.
+
+## Previous handoff — 2026-12-29, MA-414
 
 MA-414 PROMISING Continuous attribute rotation modulation screen. Synthetic feature modulation only.
 
