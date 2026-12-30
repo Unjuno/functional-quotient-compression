@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-737 · PROMISING · 2026-12-29
+
+MA-737 PROMISING Operator interpolation audit intervention screen.
+
+Synthetic operator only. [Report](../../experiments/mirror_applications/ma-737-operator/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-737-operator/VERIFICATION.json)
+
 ### MA-735 · PROMISING · 2026-12-29
 
 MA-735 PROMISING Sensor-conditioned DeepONet intervention screen.
