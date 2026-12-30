@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-474",
+  "title": "Subject relation factor edits",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "39e1dbf8b9e3b8d5d6c3a9c2c88d33c8a47fe9cf",
+  "hypothesis": "Product factors plus eight private codes halve held MSE vs additive and table with <half table bytes and protected spill MSE below .01.",
+  "physical_object": "shared orthonormal 16x4 residual basis",
+  "mirror_coordinate": "subject and relation factor product with sparse correction",
+  "logical_multiplicity": "32 subjects by 16 relations",
+  "prior_art_refs": [
+    "PA87",
+    "PA88"
+  ],
+  "controls": [
+    "table",
+    "add",
+    "product",
+    "mirror",
+    "masked"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      474000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      474011,
+      474012,
+      474013
+    ],
+    "locked_before_access": true,
+    "selection": "Positive lognormal factors log SD .5. Sum of indices modulo 8 equal 0 protected, 1 or 2 held, others observed. Eight random observed exceptions multiplied by lognormal SD 1. Stress independent lognormal SD .7. Fit log product or raw additive LS. Private top eight by residual norm. Masked additionally stores full protection bitmap. Table stores observed codes in deterministic order with zero fallback. Median 11 warm all-cell reload."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including layout",
+      "FP32 basis, factors, corrections and indices, protection bitmap if used"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no held improvement or spill >=.01 or no table savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic residuals only, no base model. Protection labels available only to masked control."
+  ]
+}
