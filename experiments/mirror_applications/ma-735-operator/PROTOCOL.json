@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-735",
+  "title": "Sensor-conditioned DeepONet",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a585aab8543fea8620b5d0c7d425fdcfc09ed723",
+  "hypothesis": "Position-conditioned shared branch reaches relative RMSE <=.05 within .02 of retrained heads at half bytes on unseen jittered grids.",
+  "physical_object": "linear DeepONet branch and fixed Fourier trunk",
+  "mirror_coordinate": "sensor positions drive ridge projection to canonical coefficients",
+  "logical_multiplicity": "16 unseen layouts",
+  "prior_art_refs": [
+    "PA187"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "tied",
+    "nearest",
+    "native",
+    "uniform"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      735000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      735011,
+      735012,
+      735013
+    ],
+    "locked_before_access": true,
+    "selection": "Periodic heat operator on 4 harmonics. Train on 512 random functions at 16 uniform sensors. Test 128 functions per layout on 16 unseen layouts with 12 jittered sensors or 6 random sensors in stress. 64 output points. Full retrained OLS, fixed uniform assumption, nearest and linear resampling, cached layout projection. Ridge .001. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 branch and positions or per-layout maps, deterministic trunk"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Bandlimited noiseless heat operator."
+  ]
+}
