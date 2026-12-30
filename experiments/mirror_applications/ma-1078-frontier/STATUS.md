@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-1078
+H Shared QR with role-specific gains stays within .005 AUC of independent QR on seen and cold movies at lower bytes and equal or higher QPS.
+T [1078011, 1078012, 1078013]. AUC 0.73469 vs QR 0.74465, cold 0.62754 vs 0.64749. Bytes 12036 vs QR 17284. CPU QPS 3.534e+06 vs 4.0914e+06. Means (AUC, tail AUC, events, tail events, bytes, QPS, P99 batch seconds) {('mirror', 'aligned'): (0.7346871, 0.6466727, 18491.0, 3004.0, 12036.0, 3534045.0, 0.0004422397), ('mirror', 'stress'): (0.6275354, 0.6275354, 9447.0, 9447.0, 12036.0, 3960243.0, 0.0006243692), ('qr', 'aligned'): (0.7446478, 0.6596652, 18491.0, 3004.0, 17284.0, 4091427.0, 0.0003968346), ('qr', 'stress'): (0.6474862, 0.6474862, 9447.0, 9447.0, 17284.0, 4316858.0, 0.0002819094), ('dense', 'aligned'): (0.7477659, 0.6905213, 18491.0, 3004.0, 174532.0, 4942351.0, 0.0006392111), ('dense', 'stress'): (0.5838846, 0.5838846, 9447.0, 9447.0, 174532.0, 5300354.0, 0.0006285479), ('tied', 'aligned'): (0.7343692, 0.6474299, 18491.0, 3004.0, 11908.0, 3863301.0, 0.0006200258), ('tied', 'stress'): (0.6210304, 0.6210304, 9447.0, 9447.0, 11908.0, 4144232.0, 0.0005783019), ('dhe', 'aligned'): (0.6880416, 0.6178225, 18491.0, 3004.0, 10820.0, 1676408.0, 0.001263655), ('dhe', 'stress'): (0.5477527, 0.5477527, 9447.0, 9447.0, 10820.0, 1775345.0, 0.0008206665), ('tt', 'aligned'): (0.745109, 0.6695456, 18491.0, 3004.0, 17284.0, 1925125.0, 0.0006059113), ('tt', 'stress'): (0.6481912, 0.6481912, 9447.0, 9447.0, 17284.0, 1800686.0, 0.000750666)}
+D NOT ESTABLISHED for full benchmark.
+C Hard tying already saves the same table bytes and gain can be absorbed into the first interaction layer.
+U Native GPU suite, semantic transfer and larger catalogs.
