@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-495
+## Current handoff — 2026-12-29, MA-496
+
+MA-496 FAIL Robust bound addresses address screen. Synthetic bound address retrieval only.
+
+MA-497 error-correcting packet branch code.
+
+## Previous handoff — 2026-12-29, MA-495
 
 MA-495 PROMISING Redundant task addresses address screen. Synthetic task routing only.
 

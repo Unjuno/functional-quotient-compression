@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-496 · FAIL · 2026-12-29
+
+MA-496 FAIL Robust bound addresses address screen.
+
+Synthetic bound address retrieval only. [Report](../../experiments/mirror_applications/ma-496-address/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-496-address/VERIFICATION.json)
+
 ### MA-495 · PROMISING · 2026-12-29
 
 MA-495 PROMISING Redundant task addresses address screen.
