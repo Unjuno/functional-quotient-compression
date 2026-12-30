@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-514 · FAIL · 2026-12-29
+
+MA-514 FAIL Validation pruning of activation atoms intervention screen.
+
+Synthetic nanoGPT pruning only. [Report](../../experiments/mirror_applications/ma-514-reft/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-514-reft/VERIFICATION.json)
+
 ### MA-513 · FAIL · 2026-12-29
 
 MA-513 FAIL Depth strength schedules intervention screen.

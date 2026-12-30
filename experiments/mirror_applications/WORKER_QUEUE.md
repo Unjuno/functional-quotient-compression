@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-513
+## Current handoff — 2026-12-29, MA-514
+
+MA-514 FAIL Validation pruning of activation atoms intervention screen. Synthetic nanoGPT pruning only.
+
+MA-515 quantized Mirror-ReFT codes.
+
+## Previous handoff — 2026-12-29, MA-513
 
 MA-513 FAIL Depth strength schedules intervention screen. Synthetic nanoGPT schedules only.
 
