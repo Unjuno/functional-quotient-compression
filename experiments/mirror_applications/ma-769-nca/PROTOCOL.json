@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-769",
+  "title": "Bayesian NCA failure prediction",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "66604a7164e066c92ae368202989d002b4055cac",
+  "hypothesis": "Rank2 posterior predicts extinction with Brier >=10% below point, 10-bin ECE <=.06 and <=50% stored draw bytes.",
+  "physical_object": "shared local growth and diffusion stencil",
+  "mirror_coordinate": "posterior on two coefficients per rule",
+  "logical_multiplicity": "32 posterior samples for 256 rule instances",
+  "prior_art_refs": [
+    "PA197",
+    "PA41"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "point",
+    "prior",
+    "narrow",
+    "wide"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      769000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      769011,
+      769012,
+      769013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian rule prior mean (.8,.35), sd .15, observe both with noise .12. Analytic Gaussian posterior. 256 positive 8x8 initial grids, half damaged by 50 percent dropout. 10 tanh updates on torus. Failure final mean <.22. Stress unseen growth reduction .15. Fixed draw seed 769. Median 7 calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 posterior means and scales or materialized rule draws"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic local rule posterior."
+  ]
+}
