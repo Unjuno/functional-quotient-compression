@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-435",
+  "title": "Factorized token and domain selective scan",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "bb4d5e143090564daf83fe05adaf48c4a8ccc048",
+  "hypothesis": "Product of token and domain decay rates lowers held combination Bernoulli NLL by .002 vs either axis, additive and table fallback, using fewer bytes than table.",
+  "physical_object": "scalar selective state recurrence",
+  "mirror_coordinate": "domain multiplier on token rate",
+  "logical_multiplicity": "eight domain dynamics",
+  "prior_art_refs": [
+    "PA73"
+  ],
+  "controls": [
+    "token",
+    "domain",
+    "add",
+    "table",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      435000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      435011,
+      435012,
+      435013
+    ],
+    "locked_before_access": true,
+    "selection": "16 token and 8 domain log rates uniform [-1,1]. Rate product or stress arithmetic mean, retention exp(-rate). Fit 512 Bernoulli retention draws per seen cell with half-count smoothing. Hold (domain+token)%4==0. LS on log rates vs raw rates floor .01. Table fallback token mean. Audit 1024 sequences length64 per split with iid +/-1 drives, state retention blend from zero, exact expected Bernoulli NLL sigmoid(3 state). Median 9 warm held scans."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "all FP32 rates or factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on product mean and >=2 worlds",
+  "failure_gate": "FAIL if no held improvement vs best simple or no table savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic selective recurrence with observed retention samples. Equivalent to additive log rates."
+  ]
+}
