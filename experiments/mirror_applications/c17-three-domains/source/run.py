@@ -1,0 +1,410 @@
+import sys, copy, hashlib, json, csv, time, statistics
+from pathlib import Path
+import torch
+from torch import nn
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "third_party/nanoGPT"))
+from model import GPT, GPTConfig
+
+torch.set_num_threads(1)
+
+
+def rotate(x, t):
+    a, b = x[..., :2].unbind(-1)
+    c, s = t.cos(), t.sin()
+    return torch.cat([torch.stack([a * c - b * s, b * c + a * s], -1), x[..., 2:]], -1)
+
+
+class Dispatch(nn.Module):
+    def __init__(self, bank, m):
+        super().__init__()
+        self.bank = bank
+        self.router = nn.Linear(16, 2, bias=False)
+        if m == "rotate":
+            self.theta = nn.Parameter(torch.zeros(2, 2))
+        if m == "gain":
+            self.g = nn.Parameter(torch.ones(2, 2))
+        if m == "rank1":
+            self.a = nn.Parameter(torch.randn(2, 16, 1) * 0.1)
+            self.b = nn.Parameter(torch.zeros(2, 1, 16))
+
+    def forward(self, x):
+        h = x.flatten(0, 1)
+        if self.fixed:
+            j = torch.arange(h.shape[0]) % 2
+            p = torch.nn.functional.one_hot(j, 2).float() * 0.5
+        else:
+            p = self.router(h).softmax(1)
+        j = p.argmax(1)
+        self.route = j.detach()
+        self.load = torch.stack([(j == i).float().mean() for i in range(2)])
+        self.aux = 2 * (self.load * p.mean(0)).sum()
+        y = torch.empty_like(h)
+        for i, f in enumerate(self.bank):
+            ids = torch.where(j == i)[0]
+            a = h[ids]
+            if hasattr(self, "theta"):
+                v = rotate(f(rotate(a, self.theta[i, 0])), self.theta[i, 1])
+            elif hasattr(self, "g"):
+                v = f(a * self.g[i, 0]) * self.g[i, 1]
+            elif hasattr(self, "a"):
+                v = f(a) + (a @ self.a[i]) @ self.b[i]
+            else:
+                v = f(a)
+            y[ids] = v * (2 * p[ids, i, None])
+        return y.view_as(x)
+
+
+def distributed(x, t):
+    a, b = x[..., 0::2], x[..., 1::2]
+    c, s = t.cos(), t.sin()
+    return torch.stack((a * c - b * s, b * c + a * s), dim=-1).flatten(-2)
+
+
+class Shared(nn.Module):
+    def __init__(self, bank, mode):
+        super().__init__()
+        self.bank = bank
+        if mode == "widebias":
+            self.shift = nn.Parameter(torch.zeros(2, 8))
+        if mode in ("widepair", "widerand"):
+            self.pair = nn.Parameter(torch.ones(2, 8))
+        if mode == "wideangles":
+            self.angles = nn.Parameter(torch.zeros(2, 8))
+        if mode == "widegain":
+            self.g = nn.Parameter(torch.ones(2))
+        if mode in ("widerotate", "wideall"):
+            self.rot = distributed if mode == "wideall" else rotate
+            self.t = nn.Parameter(torch.zeros(2))
+
+    def forward(self, x):
+        if hasattr(self, "angles"):
+            return distributed(
+                self.bank(distributed(x, self.angles[0])), self.angles[1]
+            )
+        if hasattr(self, "shift"):
+            a, b = self.shift.repeat_interleave(2, dim=1)
+            return self.bank(x + a) + b
+        if hasattr(self, "pair"):
+            g = self.pair.repeat_interleave(2, dim=1)
+            return self.bank(x * g[0]) * g[1]
+        if hasattr(self, "g"):
+            return self.bank(x * self.g[0]) * self.g[1]
+        if hasattr(self, "t"):
+            return self.rot(self.bank(self.rot(x, self.t[0])), self.t[1])
+        return self.bank(x)
+
+
+def make(m, n):
+    f = GPT(
+        GPTConfig(
+            block_size=32,
+            vocab_size=n,
+            n_layer=2,
+            n_head=1,
+            n_embd=16,
+            bias=False,
+            dropout=0.0,
+        )
+    )
+    if m.startswith("wide") or m == "full":
+        bank = nn.Sequential(
+            nn.Linear(16, 128, bias=False), nn.GELU(), nn.Linear(128, 16, bias=False)
+        )
+        nn.init.normal_(bank[0].weight, std=0.02)
+        nn.init.normal_(bank[2].weight, std=0.01)
+        for b in f.transformer.h:
+            b.mlp = Shared(bank, m)
+        return f
+    fixed = m.startswith("fixed")
+    m = m.removeprefix("fixed")
+    if m == "single":
+        return f
+    bank = nn.ModuleList([b.mlp for b in f.transformer.h])
+    for i, b in enumerate(f.transformer.h):
+        b.mlp = Dispatch(copy.deepcopy(bank) if m == "untied" else bank, m)
+        with torch.no_grad():
+            b.mlp.router.weight.copy_(
+                torch.randn(
+                    2,
+                    16,
+                    generator=torch.Generator().manual_seed(torch.initial_seed() + i),
+                )
+                * 0.15
+            )
+        b.mlp.fixed = fixed
+        if fixed:
+            del b.mlp.router
+    return f
+
+
+def serialize(f, m, alpha, quant):
+    meta = []
+    parts = []
+    for name, a in f.named_parameters():
+        v = a.detach()
+        q = (
+            not name.endswith((".angles", ".pair", ".shift"))
+            and quant
+            and v.ndim >= 2
+            and v.numel() >= 16
+        )
+        meta.append([name, list(v.shape), q])
+        if q:
+            s = v.abs().max().clamp_min(1e-10) / 127
+            parts.append(s.numpy().tobytes())
+            v = (v / s).round().to(torch.int8)
+        parts.append(v.numpy().tobytes())
+    h = json.dumps([m, alpha, meta]).encode()
+    assert len(h) <= 4096
+    return h.ljust(4096) + b"".join(parts)
+
+
+def restore(raw):
+    m, alpha, meta = json.loads(raw[:4096])
+    f = make(m, len(alpha)).eval().requires_grad_(False)
+    i = 4096
+    for (name, a), (key, shape, q) in zip(f.named_parameters(), meta, strict=True):
+        assert name == key and list(a.shape) == shape
+        s = 1.0
+        if q:
+            s = float(
+                torch.frombuffer(bytearray(raw[i : i + 4]), dtype=torch.float32)[0]
+            )
+            i += 4
+        j = i + a.numel() * (1 if q else 4)
+        a.copy_(
+            torch.frombuffer(
+                bytearray(raw[i:j]), dtype=torch.int8 if q else torch.float32
+            ).view_as(a)
+            * s
+        )
+        i = j
+    assert i == len(raw)
+    return f
+
+
+import os, struct
+
+
+def data(seed, dev):
+    texts = []
+    for name, h, start, end in [
+        (
+            "pg11",
+            "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+            27,
+            3411,
+        ),
+        (
+            "pg1342",
+            "db9ada266958b1876bb95abedc2e9531813daafcb2ff9c6cf1218d1bfe856883",
+            29,
+            14566,
+        ),
+    ]:
+        raw = (Path(os.environ["BOOKS"]) / (name + ".txt")).read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == h
+        texts.append(b"\n".join(raw.splitlines()[start:end]))
+    raw = (Path(os.environ["BOOKS"]) / "shake890").read_bytes()
+    assert (
+        hashlib.sha256(raw).hexdigest()
+        == "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed"
+    )
+    texts.append(raw)
+    alpha = sorted(set(b"".join(texts)))
+    lut = torch.zeros(256, dtype=torch.long)
+    lut[alpha] = torch.arange(len(alpha))
+    gen = torch.Generator().manual_seed(seed)
+    out = []
+    for t in texts:
+        x = lut[torch.frombuffer(bytearray(t), dtype=torch.uint8).long()]
+        a, b = len(x) * 8 // 10, len(x) * 9 // 10
+
+        def draw(z, *shape):
+            return z.unfold(0, 33, 1)[torch.randint(len(z) - 32, shape, generator=gen)]
+
+        out.append(
+            (
+                draw(x[:a], 4 if dev else 500, 8),
+                draw(x[:a], 3 if dev else 99, 16),
+                draw(x[:a] if dev else x[b:], 8 if dev else 256),
+            )
+        )
+    return alpha, out
+
+
+def packet(m, base, parts):
+    h = json.dumps(
+        [m, ["pg11", "pg1342", "shake890"], len(base), list(map(len, parts))]
+    ).encode()
+    return struct.pack("<I", len(h)) + h + base + b"".join(parts)
+
+
+def unpack(raw, d):
+    i = 4 + struct.unpack("<I", raw[:4])[0]
+    m, names, n, sizes = json.loads(raw[4:i])
+    assert names == ["pg11", "pg1342", "shake890"] and i + n + sum(sizes) == len(raw)
+    base = raw[i : i + n]
+    if not sizes:
+        return restore(base)
+    j = i + n + sum(sizes[:d])
+    part = raw[j : j + sizes[d]]
+    if m == "full":
+        return restore(part)
+    b = restore(base)
+    f = make(m, b.config.vocab_size).eval().requires_grad_(False)
+    keys = f.load_state_dict(b.state_dict(), strict=False).missing_keys
+    v = torch.frombuffer(bytearray(part), dtype=torch.float32)
+    assert len(keys) == 2 and len(v) == 32
+    for k, z in zip(keys, v.chunk(2)):
+        dict(f.named_parameters())[k].copy_(z.view(2, 8))
+    return f
+
+
+def loss(f, b):
+    return f(b[:, :32], b[:, 1:].contiguous())[1]
+
+
+def fit(f, batches):
+    opt = torch.optim.AdamW(
+        [v for v in f.parameters() if v.requires_grad], lr=0.005, weight_decay=0
+    )
+    for b in batches:
+        opt.zero_grad()
+        loss(f, b).backward()
+        opt.step()
+
+
+def coupled(base, m, n):
+    common = restore(base).train().requires_grad_(True)
+    models = []
+    for _ in range(3):
+        g = make(m, n)
+        for key, param in common.named_parameters():
+            path, attr = key.rsplit(".", 1)
+            setattr(g.get_submodule(path), attr, param)
+        # nanoGPT's output head must remain tied after token embedding replacement.
+        g.lm_head.weight = g.transformer.wte.weight
+        models.append(g)
+    return common, nn.ModuleList(models)
+
+
+def swaps(seed, n):
+    assert n % 3 == 0
+    return torch.randperm(n, generator=torch.Generator().manual_seed(seed + 700)) % 3
+
+
+def train(job):
+    seed, dev, modes = job
+    alpha, books = data(seed, dev)
+    torch.manual_seed(seed + 100)
+    start = time.perf_counter()
+    f = make("wide", len(alpha))
+    fit(f, torch.cat([b[0] for b in books], 1))
+    base = serialize(f, "wide", alpha, True)
+    common = time.perf_counter() - start
+    out = []
+    for m in modes:
+        start = time.perf_counter()
+        parts = []
+        core = base
+        if m == "joint":
+            g = restore(base).train().requires_grad_(True)
+            fit(g, torch.stack([b[1] for b in books], 1).flatten(0, 1))
+            core = serialize(g, "wide", alpha, True)
+        elif m in ("wideangles", "widepair", "widebias", "widerand"):
+            common_model, models = coupled(base, m, len(alpha))
+            opt = torch.optim.AdamW(models.parameters(), lr=0.005, weight_decay=0)
+            mask = swaps(seed, len(books[0][1]))
+            for i, pair in enumerate(zip(*(b[1] for b in books))):
+                for d, b in enumerate(pair):
+                    g = models[(d + int(mask[i])) % 3 if m == "widerand" else d]
+                    opt.zero_grad(set_to_none=True)
+                    loss(g, b).backward()
+                    opt.step()
+            core = serialize(common_model, "wide", alpha, True)
+            for g in models:
+                parts.append(
+                    b"".join(
+                        v.detach().numpy().tobytes()
+                        for k, v in g.named_parameters()
+                        if k.endswith((".angles", ".pair", ".shift"))
+                    )
+                )
+        elif m != "wide":
+            for _, b, _ in books:
+                g = make(m, len(alpha))
+                keys = g.load_state_dict(
+                    restore(base).state_dict(), strict=False
+                ).missing_keys
+                for k, v in g.named_parameters():
+                    v.requires_grad_(k in keys or m == "full")
+                fit(g, b)
+                parts.append(
+                    serialize(g, m, alpha, True)
+                    if m == "full"
+                    else b"".join(
+                        dict(g.named_parameters())[k].detach().numpy().tobytes()
+                        for k in keys
+                    )
+                )
+            if m == "full":
+                core = b""
+        raw = packet(m, core, parts)
+        out.append((seed, m, raw, common + time.perf_counter() - start))
+    return out
+
+
+def evaluate(seed, m, raw, elapsed, dev):
+    _, books = data(seed, dev)
+    models = [unpack(raw, d) for d in range(3)]
+    scores = []
+    swap = []
+    times = []
+    for d, (_, _, t) in enumerate(books):
+        g = models[d]
+        scores.append(loss(g, t).item())
+        swap.append(
+            statistics.mean(loss(models[j], t).item() for j in range(3) if j != d)
+        )
+        x = t[:32, :32]
+        g(x)
+        ts = []
+        for _ in range(31):
+            start = time.perf_counter()
+            g(x)
+            ts.append(time.perf_counter() - start)
+        times.append(statistics.median(ts))
+    return dict(
+        seed=seed,
+        mode=m,
+        nll=statistics.mean(scores),
+        alice=scores[0],
+        pride=scores[1],
+        shake=scores[2],
+        swap_s=swap[2],
+        swap_a=swap[0],
+        swap_p=swap[1],
+        model=len(raw),
+        fit_s=elapsed,
+        eval_s=statistics.mean(times),
+        sha=hashlib.sha256(raw).hexdigest(),
+    )
+
+
+if __name__ == "__main__":
+    from concurrent.futures import ProcessPoolExecutor
+
+    p = json.load(open("PROTOCOL.json"))
+    stage = sys.argv[1]
+    dev = stage == "development"
+    with ProcessPoolExecutor(3) as pool:
+        packs = list(pool.map(train, [(s, dev, p["controls"]) for s in p[stage]]))
+    rows = [evaluate(*a, dev) for group in packs for a in group]
+    Path("runs/" + stage + ".json").write_text(json.dumps(rows, indent=2))
+    if not dev:
+        with open("RESULTS_CORE.csv", "w") as f:
+            w = csv.DictWriter(f, fieldnames=rows[0])
+            w.writeheader()
+            w.writerows(rows)
