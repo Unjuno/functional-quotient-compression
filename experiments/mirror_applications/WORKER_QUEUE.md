@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-687
+## Current handoff — 2026-12-29, MA-696
+
+MA-696 PROMISING CLSA shared sparse reads intervention screen. Synthetic KV only.
+
+MA-698 known Mirror cache translator vs learned cross-model mapping.
+
+## Previous handoff — 2026-12-29, MA-687
 
 MA-687 PROMISING Hopfield reservoir for edit codes intervention screen. Synthetic edit only.
 
