@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-1061
+H Rank eight horizon coordinates plus shared decomposition achieve WQL within 2% of dense DLinear at <=50% bytes across both plants.
+T [1061011, 1061012, 1061013]. 96h WQL 0.24273 vs dense 0.23472, plant 2 0.12071 vs 0.1187. Rank8 10880 vs dense 75392 B. CPU subset. Means (24/48/96 WQL then 24/48/96 MASE, bytes, seconds) {('mirror', 'aligned'): (0.2030681, 0.220373, 0.24273, 0.8669183, 0.9105402, 0.9649275, 10880.0, 0.00293977), ('mirror', 'stress'): (0.09503453, 0.1069376, 0.120707, 0.9258439, 1.030455, 1.157108, 10880.0, 0.002620516), ('dense', 'aligned'): (0.1926687, 0.2105099, 0.2347236, 0.8131633, 0.8606186, 0.9223029, 75392.0, 0.002926689), ('dense', 'stress'): (0.09232002, 0.1045915, 0.118698, 0.889909, 1.000773, 1.136772, 75392.0, 0.002975055), ('linear', 'aligned'): (0.1917568, 0.209661, 0.2331504, 0.8085567, 0.8575523, 0.9151433, 38528.0, 0.001419907), ('linear', 'stress'): (0.09145354, 0.1039626, 0.118392, 0.8841271, 0.9953259, 1.134542, 38528.0, 0.001271924), ('patch', 'aligned'): (0.1984006, 0.2151117, 0.237089, 0.849711, 0.8876868, 0.9362815, 47808.0, 0.006093765), ('patch', 'stress'): (0.09354683, 0.1057521, 0.1198617, 0.8983202, 1.005338, 1.141441, 47808.0, 0.005600596), ('seasonal', 'aligned'): (0.2188265, 0.2363512, 0.2592945, 0.9095, 0.9506481, 1.01107, 1280.0, 0.0010549), ('seasonal', 'stress'): (0.1127951, 0.1246079, 0.137422, 1.018188, 1.130992, 1.268202, 1280.0, 0.001754026), ('rank16', 'aligned'): (0.1974115, 0.2157245, 0.2388683, 0.8384292, 0.8863483, 0.9439628, 20096.0, 0.00270408), ('rank16', 'stress'): (0.09408436, 0.1060634, 0.1199018, 0.9141105, 1.020964, 1.149425, 20096.0, 0.002565469)}
+D NOT ESTABLISHED. No GPU or full foundation suite.
+C Standard low rank SVD trades accuracy for bytes. Direct linear may already dominate decomposition.
+U Native foundation comparisons, independent data sets and GPU throughput.
