@@ -1,0 +1,28 @@
+{
+  "experiment_id": "C09",
+  "parents": [
+    "C07",
+    "C08"
+  ],
+  "hypothesis": "At 600 steps widerotate reduces test NLL by >=.005 vs each of wide, widegain, single, gain and tie under 13000 bytes with median batch time no higher than routed gain. Wide shares one 128-hidden FFN, widegain uses two layer scalars and widerotate uses two layer angles.",
+  "development": [
+    1280000
+  ],
+  "fresh": [
+    1280011,
+    1280012,
+    1280013
+  ],
+  "locked_before_access": true,
+  "controls": [
+    "single",
+    "tie",
+    "gain",
+    "wide",
+    "widegain",
+    "widerotate"
+  ],
+  "training": "C06 learned top1 and optimizer unchanged. Gutenberg 1342 UTF8 bytes lines 30-14566 LF, 80/10/10 contiguous split. 256 windows each validation and test. Matched trajectories 50/200/600 steps. INT8 exports, choose lowest validation NLL under byte cap before test separately per seed and budget. No retuning. Development 5 steps training only.",
+  "metrics": "NLL, minority load, serialized bytes, model fit time excluding evaluation, 31 warm batch timings in serial after training. Minimize NLL, bytes, latency within budget.",
+  "gate": "PROMISING on mean and >=2 worlds else FAIL. Inspect early vs late NLL and selection regret. No convergence claim."
+}
