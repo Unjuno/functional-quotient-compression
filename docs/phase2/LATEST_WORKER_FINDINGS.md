@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-523 · NOT ESTABLISHED · 2026-12-29
+
+MA-523 NOT ESTABLISHED Private correction of function vectors FV screen.
+
+Synthetic nanoGPT function vectors only. [Report](../../experiments/mirror_applications/ma-523-fv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-523-fv/VERIFICATION.json)
+
 ### MA-515 · FAIL · 2026-12-29
 
 MA-515 FAIL Quantized task interventions intervention screen.
