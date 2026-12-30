@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-666",
+  "title": "Hyena shared filter atoms",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9ecc3b805ed02594c059658ca8e03f81cf901b75",
+  "hypothesis": "Rank4 signed atom composition yields output relative RMSE <=.02 at <=50% direct generator bytes and <=50% direct dense generation MAC.",
+  "physical_object": "shared implicit damped cosine filter atoms",
+  "mirror_coordinate": "signed four-dimensional layer weights",
+  "logical_multiplicity": "32 causal convolution filters",
+  "prior_art_refs": [
+    "PA146"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "half",
+    "late",
+    "positive",
+    "table"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      666000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      666011,
+      666012,
+      666013
+    ],
+    "locked_before_access": true,
+    "selection": "32 layers x 64 fixed damped Fourier coefficients rank4 or independent. Truncated SVD. Compose after atom generation vs coefficient reconstruction before generation. 8 Gaussian probes per layer length1024, sigmoid gated causal FFT. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 coefficients or factors or sampled filters"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known generators."
+  ]
+}
