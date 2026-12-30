@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-566",
+  "title": "Compensating unseen layer omissions",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ab7a453e295ee235a8ab0be11f0a02d92f48b06d",
+  "hypothesis": "Composed skipped-layer affine codes lower unseen pair NLL >=10% vs uncorrected LayerDrop and >=5% vs global affine.",
+  "physical_object": "4 layer nanoGPT width16 heads2 context2 vocabulary24",
+  "mirror_coordinate": "sum per-omitted-layer final residual gain and bias",
+  "logical_multiplicity": "six double and four triple omissions",
+  "prior_art_refs": [
+    "PA110"
+  ],
+  "controls": [
+    "full",
+    "drop",
+    "global",
+    "bias",
+    "mirror",
+    "mean"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      566000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      566011,
+      566012,
+      566013
+    ],
+    "locked_before_access": true,
+    "selection": "Eight permutations. Train full or one uniformly skipped layer cycling five choices 600 Adam .005 full steps. Freeze. Fit codes on single omissions only, 120 Adam .03 steps. Test all unseen pairs or stress triples. Mean scales summed correction by number skipped. Median 7 warm passes per subset."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 weights and corrections. Report shared and separately serialized fixed paths."
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known synthetic states. Only omission combinations are unseen."
+  ]
+}
