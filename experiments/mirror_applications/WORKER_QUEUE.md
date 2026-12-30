@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-421
+## Current handoff — 2026-12-29, MA-422
+
+MA-422 NOT ESTABLISHED Sparse private corrections to latent functions latent screen. Synthetic linear functions only.
+
+MA-423 latent-code routing without explicit task ID.
+
+## Previous handoff — 2026-12-29, MA-421
 
 MA-421 PROMISING Local tile codes latent screen. Synthetic local signals only.
 

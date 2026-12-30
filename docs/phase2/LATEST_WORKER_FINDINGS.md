@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-422 · NOT ESTABLISHED · 2026-12-29
+
+MA-422 NOT ESTABLISHED Sparse private corrections to latent functions latent screen.
+
+Synthetic linear functions only. [Report](../../experiments/mirror_applications/ma-422-latent/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-422-latent/VERIFICATION.json)
+
 ### MA-421 · PROMISING · 2026-12-29
 
 MA-421 PROMISING Local tile codes latent screen.
