@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-949",
+  "title": "Random access video",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "54a574915452bad6ff28ee4231fb99831123bd3d",
+  "hypothesis": "Additive chunk and phase embeddings save >=50% latent bytes, lose <=.5 dB vs private frame and reduce warm seek time by >=10%.",
+  "physical_object": "one subpixel frame decoder",
+  "mirror_coordinate": "GOP code plus phase",
+  "logical_multiplicity": "12 groups of 11 frames",
+  "prior_art_refs": [
+    "PA269",
+    "PA266"
+  ],
+  "controls": [
+    "mirror",
+    "frame",
+    "affine",
+    "chunk",
+    "sin",
+    "joint"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      949000
+    ],
+    "selection_metric": "noise smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      949011,
+      949012,
+      949013
+    ],
+    "locked_before_access": true,
+    "selection": "MA-940 vtest 132 32x24. 500 Adam updates lr .006 batch16. 96 random independent seeks or stress random 8-frame runs within groups. Resident decoder, cold reload latent every call vs last-entry cache. Independent FP16 zlib records. Median 7 batches. Audit order against full reconstruction."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 network/global phase, uint32 offsets and compressed FP16 latent records"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "One CPU video proxy."
+  ]
+}
