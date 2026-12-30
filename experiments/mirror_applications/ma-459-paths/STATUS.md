@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-459
+H Joint module, sign and stop routing cuts active MAC >=20% vs fixed signed, halves MSE vs unsigned adaptive and beats matched top-k depth by .001 at MSE <.02.
+T [459011, 459012, 459013]. MSE 0.00000 vs quota 0.17339, expanded 0.00000. Stress 0.27739. MAC fraction vs fixed 0.7089. 5232 vs expanded 9328 B. Gate wins 3/3. Means (MSE, stages, depth match, bytes, MAC, ms per 1024) {('fixed', 'aligned'): (1.5067796, 4.0, 0.2535807, 5184, 1294336, 1.0790023), ('fixed', 'stress'): (1.5930361, 4.0, 0.2535807, 5184, 1294336, 1.3418123), ('unsigned', 'aligned'): (1.8351274, 2.515625, 1.0, 5040, 868352, 0.716262), ('unsigned', 'stress'): (1.8530478, 2.5152995, 0.9690755, 5040, 868266.6666667, 0.609315), ('mod', 'aligned'): (0.1733949, 2.5, 0.9140625, 5232, 913408, 1.086156), ('mod', 'stress'): (0.3769777, 2.5, 0.9121094, 5232, 913408, 0.8834703), ('mirror', 'aligned'): (0.0, 2.515625, 1.0, 5232, 917504, 0.9742347), ('mirror', 'stress'): (0.2773922, 2.5152995, 0.9690755, 5232, 917418.6666667, 1.0141473), ('expanded', 'aligned'): (0.0, 2.515625, 1.0, 9328, 917504, 0.762167), ('expanded', 'stress'): (0.2773922, 2.5152995, 0.9690755, 9328, 917418.6666667, 0.7067253)}
+D PROMISING on CPU for synthetic supervised routing only.
+C Teacher thresholds are supplied. Quota mismatch can explain its loss. Adaptive stopping saves MAC, ordinary sign tying saves storage, and signed copies produce identical functions.
+U Learning from outputs, independently optimized fixed-depth blocks and real throughput.
