@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-904",
+  "title": "Equivariant action response",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "e18c6fa6e16c1ea5c2a387431dd20329b15ea721",
+  "hypothesis": "Equivariant radial impulse interpolation cuts unseen center RMSE by 50% vs bilinear with contact F1 >=.95 and <=25% independent bytes.",
+  "physical_object": "shared radial trajectory decoder for rigid spheres",
+  "mirror_coordinate": "object response gain and impulse direction",
+  "logical_multiplicity": "12 masses by 24 impulses",
+  "prior_art_refs": [
+    "PA252"
+  ],
+  "controls": [
+    "mirror",
+    "bilinear",
+    "embedding",
+    "independent",
+    "action",
+    "physics"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      904000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      904011,
+      904012,
+      904013
+    ],
+    "locked_before_access": true,
+    "selection": "MuJoCo 3.17.0. Frictionless spheres radius .1 dropped from .5 with horizontal impulse, gravity -9.81, 80 steps dt .01. Mass uniform .5 to 2, impulse .4 to 2 random direction. Stress adds wall x=.55. Hold out (object+action)%4 zero. Infer response gain from seen first-step displacement and learn unit radial trajectory plus pooled vertical and contact. Compare bilinear object x action-vector OLS, additive ID, independent nearest action, action-only and simulator oracle. Median 7 calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 trajectory factors and action vectors",
+      "simulator oracle mass and fixed geometry configuration"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds for simulator only",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic MuJoCo rigid geometry. MRO-GWM benchmark not established."
+  ]
+}
