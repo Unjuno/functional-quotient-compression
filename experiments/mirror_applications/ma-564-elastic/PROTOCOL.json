@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-564",
+  "title": "Pruning elastic configuration codes",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "8b94c27df4903958903d988471826cd11e3c81a5",
+  "hypothesis": "Validation-selected four gains retain >=75% budget coverage within .02 NMSE of all, mean NMSE within .01 of four trained directly and save >=10% bytes vs all.",
+  "physical_object": "12D nested ReLU FFN widths 4..32 step4",
+  "mirror_coordinate": "per-width channel gains",
+  "logical_multiplicity": "eight compute budgets",
+  "prior_art_refs": [
+    "PA107",
+    "PA109"
+  ],
+  "controls": [
+    "all",
+    "mirror",
+    "even",
+    "random",
+    "direct",
+    "nested"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      564000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      564011,
+      564012,
+      564013
+    ],
+    "locked_before_access": true,
+    "selection": "Random width32 ReLU teacher. Gaussian 512 train 256 validation 1024 test or shifted test mean +1. Adam .025 400 full updates averaging widths. Keep endpoints and two interiors minimizing validation mean budget NMSE; choose validation best feasible per budget. Even/direct widths 4,12,24,32. Nested no gains. Median 7 warm forwards per budget."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 weights, active gains only, uint8 widths and eight selections"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic elastic FFN. Coverage relative to learned bank, not global Pareto."
+  ]
+}
