@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-662
+## Current handoff — 2026-12-29, MA-666
+
+MA-666 PROMISING Hyena shared filter atoms intervention screen. Synthetic SSM only.
+
+MA-667 Hyena position-frequency Mirror coordinate.
+
+## Previous handoff — 2026-12-29, MA-662
 
 MA-662 PROMISING Mamba domain View of state dynamics intervention screen. Synthetic SSM only.
 

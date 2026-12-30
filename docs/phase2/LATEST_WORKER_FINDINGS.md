@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-666 · PROMISING · 2026-12-29
+
+MA-666 PROMISING Hyena shared filter atoms intervention screen.
+
+Synthetic SSM only. [Report](../../experiments/mirror_applications/ma-666-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-666-ssm/VERIFICATION.json)
+
 ### MA-662 · PROMISING · 2026-12-29
 
 MA-662 PROMISING Mamba domain View of state dynamics intervention screen.
