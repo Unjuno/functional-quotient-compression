@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-506
+## Current handoff — 2026-12-29, MA-507
+
+MA-507 FAIL Butterfly representation intervention intervention screen. Synthetic nanoGPT butterfly only.
+
+MA-509 Mirror rotation and shear around steering vector.
+
+## Previous handoff — 2026-12-29, MA-506
 
 MA-506 FAIL Orthogonal nanoGPT interventions intervention screen. Synthetic nanoGPT retention only.
 

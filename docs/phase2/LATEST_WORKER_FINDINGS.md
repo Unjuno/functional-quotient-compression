@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-507 · FAIL · 2026-12-29
+
+MA-507 FAIL Butterfly representation intervention intervention screen.
+
+Synthetic nanoGPT butterfly only. [Report](../../experiments/mirror_applications/ma-507-reft/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-507-reft/VERIFICATION.json)
+
 ### MA-506 · FAIL · 2026-12-29
 
 MA-506 FAIL Orthogonal nanoGPT interventions intervention screen.
