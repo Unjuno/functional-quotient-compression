@@ -1,0 +1,6 @@
+# MA-763
+H Factorized task and role gains yield <=.05 relative error after 20 steps on unseen pairs at half full bytes.
+T [763011, 763012, 763013]. Unseen relative error 3.1954e-07, additive 0.11737, independent stress 0.42224. Bytes 512 vs full 1280. Gate wins 3/3. Means (unseen error, observed error, bytes, seconds) {('full', 'aligned'): (0.0, 0.0, 1280.0, 0.002305734), ('full', 'stress'): (0.0, 0.0, 1280.0, 0.002396298), ('mirror', 'aligned'): (3.195357e-07, 3.085644e-07, 512.0, 0.002560441), ('mirror', 'stress'): (0.422243, 0.3400548, 512.0, 0.002502719), ('add', 'aligned'): (0.1173669, 0.1158975, 512.0, 0.002409054), ('add', 'stress'): (0.4730731, 0.3560881, 512.0, 0.002452736), ('task', 'aligned'): (0.3617379, 0.3215283, 384.0, 0.002399947), ('task', 'stress'): (0.4011216, 0.3687984, 384.0, 0.002259109), ('role', 'aligned'): (0.4061619, 0.3694088, 384.0, 0.002267898), ('role', 'stress'): (0.4308369, 0.3805135, 384.0, 0.002326822), ('shared', 'aligned'): (0.4557676, 0.4531991, 272.0, 0.002308684), ('shared', 'stress'): (0.3542189, 0.3955117, 272.0, 0.002359632)}
+D PROMISING for separable role gains.
+C Log-linear regression recovers the assumed product structure directly.
+U Learning gains from trajectories and evolving role channels.
