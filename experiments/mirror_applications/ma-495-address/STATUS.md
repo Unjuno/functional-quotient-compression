@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-495
+H 32-bit Walsh addresses halve misrouting and output MSE vs random and repeated IDs at equal bytes and recover >=98% at 10% bit noise.
+T [495011, 495012, 495013]. Misrouting 0.000895 vs random 0.001994, greedy 0.001261. Stress 0.193685 vs random 0.215129. 3328 B. Gate wins 2/3. Means (MSE, misrouting, min distance, request bits, bytes, ms per 8192) {('raw', 'aligned'): (0.239727, 0.409953, 1.0, 5.0, 3220.0, 0.982639), ('raw', 'stress'): (0.444733, 0.761597, 1.0, 5.0, 3220.0, 0.904242), ('random', 'aligned'): (0.00118387, 0.00199382, 8.33333, 32.0, 3328.0, 1.1925), ('random', 'stress'): (0.124618, 0.215129, 8.33333, 32.0, 3328.0, 1.38926), ('repeat', 'aligned'): (0.0169947, 0.0285238, 6.0, 32.0, 3328.0, 1.29844), ('repeat', 'stress'): (0.21827, 0.373372, 6.0, 32.0, 3328.0, 1.39626), ('mirror', 'aligned'): (0.000559666, 0.000895182, 16.0, 32.0, 3328.0, 1.16259), ('mirror', 'stress'): (0.111934, 0.193685, 16.0, 32.0, 3328.0, 1.3925), ('greedy', 'aligned'): (0.000701421, 0.00126139, 13.0, 32.0, 3328.0, 1.20876), ('greedy', 'stress'): (0.11066, 0.190796, 13.0, 32.0, 3328.0, 1.46197)}
+D PROMISING for simulated address corruption on CPU.
+C Classical output code separation accounts for robustness. Few errors at 10% noise limit relative precision.
+U Learned bit predictors and correlated noise.
