@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-619
+## Current handoff — 2026-12-29, MA-620
+
+MA-620 FAIL Superposed function codes intervention screen. Synthetic function lookup only.
+
+MA-625 probabilistic Mirror function code.
+
+## Previous handoff — 2026-12-29, MA-619
 
 MA-619 PROMISING Product key routing intervention screen. Synthetic function lookup only.
 

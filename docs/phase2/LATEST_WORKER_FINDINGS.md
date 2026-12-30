@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-620 · FAIL · 2026-12-29
+
+MA-620 FAIL Superposed function codes intervention screen.
+
+Synthetic function lookup only. [Report](../../experiments/mirror_applications/ma-620-modules/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-620-modules/VERIFICATION.json)
+
 ### MA-619 · PROMISING · 2026-12-29
 
 MA-619 PROMISING Product key routing intervention screen.
