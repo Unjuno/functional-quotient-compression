@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-467",
+  "title": "PEFT mechanism gate",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9d8c85caa6b0defae17475ad0a1ee3fd7e4aa6b3",
+  "hypothesis": "One scalar input coordinate with three learned slopes halves held MSE vs static and stays within .001 of full softmax and independent sigmoid gates at fewer bytes.",
+  "physical_object": "16D frozen base with rank4 LoRA, four KV prefix and width4 tanh adapter",
+  "mirror_coordinate": "one input projection times three slopes",
+  "logical_multiplicity": "continuous mixture of three mechanisms",
+  "prior_art_refs": [
+    "PA84"
+  ],
+  "controls": [
+    "static",
+    "softmax",
+    "sigmoid",
+    "mirror",
+    "reduced"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      467000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      467011,
+      467012,
+      467013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs. Frozen Gaussian matrices SD .25. Teacher softmax of scalar projected input SD .25 weights times [-2,0,2] or stress independent Gaussian weights SD .5. Train gates only on 1024 noisy outputs SD .05 Adam .05 300 full steps initialization SD .1. Test 2048 clean. Reduced softmax fixes third logit zero. Median 11 warm reload predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 base and all six component matrices plus gate"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no improvement vs static or gap >.001 vs best full gate else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic residual mixture with prefix-only attention. No full Transformer claim."
+  ]
+}
