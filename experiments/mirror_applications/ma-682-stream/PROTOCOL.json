@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-682",
+  "title": "Leakage constrained private stream allocation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f3715fb1fbc9d4f16f08f5536f716ae6f8609852",
+  "hypothesis": "At 48 private entries per eight streams, enforce leakage <=.01 per stream and reduce aggregate MSE >=10% vs best feasible native uniform, magnitude, utility or leakage-first allocator.",
+  "physical_object": "shared diagonal stream operator on concatenated public and neighboring private inputs",
+  "mirror_coordinate": "sparse stream overrides with leakage floor then utility allocation",
+  "logical_multiplicity": "eight streams with unequal isolation requirements",
+  "prior_art_refs": [
+    "PA153"
+  ],
+  "controls": [
+    "uniform",
+    "magnitude",
+    "utility",
+    "safe",
+    "mirror",
+    "full"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      682000,
+      682001
+    ],
+    "selection_metric": "require gate both before fresh"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      682011,
+      682012,
+      682013
+    ],
+    "locked_before_access": true,
+    "selection": "64 outputs. Shared neighbor passthrough on 8 features. Stream s must suppress first s+1. 16 public deviations per stream with random amplitude. Independent Gaussian stream data, aligned public scale rising with s, stress uniform. Allocate mandatory suppressions until expected leakage <=.01 then highest expected public or remaining leakage MSE gain. Safe native suppresses all then optimizes utility. Evaluate 1024 tokens and paired zero-neighbor intervention. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 shared map, flat indices and private values or full map"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds, leakage measured as forbidden output energy per 64 features",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic permission masks known during allocation."
+  ]
+}
