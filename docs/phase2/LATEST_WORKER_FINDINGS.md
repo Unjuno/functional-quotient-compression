@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-799 · FAIL · 2026-12-29
+
+MA-799 FAIL Perturbation-guided recurrent coordinates intervention screen.
+
+Synthetic recurrent intervention only. [Report](../../experiments/mirror_applications/ma-799-latent/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-799-latent/VERIFICATION.json)
+
 ### MA-793 · PROMISING · 2026-12-29
 
 MA-793 PROMISING Routing-free dynamic expert views intervention screen.

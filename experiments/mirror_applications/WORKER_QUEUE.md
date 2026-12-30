@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-793
+## Current handoff — 2026-12-29, MA-799
+
+MA-799 FAIL Perturbation-guided recurrent coordinates intervention screen. Synthetic recurrent intervention only.
+
+MA-808 observation-context generated Mirror action view.
+
+## Previous handoff — 2026-12-29, MA-793
 
 MA-793 PROMISING Routing-free dynamic expert views intervention screen. Synthetic expert routing only.
 
