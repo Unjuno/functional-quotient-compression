@@ -1,0 +1,48 @@
+{
+  "experiment_id": "C46",
+  "parents": [
+    "C45"
+  ],
+  "development": [
+    1650000
+  ],
+  "fresh": [
+    1650011,
+    1650012,
+    1650013
+  ],
+  "controls": [
+    "joint"
+  ],
+  "hypothesis": "Low INT8 embedding norm allocation saves >=15 bytes vs frequency with NLL at most .0005 higher than frequency and .001 higher than weighted and B32 <=1.2x frequency. Additionally outperform static at equal bytes by .0002 NLL.",
+  "gate": "PROMISING on mean and >=2/3 seeds else FAIL.",
+  "training": "C37 six texts combined in listed order. 500 mixed batches of 48 then 99 alternating updates per book. Same C37 splits and validation grid. Development 4+3. C45 soft six-row calibration and codecs. Frequency, weighted and q4six controls. Rebuild top floor(5V/12) from descending squared norm, negative squared norm or static space/lowercase/uppercase priority. Stable ties by token ID. Median of five full reloads.",
+  "metrics": "NLL, actual bytes, fit time and B1/B32 median and p95.",
+  "books": {
+    "A": [
+      [
+        "pg84",
+        "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+        28,
+        7390
+      ],
+      [
+        "pg1661",
+        "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+        27,
+        11959
+      ],
+      [
+        "pg2701",
+        "b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d",
+        27,
+        21980
+      ]
+    ],
+    "B": [
+      "pg11",
+      "pg1342",
+      "shake890"
+    ]
+  }
+}
