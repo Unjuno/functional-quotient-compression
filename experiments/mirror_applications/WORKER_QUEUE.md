@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-706
+## Current handoff — 2026-12-29, MA-717
+
+MA-717 PROMISING Model Stock interpolation intervention screen. Synthetic model merge only.
+
+MA-720 reversible merge/unmerge via aligned Mirror capability codes.
+
+## Previous handoff — 2026-12-29, MA-706
 
 MA-706 PROMISING Query-dependent GSOFT cache reads intervention screen. Synthetic dynamic attention only.
 

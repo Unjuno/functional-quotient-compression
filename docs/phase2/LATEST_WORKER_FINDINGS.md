@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-717 · PROMISING · 2026-12-29
+
+MA-717 PROMISING Model Stock interpolation intervention screen.
+
+Synthetic model merge only. [Report](../../experiments/mirror_applications/ma-717-merge/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-717-merge/VERIFICATION.json)
+
 ### MA-706 · PROMISING · 2026-12-29
 
 MA-706 PROMISING Query-dependent GSOFT cache reads intervention screen.
