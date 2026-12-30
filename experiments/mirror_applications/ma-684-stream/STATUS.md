@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-684
+H After conflicting overwrites scoped rank8 memory recalls >=.98 within .05 relative error, has zero cross-stream change, and halves full bytes.
+T [684011, 684012, 684013]. Recall 1, native 1, stress 0. Bytes 12416 vs full 131200. Leakage 0 vs unscoped 1.962. Gate wins 3/3. Means (relative error, recall, leakage, state B, total B, initialization, write and read seconds) {('full', 'aligned'): (0.0, 1.0, 0.0, 131072.0, 131200.0, 1.451767e-05, 4.605733e-05, 1.733333e-07), ('full', 'stress'): (0.0, 1.0, 0.0, 131072.0, 131200.0, 1.154633e-05, 4.671833e-05, 1.72667e-07), ('mirror', 'aligned'): (2.335111e-07, 1.0, 0.0, 8192.0, 12416.0, 7.846367e-05, 8.2383e-05, 9.826667e-06), ('mirror', 'stress'): (0.9675763, 0.0, 0.0, 8192.0, 12416.0, 6.0559e-05, 8.990933e-05, 1.0206e-05), ('unscoped', 'aligned'): (1.121259, 0.25, 1.962374, 2048.0, 6272.0, 6.4578e-05, 0.0001308387, 4.766e-06), ('unscoped', 'stress'): (1.015489, 0.0, 1.917452, 2048.0, 6272.0, 9.7562e-05, 6.036833e-05, 4.685333e-06), ('half', 'aligned'): (0.6881188, 0.0, 0.0, 4096.0, 6272.0, 4.9344e-05, 6.163733e-05, 7.942001e-06), ('half', 'stress'): (0.9833403, 0.0, 0.0, 4096.0, 6272.0, 4.526833e-05, 6.796567e-05, 8.011667e-06), ('sign', 'aligned'): (1.479616, 0.125, 2.521532, 2048.0, 6400.0, 8.263433e-05, 0.00013288, 1.458267e-05), ('sign', 'stress'): (1.03568, 0.0, 2.613844, 2048.0, 6400.0, 6.574933e-05, 0.0005315887, 1.436933e-05), ('native', 'aligned'): (5.288303e-07, 1.0, 0.0, 8192.0, 12416.0, 0.002426511, 8.516667e-05, 8.776333e-06), ('native', 'stress'): (0.9430232, 0.0, 0.0, 8192.0, 12416.0, 0.003928238, 9.1617e-05, 8.415333e-06)}
+D PROMISING for aligned writable responses.
+C Physical separation of slots provides isolation. Ordinary PCA supplies equivalent compression.
+U Uncertain addresses and changing response spans.
