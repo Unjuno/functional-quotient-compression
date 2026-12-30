@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-884 · PROMISING · 2026-12-29
+
+MA-884 PROMISING Target trajectory correction intervention screen.
+
+Synthetic correction only. [Report](../../experiments/mirror_applications/ma-884-correct/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-884-correct/VERIFICATION.json)
+
 ### MA-875 · PROMISING · 2026-12-29
 
 MA-875 PROMISING Gain vs writable matrix intervention screen.

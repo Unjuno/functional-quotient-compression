@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-875
+## Current handoff — 2026-12-29, MA-884
+
+MA-884 PROMISING Target trajectory correction intervention screen. Synthetic correction only.
+
+MA-885 token-provenance-aligned Mirror KV handoff.
+
+## Previous handoff — 2026-12-29, MA-875
 
 MA-875 PROMISING Gain vs writable matrix intervention screen. Synthetic gain only.
 
