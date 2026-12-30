@@ -1,0 +1,26 @@
+{
+  "experiment_id": "C27",
+  "parents": [
+    "C26"
+  ],
+  "development": [
+    1460000
+  ],
+  "fresh": [
+    1460011,
+    1460012,
+    1460013,
+    1460014,
+    1460015,
+    1460016
+  ],
+  "controls": [
+    "joint",
+    "widepair",
+    "wideprex"
+  ],
+  "hypothesis": "At 32 mixed windows batched pair gain beats corrected joint by .002 macro NLL at <=1.20x latency, at most 80 additional bytes, and matches grouped logits within 1e-5.",
+  "gate": "PROMISING if gain passes on mean and >=4/6 same seeds else FAIL. Report paired deltas and exact leave-one-out mean range for each family. Input vectors secondary. No best-arm selection.",
+  "training": "C26 unchanged training and validation, fresh seeds. Fixed test windows start every 32 bytes from first test byte, all complete windows, with 256-byte history plus one context byte before first target. Equal book weight. Mixed latency batches interleave first common window count. Dev first eight training windows per book. No tuning.",
+  "metrics": "NLL, max logit discrepancy, serialized bytes, fit wall seconds, latency median and p95. Primary batch 32."
+}
