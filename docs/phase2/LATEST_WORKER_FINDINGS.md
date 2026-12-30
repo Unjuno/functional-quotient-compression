@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-430 · PROMISING · 2026-12-29
+
+MA-430 PROMISING Adaptive-depth Mirror recurrence dynamics screen.
+
+Synthetic adaptive recurrence only. [Report](../../experiments/mirror_applications/ma-430-dynamics/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-430-dynamics/VERIFICATION.json)
+
 ### MA-428 · PROMISING · 2026-12-29
 
 MA-428 PROMISING Mode addressed equilibria dynamics screen.

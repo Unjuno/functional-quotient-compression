@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-428
+## Current handoff — 2026-12-29, MA-430
+
+MA-430 PROMISING Adaptive-depth Mirror recurrence dynamics screen. Synthetic adaptive recurrence only.
+
+MA-432 continuous-depth packet executor after simple interface gate.
+
+## Previous handoff — 2026-12-29, MA-428
 
 MA-428 PROMISING Mode addressed equilibria dynamics screen. Synthetic fixed points only.
 
