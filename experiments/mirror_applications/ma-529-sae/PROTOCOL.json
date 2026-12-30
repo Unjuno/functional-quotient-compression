@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-529",
+  "title": "Conditional SAE steering",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a331acd1b699838336584e35a87cdbdf623c6e32",
+  "hypothesis": "Four sparse behavior atoms with conditional gate achieve within .05 of dense CAST conditional accuracy, false trigger <=.1 and fewer bytes across 16 behaviors.",
+  "physical_object": "frozen one-layer nanoGPT width24 context8 vocab16 heads2",
+  "mirror_coordinate": "top4 SAE decoder coefficients plus contrast gate",
+  "logical_multiplicity": "16 conditional target tokens",
+  "prior_art_refs": [
+    "PA101",
+    "PA102"
+  ],
+  "controls": [
+    "dense",
+    "always",
+    "mirror",
+    "random",
+    "eight"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      529000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      529011,
+      529012,
+      529013
+    ],
+    "locked_before_access": true,
+    "selection": "Cyclic +1 Adam .005 200 batches32. Fit 12-feature ReLU autoencoder on 512 random final hidden states Adam .02 250 full steps with .001 mean activation penalty. Last token <8 condition via difference of means midpoint. Unit target-vs-rest contrast scaled to twice mean hidden norm. Greedy OMP decoder columns vs random4. Test 256 random or cyclic prefixes. Median 7 warm loaded predictions. Conditional accuracy on positives; false trigger on negatives."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch frozen state and config",
+      "128 byte header, FP32 gate and directions or decoder plus uint8 IDs and FP32 coefficients"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if gap >.05 or false trigger >.1 or no savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic token steering. SAE encoder discarded after selection."
+  ]
+}
