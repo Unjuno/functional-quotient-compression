@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-543
+## Current handoff — 2026-12-29, MA-544
+
+MA-544 PROMISING Sparse private residual execution intervention screen. Synthetic permutation only.
+
+MA-548 intervention placement search compressed into Mirror code.
+
+## Previous handoff — 2026-12-29, MA-543
 
 MA-543 FAIL Dynamic function-vector update as fast state intervention screen. Synthetic online cue only.
 
