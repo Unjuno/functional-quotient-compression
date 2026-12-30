@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-723
+## Current handoff — 2026-12-29, MA-726
+
+MA-726 PROMISING Packed ensemble boundaries intervention screen. Synthetic ensemble only.
+
+MA-727 Snapshot trajectory as Mirror ensemble coordinate.
+
+## Previous handoff — 2026-12-29, MA-723
 
 MA-723 PROMISING Task-conditioned subspace posterior intervention screen. Synthetic posterior only.
 

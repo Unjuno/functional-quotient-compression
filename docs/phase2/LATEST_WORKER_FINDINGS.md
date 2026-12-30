@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-726 · PROMISING · 2026-12-29
+
+MA-726 PROMISING Packed ensemble boundaries intervention screen.
+
+Synthetic ensemble only. [Report](../../experiments/mirror_applications/ma-726-ensemble/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-726-ensemble/VERIFICATION.json)
+
 ### MA-723 · PROMISING · 2026-12-29
 
 MA-723 PROMISING Task-conditioned subspace posterior intervention screen.
