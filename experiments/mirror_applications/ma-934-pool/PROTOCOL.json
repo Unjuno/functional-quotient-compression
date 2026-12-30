@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-934",
+  "title": "Shared MLP with paired bridges",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "120230c2425cafebc412b8e054ced3c9d80f7ae3",
+  "hypothesis": "Two bridge directions shared across four clients achieve >=95% next-token agreement and NLL within .02 of private MLP at <=60% specialist bytes.",
+  "physical_object": "one nanoGPT donor MLP",
+  "mirror_coordinate": "client coefficients over paired affine bridges",
+  "logical_multiplicity": "four recipient calls",
+  "prior_art_refs": [
+    "PA240",
+    "PA242"
+  ],
+  "controls": [
+    "mirror",
+    "private",
+    "affine",
+    "mean",
+    "direct",
+    "skip"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      934000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      934011,
+      934012,
+      934013
+    ],
+    "locked_before_access": true,
+    "selection": "Use MA-890 Tiny Shakespeare training fixture with donor seed and four clients seed+1..4. Fit recipient ln2 to donor ln2 and predicted donor update to recipient update by affine OLS on 64 calibration prefixes. Centered rank2 PCA across bridges. Test final 256 prefixes for all clients on donor split. Stress zero out alternating transported features. Median 7 warm calls including RAM roundtrip for donor activations."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 MLP tensors and bridges excluding common client front and head",
+      "serialized last-position activation messages"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "One-layer character models only. No distributed throughput claim."
+  ]
+}
