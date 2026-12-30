@@ -177,3 +177,18 @@ class Test(unittest.TestCase):
             torch.testing.assert_close(readmix(raw, n), table)
             with self.assertRaises(AssertionError):
                 readmix(raw[:-1], n)
+
+    def test_exhaustive_distortion(self):
+        import itertools
+
+        for seed in range(3):
+            torch.manual_seed(seed)
+            t = torch.randint(-70, 0, (6, 8), dtype=torch.int8)
+            w = torch.randint(1, 50, (8,))
+            x = t.float() - t.float().mean(0)
+            values = []
+            for idx in itertools.combinations(range(8), 3):
+                y = 4 * (x / 4).round().clamp(-4, 3)
+                y[:, idx] = x[:, idx].round().clamp(-16, 15)
+                values.append(distortion(t, y, w))
+            self.assertEqual(min(values), distortion(t, readmix(packmix(t, w=w), 8), w))
