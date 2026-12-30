@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-831",
+  "title": "Context generated KAN edge functions",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "14d656718889100c2634016cee99cc6afc5a0047",
+  "hypothesis": "Rank two dynamic edge code has relative error <.05, beats equal-byte FiLM by .1 and saves >=40% vs full.",
+  "physical_object": "8x8 Chebyshev edges of degree 3",
+  "mirror_coordinate": "4 context channels projected to two codes",
+  "logical_multiplicity": "continuous conditional functions",
+  "prior_art_refs": [
+    "PA221",
+    "PA122"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "hyper",
+    "film",
+    "static",
+    "rank1"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      831000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      831011,
+      831012,
+      831013
+    ],
+    "locked_before_access": true,
+    "selection": "Known linear context to coefficient tensor rank two or iid stress. SVD compression. Mirror mixes responses, hyper synthesizes edges. FiLM projects each edge onto best fixed nonconstant shape with free constant then joint rank two context projection. Static zero mean. 2048 Gaussian contexts, uniform inputs [-1,1]. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 factors or full generator"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic generator compression only."
+  ]
+}
