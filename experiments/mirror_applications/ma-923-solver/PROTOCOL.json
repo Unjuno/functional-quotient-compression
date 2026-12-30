@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-923",
+  "title": "Adaptive flow solver",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "44a7cb2bda76e6845bacfbdc308cc3a52e0350f3",
+  "hypothesis": "Initial-state solver code cuts endpoint MSE by 10% vs learned global coefficients with no higher pixel Frechet distance and P95 <=1.5x at four NFEs.",
+  "physical_object": "frozen digit flow MLP",
+  "mirror_coordinate": "initial noise to four coefficients",
+  "logical_multiplicity": "sample specific integration",
+  "prior_art_refs": [
+    "PA262",
+    "PA260"
+  ],
+  "controls": [
+    "mirror",
+    "global",
+    "euler",
+    "heun",
+    "adaptive",
+    "teacher"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      923000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      923011,
+      923012,
+      923013
+    ],
+    "locked_before_access": true,
+    "selection": "sklearn digits first 1400 scaled [-1,1]. Linear flow matching 1000 Adam steps .003 batch128 two hidden 128 SiLU. Freeze. Distill 32 NFE Heun endpoints on 512 calibration noises using 150 Adam .02 steps, global or linear controller. Four Euler stages with learned positive step multipliers at fixed times. Adaptive baseline changes second half using observed velocity change. 512 fresh Gaussian or SD1.5 stress. Pixel Frechet vs remaining digits. P95 31 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 network and controller"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Digits flow proxy only. No Inception FID or official S4S."
+  ]
+}
