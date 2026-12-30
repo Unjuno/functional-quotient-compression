@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-863
+H Quadratic path has relative output error <.001 at <=10% full bytes and lower median uncached latency than deserializing individual checkpoints.
+T [863011, 863012, 863013]. Error 3.6138e-07, stress 0.46524. Bytes 98432 vs 2105344. Random ms 7.55 vs full 6.764, resident 1.499, PCA 3.997. Repeated cached 1.883. Gate wins 0/3. Means (relative error, bytes, multiplication equivalents, random seconds, repeat seconds, cached seconds) {('mirror', 'aligned'): (3.613777e-07, 98432.0, 32768.0, 0.007549536, 0.008024392, 0.001883077), ('mirror', 'stress'): (0.4652362, 98432.0, 32768.0, 0.007417111, 0.007647533, 0.002006633), ('full', 'aligned'): (0.0, 2105344.0, 8192.0, 0.006764439, 0.006461126, 0.001975433), ('full', 'stress'): (0.0, 2105344.0, 8192.0, 0.006580568, 0.006649471, 0.002169296), ('resident', 'aligned'): (0.0, 2097280.0, 8192.0, 0.001499082, 0.001537812, 0.001312875), ('resident', 'stress'): (0.0, 2097280.0, 8192.0, 0.001684693, 0.001660375, 0.001232606), ('linear', 'aligned'): (0.2506106, 65664.0, 16384.0, 0.002870928, 0.002998397, 0.001465859), ('linear', 'stress'): (0.5185381, 65664.0, 16384.0, 0.003108537, 0.002996394, 0.001482309), ('pca', 'aligned'): (3.203534e-07, 98944.0, 24576.0, 0.00399721, 0.003937748, 0.001494665), ('pca', 'stress'): (0.4651886, 98944.0, 24576.0, 0.004052465, 0.00394652, 0.001463262), ('lora', 'aligned'): (0.5884674, 131200.0, 24576.0, 0.003447428, 0.003455668, 0.001418369), ('lora', 'stress'): (0.6861396, 131200.0, 24576.0, 0.00332925, 0.003474336, 0.001387482)}
+D FAIL for RAM switching.
+C Generic PCA spans the quadratic family. Python dispatch and tensor temporaries affect latency.
+U Fused switching kernels, nonuniform paths and real task deltas.
