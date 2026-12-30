@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-497",
+  "title": "Protected packet branch",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f7b4087128eea61b796c3cf54778fb655a389804",
+  "hypothesis": "16-bit Walsh branch code reduces excess conditional joint NLL by 20% vs random and repeat at 10% flips, with higher true path mass than raw.",
+  "physical_object": "shared binary packet emission table",
+  "mirror_coordinate": "one protected branch for eight positions",
+  "logical_multiplicity": "16 future modes",
+  "prior_art_refs": [
+    "PA95",
+    "PA10"
+  ],
+  "controls": [
+    "raw",
+    "random",
+    "repeat",
+    "mirror",
+    "posterior"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      497000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      497011,
+      497012,
+      497013
+    ],
+    "locked_before_access": true,
+    "selection": "8192 uniform branches. Paths are first four ID bits followed by complements. Emissions iid .02 flip. Address corruption .10 or stress .25. Clean reference uses correct branch. Raw four bits, repeated, random distinct or Walsh 16 nearest Hamming, posterior control exact mixture over Walsh branches with known channel. Median 7 warm reload scoring."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including probabilities",
+      "packed codebook and emission paths",
+      "wire bits per packet separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on primary mean and >=2 worlds",
+  "failure_gate": "FAIL if no NLL improvement vs best random or repeat or no path mass gain vs raw else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic conditional packet scoring, supplied mode at sender."
+  ]
+}
