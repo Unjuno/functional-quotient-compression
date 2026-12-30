@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-443 · FAIL · 2026-12-29
+
+MA-443 FAIL Support-conditioned meta initialization meta-learning screen.
+
+Synthetic few-shot regression only. [Report](../../experiments/mirror_applications/ma-443-meta/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-443-meta/VERIFICATION.json)
+
 ### MA-441 · FAIL · 2026-12-29
 
 MA-441 FAIL Persistent address state SSM screen.

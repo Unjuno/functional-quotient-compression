@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-441
+## Current handoff — 2026-12-29, MA-443
+
+MA-443 FAIL Support-conditioned meta initialization meta-learning screen. Synthetic few-shot regression only.
+
+MA-456 Mirror path caching.
+
+## Previous handoff — 2026-12-29, MA-441
 
 MA-441 FAIL Persistent address state SSM screen. Synthetic address retention only.
 
