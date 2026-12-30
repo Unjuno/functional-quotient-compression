@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-415
+## Current handoff — 2026-12-29, MA-420
+
+MA-420 PROMISING Domain rotary attention latent screen. Synthetic rotary attention only.
+
+MA-421 local tile/token Mirror codes with shared decoder.
+
+## Previous handoff — 2026-12-29, MA-415
 
 MA-415 PROMISING Scale rotation shear composition modulation screen. Synthetic feature modulation only.
 
