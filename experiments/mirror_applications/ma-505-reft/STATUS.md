@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-505
+H Rank4 plus three private coordinates halves hidden MSE vs equal-byte rank7 and random corrections, within .001 of private at fewer bytes.
+T [505011, 505012, 505013]. MSE 5.33218e-05 vs equal-byte rank7 0.0342088, random 0.0398431. Stress 0.0303953 vs rank7 0.034845. 3712 vs private 16512 B. Gate wins 3/3. Means (hidden MSE, output MSE, bytes, fit and inference ms) {('shared', 'aligned'): (0.0414072, 0.0133009, 2176.0, 1.03197, 0.463257), ('shared', 'stress'): (0.0421456, 0.0147941, 2176.0, 0.913665, 0.505707), ('rank7', 'aligned'): (0.0342088, 0.0110748, 3712.0, 0.748591, 0.499629), ('rank7', 'stress'): (0.034845, 0.0122303, 3712.0, 0.823927, 0.453444), ('rank10', 'aligned'): (0.0282561, 0.00918356, 5248.0, 0.875321, 0.409452), ('rank10', 'stress'): (0.0286982, 0.0101657, 5248.0, 0.791685, 0.441983), ('random', 'aligned'): (0.0398431, 0.0128255, 3712.0, 8.10453, 0.460574), ('random', 'stress'): (0.039727, 0.0139797, 3712.0, 8.07591, 0.482193), ('mirror', 'aligned'): (5.33218e-05, 1.66606e-05, 3712.0, 8.16941, 0.412926), ('mirror', 'stress'): (0.0303953, 0.010748, 3712.0, 8.89407, 0.490947), ('private', 'aligned'): (0.00030795, 0.000107769, 16512.0, 0.039872, 0.423305), ('private', 'stress'): (0.00030795, 0.000107432, 16512.0, 0.0560547, 0.40452)}
+D PROMISING for synthetic hidden shifts.
+C Standard low-rank plus sparse decomposition matches the generator. Noise averaging can outperform unregularized private shifts.
+U Context-dependent corrections and natural transfer.
