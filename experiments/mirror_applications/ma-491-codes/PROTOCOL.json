@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-491",
+  "title": "Quantized signed task vectors",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6dd4621638616652be864215be8e9ac058147aa4",
+  "hypothesis": "Signed dictionary halves task MSE vs 16-center VQ and PCA4 at fewer bytes than VQ32 while within .002 of VQ32.",
+  "physical_object": "shared 8x8 linear base and delta dictionary",
+  "mirror_coordinate": "4-bit centroid and sign bit",
+  "logical_multiplicity": "512 task vectors",
+  "prior_art_refs": [
+    "PA91",
+    "PA26"
+  ],
+  "controls": [
+    "dense",
+    "vq16",
+    "vq32",
+    "pca4",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      491000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      491011,
+      491012,
+      491013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian base SD .35. 16 Gaussian 64D atoms SD .2 with random signs or stress 32 independent atoms. Balanced usage, private noise SD .01. Fit on all task deltas using 20 rounds Lloyd farthest first, sign-invariant distance for Mirror. Centered PCA. Audit 128 unseen Gaussian inputs tanh output. Median 11 warm reload predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 base and centroids or PCA mean, components, scores or dense deltas",
+      "packed 4 or 5 bit indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no improvement vs VQ16 or no VQ32 savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic existing task vectors. No unseen task inference."
+  ]
+}
