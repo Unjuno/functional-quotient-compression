@@ -1,0 +1,53 @@
+{
+  "experiment_id": "MA-410",
+  "title": "Dynamic attention",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "bda0c97a9ec3cccfe3c758ff9171fb654624d424",
+  "hypothesis": "Two-way token mixture lowers aligned NLL by .005 vs MHA, GQA and matched rank-six dynamic adapter. Uniform routing costs .005.",
+  "physical_object": "Causal length six width eight four heads",
+  "mirror_coordinate": "linear softmax router over two QKV matrices",
+  "logical_multiplicity": "token-conditioned projection family",
+  "prior_art_refs": [
+    "PA67"
+  ],
+  "controls": [
+    "MHA",
+    "GQA two KV groups",
+    "rank six dynamic delta",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      410000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      410011,
+      410012,
+      410013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian inputs. Gaussian fan-in QKV and router, aligned two-way teacher, stress static MHA. Adam .025 250 updates batch32. Soft NLL on attention outputs for 512 fresh sequences. Median 31 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 projections and router"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis met at equal adapter bytes and beats all three on >=2 seeds",
+  "failure_gate": "FAIL if no mean improvement over best control or collapse no worse else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic attention only."
+  ]
+}
