@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-570
+H State-conditioned rank4 step modulation lowers final NMSE 15% vs best static step LoRA or tied at identical four steps and costs less than independent step LoRA.
+T [570011, 570012, 570013]. NMSE state 0.021563, static 0.319230, initial 0.125234, oracle exit 0.398671. Payload 9792 vs independent 11072 B. Gate wins 3/3. Means (NMSE, exit, bytes, MAC, ms per batch) {('tied', 'aligned'): (0.407972, 4.0, 9024.0, 34816.0, 8.90194), ('tied', 'stress'): (0.0916295, 4.0, 9024.0, 34816.0, 6.15079), ('static', 'aligned'): (0.31923, 4.0, 9600.0, 36864.0, 7.29678), ('static', 'stress'): (0.000715968, 4.0, 9600.0, 36864.0, 6.76679), ('independent', 'aligned'): (0.311408, 4.0, 11072.0, 36864.0, 6.80652), ('independent', 'stress'): (1.98586e-05, 4.0, 11072.0, 36864.0, 7.36976), ('mirror', 'aligned'): (0.0215628, 4.0, 9792.0, 37888.0, 6.84673), ('mirror', 'stress'): (0.0633726, 4.0, 9792.0, 37888.0, 6.99226), ('input', 'aligned'): (0.125234, 4.0, 9792.0, 37888.0, 6.98707), ('input', 'stress'): (0.0624205, 4.0, 9792.0, 37888.0, 7.59861), ('halt', 'aligned'): (0.398671, 3.78581, 9024.0, 34816.0, 6.25329), ('halt', 'stress'): (0.0915733, 3.99479, 9024.0, 34816.0, 6.90189)}
+D PROMISING on synthetic recurrent Transformer.
+C The aligned teacher uses the same state rule. A static teacher tests the converse. Fixed depth rules out extra iterations as the cause.
+U Real tasks, learned exits and large-scale recurrence.
