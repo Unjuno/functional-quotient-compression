@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-730
+## Current handoff — 2026-12-29, MA-735
+
+MA-735 PROMISING Sensor-conditioned DeepONet intervention screen. Synthetic operator only.
+
+MA-737 Mirror operator interpolation/extrapolation audit.
+
+## Previous handoff — 2026-12-29, MA-730
 
 MA-730 FAIL Matched ensemble geometry frontier intervention screen. Synthetic ensemble only.
 

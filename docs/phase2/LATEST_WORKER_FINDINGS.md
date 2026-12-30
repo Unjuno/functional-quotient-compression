@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-735 · PROMISING · 2026-12-29
+
+MA-735 PROMISING Sensor-conditioned DeepONet intervention screen.
+
+Synthetic operator only. [Report](../../experiments/mirror_applications/ma-735-operator/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-735-operator/VERIFICATION.json)
+
 ### MA-730 · FAIL · 2026-12-29
 
 MA-730 FAIL Matched ensemble geometry frontier intervention screen.
