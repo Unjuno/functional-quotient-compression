@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-778
+## Current handoff — 2026-12-29, MA-779
+
+MA-779 PROMISING Reversible task switching intervention screen. Synthetic channel mixing only.
+
+MA-782 MoRE router compressed by factorized layer x expert code.
+
+## Previous handoff — 2026-12-29, MA-778
 
 MA-778 PROMISING Sparse private steering residual intervention screen. Synthetic channel mixing only.
 

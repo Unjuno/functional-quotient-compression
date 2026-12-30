@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-779 · PROMISING · 2026-12-29
+
+MA-779 PROMISING Reversible task switching intervention screen.
+
+Synthetic channel mixing only. [Report](../../experiments/mirror_applications/ma-779-flow/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-779-flow/VERIFICATION.json)
+
 ### MA-778 · PROMISING · 2026-12-29
 
 MA-778 PROMISING Sparse private steering residual intervention screen.
