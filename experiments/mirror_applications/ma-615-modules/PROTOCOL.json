@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-615",
+  "title": "Compressed module paths",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b5d02f06c2801a607169aa94e424041255dbea34",
+  "hypothesis": "Three segment IDs with sparse overrides reproduce all routes and outputs and save >=30% route bytes vs packed genotype.",
+  "physical_object": "12 depth x 8 residual tanh modules width8",
+  "mirror_coordinate": "three 4-step segment dictionary addresses plus sparse private edits",
+  "logical_multiplicity": "256 supplied routes",
+  "prior_art_refs": [
+    "PA127"
+  ],
+  "controls": [
+    "raw",
+    "zip",
+    "whole",
+    "mirror",
+    "lossy",
+    "pairs"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      615000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      615011,
+      615012,
+      615013
+    ],
+    "locked_before_access": true,
+    "selection": "16 random prototypes per segment. 10% tasks have one edit. Stress independent paths. Fit top16 empirical segments by frequency then nearest Hamming and overrides. Compare pairs, whole route dictionary and zlib packed. Test 64 Gaussian inputs per task. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 module graph, bit packed routes, dictionaries, exception counts and indices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Post hoc route compression, not path learning."
+  ]
+}
