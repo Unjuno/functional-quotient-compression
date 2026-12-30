@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-509
+H Rotation or shear reduces protected KL 20% vs magnitude-matched addition while preserving at least 95% of its positive target log probability gain.
+T [509011, 509012, 509013]. Gain/KL add 0.744/9.999e-05, rotation 0.6806/0.0001135, shear 0.744/8.157e-05, gate 0.744/0. Gate unmatched. Gate wins {'rotation': 0, 'shear': 0} out of three. Means (gain, protected KL, magnitude, bytes, ms per 512) {('add', 'aligned'): (0.7439527, 9.999176e-05, 0.1676192, 34805.0, 7.171512), ('add', 'stress'): (0.7374217, 9.832282e-05, 0.1672593, 34805.0, 5.610518), ('rotation', 'aligned'): (0.6805717, 0.000113545, 0.1676192, 34805.0, 5.505457), ('rotation', 'stress'): (0.6736891, 0.0001107671, 0.1672593, 34805.0, 5.811593), ('shear', 'aligned'): (0.7439527, 8.156622e-05, 0.1676192, 34805.0, 5.715271), ('shear', 'stress'): (0.7374217, 7.909855e-05, 0.1672593, 34805.0, 5.668674), ('gate', 'aligned'): (0.7439527, 0.0, 0.09294105, 34805.0, 6.024165), ('gate', 'stress'): (0.7374217, 0.0, 0.09273274, 34805.0, 5.948285)}
+D FAIL on frozen synthetic nanoGPT.
+C A gate can abstain on protected inputs, while matched transformations must spend the same displacement. Saturated logits can mask changes.
+U Natural behavior categories and stronger steering.
