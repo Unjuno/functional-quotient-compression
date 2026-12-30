@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-728 · FAIL · 2026-12-29
+
+MA-728 FAIL Predictive mode pruning intervention screen.
+
+Synthetic ensemble only. [Report](../../experiments/mirror_applications/ma-728-ensemble/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-728-ensemble/VERIFICATION.json)
+
 ### MA-727 · PROMISING · 2026-12-29
 
 MA-727 PROMISING Snapshot trajectory compression intervention screen.

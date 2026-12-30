@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-727
+## Current handoff — 2026-12-29, MA-728
+
+MA-728 FAIL Predictive mode pruning intervention screen. Synthetic ensemble only.
+
+MA-730 unified ensemble-geometry frontier benchmark.
+
+## Previous handoff — 2026-12-29, MA-727
 
 MA-727 PROMISING Snapshot trajectory compression intervention screen. Synthetic ensemble only.
 
