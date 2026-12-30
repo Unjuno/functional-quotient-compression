@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-849
+H Context affine sigmoid gain cuts tracking MSE by 30% vs learned constant, within 10% of MLP with fewer bytes.
+T [849011, 849012, 849013]. MSE 0.040788 vs fixed 0.12082, lookup 0.036562, MLP 0.036496, inverted cue 0.50897. Rule 136 vs MLP 196 B. Gate wins 0/3. Means (MSE, peak, bytes, state, multiplications, seconds) {('mirror', 'aligned'): (0.04078799, 5.990669, 136.0, 64.0, 17.0, 0.001009838), ('mirror', 'stress'): (0.508969, 6.879338, 136.0, 64.0, 17.0, 0.0009417763), ('fixed', 'aligned'): (0.1208192, 5.725738, 132.0, 64.0, 16.0, 0.000536443), ('fixed', 'stress'): (0.1208192, 5.725738, 132.0, 64.0, 16.0, 0.0005764413), ('mlp', 'aligned'): (0.0364965, 6.037621, 196.0, 64.0, 148.0, 0.00523193), ('mlp', 'stress'): (0.7317514, 7.205128, 196.0, 64.0, 148.0, 0.005564089), ('lookup', 'aligned'): (0.0365622, 6.029156, 136.0, 64.0, 16.0, 0.0009189773), ('lookup', 'stress'): (0.7704582, 7.262907, 136.0, 64.0, 16.0, 0.001013379), ('copy', 'aligned'): (0.4973694, 7.465464, 128.0, 64.0, 16.0, 0.0006157867), ('copy', 'stress'): (0.4973694, 7.465464, 128.0, 64.0, 16.0, 0.000620111), ('zero', 'aligned'): (1.379406, 0.0, 128.0, 64.0, 16.0, 0.0006299097), ('zero', 'stress'): (1.379406, 0.0, 128.0, 64.0, 16.0, 0.000642836)}
+D FAIL for synthetic tracking.
+C Binary affine logits and lookup have identical expressive power. Differences may reflect optimizer parameterization.
+U Unknown reliability, more regimes and learned recurrent optimizers.
