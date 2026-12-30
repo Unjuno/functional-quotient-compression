@@ -1,0 +1,27 @@
+{
+  "experiment_id": "C25",
+  "parents": [
+    "C23",
+    "C24"
+  ],
+  "development": [
+    1440000
+  ],
+  "fresh": [
+    1440011,
+    1440012,
+    1440013,
+    1440014,
+    1440015,
+    1440016
+  ],
+  "controls": [
+    "joint",
+    "widepair",
+    "wideprex"
+  ],
+  "hypothesis": "At 32 mixed windows each batched code beats corrected joint by .002 macro NLL at <=1.20x latency, at most 80 additional bytes, and matches grouped logits within 1e-5.",
+  "gate": "PROMISING if both pass on mean and >=4/6 same seeds else FAIL. Report paired deltas and exact leave-one-out mean range for each family. No best-arm selection.",
+  "training": "C23 training, validation rule, 256-byte prefix only. Mixed interleaved books. 51 warm serial CPU last-token forwards in rotating order at batch 1 and 32. All 768 test windows for NLL. No tuning.",
+  "metrics": "NLL, max logit discrepancy, serialized bytes, fit wall seconds, latency median and p95. Primary batch 32."
+}
