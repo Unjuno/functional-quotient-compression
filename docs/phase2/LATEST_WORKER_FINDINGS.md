@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-763 · PROMISING · 2026-12-29
+
+MA-763 PROMISING Task and role NCA modulation intervention screen.
+
+Synthetic NCA only. [Report](../../experiments/mirror_applications/ma-763-nca/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-763-nca/VERIFICATION.json)
+
 ### MA-759 · PROMISING · 2026-12-29
 
 MA-759 PROMISING Patch routed control experts intervention screen.

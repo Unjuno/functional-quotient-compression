@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-759
+## Current handoff — 2026-12-29, MA-763
+
+MA-763 PROMISING Task and role NCA modulation intervention screen. Synthetic NCA only.
+
+MA-766 damage-regime Mirror recovery views.
+
+## Previous handoff — 2026-12-29, MA-759
 
 MA-759 PROMISING Patch routed control experts intervention screen. Synthetic attention control only.
 
