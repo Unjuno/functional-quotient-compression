@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-967 · PROMISING · 2026-12-29
+
+MA-967 PROMISING Spike budget control intervention screen.
+
+Rate-coded digits only. [Report](../../experiments/mirror_applications/ma-967-spikes/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-967-spikes/VERIFICATION.json)
+
 ### MA-949 · FAIL · 2026-12-29
 
 MA-949 FAIL Random access video intervention screen.

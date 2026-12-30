@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-949
+## Current handoff — 2026-12-29, MA-967
+
+MA-967 PROMISING Spike budget control intervention screen. Rate-coded digits only.
+
+MA-970 common spiking benchmark feasibility, then MA-974 thermal drift and MA-990 HRTF.
+
+## Previous handoff — 2026-12-29, MA-949
 
 MA-949 FAIL Random access video intervention screen. Video seek only.
 
