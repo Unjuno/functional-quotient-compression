@@ -49,7 +49,7 @@ for item in csv.DictReader((root / "COMBINATION_LEDGER.csv").open()):
         a["front"] = not any(
             all(b[k] <= a[k] for k in "bet") and any(b[k] < a[k] for k in "bet")
             for b in summary
-            if item["id"] != "C35" or a["m"][0] == b["m"][0]
+            if not a["m"].startswith(("A-", "B-")) or a["m"][0] == b["m"][0]
         )
     data.append(dict(**item, key=key.upper(), rows=summary))
 html = (
