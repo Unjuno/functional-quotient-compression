@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-782
+## Current handoff — 2026-12-29, MA-793
+
+MA-793 PROMISING Routing-free dynamic expert views intervention screen. Synthetic expert routing only.
+
+MA-799 perturbation-guided Mirror component discovery.
+
+## Previous handoff — 2026-12-29, MA-782
 
 MA-782 PROMISING Layer by expert router compression intervention screen. Synthetic expert routing only.
 
