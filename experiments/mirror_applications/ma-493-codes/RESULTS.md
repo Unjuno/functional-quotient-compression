@@ -1,0 +1,6 @@
+# MA-493
+H Online signed growth retains >=95% at <=70% unsigned bytes and beats fixed16 retention within .01 of explicit.
+T [493011, 493012, 493013]. Retention 1.0000 vs fixed16 0.7865. 24.00 atoms, 3200.00 vs unsigned 4586.67 B. Stress 18048 vs explicit 17536 B. Gate wins 1/3. Means (MSE, retention, births, merges, bytes, ms per bank) {('explicit', 'aligned'): (0.0035629, 1.0, 256.0, 0.0, 17536.0, 0.422595), ('explicit', 'stress'): (0.00345309, 1.0, 256.0, 0.0, 17536.0, 0.473577), ('unsigned', 'aligned'): (0.00245783, 1.0, 54.0, 8.33333, 4586.67, 0.483274), ('unsigned', 'stress'): (0.00345309, 1.0, 256.0, 0.0, 18048.0, 0.447634), ('fixed16', 'aligned'): (0.0282008, 0.786458, 17.6667, 1.66667, 2688.0, 0.447179), ('fixed16', 'stress'): (0.124194, 0.0455729, 16.0, 0.0, 2688.0, 0.46525), ('mirror', 'aligned'): (0.0023478, 1.0, 28.3333, 4.33333, 3200.0, 0.47202), ('mirror', 'stress'): (0.00345309, 1.0, 256.0, 0.0, 18048.0, 0.443296), ('nomerge', 'aligned'): (0.00240132, 1.0, 28.3333, 0.0, 3477.33, 0.439016), ('nomerge', 'stress'): (0.00345309, 1.0, 256.0, 0.0, 18048.0, 0.431045)}
+D NOT ESTABLISHED on CPU.
+C Ordinary sign-aware online clustering explains sharing. Private variation can force one birth per task, adding index overhead.
+U Nonstationary learned decoders and intermediate thresholds.
