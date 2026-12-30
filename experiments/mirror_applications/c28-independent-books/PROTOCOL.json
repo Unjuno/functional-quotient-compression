@@ -1,0 +1,46 @@
+{
+  "experiment_id": "C28",
+  "parents": [
+    "C27"
+  ],
+  "development": [
+    1470000
+  ],
+  "fresh": [
+    1470011,
+    1470012,
+    1470013,
+    1470014,
+    1470015,
+    1470016
+  ],
+  "controls": [
+    "joint",
+    "widepair",
+    "wideprex"
+  ],
+  "hypothesis": "At 32 mixed windows batched pair gain beats corrected joint by .002 macro NLL at <=1.20x latency, at most 80 additional bytes, and matches grouped logits within 1e-5.",
+  "gate": "PROMISING if gain passes on mean and >=4/6 same seeds else FAIL. Report paired deltas and exact leave-one-out mean range for each family. Input vectors secondary. No best-arm selection.",
+  "training": "C26 unchanged training and validation, fresh seeds. Fixed test windows start every 32 bytes from first test byte, all complete windows, with 256-byte history plus one context byte before first target. Equal book weight. Mixed latency batches interleave first common window count. Dev first eight training windows per book. No tuning. Retrain all arms on Gutenberg 84, 1661 and 2701 from scratch. Hashes and zero-indexed half-open line bounds listed in books. Same 80/10/10 split and selector.",
+  "metrics": "NLL, max logit discrepancy, serialized bytes, fit wall seconds, latency median and p95. Primary batch 32.",
+  "books": [
+    [
+      "pg84",
+      "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+      28,
+      7390
+    ],
+    [
+      "pg1661",
+      "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+      27,
+      11959
+    ],
+    [
+      "pg2701",
+      "b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d",
+      27,
+      21980
+    ]
+  ]
+}
