@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-666
+H Rank4 signed atom composition yields output relative RMSE <=.02 at <=50% direct generator bytes and <=50% direct dense generation MAC.
+T [666011, 666012, 666013]. Relative RMSE 5.9185e-07, stress 0.83646. Bytes 1664 vs full 8320. Generation MAC 393216 vs full 2097152. Gate wins 3/3. Means (relative RMSE, bytes, MAC, generation seconds, convolution seconds) {('full', 'aligned'): (0.0, 8320.0, 2097152.0, 0.000112713, 0.00366728), ('full', 'stress'): (0.0, 8320.0, 2097152.0, 0.0001066917, 0.003982723), ('mirror', 'aligned'): (5.918515e-07, 1664.0, 393216.0, 9.614433e-05, 0.003397998), ('mirror', 'stress'): (0.8364575, 1664.0, 393216.0, 0.0001031887, 0.002984733), ('half', 'aligned'): (0.5787533, 896.0, 196608.0, 8.7035e-05, 0.002910002), ('half', 'stress'): (0.9121992, 896.0, 196608.0, 9.2359e-05, 0.002887574), ('late', 'aligned'): (5.839089e-07, 1664.0, 2105344.0, 0.0001446513, 0.002954829), ('late', 'stress'): (0.8364575, 1664.0, 2105344.0, 0.0001384253, 0.002785041), ('positive', 'aligned'): (0.712979, 1664.0, 393216.0, 8.925333e-05, 0.002968225), ('positive', 'stress'): (0.9235174, 1664.0, 393216.0, 9.0793e-05, 0.002759466), ('table', 'aligned'): (0.0, 131200.0, 0.0, 1.590003e-07, 0.002859943), ('table', 'stress'): (0.0, 131200.0, 0.0, 1.826666e-07, 0.002920778)}
+D PROMISING for structured filters.
+C Standard SVD and associative matrix multiplication explain the savings.
+U Nonlinear generators and trained task quality.
