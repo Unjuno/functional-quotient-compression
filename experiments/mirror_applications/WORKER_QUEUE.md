@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-644
+## Current handoff — 2026-12-29, MA-645
+
+MA-645 PROMISING Task-conditioned gradient subspace intervention screen. Synthetic optimizer only.
+
+MA-648 learned optimizer + task Mirror code.
+
+## Previous handoff — 2026-12-29, MA-644
 
 MA-644 FAIL Factorized layer GaLore Mirror projectors intervention screen. Synthetic optimizer only.
 

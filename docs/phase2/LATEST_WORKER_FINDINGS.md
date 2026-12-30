@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-645 · PROMISING · 2026-12-29
+
+MA-645 PROMISING Task-conditioned gradient subspace intervention screen.
+
+Synthetic optimizer only. [Report](../../experiments/mirror_applications/ma-645-optim/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-645-optim/VERIFICATION.json)
+
 ### MA-644 · FAIL · 2026-12-29
 
 MA-644 FAIL Factorized layer GaLore Mirror projectors intervention screen.
