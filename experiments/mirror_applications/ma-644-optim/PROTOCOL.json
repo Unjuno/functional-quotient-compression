@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-644",
+  "title": "Factorized layer GaLore Mirror projectors",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "7950e9e3e24482bb8f672645adc467a247e3cafb",
+  "hypothesis": "Shared rank8 basis with local rank4 rotations cuts optimizer bytes by >=15% vs independent rank4 GaLore within .01 final NMSE and beats pooled rank4 by .005.",
+  "physical_object": "8 full 48x16 linear layer maps",
+  "mirror_coordinate": "8x4 layer rotation",
+  "logical_multiplicity": "8 projected Adam updates",
+  "prior_art_refs": [
+    "PA142"
+  ],
+  "controls": [
+    "full",
+    "independent",
+    "pooled",
+    "mirror",
+    "random",
+    "wide"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      644000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      644011,
+      644012,
+      644013
+    ],
+    "locked_before_access": true,
+    "selection": "96 steps population Gaussian regression from zero Adam .025 (.9,.999) eps1e-8. Refresh every 16 steps by gradient left SVD retaining moment slots. Target rank4 per layer in common rank8 span or independent. 256 test inputs. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "FP32 weights, separate optimizer with step, moments and all projector factors, 128 byte headers each"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic independent layer losses only."
+  ]
+}
