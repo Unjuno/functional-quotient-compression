@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-432",
+  "title": "Continuous-depth packet executor",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6f2b92d5afb1856771516ea4b7b7dfa6735a63fd",
+  "hypothesis": "Parallel relaxation attains >=99% joint accuracy on four slots faster than sequential at fewer bytes than independent transitions.",
+  "physical_object": "shared 16D orthogonal transport",
+  "mirror_coordinate": "causal predecessor address at each slot and integration step",
+  "logical_multiplicity": "ordered prefix states",
+  "prior_art_refs": [
+    "PA70",
+    "PA10"
+  ],
+  "controls": [
+    "sequential",
+    "independent",
+    "synchronous",
+    "mirror",
+    "half"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      432000
+    ],
+    "selection_metric": "Before ODE runs require sequential and synchronous joint accuracy >=.999 on both lengths against independent matrix powers."
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      432011,
+      432012,
+      432013
+    ],
+    "locked_before_access": true,
+    "selection": "512 Gaussian starts, Gaussian QR transition. Argmax of x W^j for j=1..4 or stress 12. Parallel zero initial slots, ds_j/dt=s_(j-1)W-s_j, boundary input. Euler dt .5 NFE16 or half budget 8. Synchronous discrete shift length sweeps. Independent precomputed powers. Median 11 warm reload predictions including argmax."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte solver and layout header",
+      "FP32 transition or powers"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if aligned accuracy below .99 or not faster than sequential else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear packet states only. No language throughput claim."
+  ]
+}
