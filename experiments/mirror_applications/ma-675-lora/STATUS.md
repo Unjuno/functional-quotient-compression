@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-675
+H Code TIES cuts mean output NMSE >=20% vs uniform sum and weight TIES, using < half dense TIES bytes.
+T [675011, 675012, 675013]. NMSE 0.2578, uniform 0.30764, dense TIES 0.7262, weighted 0.10678, median 0.2424. Bytes 10368 vs dense 524416. Stress 0.61023. Gate wins 1/3. Means (NMSE, worst, fraction over .5, bytes, merge seconds, execution seconds) {('mean', 'aligned'): (0.3076354, 0.6662539, 0.1354167, 10368.0, 0.000153409, 0.0002124997), ('mean', 'stress'): (0.0, 0.0, 0.0, 10368.0, 0.000103638, 0.0002372677), ('ties', 'aligned'): (0.7262, 1.410053, 0.8333333, 524416.0, 0.05097929, 0.00025569), ('ties', 'stress'): (1.402266, 4.418869, 0.9375, 524416.0, 0.03302981, 0.0002593227), ('mirror', 'aligned'): (0.2578019, 1.189285, 0.25, 10368.0, 0.0002805877, 0.000206048), ('mirror', 'stress'): (0.6102324, 2.058354, 0.5, 10368.0, 0.0002518473, 0.000222264), ('median', 'aligned'): (0.2423999, 1.074711, 0.1875, 10368.0, 0.0002404203, 0.0002073793), ('median', 'stress'): (0.4938984, 1.640235, 0.3645833, 10368.0, 0.000153919, 0.000270623), ('weighted', 'aligned'): (0.1067827, 0.4421274, 0.01041667, 10368.0, 0.0007878847, 0.000229752), ('weighted', 'stress'): (1.395079e-13, 5.046734e-13, 0.0, 10368.0, 0.000852512, 0.0002959413), ('untrimmed', 'aligned'): (0.2679617, 1.196535, 0.2604167, 10368.0, 0.0001174717, 0.000203854), ('untrimmed', 'stress'): (0.6173006, 2.079376, 0.5, 10368.0, 0.0001120817, 0.0002135453)}
+D FAIL for consensus recovery.
+C The supplied atoms align with corruption. Median also exploits majority and preserves the same storage.
+U Learned dictionaries, real task interference and independently trained adapters.
