@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-422",
+  "title": "Sparse private corrections to latent functions",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "caa464603d99d983062f87762f1a2c5688deb6eb",
+  "hypothesis": "At 12.5% outliers, rank4 plus top16 private rows halves MSE vs rank4, rank9 and random16 within .002 of dense at half bytes or less.",
+  "physical_object": "SVD learned linear decoder",
+  "mirror_coordinate": "rank4 code and indexed private residual",
+  "logical_multiplicity": "128 functions",
+  "prior_art_refs": [
+    "PA68"
+  ],
+  "controls": [
+    "rank4",
+    "rank9",
+    "random16",
+    "dense",
+    "mirror",
+    "replace"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      422000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      422011,
+      422012,
+      422013
+    ],
+    "locked_before_access": true,
+    "selection": "128x64 Gaussian rank4 product /2, add iid Gaussian outlier rows counts 0,4,16,32,64. Fit noisy weights SD .03, test noiseless outputs 512 normalized Gaussian probes SD .125. Top16 by residual norm. Replace drops private codes from shared factor. Median 21 warm reload+predict."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "all FP32 factors, row indices and private weights"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on primary mean and >=2 worlds",
+  "failure_gate": "FAIL if no primary improvement vs rank9 or no dense savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear functions. Equivalent to low rank plus row sparse approximation. Compare replacement separately for dominance."
+  ]
+}
