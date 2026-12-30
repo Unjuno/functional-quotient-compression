@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-439
+H A signed scalar packet state matches explicit two-plan mixture within .01 nats per packet and .02 valid mass, at fewer bytes and faster joint scoring than exact AR.
+T [439011, 439012, 439013]. Joint NLL 2.03238 vs explicit 2.03444, simple 2.06428. Valid 0.7100 vs explicit 0.7092. Stress NLL 11.6994 vs explicit 2.0411. 136 vs explicit 160 B. Gate wins 3/3. Means (joint NLL, valid mass, bytes, packets/s scored, ms per 4096) {('independent', 'aligned'): (5.5466337, 0.0079149, 160, 4068820.7149833, 1.017771), ('independent', 'stress'): (5.5464695, 0.007799, 160, 3890494.4098471, 1.0571347), ('explicit', 'aligned'): (2.0344397, 0.7091511, 160, 2710041.6757698, 1.5188367), ('explicit', 'stress'): (2.0411134, 9.3e-06, 160, 2204985.6488682, 1.9429603), ('ar', 'aligned'): (2.0344397, 0.7091511, 160, 1797030.5630467, 2.282324), ('ar', 'stress'): (2.0411134, 9.3e-06, 160, 1643713.117298, 2.5843707), ('mirror', 'aligned'): (2.0323831, 0.7100092, 136, 2638667.4547242, 1.5609777), ('mirror', 'stress'): (11.6994253, 0.7105113, 136, 2610326.6037362, 1.570721), ('simple', 'aligned'): (2.0642771, 0.7332817, 132, 2704825.4102095, 1.5181007), ('simple', 'stress'): (5.6896951, 0.0180036, 132, 2268791.7718587, 1.832775)}
+D PROMISING on CPU for aligned scoring only.
+C A geometric logit schedule implements the same model directly. Parallel scoring also works for the explicit latent. Phase reversal breaks the transition assumption.
+U Unsupervised plan learning and actual generation speed.
