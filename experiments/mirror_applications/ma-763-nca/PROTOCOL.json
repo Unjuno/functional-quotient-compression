@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-763",
+  "title": "Task and role NCA modulation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "ee0a24e3c2bb9cd7a3d20c48dffe1a9b069905b5",
+  "hypothesis": "Factorized task and role gains yield <=.05 relative error after 20 steps on unseen pairs at half full bytes.",
+  "physical_object": "shared four-channel local tanh update",
+  "mirror_coordinate": "elementwise product of task and cell role gains",
+  "logical_multiplicity": "8 tasks x 8 roles, 16 held out",
+  "prior_art_refs": [
+    "PA196"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "add",
+    "task",
+    "role",
+    "shared"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      763000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      763011,
+      763012,
+      763013
+    ],
+    "locked_before_access": true,
+    "selection": "Hold out role minus task mod 8 in {0,1}. Positive log additive gains or independent stress. Fit on 48 supplied gain vectors via least squares in log or raw space. 8 mixed-role 16x16 periodic grids, fixed role channel, Gaussian initial states. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 shared update and gains or factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic rule completion with observed gains."
+  ]
+}
