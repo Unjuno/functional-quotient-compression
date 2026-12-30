@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-512
+H Rank8 shared directions with depth coefficients preserve 95% of independent target log gain, halve KL to independent vs tied, and save 25% steering bytes.
+T [512011, 512012, 512013]. Gain 1.48045 vs private 1.52079. KL 1.037e-05 vs tied 6.6827e-05. Steering 1920 vs 3200 B, full 126277 vs 127557 B. Gate wins 3/3. Means (KL, gain, total bytes, steering bytes, ms per bank) {('private', 'aligned'): (0.0, 1.52079, 127557.0, 3200.0, 5.15646), ('private', 'stress'): (0.0, 1.5422, 127557.0, 3200.0, 21.2106), ('tied', 'aligned'): (6.68273e-05, 1.37693, 125253.0, 896.0, 5.55902), ('tied', 'stress'): (7.02961e-05, 1.39617, 125253.0, 896.0, 21.3809), ('scale', 'aligned'): (6.7288e-05, 1.37103, 125381.0, 1024.0, 5.15652), ('scale', 'stress'): (7.08318e-05, 1.39058, 125381.0, 1024.0, 22.3366), ('rank4', 'aligned'): (0.000295613, 1.14832, 125381.0, 1024.0, 5.33399), ('rank4', 'stress'): (0.000315362, 1.16443, 125381.0, 1024.0, 21.3435), ('mirror', 'aligned'): (1.03703e-05, 1.48045, 126277.0, 1920.0, 5.22171), ('mirror', 'stress'): (1.20309e-05, 1.50112, 126277.0, 1920.0, 21.4811)}
+D PROMISING on synthetic nanoGPT.
+C Ordinary SVD exploits correlated depth directions. Tying is smaller still and may suffice if exact imitation is unnecessary.
+U Natural behaviors and held-out layers.
