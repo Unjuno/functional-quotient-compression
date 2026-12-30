@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-525",
+  "title": "Robust task vector addresses",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "776e7d9198f2bf451bbec6d73df4a4c7a868749d",
+  "hypothesis": "Walsh32 reduces wrong-vector and answer errors by 20% vs random32 and repeat32 at 15% bit flips.",
+  "physical_object": "frozen two-layer nanoGPT width32 heads4 vocab48 context2",
+  "mirror_coordinate": "redundant binary address to frozen task vector",
+  "logical_multiplicity": "32 IDs, four distinct shifts",
+  "prior_art_refs": [
+    "PA99",
+    "PA95"
+  ],
+  "controls": [
+    "raw5",
+    "random16",
+    "walsh16",
+    "random32",
+    "repeat32",
+    "mirror",
+    "class32",
+    "clean"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      525000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      525011,
+      525012,
+      525013
+    ],
+    "locked_before_access": true,
+    "selection": "MA524 cyclic four-shift training 500 Adam .005 batches128. 512 pairs repeated 8 times with independent flips .15 or stress .25. Same mask across rates. Nearest Hamming. Walsh16 biorthogonal, class32 repeats two functional bits. Clean raw reference. Median 5 warm loaded batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch frozen model without task embeddings",
+      "128 byte header and FP32 task vectors plus packed address tables",
+      "wire bits separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no answer gain vs best random or repeat else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic task embedding proxy. Class control knows task equivalence."
+  ]
+}
