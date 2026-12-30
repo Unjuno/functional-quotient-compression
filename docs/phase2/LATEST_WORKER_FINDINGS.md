@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-654 · PROMISING · 2026-12-29
+
+MA-654 PROMISING Titans persistent memory Mirror bank intervention screen.
+
+Synthetic memory only. [Report](../../experiments/mirror_applications/ma-654-memory/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-654-memory/VERIFICATION.json)
+
 ### MA-650 · FAIL · 2026-12-29
 
 MA-650 FAIL Optimizer-state superposition with task Mirrors intervention screen.

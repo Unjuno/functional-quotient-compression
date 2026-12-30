@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-650
+## Current handoff — 2026-12-29, MA-654
+
+MA-654 PROMISING Titans persistent memory Mirror bank intervention screen. Synthetic memory only.
+
+MA-656 product-key Mirror program memory.
+
+## Previous handoff — 2026-12-29, MA-650
 
 MA-650 FAIL Optimizer-state superposition with task Mirrors intervention screen. Synthetic optimizer only.
 
