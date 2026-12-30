@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-666
+## Current handoff — 2026-12-29, MA-667
+
+MA-667 PROMISING Hyena frequency and decay coordinates intervention screen. Synthetic SSM only.
+
+MA-668 implicit filter quantization gauge View.
+
+## Previous handoff — 2026-12-29, MA-666
 
 MA-666 PROMISING Hyena shared filter atoms intervention screen. Synthetic SSM only.
 

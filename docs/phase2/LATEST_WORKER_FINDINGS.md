@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-667 · PROMISING · 2026-12-29
+
+MA-667 PROMISING Hyena frequency and decay coordinates intervention screen.
+
+Synthetic SSM only. [Report](../../experiments/mirror_applications/ma-667-ssm/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-667-ssm/VERIFICATION.json)
+
 ### MA-666 · PROMISING · 2026-12-29
 
 MA-666 PROMISING Hyena shared filter atoms intervention screen.
