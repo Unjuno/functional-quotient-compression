@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-654
+H On held-out domains rank4 persistent views stay within .02 nats of full and improve .05 over shared while halving persistent bytes.
+T [654011, 654012, 654013]. Transfer NLL 2.6379 vs full 2.6379, shared 3.096. Persistent 10752 vs full 49280 B. Stress gap 0.44515. Gate wins 3/3. Means (transfer NLL, seen NLL, persistent B, writable B, fit seconds, score seconds) {('full', 'aligned'): (2.63793, 2.66979, 49280.0, 49280.0, 7.6474e-05, 0.000420702), ('full', 'stress'): (2.6308, 2.63688, 49280.0, 49280.0, 5.12233e-05, 0.000378369), ('shared', 'aligned'): (3.09603, 3.03708, 2176.0, 49280.0, 5.98957e-05, 0.000406065), ('shared', 'stress'): (3.07861, 3.03608, 2176.0, 49280.0, 2.48477e-05, 0.000424848), ('mirror', 'aligned'): (2.63793, 2.66979, 10752.0, 49280.0, 0.00070274, 0.000425839), ('mirror', 'stress'): (3.07595, 2.91968, 10752.0, 49280.0, 0.000563499, 0.000438137), ('half', 'aligned'): (2.89376, 2.77018, 6464.0, 49280.0, 0.000409428, 0.000459065), ('half', 'stress'): (3.07643, 2.97817, 6464.0, 49280.0, 0.000431747, 0.000449999), ('gate', 'aligned'): (3.06755, 3.01932, 3712.0, 49280.0, 0.000135436, 0.000403852), ('gate', 'stress'): (3.05896, 3.02697, 3712.0, 49280.0, 0.000113755, 0.000396049), ('wrong', 'aligned'): (3.54456, 3.43587, 10752.0, 49280.0, 0.000454313, 0.000427644), ('wrong', 'stress'): (3.09767, 3.17695, 10752.0, 49280.0, 0.000465624, 0.000411392)}
+D PROMISING for prior compression.
+C Ordinary PCA exactly matches the generative span. No distinct Mirror gain.
+U Learning priors from sparse data and end-to-end writable adaptation.
