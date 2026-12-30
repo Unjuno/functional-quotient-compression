@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-465
+## Current handoff — 2026-12-29, MA-467
+
+MA-467 PROMISING PEFT mechanism gate adapter screen. Synthetic PEFT mixture only.
+
+MA-472 compositional ROME Mirror edits.
+
+## Previous handoff — 2026-12-29, MA-465
 
 MA-465 FAIL Distill stochastic adapter views adapter screen. Synthetic stochastic adapters only.
 

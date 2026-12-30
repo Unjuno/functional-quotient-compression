@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-467 · PROMISING · 2026-12-29
+
+MA-467 PROMISING PEFT mechanism gate adapter screen.
+
+Synthetic PEFT mixture only. [Report](../../experiments/mirror_applications/ma-467-peft/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-467-peft/VERIFICATION.json)
+
 ### MA-465 · FAIL · 2026-12-29
 
 MA-465 FAIL Distill stochastic adapter views adapter screen.
