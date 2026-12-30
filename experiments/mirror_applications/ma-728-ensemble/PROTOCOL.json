@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-728",
+  "title": "Predictive mode pruning",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "77d8ad33b23edee9a89e297afa91ee479ff4fa6b",
+  "hypothesis": "Four diversity-selected codes stay within .01 NLL and .02 ECE of all 16 codes on ID and OOD, with lower bytes and quarter forward MAC.",
+  "physical_object": "rank4 trajectory codebook for trained classifier",
+  "mirror_coordinate": "pruned subset of four prediction-space medoids",
+  "logical_multiplicity": "four retained modes of sixteen",
+  "prior_art_refs": [
+    "PA181",
+    "PA184",
+    "PA185"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "best",
+    "random",
+    "raw",
+    "swa"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      728000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      728011,
+      728012,
+      728013
+    ],
+    "locked_before_access": true,
+    "selection": "MA-727 training setup clean. Use intermediate 1024 for unlabeled greedy facility location minimizing prediction squared distances, or individual validation NLL. Uniform retained mixture. Random fixed seed 728, same selected raw snapshots and SWA. Test last 1024 inputs unscaled or doubled with teacher labels sampled at corresponding inputs. ECE 10 equal bins. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 retained models or basis and retained codes"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on both split means and >=2 paired worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic trained trajectory, input scale shift."
+  ]
+}
