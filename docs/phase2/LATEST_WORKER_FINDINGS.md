@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-513 · FAIL · 2026-12-29
+
+MA-513 FAIL Depth strength schedules intervention screen.
+
+Synthetic nanoGPT schedules only. [Report](../../experiments/mirror_applications/ma-513-reft/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-513-reft/VERIFICATION.json)
+
 ### MA-512 · PROMISING · 2026-12-29
 
 MA-512 PROMISING Depth-coded steering intervention screen.

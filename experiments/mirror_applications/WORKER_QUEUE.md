@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-512
+## Current handoff — 2026-12-29, MA-513
+
+MA-513 FAIL Depth strength schedules intervention screen. Synthetic nanoGPT schedules only.
+
+MA-514 representation-view pruning after training.
+
+## Previous handoff — 2026-12-29, MA-512
 
 MA-512 PROMISING Depth-coded steering intervention screen. Synthetic nanoGPT depth steering only.
 
