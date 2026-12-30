@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-514
+H Validation pruning 24 to 6 atoms beats random and small by 5% NLL, with Jaccard >=.6 between validation sets and fewer total bytes than full.
+T [514011, 514012, 514013]. NLL 0.60123 vs small 0.50345, random 0.73182, full 0.01320. Jaccard 0.7143. 36210 vs full 40242 B. Gate wins 1/3. Means (NLL, accuracy, bytes, extra MAC, ms per 256 prefixes) {('full', 'aligned'): (0.0131981, 1.0, 40242.0, 1327100.0, 2.63472), ('full', 'stress'): (0.0366126, 1.0, 40242.0, 1327100.0, 2.96539), ('random', 'aligned'): (0.731815, 0.878743, 36210.0, 331776.0, 2.55925), ('random', 'stress'): (1.48162, 0.548665, 36210.0, 331776.0, 2.51121), ('small', 'aligned'): (0.503454, 0.976725, 36210.0, 331776.0, 2.98707), ('small', 'stress'): (1.41505, 0.577311, 36210.0, 331776.0, 2.84612), ('mirror', 'aligned'): (0.601231, 0.892578, 36210.0, 331776.0, 2.4637), ('mirror', 'stress'): (1.55328, 0.501465, 36210.0, 331776.0, 2.56891), ('energy', 'aligned'): (0.717942, 0.855957, 36210.0, 331776.0, 2.68827), ('energy', 'stress'): (1.39961, 0.564941, 36210.0, 331776.0, 2.57798)}
+D FAIL on synthetic nanoGPT.
+C Single-atom deletion scores ignore joint interactions. Equal updates also allow more initial training work for the large bank.
+U Natural prompts and matched compute.
