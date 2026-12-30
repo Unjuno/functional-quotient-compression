@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-497
+H 16-bit Walsh branch code reduces excess conditional joint NLL by 20% vs random and repeat at 10% flips, with higher true path mass than raw.
+T [497011, 497012, 497013]. Joint NLL 1.22247 vs random 1.46792, repeat 1.63768, posterior 0.85478. True path mass 0.82788 vs raw 0.56257. 176 B plus 16 bits. Gate wins 3/3. Means (NLL, excess, true path mass, valid mass, miss, bytes, bits, ms per 8192) {('raw', 'aligned'): (3.7391, 2.94484, 0.562569, 0.852181, 0.338867, 152.0, 4.0, 1.00737), ('raw', 'stress'): (8.2634, 7.46914, 0.269924, 0.852181, 0.682902, 152.0, 4.0, 1.10727), ('random', 'aligned'): (1.46792, 0.673657, 0.813, 0.852181, 0.0443929, 176.0, 16.0, 1.16181), ('random', 'stress'): (6.82741, 6.03314, 0.522972, 0.852181, 0.385335, 176.0, 16.0, 1.03213), ('repeat', 'aligned'): (1.63768, 0.843418, 0.758163, 0.852181, 0.108887, 176.0, 16.0, 1.0531), ('repeat', 'stress'): (5.4953, 4.70103, 0.428182, 0.852181, 0.496867, 176.0, 16.0, 0.995916), ('mirror', 'aligned'): (1.22247, 0.428202, 0.827883, 0.852181, 0.0268962, 176.0, 16.0, 1.06293), ('mirror', 'stress'): (6.67317, 5.8789, 0.539757, 0.852181, 0.365601, 176.0, 16.0, 1.02143), ('posterior', 'aligned'): (0.854779, 0.0605147, 0.824624, 0.852181, 0.0268962, 176.0, 16.0, 12.8722), ('posterior', 'stress'): (1.852, 1.05774, 0.454817, 0.852181, 0.365601, 176.0, 16.0, 13.7048)}
+D PROMISING on CPU for hard decoding only.
+C Ordinary Walsh separation reduces misrouting. At the same bytes posterior scoring avoids overconfident errors with higher latency.
+U Learned packet modes and unknown channel noise.
