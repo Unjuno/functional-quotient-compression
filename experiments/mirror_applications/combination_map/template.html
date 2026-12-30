@@ -48,7 +48,8 @@ const findings=[
 '隣接32組と混合補正の併用が全6シードで基準を達成。最良の対照からの改善幅は0.00060〜0.00083でした。',
 '別の3作品では識別率90.72%。混合による平均NLL改善は0.000032で、6件とも基準未達でした。',
 '群内で比較。識別スコア差の小さい下位25%で混合補正によるNLL改善はAで0.00250、Bで0.00021。AはC33、BはC34と同じ作品群です。',
-'補正強度0.5、温度4に固定した場合、混合の平均NLL改善はAで0.000060、Bで0.000455でした。']
+'補正強度0.5、温度4に固定した場合、混合の平均NLL改善はAで0.000060、Bで0.000455でした。',
+'確信度に応じて補正を弱める対照と比較。混合の改善はAで0.000460、Bで0.000042と基準未達でした。']
 const $=s=>document.querySelector(s)
 let idx=data.length-1
 function update(){
@@ -61,6 +62,16 @@ function update(){
    const gains=diff('widepair@4-batch'),offsets=diff('wideprex@4-batch')
    const cell=x=>'<td style="background:'+(x>=.002?'#d9f3ed':x<0?'#fce7d6':'#f5f7f6')+'">'+(x>0?'+':'')+x.toFixed(5)+'</td>'
    grid.innerHTML='<b>出力補正のみと比べたNLLの改善量</b><p>緑は0.002以上の改善、橙は悪化。色は品質だけを示します。</p><div class="scroll"><table><thead><tr><th>シード順</th><th>ゲイン</th><th>入力ベクトル</th></tr></thead><tbody id="paired">'+gains.map((v,i)=>'<tr><th>'+(i+1)+'</th>'+cell(v)+cell(offsets[i])+'</tr>').join('')+'</tbody></table></div>'
+ }
+ if(a.rows.some(r=>r.m.startsWith('A-'))){
+   const suffix=a.id==='C36'?'-fixed':''
+   const ref=a.id==='C37'?'gate32':'hard32'+suffix
+   const diff=c=>{
+     const row=m=>a.rows.find(r=>r.m===c+'-'+m)
+     const v=row(ref).per.map((x,i)=>x-row('soft32'+suffix).per[i])
+     return '<tr><th>'+c+'</th>'+v.map(x=>'<td style="background:'+(x>=.0005?'#d9f3ed':x<0?'#fce7d6':'#f5f7f6')+'">'+(x>0?'+':'')+x.toFixed(6)+'</td>').join('')+'</tr>'
+   }
+   grid.innerHTML='<b>作品群ごとの平均NLL改善量</b><p>'+ref+' と混合補正を比較。正の値は混合が優位。A・Bの間では順位を付けません。</p><div class="scroll"><table><thead><tr><th>群</th><th>シード1</th><th>シード2</th><th>シード3</th></tr></thead><tbody id="suites">'+diff('A')+diff('B')+'</tbody></table></div>'
  }
  if(['C32','C33','C34'].includes(a.id)){
    const per=m=>a.rows.find(r=>r.m===m).per
