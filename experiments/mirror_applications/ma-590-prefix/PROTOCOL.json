@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-590",
+  "title": "Structured prefix generation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "17ad538081e6a0d73255bea61ad052736031f92c",
+  "hypothesis": "Task x layer x KV x channel rank8 prefixes reach >=80% accuracy within .05 of private and MLP, with fewer bytes than both.",
+  "physical_object": "MA548 frozen two-layer nanoGPT",
+  "mirror_coordinate": "8 task coefficients on separable prefix components",
+  "logical_multiplicity": "8 tasks, one KV position per block",
+  "prior_art_refs": [
+    "PA116",
+    "PA118"
+  ],
+  "controls": [
+    "shared",
+    "private",
+    "linear",
+    "mlp",
+    "mirror",
+    "oracle"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      590000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      590011,
+      590012,
+      590013
+    ],
+    "locked_before_access": true,
+    "selection": "MA548 clean pretrain 500 steps. Freeze. Fit prefixes Adam .03 250 steps on states 0..11. Linear rank4 and tanh hypernetwork 4-4-96. Test states 12..15. Stress independent target permutations after pretraining. Oracle original cue KV. Median 7 warm generation and decode batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 frozen model, codes and generator weights"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic permutations. Known task IDs."
+  ]
+}
