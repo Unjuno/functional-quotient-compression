@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-552
+## Current handoff — 2026-12-29, MA-555
+
+MA-555 FAIL Conditional LayerNorm only intervention screen. Synthetic normalization only.
+
+MA-559 MatFormer shared/private neuron bands.
+
+## Previous handoff — 2026-12-29, MA-552
 
 MA-552 PROMISING FiLM generator with sparse residual codes intervention screen. Synthetic FiLM only.
 
