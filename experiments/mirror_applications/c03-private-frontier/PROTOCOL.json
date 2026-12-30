@@ -1,0 +1,9 @@
+{
+ "experiment_id":"C03","parents":["MA-029","MA-839","MA-1061"],"prior_art_refs":["PA04","PA33","PA226","PA336"],
+ "hypothesis":"Four shared delta directions plus one private rank restore held-out 24h MAE within 2% of full, beat private rank two and shared alone by 1% at fewer bytes than private rank two.",
+ "task":"ETTh1 source, ETTh2 held-out plant. Each first 12 disjoint 720-hour periods by 7 channels forms 84 tasks per plant. Fit 96 to 24 ridge maps on 256 sampled windows ending within first 528 hours. Eight nonoverlapping 24h forecast targets in remaining 192 hours. Normalize inputs and targets by each input history mean and population sd with floor .01. Ridge penalty 10. Shared base is mean source map. Uncentered PCA of source deviations only. Score mean absolute error in history sd units.",
+ "development":[1220000],"fresh":[1220011,1220012,1220013],"locked_before_access":true,
+ "controls":"base, full, shared directions 0/2/4/8 crossed with private ranks 0/1/2/4, random orthogonal 4 plus 1, float16 dense, int8 dense per task. Smoke uses generated data only.",
+ "metrics":"Actual serialized bytes for 84 target tasks including base if needed and raw code, median 15 CPU calls including map reconstruction, MAE, per-task quality. Pareto minimize mean MAE, bytes and time.",
+ "gate":"PROMISING if hypothesis on means and at least two seeds, else FAIL. Report numeric rank sweep irrespective of decision."
+}
