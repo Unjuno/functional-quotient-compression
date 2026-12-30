@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-485
+## Current handoff — 2026-12-29, MA-489
+
+MA-489 FAIL Learn many then physically compact quantization screen. Synthetic sparse dictionaries only.
+
+MA-490 dictionary atoms as Mirror transforms not residual outputs.
+
+## Previous handoff — 2026-12-29, MA-485
 
 MA-485 PROMISING Product expert addresses quantization screen. Synthetic product addresses only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-489 · FAIL · 2026-12-29
+
+MA-489 FAIL Learn many then physically compact quantization screen.
+
+Synthetic sparse dictionaries only. [Report](../../experiments/mirror_applications/ma-489-codes/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-489-codes/VERIFICATION.json)
+
 ### MA-485 · PROMISING · 2026-12-29
 
 MA-485 PROMISING Product expert addresses quantization screen.
