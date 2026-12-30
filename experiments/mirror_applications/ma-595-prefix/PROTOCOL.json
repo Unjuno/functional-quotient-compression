@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-595",
+  "title": "Joint task codes for prompts and adapters",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "90af98aef7bc455a9a4bf2312399f8a1cda11674",
+  "hypothesis": "One rank4 code for prompt and adapter retains accuracy within .03 of separate codes, improves .05 over best single branch and saves bytes vs separate.",
+  "physical_object": "MA590 frozen two-layer nanoGPT",
+  "mirror_coordinate": "four task coefficients for prompt basis and rank4 diagonal adapter",
+  "logical_multiplicity": "eight task prompt-adapter pairs",
+  "prior_art_refs": [
+    "PA117",
+    "PA118"
+  ],
+  "controls": [
+    "prompt",
+    "adapter",
+    "separate",
+    "mirror",
+    "private",
+    "shuffle"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      595000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      595011,
+      595012,
+      595013
+    ],
+    "locked_before_access": true,
+    "selection": "Pretrain 500 steps MA590. Fit on states 0..11 Adam .03 200 updates. Blank cue plus prompt shift. Adapter after first block. Test remaining states, stress conflicting cue. Private direct prompts plus independent adapter codes. Shuffle changes adapter IDs at test only. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 executor and all codes and bases"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known synthetic tasks, adaptation split only."
+  ]
+}
