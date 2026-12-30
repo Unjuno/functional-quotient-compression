@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-768
+H Four-way sign binding of spread rule codes retains >=.95 correct goals at <=.20 final relative error with <=.5 full bytes.
+T [768011, 768012, 768013]. Relative error 0.63001, hit 0.94271, stress hit 0.023438. Joint solve error 1.0087e-06. Bytes 24704 vs direct 8320. Gate wins 0/3. Means (relative error, hit, distinct, bytes, seconds) {('full', 'aligned'): (1.638139e-07, 1.0, 128.0, 73856.0, 0.01756551), ('full', 'stress'): (1.485327e-07, 1.0, 128.0, 73856.0, 0.01734493), ('mirror', 'aligned'): (0.6300087, 0.9427083, 122.0, 24704.0, 0.01811962), ('mirror', 'stress'): (0.5448152, 0.0234375, 12.33333, 24704.0, 0.0176011), ('pair', 'aligned'): (0.395938, 1.0, 128.0, 41088.0, 0.0173136), ('pair', 'stress'): (0.3543952, 0.03385417, 6.333333, 41088.0, 0.01788832), ('direct', 'aligned'): (0.0, 1.0, 128.0, 8320.0, 0.01713545), ('direct', 'stress'): (0.0, 1.0, 128.0, 8320.0, 0.01805391), ('solve', 'aligned'): (1.00868e-06, 1.0, 128.0, 24704.0, 0.01824154), ('solve', 'stress'): (9.539711e-07, 1.0, 128.0, 24704.0, 0.01853488), ('mean', 'aligned'): (0.8985624, 0.09375, 26.33333, 2176.0, 0.01764244), ('mean', 'stress'): (0.0904709, 0.04947917, 17.0, 2176.0, 0.01793857)}
+D FAIL for sign unbinding.
+C Cross terms survive independent reads. The joint frame is overdetermined and direct latent storage is cheaper.
+U More goals than available dimensions and nonlinear attractors.
