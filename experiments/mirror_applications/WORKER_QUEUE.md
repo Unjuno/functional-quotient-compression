@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-499
+## Current handoff — 2026-12-29, MA-500
+
+MA-500 PROMISING Adaptive address redundancy address screen. Synthetic adaptive redundancy only.
+
+MA-505 sparse private residual on shared ReFT View.
+
+## Previous handoff — 2026-12-29, MA-499
 
 MA-499 PROMISING Hierarchical robust routing address screen. Synthetic hierarchical routing only.
 

@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-500 · PROMISING · 2026-12-29
+
+MA-500 PROMISING Adaptive address redundancy address screen.
+
+Synthetic adaptive redundancy only. [Report](../../experiments/mirror_applications/ma-500-address/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-500-address/VERIFICATION.json)
+
 ### MA-499 · PROMISING · 2026-12-29
 
 MA-499 PROMISING Hierarchical robust routing address screen.
