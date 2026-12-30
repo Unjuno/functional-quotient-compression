@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-861 · FAIL · 2026-12-29
+
+MA-861 FAIL Quantized chart coordinates intervention screen.
+
+Synthetic codec only. [Report](../../experiments/mirror_applications/ma-861-codec/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-861-codec/VERIFICATION.json)
+
 ### MA-859 · FAIL · 2026-12-29
 
 MA-859 FAIL Bezier surface ensemble intervention screen.

@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-859
+## Current handoff — 2026-12-29, MA-861
+
+MA-861 FAIL Quantized chart coordinates intervention screen. Synthetic codec only.
+
+MA-863 low-loss path Mirror hot-switching.
+
+## Previous handoff — 2026-12-29, MA-859
 
 MA-859 FAIL Bezier surface ensemble intervention screen. Synthetic surface only.
 
