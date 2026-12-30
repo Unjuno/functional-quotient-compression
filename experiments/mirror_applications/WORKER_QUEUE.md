@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-456
+## Current handoff — 2026-12-29, MA-458
+
+MA-458 FAIL Holographic path address routing screen. Synthetic path binding only.
+
+MA-459 depth-adaptive routed Mirror program.
+
+## Previous handoff — 2026-12-29, MA-456
 
 MA-456 PROMISING Mirror path caching routing screen. Synthetic path caching only.
 

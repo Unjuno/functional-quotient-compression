@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-458 · FAIL · 2026-12-29
+
+MA-458 FAIL Holographic path address routing screen.
+
+Synthetic path binding only. [Report](../../experiments/mirror_applications/ma-458-paths/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-458-paths/VERIFICATION.json)
+
 ### MA-456 · PROMISING · 2026-12-29
 
 MA-456 PROMISING Mirror path caching routing screen.
