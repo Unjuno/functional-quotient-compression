@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-706 · PROMISING · 2026-12-29
+
+MA-706 PROMISING Query-dependent GSOFT cache reads intervention screen.
+
+Synthetic dynamic attention only. [Report](../../experiments/mirror_applications/ma-706-factor/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-706-factor/VERIFICATION.json)
+
 ### MA-703 · PROMISING · 2026-12-29
 
 MA-703 PROMISING Projective completion of unseen reflection axes intervention screen.

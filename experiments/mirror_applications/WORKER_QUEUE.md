@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-703
+## Current handoff — 2026-12-29, MA-706
+
+MA-706 PROMISING Query-dependent GSOFT cache reads intervention screen. Synthetic dynamic attention only.
+
+MA-717 Model Stock low-dimensional Mirror interpolation.
+
+## Previous handoff — 2026-12-29, MA-703
 
 MA-703 PROMISING Projective completion of unseen reflection axes intervention screen. Synthetic reflection only.
 
