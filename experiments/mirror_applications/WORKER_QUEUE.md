@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-435
+## Current handoff — 2026-12-29, MA-438
+
+MA-438 PROMISING Frequency-band S4D views SSM screen. Synthetic S4D kernels only.
+
+MA-439 packet-plan state-space Mirror.
+
+## Previous handoff — 2026-12-29, MA-435
 
 MA-435 PROMISING Factorized token and domain selective scan SSM screen. Synthetic selective scan only.
 
