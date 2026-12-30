@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-808",
+  "title": "Observation-conditioned actions",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "00e17f94f2ea81d155cb0666ad8515c40c786287",
+  "hypothesis": "Generated action gains improve one-step success by >=.05 vs equal dense MAC concatenation at <=1.1x bytes.",
+  "physical_object": "one-step 8D action policy",
+  "mirror_coordinate": "eight gains from context and history",
+  "logical_multiplicity": "continuous observation-conditioned action maps",
+  "prior_art_refs": [
+    "PA202",
+    "PA25"
+  ],
+  "controls": [
+    "teacher",
+    "mirror",
+    "direct",
+    "add",
+    "bilinear",
+    "static"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      808000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      808011,
+      808012,
+      808013
+    ],
+    "locked_before_access": true,
+    "selection": "8D position and 8D context (4 sensor plus 4 history). Teacher linear action modulated by 1+tanh(context projection), additive stress. Student two linear 8x8 projections plus elementwise modulation vs 16 to 5 to 8 tanh plus one context scalar per output (128 dense MAC). Adam .02 600 batches 128 on 4096 examples. Test 1024. Success action RMSE <=.2. Median 7 calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 policy including conditioning projections"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic one-step imitation, no physical deployment."
+  ]
+}
