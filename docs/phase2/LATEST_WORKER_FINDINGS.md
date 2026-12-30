@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-512 · PROMISING · 2026-12-29
+
+MA-512 PROMISING Depth-coded steering intervention screen.
+
+Synthetic nanoGPT depth steering only. [Report](../../experiments/mirror_applications/ma-512-reft/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-512-reft/VERIFICATION.json)
+
 ### MA-509 · FAIL · 2026-12-29
 
 MA-509 FAIL Matched contrast steering intervention screen.

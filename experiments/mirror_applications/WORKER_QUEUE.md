@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-509
+## Current handoff — 2026-12-29, MA-512
+
+MA-512 PROMISING Depth-coded steering intervention screen. Synthetic nanoGPT depth steering only.
+
+MA-513 Mirror strength trajectory schedule through depth.
+
+## Previous handoff — 2026-12-29, MA-509
 
 MA-509 FAIL Matched contrast steering intervention screen. Synthetic nanoGPT steering only.
 
