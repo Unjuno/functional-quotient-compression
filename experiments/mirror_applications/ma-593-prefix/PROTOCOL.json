@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-593",
+  "title": "Holographic prompt pool",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "963ef15f6be59f51b94633ba7b61b3f522608b87",
+  "hypothesis": "Four-bucket sign-permutation binding preserves private prompt accuracy within .05 and saves bytes vs private FP32.",
+  "physical_object": "MA590 frozen nanoGPT with eight learned input prompts width24",
+  "mirror_coordinate": "task-indexed binding into four superpositions",
+  "logical_multiplicity": "8 prompt addresses",
+  "prior_art_refs": [
+    "PA119",
+    "PA11"
+  ],
+  "controls": [
+    "private",
+    "int8",
+    "mirror",
+    "map",
+    "hadamard",
+    "svd",
+    "one"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      593000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      593011,
+      593012,
+      593013
+    ],
+    "locked_before_access": true,
+    "selection": "Pretrain 500 MA590 steps then fit eight additive cue replacements Adam .03 200 steps states 0..11, test remaining states. Four buckets or stress two. Seeded Rademacher MAP, sign-permute, signed normalized Hadamard blocks of 8. SVD rank3. One bucket sign-permute. Median 7 warm retrieval and decode runs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header incl binding seed and bucket count, FP32 executor and banks except int8 with FP32 scales"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "External task IDs. No continual learning claim."
+  ]
+}
