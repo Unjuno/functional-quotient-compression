@@ -1,0 +1,44 @@
+{
+  "experiment_id": "C32",
+  "parents": [
+    "C31"
+  ],
+  "development": [
+    1510000
+  ],
+  "fresh": [
+    1510011,
+    1510012,
+    1510013,
+    1510014,
+    1510015,
+    1510016
+  ],
+  "controls": [
+    "joint"
+  ],
+  "hypothesis": "Soft unigram beats hard unigram and hard 32-bigram by .0005 macro NLL each with <=4 added bytes vs hard unigram and <=1.2x CPU B32 time.",
+  "gate": "PROMISING on mean and >=4/6 seeds else FAIL. Soft bigram secondary.",
+  "training": "C31 fixed grids. Tune all arms separately on validation using scale grid 0,.125,.25,.5,1 and for soft arms temperature grid .5,1,2,4,8 over log scores. Charge float temperature and scale. Infer before each window using 256 history bytes.",
+  "metrics": "NLL, max logit discrepancy, serialized bytes, fit wall seconds, latency median and p95. Primary batch 32.",
+  "books": [
+    [
+      "pg84",
+      "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+      28,
+      7390
+    ],
+    [
+      "pg1661",
+      "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+      27,
+      11959
+    ],
+    [
+      "pg2701",
+      "b5e88b71a1cda068e9ab1d94344c9d932338ba6da1a66def97a1aecd9cfcc87d",
+      27,
+      21980
+    ]
+  ]
+}
