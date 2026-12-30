@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-947
+H Rank three decoder views save 25% total bytes vs discrete SIEDD heads within .5 dB at <=1.5x random seek latency.
+T [947011, 947012, 947013]. PSNR 26.511 vs discrete 27.24, tied 25.794. Total 4936.3 vs 6522.7 B. Seek batch ms 3.494 vs 3.076. Gate wins 0/3. Means (PSNR, total B, common B, amortized group B, fit seconds, coding seconds, seek batch seconds) {('mirror', 'aligned'): (26.51076, 4936.333, 4768.333, 14.0, 1.129193, 0.0007504987, 0.003493985), ('mirror', 'stress'): (26.44258, 4914.333, 4746.333, 14.0, 0.8095528, 0.0007077427, 0.003523362), ('full', 'aligned'): (27.23955, 6522.667, 4014.667, 209.0, 1.129193, 0.00104291, 0.003075514), ('full', 'stress'): (26.40648, 6503.667, 3995.667, 209.0, 0.8095528, 0.0006221167, 0.002998108), ('mean', 'aligned'): (25.71934, 4223.667, 4014.667, 17.41667, 1.129193, 0.0002812863, 0.003294631), ('mean', 'stress'): (26.45467, 4204.667, 3995.667, 17.41667, 0.8095528, 0.0002838007, 0.003278477), ('rank1', 'aligned'): (26.02586, 4507.333, 4387.333, 10.0, 1.129193, 0.0006498087, 0.003639045), ('rank1', 'stress'): (26.45475, 4490.667, 4370.667, 10.0, 0.8095528, 0.0006509307, 0.003467311), ('rank6', 'aligned'): (27.09417, 5582.0, 5338.667, 20.27778, 1.129193, 0.0006437347, 0.003400472), ('rank6', 'stress'): (26.42939, 5554.667, 5311.667, 20.25, 0.8095528, 0.0006163043, 0.003467158), ('shared', 'aligned'): (25.79355, 4217.333, 4008.333, 17.41667, 0.8090843, 0.0003646783, 0.0033038), ('shared', 'stress'): (26.38451, 4201.0, 3992.0, 17.41667, 0.8414783, 0.000400937, 0.00321438)}
+D FAIL for a reduced SIEDD head bank.
+C PCA preserves parameter variance rather than RGB distortion. Shared encoder and individual stream overhead limit total savings.
+U Full SIEDD training, larger heads and other scenes.
