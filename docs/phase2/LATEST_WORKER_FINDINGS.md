@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-605 · FAIL · 2026-12-29
+
+MA-605 FAIL Input-conditioned low-rank update intervention screen.
+
+Synthetic conditional regression only. [Report](../../experiments/mirror_applications/ma-605-dynamic/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-605-dynamic/VERIFICATION.json)
+
 ### MA-595 · FAIL · 2026-12-29
 
 MA-595 FAIL Joint task codes for prompts and adapters intervention screen.

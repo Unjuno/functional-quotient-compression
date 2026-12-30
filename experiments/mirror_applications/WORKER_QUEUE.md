@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-595
+## Current handoff — 2026-12-29, MA-605
+
+MA-605 FAIL Input-conditioned low-rank update intervention screen. Synthetic conditional regression only.
+
+MA-609 AdapterDrop-aware Mirror adapter hierarchy.
+
+## Previous handoff — 2026-12-29, MA-595
 
 MA-595 FAIL Joint task codes for prompts and adapters intervention screen. Synthetic prefix only.
 
