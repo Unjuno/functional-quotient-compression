@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-638",
+  "title": "Key-conditioned nonlinear edit addresses",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "3f4d146e52ae490d0d7882f629a366065e23f0ad",
+  "hypothesis": "Nonlinear key-pair products plus private exceptions give retention nRMSE <=.01, zero wrong and false activations, >=.99 hits and smaller NPZ than PCA at 128 edits.",
+  "physical_object": "MA637 frozen linear base and radius memory",
+  "mirror_coordinate": "multiply adjacent coordinates of stored matched key, decode by fitted relation map, override exceptions",
+  "logical_multiplicity": "16/32/64/128 sequential edits",
+  "prior_art_refs": [
+    "PA139"
+  ],
+  "controls": [
+    "explicit",
+    "pca",
+    "half",
+    "linear",
+    "mirror",
+    "pure"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      638000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      638011,
+      638012,
+      638013
+    ],
+    "locked_before_access": true,
+    "selection": "MA637 generation and queries unchanged for stress. Aligned values replace codes by 8 times adjacent key products except every 16th edit after first 16. Fit key regression on first 16, freeze. Add exact private overrides if absolute residual norm >.001. Median 7 warm active decode and full lookup timings."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "MA637 compressed NPZ base keys radii IDs age schema maps values and overrides"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known synthetic nonlinear relation, ordinary polynomial regression control interpretation."
+  ]
+}
