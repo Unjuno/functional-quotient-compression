@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-726
+## Current handoff — 2026-12-29, MA-727
+
+MA-727 PROMISING Snapshot trajectory compression intervention screen. Synthetic ensemble only.
+
+MA-728 posterior/ensemble mode codebook prune.
+
+## Previous handoff — 2026-12-29, MA-726
 
 MA-726 PROMISING Packed ensemble boundaries intervention screen. Synthetic ensemble only.
 

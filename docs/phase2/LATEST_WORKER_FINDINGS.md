@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-727 · PROMISING · 2026-12-29
+
+MA-727 PROMISING Snapshot trajectory compression intervention screen.
+
+Synthetic ensemble only. [Report](../../experiments/mirror_applications/ma-727-ensemble/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-727-ensemble/VERIFICATION.json)
+
 ### MA-726 · PROMISING · 2026-12-29
 
 MA-726 PROMISING Packed ensemble boundaries intervention screen.
