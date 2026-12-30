@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-506",
+  "title": "Orthogonal nanoGPT interventions",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "aec9f5678a4ccb29a1adaedf883e6010e813390c",
+  "hypothesis": "Orthogonal rank8 task views reduce mean old-task NLL drift by .01 vs unrestricted learned basis while final NLL is within .05 and beats random basis.",
+  "physical_object": "frozen nanoGPT one layer two heads width24 context8 vocab16 no bias",
+  "mirror_coordinate": "task 8x8 skew exponential within learned orthonormal basis",
+  "logical_multiplicity": "four sequential next-token rules",
+  "prior_art_refs": [
+    "PA96",
+    "PA20"
+  ],
+  "controls": [
+    "base",
+    "random",
+    "free",
+    "mirror",
+    "private"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      506000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      506011,
+      506012,
+      506013
+    ],
+    "locked_before_access": true,
+    "selection": "Pretrain +1 cyclic sequences Adam .005 200 batches32. Freeze before final layer norm intervention. Sequential tasks shifts 2,3,4,5 or stress independent permutations. Each 80 Adam .03 steps all 16 starts length8 with old codes frozen and no replay. Evaluate last token after acquisition and final on all starts. Common random QR initial basis, QR learned for free and mirror, random frozen free, private independent learned free. Median 11 warm full bank predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch serialized frozen state including tied embedding and architecture",
+      "FP32 bases and all task matrices"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no drift improvement or final gap >.05 vs free else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic exhaustive cyclic tasks, retention not generalization."
+  ]
+}
