@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-541",
+  "title": "Depth-specific function-vector composition",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "eb43a437d151793d331347ee7bf8d78c758c905d",
+  "hypothesis": "Rank4 function vectors selected by schedule retain >=95% final accuracy within .01 of learned full vectors on unseen pairs and save bytes, with >=90% on order-sensitive pairs.",
+  "physical_object": "one shared two-token Transformer width24 heads2 FF48",
+  "mirror_coordinate": "8 by 4 codes times 4 by 24 basis selected each depth",
+  "logical_multiplicity": "8 random permutations on 16 states",
+  "prior_art_refs": [
+    "PA99",
+    "PA72"
+  ],
+  "controls": [
+    "native",
+    "time",
+    "mirror",
+    "table",
+    "reverse"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      541000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      541011,
+      541012,
+      541013
+    ],
+    "locked_before_access": true,
+    "selection": "Train all primitive transitions, Adam .005 500 steps full 128 cases. Discrete state feedback. Test 64 pairs and 64 four-step schedules (i,j,i+1,j+1 modulo8), all states. Audit where reversed result differs. Depth embedding trained on random positions 0..1 repeated cyclically. Reverse uses mirror bank. Median 7 warm runs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, raw FP32 executor, operator states, uint8 schedules, uint8 lookup for table"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on pair mean and >=2 worlds",
+  "failure_gate": "FAIL if mean gate misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Learned vectors, no extraction claim. Lookup table is an algorithmic lower-cost comparator."
+  ]
+}
