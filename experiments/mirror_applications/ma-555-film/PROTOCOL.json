@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-555",
+  "title": "Conditional LayerNorm only",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "9ffa0f9865cecf6541edcf893991d8bb3bf8d972",
+  "hypothesis": "Rank2 conditional LayerNorm recovers >=90% accuracy, within .03 of cue and .10 NLL of full conditional norm at fewer bytes than full.",
+  "physical_object": "MA548 two-layer frozen nanoGPT",
+  "mirror_coordinate": "task coefficients times shared basis for gain and shift at four block norms",
+  "logical_multiplicity": "8 synthetic permutations",
+  "prior_art_refs": [
+    "PA106"
+  ],
+  "controls": [
+    "off",
+    "cue",
+    "full",
+    "mirror",
+    "shift",
+    "adapter"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      555000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      555011,
+      555012,
+      555013
+    ],
+    "locked_before_access": true,
+    "selection": "MA548 pretraining 500 Adam .005 updates. Freeze and mask task cue. Fit on states 0..11 Adam .03 200 steps. Test 12..15 with mask or incorrect token stress. Compare rank1 per task residual linear correction after first attention, cue vector and shift only. Median 7 warm loaded batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 model, basis and coordinates or full parameters"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Held out from adaptation only. Fixed updates."
+  ]
+}
