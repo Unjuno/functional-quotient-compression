@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-839 · PROMISING · 2026-12-29
+
+MA-839 PROMISING Layer task tangent compression intervention screen.
+
+Synthetic tangent only. [Report](../../experiments/mirror_applications/ma-839-tangent/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-839-tangent/VERIFICATION.json)
+
 ### MA-831 · PROMISING · 2026-12-29
 
 MA-831 PROMISING Context generated KAN edge functions intervention screen.
