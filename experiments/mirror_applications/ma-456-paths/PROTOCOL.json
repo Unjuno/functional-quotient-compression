@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-456",
+  "title": "Mirror path caching",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b59a36352c4444b75358ba5bc715a272219b8019",
+  "hypothesis": "Caching paths and signs reduces end-to-end latency 10% vs recomputation and beats path-only at zero error on recurring stable contexts.",
+  "physical_object": "8 shared orthogonal 16D modules, four stages",
+  "mirror_coordinate": "sign per stage from router",
+  "logical_multiplicity": "context-specific signed paths",
+  "prior_art_refs": [
+    "PA81"
+  ],
+  "controls": [
+    "online",
+    "path",
+    "mirror",
+    "packed",
+    "unsigned"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      456000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      456011,
+      456012,
+      456013
+    ],
+    "locked_before_access": true,
+    "selection": "2048 iid requests uniform 64 IDs with supplied 32D Gaussian descriptors, input Gaussian 16D. Stress fresh descriptor per request at same IDs. Gaussian 32x128 tanh router then path logits and signs. Cold direct mapped cache 64 entries; path-only recomputes signs. Packed encodes signed module in nibble. Reference online. Median 7 warm interpreter cold cache rollouts. Separate timed routing pass."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header and FP32 modules and router",
+      "serialized live cache including valid bits separately"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on stable mean and >=2 worlds",
+  "failure_gate": "FAIL if stable MSE >1e-10 or no speedup vs online else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic single-request CPU execution with supplied IDs. Stress diagnoses stale entries."
+  ]
+}
