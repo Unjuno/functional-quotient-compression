@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-659 · PROMISING · 2026-12-29
+
+MA-659 PROMISING Surprise-gated Mirror state allocation intervention screen.
+
+Synthetic memory only. [Report](../../experiments/mirror_applications/ma-659-memory/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-659-memory/VERIFICATION.json)
+
 ### MA-657 · PROMISING · 2026-12-29
 
 MA-657 PROMISING Hopfield reservoir of writable Mirror states intervention screen.

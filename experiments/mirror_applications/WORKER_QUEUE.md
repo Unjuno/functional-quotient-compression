@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-657
+## Current handoff — 2026-12-29, MA-659
+
+MA-659 PROMISING Surprise-gated Mirror state allocation intervention screen. Synthetic memory only.
+
+MA-662 Mamba task/domain View of state dynamics.
+
+## Previous handoff — 2026-12-29, MA-657
 
 MA-657 PROMISING Hopfield reservoir of writable Mirror states intervention screen. Synthetic memory only.
 
