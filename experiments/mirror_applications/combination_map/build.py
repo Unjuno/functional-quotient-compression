@@ -22,7 +22,7 @@ for item in csv.DictReader((root / "COMBINATION_LEDGER.csv").open()):
             s.sort(key=lambda r:r["seed"])
             assert [r["seed"] for r in s] == [11,12,13,21,22,23,31,32,33]
         else:
-            assert len(s) == (6 if item["id"] == "C25" else 3)
+            assert len(s) == (6 if item["id"] in ("C25","C26") else 3)
         summary.append(
             dict(
                 m=m,
