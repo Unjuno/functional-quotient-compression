@@ -1,0 +1,6 @@
+# MA-485
+H Two 4-bit product indices halve held expert MSE vs flat16 and residual16x2 with MSE below .005 at less than half dense bytes.
+T [485011, 485012, 485013]. Held MSE 2.4617e-05 vs residual 0.087572. Rotated 0.14041 vs int8 0.00032473. 2432 vs dense 17536 B. Gate wins 3/3. Means (held, known MSE, bytes, amortized bits, ms per 256 roles) {('dense', 'aligned'): (0.000301295, 0.000313272, 17536.0, 512.0, 0.516789), ('dense', 'stress'): (0.000295527, 0.00030962, 17536.0, 512.0, 0.531928), ('flat', 'aligned'): (0.16293, 0.135797, 2304.0, 36.0, 0.478312), ('flat', 'stress'): (0.164714, 0.136056, 2304.0, 36.0, 0.408021), ('residual', 'aligned'): (0.0875722, 0.060077, 3456.0, 72.0, 0.493377), ('residual', 'stress'): (0.0983259, 0.0657215, 3456.0, 72.0, 0.619045), ('mirror', 'aligned'): (2.46175e-05, 2.46175e-05, 2432.0, 40.0, 0.497223), ('mirror', 'stress'): (0.140408, 0.111711, 2432.0, 40.0, 0.432605), ('int8', 'aligned'): (0.000336367, 0.000341425, 5248.0, 128.0, 0.570709), ('int8', 'stress'): (0.000324734, 0.000338124, 5248.0, 128.0, 0.572092)}
+D PROMISING on CPU for aligned synthetic descriptors.
+C Standard product quantization averages independent noise within matching subspaces. Rotation preserves distances but removes axis alignment.
+U Learned subspaces and role inference without descriptors.
