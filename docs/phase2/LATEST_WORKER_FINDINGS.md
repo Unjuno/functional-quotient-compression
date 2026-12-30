@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-460 · FAIL · 2026-12-29
+
+MA-460 FAIL Module merging after specialization routing screen.
+
+Synthetic module merging only. [Report](../../experiments/mirror_applications/ma-460-paths/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-460-paths/VERIFICATION.json)
+
 ### MA-459 · PROMISING · 2026-12-29
 
 MA-459 PROMISING Adaptive signed program routing routing screen.

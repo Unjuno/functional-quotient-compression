@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-459
+## Current handoff — 2026-12-29, MA-460
+
+MA-460 FAIL Module merging after specialization routing screen. Synthetic module merging only.
+
+MA-465 Mirror-merge distillation after AdaMix training.
+
+## Previous handoff — 2026-12-29, MA-459
 
 MA-459 PROMISING Adaptive signed program routing routing screen. Synthetic supervised routing only.
 
