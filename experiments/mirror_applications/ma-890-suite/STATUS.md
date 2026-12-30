@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-890
+H Lazy right maps preserve target next-character NLL within .01 and cut GPU handoff P95 and peak VRAM vs materialized ridge.
+T [890011, 890012, 890013]. Character NLL exact 2.62367, independent 2.62451, native 2.62367. Independent P95 ms 3.672 vs ridge 2.867. GPU unavailable. Means (NLL, KL, payload B, mapper B, retained KV B, mapper MAC, median seconds, P95 seconds) {('mirror', 'aligned'): (2.623673, 2.43532e-14, 46560.0, 2176.0, 4096.0, 512.0, 0.001832882, 0.002590901), ('mirror', 'stress'): (2.624508, 0.001116606, 46560.0, 2176.0, 4096.0, 512.0, 0.002206843, 0.003672157), ('native', 'aligned'): (2.623673, 1.956365e-14, 22460.0, 0.0, 4096.0, 0.0, 0.001908359, 0.00261853), ('native', 'stress'): (2.623673, 1.956365e-14, 22460.0, 0.0, 4096.0, 0.0, 0.001833229, 0.002391346), ('ridge', 'aligned'): (2.623673, 9.042493e-12, 46560.0, 2176.0, 8192.0, 16384.0, 0.002093128, 0.00285178), ('ridge', 'stress'): (2.624508, 0.001116605, 46560.0, 2176.0, 8192.0, 16384.0, 0.002058838, 0.002867193), ('weighted', 'aligned'): (2.623673, 3.892787e-11, 46560.0, 2176.0, 8192.0, 16384.0, 0.002096624, 0.002782209), ('weighted', 'stress'): (2.625592, 0.000744727, 46560.0, 2176.0, 8192.0, 16384.0, 0.002050972, 0.002767067), ('mixture', 'aligned'): (2.623674, 4.788527e-11, 48608.0, 4224.0, 8192.0, 32768.0, 0.002863696, 0.005248506), ('mixture', 'stress'): (2.623181, 0.0006440462, 48608.0, 4224.0, 8192.0, 32768.0, 0.002741811, 0.003910242), ('direct', 'aligned'): (2.705925, 0.1038488, 44384.0, 0.0, 4096.0, 0.0, 0.00188064, 0.002971581), ('direct', 'stress'): (2.681521, 0.07671136, 44384.0, 0.0, 4096.0, 0.0, 0.001893914, 0.003036445)}
+D NOT ESTABLISHED for GPU frontier.
+C Lazy and materialized maps are algebraically equivalent. Native target needs only one model.
+U GPU peak VRAM and latency, deep transformers and benchmark-native implementations.
