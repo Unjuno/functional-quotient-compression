@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-748
+H Four-way sign-bound relation codes recover >=95% nearest identities at <=.25 relative message RMSE and <=40% full bytes.
+T [748011, 748012, 748013]. Relative error 0.64138, hit 0.86686, stress hit 0.18424. Bytes 139392 vs PCA 73856 and int8 135296. Gate wins 0/3. Means (relative error, hit, within-group collision, bytes, MAC, seconds) {('full', 'aligned'): (0.0, 1.0, 0.0, 524416.0, 0.0, 0.001083993), ('full', 'stress'): (0.0, 1.0, 0.0, 524416.0, 0.0, 0.0009216893), ('mirror', 'aligned'): (0.6413777, 0.866862, 0.0006510417, 139392.0, 4096.0, 0.001194901), ('mirror', 'stress'): (1.085404, 0.1842448, 0.002278646, 139392.0, 4096.0, 0.001214416), ('pair', 'aligned'): (0.3690745, 0.9941406, 0.0, 270464.0, 4096.0, 0.001234618), ('pair', 'stress'): (0.9608212, 0.4954427, 0.0003255208, 270464.0, 4096.0, 0.001203156), ('mean', 'aligned'): (0.8670233, 0.0843099, 0.2529297, 131200.0, 0.0, 0.001081845), ('mean', 'stress'): (0.8656155, 0.25, 0.75, 131200.0, 0.0, 0.0009058293), ('project', 'aligned'): (7.944292e-07, 1.0, 0.0, 73856.0, 2048.0, 0.0009437033), ('project', 'stress'): (0.8931819, 0.891276, 0.0, 73856.0, 2048.0, 0.0009694203), ('int8', 'aligned'): (0.006591499, 1.0, 0.0, 135296.0, 0.0, 0.001053429), ('int8', 'stress'): (0.006476174, 1.0, 0.0, 135296.0, 0.0, 0.0009749933)}
+D FAIL for four-way binding.
+C Residual interference changes amplitudes even when the nearest direction survives. Direct coefficients avoid this cost.
+U Learned binding and downstream graph accuracy.
