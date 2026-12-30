@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-888 · NOT ESTABLISHED · 2026-12-29
+
+MA-888 NOT ESTABLISHED Switching break even intervention screen.
+
+Synthetic CPU runtime only. [Report](../../experiments/mirror_applications/ma-888-runtime/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-888-runtime/VERIFICATION.json)
+
 ### MA-885 · PROMISING · 2026-12-29
 
 MA-885 PROMISING Cross-tokenizer handoff intervention screen.
