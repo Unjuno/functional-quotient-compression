@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-541
+## Current handoff — 2026-12-29, MA-542
+
+MA-542 NOT ESTABLISHED Attention-head function vector compression intervention screen. Synthetic permutation only.
+
+MA-543 dynamic function-vector update as fast state.
+
+## Previous handoff — 2026-12-29, MA-541
 
 MA-541 PROMISING Depth-specific function-vector composition intervention screen. Synthetic permutation only.
 
