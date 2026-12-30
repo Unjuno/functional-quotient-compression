@@ -1,0 +1,59 @@
+{
+  "experiment_id": "MA-890",
+  "title": "Public character KV suite",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "09136ad9e1b7bf14966e1d06dcb20e9519997374",
+  "hypothesis": "Lazy right maps preserve target next-character NLL within .01 and cut GPU handoff P95 and peak VRAM vs materialized ridge.",
+  "physical_object": "one layer nanoGPT prefix cache",
+  "mirror_coordinate": "right maps absorbed at query and value read",
+  "logical_multiplicity": "exact orbit and independently trained target",
+  "prior_art_refs": [
+    "PA236",
+    "PA237",
+    "PA238",
+    "PA239",
+    "PA156"
+  ],
+  "controls": [
+    "mirror",
+    "native",
+    "ridge",
+    "weighted",
+    "mixture",
+    "direct"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      890000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      890011,
+      890012,
+      890013
+    ],
+    "locked_before_access": true,
+    "selection": "Tiny Shakespeare SHA256 86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed. Sorted char IDs. First 80 percent train 200 AdamW steps lr .005 batch 16 length32 width16 one head no dropout. 64 calibration prefixes middle 10 percent, 256 test final 10 percent. Orthogonal KV orbit or independent target. Ridge .001, attention weighted and two experts split by source first key sign. Lazy uses known maps on exact lane and ridge on independent. Median and P95 over 31 warm CPU batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "serialized FP32 source and target state dicts plus map tensors",
+      "raw FP32 retained prefix caches"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING only if GPU gate and NLL on both lanes mean and >=2 worlds",
+  "failure_gate": "NOT ESTABLISHED if GPU unavailable",
+  "boundaries": [
+    "CPU nanoGPT character benchmark only."
+  ]
+}
