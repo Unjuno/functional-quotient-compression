@@ -24,7 +24,7 @@ Canonical branch: `research/mirror-application-worker-ready-20261007`
 
 ## Next candidate
 
-C05 learned routing with tied experts in nanoGPT. [C04](c04-shrinkage/STATUS.md) FAIL. Stop fitting per-task matrix deviations on short histories. Revisit with support-conditioned output prediction and temporal drift controls. [C03](c03-private-frontier/STATUS.md) FAIL on adding rank one. See [47 pending baseline checks](PENDING_AUDIT.csv).
+C06 compare gains and rotations with learned routing and quantized storage. [C05](c05-routed-depth/STATUS.md) FAIL on quality and infeasible storage threshold. Preflight bytes before freezing. [C04](c04-shrinkage/STATUS.md) FAIL. Stop fitting per-task matrix deviations on short histories. Revisit with support-conditioned output prediction and temporal drift controls. [C03](c03-private-frontier/STATUS.md) FAIL on adding rank one. See [47 pending baseline checks](PENDING_AUDIT.csv).
 
 [C01](c01-depth-private/STATUS.md) FAIL. Combining MA-014 and MA-029 principles in a one-expert LM did not beat rotation alone. Combination studies are tracked separately from registry IDs.
 [C02](c02-int8-fold/STATUS.md) FAIL. Folding removed rotation overhead at the cost of full resident matrices. INT8 tying dominated the folded variant on mean quality, bytes and CPU latency.

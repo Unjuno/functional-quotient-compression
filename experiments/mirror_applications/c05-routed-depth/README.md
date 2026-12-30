@@ -1,87 +1,9 @@
-# MA-XXX — <short title>
+# C05 | Learned top-one experts across depth
+Use MA-890 input instructions, PYTHONPATH=source and one CPU thread. Run python source/run.py development then fresh, python -m unittest discover -s tests and python source/check.py.
 
-Status: SCREENING
-Evidence lane: <MECHANISM | LANGUAGE | STORAGE | RUNTIME | CAPACITY>
-Base commit: <sha>
-Doctrine: `docs/phase2/MIRROR_PARAMETER_INTEGRATION_DOCTRINE.md`
-Integration map: `docs/phase2/MIRROR_PARAMETER_INTEGRATION_MATRIX.md`
+C01 used one expert. MA-014 used oracle assignments. Here both layers select one of two 16→64→16 GELU experts per character using separately learned routing projections. All routed models start with identical bank and router values. Untied duplicates the same initial bank and allows independent updates. The single model uses the original nanoGPT blocks. Batch and evaluation draws are paired. The prior C01 test interval is reused with new draws. This is a fixed-budget comparison on one corpus.
 
-## Hypothesis
+Each trained model sees 102400 character targets. Routing costs 32 extra MAC per token per layer plus softmax, grouping, and 16 output multiplications. Every token goes through exactly one 2048-MAC FFN per layer. Rank one adds 32 MAC. Givens transformations add eight scalar products plus trigonometric functions, gain adds 32 multiplications. Both add two scalar parameters per layer and expert. Minority reports the smaller load fraction in the less balanced layer over 8192 test positions. Single uses zero as a placeholder. Timing includes routing statistics on 32 prefixes. Unique FP32 tensors and 4096 bytes of metadata are charged. Loss excludes the training-only balancing penalty. Pareto membership uses raw mean bytes, time and NLL. No expert-count capacity inference.
 
-H: <one falsifiable sentence>
-
-## Mirror insertion
-
-> **Mirror insertion:** this experiment adds `m` to <exact object/interface> so that <claimed logical variation> can be expressed without <targeted physical duplication/cost>.
-
-- Native method before adding `m`:
-- Exact insertion point for `m`:
-- Persistent or dynamic `m`:
-- Mirror resources to sweep (`d_m`, `K`, `rho`, factorization, private residual as applicable):
-- Cheapest ordinary parameter that might provide the same freedom:
-
-## Physical-to-logical claim
-
-- Physical object being shared:
-- Mirror/View coordinate:
-- Claimed logical multiplicity:
-- Why this could save storage:
-- Why it might fail:
-
-## Prior-art delta
-
-Read the registry row and referenced PA items first.
-
-- Closest prior art:
-- What prior art already establishes:
-- Exact Mirror-specific delta tested here:
-- Cheapest simpler control that could explain the result:
-
-## Comparisons
-
-Primary:
-1. ordinary baseline;
-2. existing non-Mirror method being replaced;
-3. byte-near low-rank/gate/shared-basis control;
-4. Mirror candidate;
-5. unrestricted independent-object upper control when practical.
-
-## Gates
-
-### PASS
-<predeclared useful-quality / byte / compute condition>
-
-### FAIL
-<condition that falsifies the hypothesis>
-
-### NOT ESTABLISHED
-<conditions where the run is informative but cannot decide the claim>
-
-## Tuning boundary
-
-Development:
-- worlds/seeds:
-- hyperparameters allowed to change:
-
-Fresh/audit:
-- worlds/seeds:
-- never used for tuning.
-
-## Storage contract
-
-List every paid inference object. Actual serialized payload is authoritative.
-
-## Compute contract
-
-Record tokens/examples, optimizer updates, active-compute proxy, isolated wall-clock, and inference throughput if relevant.
-
-## Results
-
-Do not write conclusions until RESULTS_CORE.csv and VERIFICATION.json exist.
-
-## Decision
-
-FACT:
-INTERPRETATION:
-HYPOTHESIS:
-BOUNDARY:
+## Post-run feasibility audit
+The 65% threshold was infeasible for this fixed shape. Even hard tying stores 35456 bytes, above 33696 bytes. The quality criterion independently failed on the mean, so correcting the byte threshold alone would not establish a benefit. Keep the original gate. Future experiments should check feasible size before freezing.
