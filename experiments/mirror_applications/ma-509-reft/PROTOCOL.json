@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-509",
+  "title": "Matched contrast steering",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "de97fe1962522288ab57c570d904d28db854081e",
+  "hypothesis": "Rotation or shear reduces protected KL 20% vs magnitude-matched addition while preserving at least 95% of its positive target log probability gain.",
+  "physical_object": "frozen nanoGPT one layer width24 heads2 vocab16 context8",
+  "mirror_coordinate": "rotation or shear in learned contrast plane",
+  "logical_multiplicity": "target and protected contexts",
+  "prior_art_refs": [
+    "PA96",
+    "PA98"
+  ],
+  "controls": [
+    "add",
+    "rotation",
+    "shear",
+    "gate"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      509000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      509011,
+      509012,
+      509013
+    ],
+    "locked_before_access": true,
+    "selection": "Same cyclic +1 pretraining as MA506 200 steps. Fit contrast direction from mean next token 0 hidden minus mean nonzero. Orthogonalize mean positive context (ending tokens 1..7) against it. Test 512 random prefixes ending at tokens 1..14 or stress cyclic prefixes. Target token zero for endings 1..7. Protected 8..14. Rotation -.25 rad toward target from positive axis. Matched add and signed shear use exact rotation displacement norm per sample. Gate zeros addition on negative axis, separate unmatched control. Median 11 warm inference batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch model and config",
+      "both directions and angle for matched interventions"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if same candidate meets hypothesis on aligned means and >=2 worlds",
+  "failure_gate": "FAIL if neither meets aligned mean or addition gain nonpositive else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic steering only. Signed shear direction normalized to match displacement, not a global linear map."
+  ]
+}
