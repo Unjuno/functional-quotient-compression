@@ -1,0 +1,6 @@
+# MA-456
+H Caching paths and signs reduces end-to-end latency 10% vs recomputation and beats path-only at zero error on recurring stable contexts.
+T [456011, 456012, 456013]. Hit 0.96875, MSE 0.00000 vs stale 0.25709. Batch ms 27.885 vs path 40.982, online 48.132. Cache 576 vs packed 192 B. Gate wins 3/3. Means (MSE, hit rate, model and cache bytes, routing and end-to-end ms per 2048 requests) {('online', 'aligned'): (0.0, 0.0, 43136, 0, 21.191087, 48.1323087), ('online', 'stress'): (0.0, 0.0, 43136, 0, 15.522761, 42.343961), ('path', 'aligned'): (0.0, 0.96875, 43136, 320, 13.0043703, 40.981745), ('path', 'stress'): (0.2573897, 0.96875, 43136, 320, 16.2366113, 38.7086563), ('mirror', 'aligned'): (0.0, 0.96875, 43136, 576, 2.4192093, 27.884744), ('mirror', 'stress'): (0.2570916, 0.96875, 43136, 576, 2.4055913, 27.3465067), ('packed', 'aligned'): (0.0, 0.96875, 43136, 192, 6.6574417, 32.2915877), ('packed', 'stress'): (0.2570916, 0.96875, 43136, 192, 7.35918, 32.1435063), ('unsigned', 'aligned'): (0.2448469, 0.96875, 43136, 320, 1.38804, 27.941319), ('unsigned', 'stress'): (0.2657574, 0.96875, 43136, 320, 1.5642913, 29.1510497)}
+D PROMISING on CPU under stable repeated IDs.
+C Ordinary memoization of signed paths suffices. Same ID does not guarantee an unchanged descriptor.
+U Lower locality, invalidation costs and batched routers.
