@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-477 · PROMISING · 2026-12-29
+
+MA-477 PROMISING Product compressed edit keys editing screen.
+
+Synthetic edit retrieval only. [Report](../../experiments/mirror_applications/ma-477-edits/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-477-edits/VERIFICATION.json)
+
 ### MA-474 · FAIL · 2026-12-29
 
 MA-474 FAIL Subject relation factor edits editing screen.

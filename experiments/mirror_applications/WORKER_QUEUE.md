@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-474
+## Current handoff — 2026-12-29, MA-477
+
+MA-477 PROMISING Product compressed edit keys editing screen. Synthetic edit retrieval only.
+
+MA-479 reversible Mirror edit codes.
+
+## Previous handoff — 2026-12-29, MA-474
 
 MA-474 FAIL Subject relation factor edits editing screen. Synthetic compositional facts only.
 
