@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-1061
+## Current handoff — 2026-12-29, MA-1068
+
+MA-1068 FAIL Cold catalog transfer intervention screen. MovieLens catalog only.
+
+MA-1069 HSTU session conditioning.
+
+## Previous handoff — 2026-12-29, MA-1061
 
 MA-1061 NOT ESTABLISHED Forecast horizon frontier intervention screen. ETT CPU subset only.
 

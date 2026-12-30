@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1068 · FAIL · 2026-12-29
+
+MA-1068 FAIL Cold catalog transfer intervention screen.
+
+MovieLens catalog only. [Report](../../experiments/mirror_applications/ma-1068-catalog/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1068-catalog/VERIFICATION.json)
+
 ### MA-1061 · NOT ESTABLISHED · 2026-12-29
 
 MA-1061 NOT ESTABLISHED Forecast horizon frontier intervention screen.
