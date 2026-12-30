@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-884",
+  "title": "Target trajectory correction",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "2a6dabc114bc657146db1c5847cd71a1626e49ad",
+  "hypothesis": "Rank four context correction cuts mean trajectory KL >=80% vs linear, within .001 of two-way mixture using <=25% dense correction bytes.",
+  "physical_object": "32D translated state and eight recurrent transitions",
+  "mirror_coordinate": "sign-conditioned residual coefficients",
+  "logical_multiplicity": "context conditioned handoffs",
+  "prior_art_refs": [
+    "PA238"
+  ],
+  "controls": [
+    "mirror",
+    "linear",
+    "dense",
+    "mixture",
+    "late",
+    "random"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      884000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      884011,
+      884012,
+      884013
+    ],
+    "locked_before_access": true,
+    "selection": "1024 calibration and 512 test Gaussian contexts. Target initial state linear plus sign(first channel) times rank4 or dense stress residual. Joint LS fit on original and signed features, truncated residual SVD. Two-way separate OLS, random output projection, final-state only correction via LS. Eight tanh steps with orthogonal recurrence gain 1.2. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 translator and recurrence plus transient serialized correction per context"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic recurrence only."
+  ]
+}
