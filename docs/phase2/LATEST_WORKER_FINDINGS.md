@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-901 · PROMISING · 2026-12-29
+
+MA-901 PROMISING Camera and illumination intervention screen.
+
+Synthetic lighting only. [Report](../../experiments/mirror_applications/ma-901-light/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-901-light/VERIFICATION.json)
+
 ### MA-890 · NOT ESTABLISHED · 2026-12-29
 
 MA-890 NOT ESTABLISHED Public character KV suite intervention screen.

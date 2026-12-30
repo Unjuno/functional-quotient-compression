@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-890
+## Current handoff — 2026-12-29, MA-901
+
+MA-901 PROMISING Camera and illumination intervention screen. Synthetic lighting only.
+
+MA-904 action x object dynamics. Use structurally distinct action-conditioned mechanism.
+
+## Previous handoff — 2026-12-29, MA-890
 
 MA-890 NOT ESTABLISHED Public character KV suite intervention screen. Public text CPU only.
 
