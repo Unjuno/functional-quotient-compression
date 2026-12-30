@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-428 · PROMISING · 2026-12-29
+
+MA-428 PROMISING Mode addressed equilibria dynamics screen.
+
+Synthetic fixed points only. [Report](../../experiments/mirror_applications/ma-428-dynamics/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-428-dynamics/VERIFICATION.json)
+
 ### MA-426 · PROMISING · 2026-12-29
 
 MA-426 PROMISING Factorized time and task dynamics latent screen.

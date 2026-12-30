@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-426
+## Current handoff — 2026-12-29, MA-428
+
+MA-428 PROMISING Mode addressed equilibria dynamics screen. Synthetic fixed points only.
+
+MA-430 adaptive-depth Mirror recurrence.
+
+## Previous handoff — 2026-12-29, MA-426
 
 MA-426 PROMISING Factorized time and task dynamics latent screen. Synthetic rotation only.
 
