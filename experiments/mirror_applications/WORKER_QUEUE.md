@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-934
+## Current handoff — 2026-12-29, MA-935
+
+MA-935 PROMISING Factored route programs intervention screen. Character program only.
+
+MA-940 NeRV continuous-time coordinate after MA-936–938 pending native NerVast.
+
+## Previous handoff — 2026-12-29, MA-934
 
 MA-934 FAIL Shared MLP with paired bridges intervention screen. Character MLP only.
 
