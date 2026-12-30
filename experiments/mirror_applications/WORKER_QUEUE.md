@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-750
+## Current handoff — 2026-12-29, MA-754
+
+MA-754 PROMISING Image-prompt role attention intervention screen. Synthetic attention control only.
+
+MA-759 patch-routed Mirror control experts.
+
+## Previous handoff — 2026-12-29, MA-750
 
 MA-750 PROMISING Robust relation addresses intervention screen. Synthetic graph only.
 

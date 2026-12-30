@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-754 · PROMISING · 2026-12-29
+
+MA-754 PROMISING Image-prompt role attention intervention screen.
+
+Synthetic attention control only. [Report](../../experiments/mirror_applications/ma-754-control/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-754-control/VERIFICATION.json)
+
 ### MA-750 · PROMISING · 2026-12-29
 
 MA-750 PROMISING Robust relation addresses intervention screen.
