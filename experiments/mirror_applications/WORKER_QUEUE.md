@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-720
+## Current handoff — 2026-12-29, MA-723
+
+MA-723 PROMISING Task-conditioned subspace posterior intervention screen. Synthetic posterior only.
+
+MA-726 compress Packed-Ensemble member boundaries with Mirror.
+
+## Previous handoff — 2026-12-29, MA-720
 
 MA-720 PROMISING Reversible capability merging intervention screen. Synthetic model merge only.
 
