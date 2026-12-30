@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-935",
+  "title": "Factored route programs",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b5f94406b2a580cbc09f79314c33cac02aafb524",
+  "hypothesis": "Factoring route programs by content and policy preserves all decisions and logits, saves >=40% vs packed table and beats DEFLATE bytes.",
+  "physical_object": "client and two donor MLP paths plus bypass",
+  "mirror_coordinate": "token class and policy shift",
+  "logical_multiplicity": "64 policies by 65 final character IDs",
+  "prior_art_refs": [
+    "PA240",
+    "PA241",
+    "PA220"
+  ],
+  "controls": [
+    "mirror",
+    "packed",
+    "zlib",
+    "native",
+    "skip",
+    "shuffle"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      935000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      935011,
+      935012,
+      935013
+    ],
+    "locked_before_access": true,
+    "selection": "MA-934 fixture client seed, donors seed+100 and +200. Calibrate paired bridges. Route ID sum mod4 of random token and policy offsets, stress iid table. Factor using first row and column plus exceptions, fall back to packed. Evaluate all policies on 256 prefixes. Shuffle donor inputs by rolling batch. Measure exact reference policy agreement and native NLL. Median 7 warm decode and execute."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 blocks and bridges plus one mode byte and packed routing payload"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic policies on trained character blocks only."
+  ]
+}
