@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-700",
+  "title": "Quantized canonical KV cache",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b3b13e1fcd496230bd0d0e54a3682d17d010fec0",
+  "hypothesis": "Quantize canonical then rotate achieves relative attention RMSE <=.2 and within .03 of rotate then quantize while halving its bytes.",
+  "physical_object": "single packed 512-token K,V cache",
+  "mirror_coordinate": "eight pair-rotation roles",
+  "logical_multiplicity": "eight logical KV pairs",
+  "prior_art_refs": [
+    "PA161"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "after",
+    "fold",
+    "int8",
+    "plain"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      700000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      700011,
+      700012,
+      700013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian 32D K,V with +12 first channel in stress. 8 independent angle pairs per role group of 16 adjacent pairs per K,V (8 roles). Symmetric row int4 vs int8 and unrotated int4. 64 Gaussian queries per role. Median 7 warm calls from serialized cache through attention."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header shapes and bit depth, packed signed values and FP32 row scales and angles as applicable"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic weight-free attention."
+  ]
+}
