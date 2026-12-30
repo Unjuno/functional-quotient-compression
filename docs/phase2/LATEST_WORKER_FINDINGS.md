@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-423 · NOT ESTABLISHED · 2026-12-29
+
+MA-423 NOT ESTABLISHED Task-free code inference latent screen.
+
+Synthetic latent routing only. [Report](../../experiments/mirror_applications/ma-423-latent/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-423-latent/VERIFICATION.json)
+
 ### MA-422 · NOT ESTABLISHED · 2026-12-29
 
 MA-422 NOT ESTABLISHED Sparse private corrections to latent functions latent screen.

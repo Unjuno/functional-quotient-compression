@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-422
+## Current handoff — 2026-12-29, MA-423
+
+MA-423 NOT ESTABLISHED Task-free code inference latent screen. Synthetic latent routing only.
+
+MA-426 factorized time x task Mirror dynamics.
+
+## Previous handoff — 2026-12-29, MA-422
 
 MA-422 NOT ESTABLISHED Sparse private corrections to latent functions latent screen. Synthetic linear functions only.
 
