@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-667",
+  "title": "Hyena frequency and decay coordinates",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "add170bb982635fba9b8068317a20152d5b22bd2",
+  "hypothesis": "Rank2 joint frequency and decay codes achieve <=.05 relative output RMSE at length2048 and halve direct parameter bytes.",
+  "physical_object": "24 layers of 16 damped oscillators",
+  "mirror_coordinate": "two joint log-frequency and log-decay factors",
+  "logical_multiplicity": "24 long filters",
+  "prior_art_refs": [
+    "PA146"
+  ],
+  "controls": [
+    "full",
+    "mirror",
+    "half",
+    "shared",
+    "separate",
+    "truncate"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      667000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      667011,
+      667012,
+      667013
+    ],
+    "locked_before_access": true,
+    "selection": "Observe noiseless component complex traces through length256. Recover rates via mean adjacent ratio. Rank2 joint log variation or independent. PCA rank2, rank1, tied, separate rank2 and truncated full. Gaussian gated convolution 8 probes per layer at 256 and 2048. Median 7 warm calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 oscillator parameters or factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Resolved component access, synthetic filters."
+  ]
+}
