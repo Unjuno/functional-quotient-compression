@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-698",
+  "title": "Known vs learned KV translation",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "bd6b7dde63bbf7387964d2986ca9c6d85a470df5",
+  "hypothesis": "Known pair rotations achieve relative attention output RMSE <=.01 at <=10% ridge mapper bytes and <=25% mapping MAC.",
+  "physical_object": "source 32D K and V",
+  "mirror_coordinate": "one angle per adjacent channel pair per K and V",
+  "logical_multiplicity": "one target cache per source",
+  "prior_art_refs": [
+    "PA157",
+    "PA158"
+  ],
+  "controls": [
+    "target",
+    "identity",
+    "mirror",
+    "ridge",
+    "pairfit",
+    "dense"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      698000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      698011,
+      698012,
+      698013
+    ],
+    "locked_before_access": true,
+    "selection": "256 paired calibration tokens, 512 disjoint cache tokens and 128 queries. Target independent K,V pair rotations plus dense Gaussian linear perturbation scale .25 in stress. Ridge affine .001, fitted complex phase and exact dense control. Median 7 warm map and attention calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 source cache, separate mapper header and all parameters"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic pre-position cache transfer. Known operators only."
+  ]
+}
