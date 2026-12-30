@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-754
+## Current handoff — 2026-12-29, MA-759
+
+MA-759 PROMISING Patch routed control experts intervention screen. Synthetic attention control only.
+
+MA-763 factorized cell-state x task Mirror modulation.
+
+## Previous handoff — 2026-12-29, MA-754
 
 MA-754 PROMISING Image-prompt role attention intervention screen. Synthetic attention control only.
 

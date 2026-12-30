@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-759 · PROMISING · 2026-12-29
+
+MA-759 PROMISING Patch routed control experts intervention screen.
+
+Synthetic attention control only. [Report](../../experiments/mirror_applications/ma-759-control/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-759-control/VERIFICATION.json)
+
 ### MA-754 · PROMISING · 2026-12-29
 
 MA-754 PROMISING Image-prompt role attention intervention screen.
