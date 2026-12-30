@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-480",
+  "title": "Continual signed edit clustering",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "8efcc8e25386c5726d0aeac2b654988c5d8d67c2",
+  "hypothesis": "Post-hoc signed clustering retains >=95% of edits at half explicit bytes or less and improves MSE by 10% vs streaming compact and unsigned.",
+  "physical_object": "exact integer key edit memory with 32D responses",
+  "mirror_coordinate": "signed centroid index",
+  "logical_multiplicity": "512 edits in eight batches",
+  "prior_art_refs": [
+    "PA89",
+    "PA90"
+  ],
+  "controls": [
+    "explicit",
+    "random",
+    "unsigned",
+    "stream",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      480000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      480011,
+      480012,
+      480013
+    ],
+    "locked_before_access": true,
+    "selection": "16 Gaussian atoms SD 1. Each batch four shuffled signed instances of each. Private offsets SD .03 or stress .6. Four observations SD .2 averaged per edit. Recompact explicit history after each batch, signed or unsigned cosine farthest first 15 rounds. Random balanced partition. Stream initializes signed clustering first batch then updates nearest signed running means with counts only. Retained if clean per-edit MSE <.05. Median 11 warm reload all reads."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 responses or centroids, byte indices; exact sequential IDs implicit. Report separate online training state."
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if retention below .95 or no improvement vs streaming or no savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic dense IDs; no semantic retrieval claim."
+  ]
+}
