@@ -1,0 +1,53 @@
+{
+  "experiment_id": "MA-433",
+  "title": "Equilibrium expert bank",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "1da525d91f22c0042564501aa187bb702d5d6832",
+  "hypothesis": "Rank-one conditioned linear equilibrium reaches MSE <1e-8 at <=direct rank-one bytes and latency, below private bytes.",
+  "physical_object": "shared 32D linear fixed point operator",
+  "mirror_coordinate": "rank-one recurrent update per supplied expert",
+  "logical_multiplicity": "eight expert functions",
+  "prior_art_refs": [
+    "PA71"
+  ],
+  "controls": [
+    "shared",
+    "direct",
+    "private",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      433000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      433011,
+      433012,
+      433013
+    ],
+    "locked_before_access": true,
+    "selection": "Gaussian QR shared W scaled .55 or stress .88 plus independent normalized Gaussian outer products scale .09. Solve z=x+z(W+uvT) from zero max64 delta 1e-6. Direct Sherman Morrison and private inverse compiled offline. 128 iid normal inputs per expert. Median 11 warm reload predictions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte solver header",
+      "FP32 matrices and expert factors"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if aligned MSE >=1e-8 or direct within 1e-8 MSE at <=bytes and lower latency else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear maps, supplied expert, no learned routing."
+  ]
+}
