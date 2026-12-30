@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-766
+H Rank2 recovery views stay within .02 absolute success of private rules, save >=40% total bytes and improve final RMSE >=10% over pooled repair.
+T [766011, 766012, 766013]. Masked error 2.1507, pooled 4.2402, private 2.3895. Success 0.22917 vs private 0.26302. Bytes 480 vs full 896. Gate wins 1/3. Means (error, success, first crossing, bytes, seconds) {('full', 'aligned'): (2.389527, 0.2630208, 5.942708, 896.0, 0.00637343), ('full', 'stress'): (35.27324, 0.0, 11.86719, 896.0, 0.007425966), ('mirror', 'aligned'): (2.15068, 0.2291667, 6.304688, 480.0, 0.006221338), ('mirror', 'stress'): (34.8523, 0.0, 10.67969, 480.0, 0.007244039), ('pooled', 'aligned'): (4.240221, 0.0, 7.614583, 224.0, 0.006323187), ('pooled', 'stress'): (3.809228, 0.0, 8.544271, 224.0, 0.007477959), ('half', 'aligned'): (2.505638, 0.2265625, 6.648438, 352.0, 0.00613501), ('half', 'stress'): (26.78443, 0.0, 8.460938, 352.0, 0.007190226), ('diffuse', 'aligned'): (0.4160505, 0.3723958, 10.78906, 224.0, 0.00640317), ('diffuse', 'stress'): (0.3432906, 0.5442708, 10.14062, 224.0, 0.007714445), ('wrong', 'aligned'): (3.112302, 0.1197917, 9.020833, 480.0, 0.006120269), ('wrong', 'stress'): (39.30768, 0.005208333, 10.72135, 480.0, 0.007805464)}
+D FAIL for iterative stripe recovery.
+C A one-step estimator need not be stable under repeated application. Simple diffusion can exploit smoothness.
+U Nonlinear repair and randomized update schedules.
