@@ -32,6 +32,7 @@ class Dispatch(nn.Module):
         h = x.flatten(0, 1)
         p = self.router(h).softmax(1)
         j = p.argmax(1)
+        self.route = j.detach()
         self.load = torch.stack([(j == i).float().mean() for i in range(2)])
         self.aux = 2 * (self.load * p.mean(0)).sum()
         y = torch.empty_like(h)
@@ -120,3 +121,79 @@ def restore(raw):
     return f
 
 
+def run(seed, dev, p):
+    raw = Path("/tmp/ma890.txt").read_bytes()
+    assert (
+        hashlib.sha256(raw).hexdigest()
+        == "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed"
+    )
+    alpha = sorted(set(raw))
+    x = torch.tensor([alpha.index(a) for a in raw])
+    train = x[: len(x) * 8 // 10].unfold(0, 33, 1)
+    test = train if dev else x[len(x) * 8 // 10 : len(x) * 9 // 10].unfold(0, 33, 1)
+    torch.manual_seed(seed)
+    t = test[torch.randint(len(test), (8 if dev else 256,))]
+    batches = torch.randint(len(train), (5 if dev else 200, 16))
+    for m in p["controls"]:
+        torch.manual_seed(seed + 100)
+        f = make(m, len(alpha))
+        opt = torch.optim.AdamW(f.parameters(), lr=0.005)
+        start = time.perf_counter()
+        for i in batches:
+            b = train[i]
+            loss = f(b[:, :32], b[:, 1:].contiguous())[1]
+            opt.zero_grad()
+            if m != "single":
+                loss = loss + 0.01 * sum(b.mlp.aux for b in f.transformer.h)
+            loss.backward()
+            opt.step()
+        fit = time.perf_counter() - start
+        for q in (False, True):
+            data = serialize(f, m, alpha, q)
+            g = restore(data)
+            a = t[:, :32]
+            if not q:
+                assert torch.equal(g(a)[0], f.eval()(a)[0])
+            loss = g(a, t[:, 1:].contiguous())[1].item()
+            minority = (
+                min(float(b.mlp.load.min()) for b in g.transformer.h)
+                if m != "single"
+                else 0.0
+            )
+            routes = (
+                torch.stack([b.mlp.route for b in g.transformer.h])
+                if m != "single"
+                else torch.zeros(1)
+            )
+            if not q:
+                baseline = routes
+            flip = float((routes != baseline).float().mean())
+            g(a[:32])
+            times = []
+            for _ in range(31):
+                start = time.perf_counter()
+                g(a[:32])
+                times.append(time.perf_counter() - start)
+            yield dict(
+                seed=seed,
+                mode=m + ("_8" if q else "_32"),
+                flip=flip,
+                nll=loss,
+                minority=minority,
+                model=len(data),
+                fit_s=fit,
+                eval_s=statistics.median(times),
+                sha=hashlib.sha256(data).hexdigest(),
+            )
+
+
+if __name__ == "__main__":
+    p = json.loads(Path("PROTOCOL.json").read_text())
+    stage = sys.argv[1]
+    rows = [r for seed in p[stage] for r in run(seed, stage == "development", p)]
+    Path("runs/" + stage + ".json").write_text(json.dumps(rows, indent=2))
+    if stage == "fresh":
+        with open("RESULTS_CORE.csv", "w") as f:
+            w = csv.DictWriter(f, fieldnames=rows[0])
+            w.writeheader()
+            w.writerows(rows)
