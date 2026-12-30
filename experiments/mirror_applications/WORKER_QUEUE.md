@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-682
+## Current handoff — 2026-12-29, MA-683
+
+MA-683 PROMISING Dynamic stream creation intervention screen. Synthetic stream only.
+
+MA-684 stream-specific writable Mirror memory.
+
+## Previous handoff — 2026-12-29, MA-682
 
 MA-682 PROMISING Leakage constrained private stream allocation intervention screen. Synthetic stream only.
 

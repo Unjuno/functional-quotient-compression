@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-683 · PROMISING · 2026-12-29
+
+MA-683 PROMISING Dynamic stream creation intervention screen.
+
+Synthetic stream only. [Report](../../experiments/mirror_applications/ma-683-stream/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-683-stream/VERIFICATION.json)
+
 ### MA-682 · PROMISING · 2026-12-29
 
 MA-682 PROMISING Leakage constrained private stream allocation intervention screen.
