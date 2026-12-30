@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-458",
+  "title": "Holographic path address",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "b43c52c0d6ae01bc979f518dffe5d90043912805",
+  "hypothesis": "32-bit bipolar bundle recovers >=99% exact paths at packed bytes with output MSE <=.001.",
+  "physical_object": "16 Gaussian QR 8D modules",
+  "mirror_coordinate": "sign of summed role times item vectors",
+  "logical_multiplicity": "1024 ordered paths",
+  "prior_art_refs": [
+    "PA81",
+    "PA11"
+  ],
+  "controls": [
+    "explicit",
+    "packed",
+    "small",
+    "mirror",
+    "wide",
+    "large"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      458000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      458011,
+      458012,
+      458013
+    ],
+    "locked_before_access": true,
+    "selection": "1024 uniform random paths length8 or stress16, iid Gaussian inputs. PCG64 seed world+100 signs, ties positive, maximum dot decode. Dimensions 16/32/128/512. Median 7 warm reload decode and execute."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header including seed and layout",
+      "FP32 modules",
+      "packed bundle bits or explicit bytes or packed nibbles"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if exact below .99 or more bytes than packed else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic ordered paths. No noise robustness claim."
+  ]
+}
