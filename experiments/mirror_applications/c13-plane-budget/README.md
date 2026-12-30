@@ -1,0 +1,9 @@
+# C13 | Private plane budget
+
+Use the Gutenberg input, environment and commands from C10. With PYTHONPATH=source and PRIDE set, run python source/preflight.py, python -m unittest discover -s tests, python source/run.py development, python source/run.py fresh and python source/check.py. The corpus is reused, with fresh training and evaluation draws.
+
+One shared 128-hidden GELU FFN per model serves both layers (4096 FFN MACs per layer and token). Each seed pays for one 500-step backbone fit. Every branch starts from the same reconstructed INT8 weights. Wide is unchanged. Widegain adds a scalar on each side per layer (32 multiplications per token per layer). Full continues all weights with a fresh optimizer. Each adaptation sees 100 steps of 16 windows of 32 targets. The 600 label denotes the evaluation point, including for unchanged wide. Only full can change the backbone. All exports pay the 4096-byte header. Timing includes branch setup, initial equality checks, fitting, export and reload. FP32 inference uses 31 warm serial CPU calls. Minority load is unused for these dense models.
+
+Wideall rotates eight adjacent pairs using the same angle for all pairs, with separate input and output angles at each depth. This costs 64 multiplications and 32 additions plus trig per layer per token. The plane assignment is fixed by the serialized mode. No learned basis. Both four-scalar alternatives charge 16 bytes over the frozen base. Full is priced as a single replacement model. Multi-task storage would require counting each replacement.
+
+Wideangles has eight independent angles on each side per depth. Widepair gives the same eight adjacent pairs independent gains on each side. Each exports 32 FP32 values, for 128 extra bytes. Wideangles uses the same arithmetic as wideall with eight times the trig evaluations. Widepair performs the same multiplications as widegain, with vector expansion included in timing.
