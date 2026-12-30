@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-605
+## Current handoff — 2026-12-29, MA-609
+
+MA-609 PROMISING AdapterDrop hierarchy intervention screen. Synthetic residual adapters only.
+
+MA-615 PathNet path compressed by Mirror code.
+
+## Previous handoff — 2026-12-29, MA-605
 
 MA-605 FAIL Input-conditioned low-rank update intervention screen. Synthetic conditional regression only.
 

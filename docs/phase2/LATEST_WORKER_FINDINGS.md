@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-609 · PROMISING · 2026-12-29
+
+MA-609 PROMISING AdapterDrop hierarchy intervention screen.
+
+Synthetic residual adapters only. [Report](../../experiments/mirror_applications/ma-609-dynamic/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-609-dynamic/VERIFICATION.json)
+
 ### MA-605 · FAIL · 2026-12-29
 
 MA-605 FAIL Input-conditioned low-rank update intervention screen.
