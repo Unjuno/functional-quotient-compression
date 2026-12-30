@@ -1,0 +1,31 @@
+{
+  "experiment_id": "C10",
+  "parents": [
+    "C09"
+  ],
+  "hypothesis": "At 600 updates widerotate beats widegain, wide and single by >=.005 test NLL each under 13000 bytes, no more bytes than widegain.",
+  "development": [
+    0
+  ],
+  "fresh": [
+    11,
+    12,
+    13,
+    21,
+    22,
+    23,
+    31,
+    32,
+    33
+  ],
+  "locked_before_access": true,
+  "controls": [
+    "wide",
+    "widegain",
+    "widerotate",
+    "single"
+  ],
+  "training": "C09 optimizer, export, corpus and selection unchanged. Only 600 step endpoint. Cell ij uses initialization 1290100+i and minibatch stream 1290200+j, common validation and test sample seed 1290300. Dev cell 00 five steps train only.",
+  "metrics": "NLL, minority load, serialized bytes, model fit time excluding evaluation, 31 warm batch timings in serial after training. Minimize NLL, bytes, latency within budget.",
+  "gate": "PROMISING on mean and >=6/9 cells else FAIL. Report descriptive two-way sum-of-squares fractions of rotation minus gain test NLL for initialization, batch sampling and remainder. Cells dependent."
+}
