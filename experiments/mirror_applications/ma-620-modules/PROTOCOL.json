@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-620",
+  "title": "Superposed function codes",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "a502060e28474f9159436148788fb453431f9662",
+  "hypothesis": "Sign-permute superposition achieves output NMSE <=.05, within .01 of equal-size FP16, using half FP32 code bytes.",
+  "physical_object": "MA619 16D interpreter with 1024 width8 Gaussian codes",
+  "mirror_coordinate": "seeded sign-permutation inverse from bucket sum",
+  "logical_multiplicity": "1024 addressed programs, per-program NMSE audit",
+  "prior_art_refs": [
+    "PA11",
+    "PA128"
+  ],
+  "controls": [
+    "raw",
+    "half",
+    "int8",
+    "mirror",
+    "map",
+    "hadamard",
+    "shrink"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      620000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      620011,
+      620012,
+      620013
+    ],
+    "locked_before_access": true,
+    "selection": "Two or stress four programs per bucket. MAP signs, sign permutation, signed Hadamard with independent signs on both sides, shrink by load. Direct FP16 and per-row int8. Test 32 Gaussian inputs per program, count NMSE <=.05. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header with seed, FP32 interpreter, bucket sums or raw codes or half or int8 with FP32 scales"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic known IDs. No learned denoising."
+  ]
+}
