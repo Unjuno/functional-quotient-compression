@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-472
+## Current handoff — 2026-12-29, MA-474
+
+MA-474 FAIL Subject relation factor edits editing screen. Synthetic compositional facts only.
+
+MA-477 GRACE key compression with product addresses.
+
+## Previous handoff — 2026-12-29, MA-472
 
 MA-472 FAIL Compositional rank-one edits editing screen. Synthetic associative edits only.
 

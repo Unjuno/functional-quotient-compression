@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-474 · FAIL · 2026-12-29
+
+MA-474 FAIL Subject relation factor edits editing screen.
+
+Synthetic compositional facts only. [Report](../../experiments/mirror_applications/ma-474-edits/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-474-edits/VERIFICATION.json)
+
 ### MA-472 · FAIL · 2026-12-29
 
 MA-472 FAIL Compositional rank-one edits editing screen.
