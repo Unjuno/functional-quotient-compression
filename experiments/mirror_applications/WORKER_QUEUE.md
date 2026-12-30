@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-538
+## Current handoff — 2026-12-29, MA-541
+
+MA-541 PROMISING Depth-specific function-vector composition intervention screen. Synthetic permutation only.
+
+MA-542 attention-head function vector compression.
+
+## Previous handoff — 2026-12-29, MA-538
 
 MA-538 FAIL Feature-space address memory intervention screen. Synthetic memory only.
 

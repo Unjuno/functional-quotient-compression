@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-541 · PROMISING · 2026-12-29
+
+MA-541 PROMISING Depth-specific function-vector composition intervention screen.
+
+Synthetic permutation only. [Report](../../experiments/mirror_applications/ma-541-fv/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-541-fv/VERIFICATION.json)
+
 ### MA-538 · FAIL · 2026-12-29
 
 MA-538 FAIL Feature-space address memory intervention screen.
