@@ -1,0 +1,7 @@
+# C24 | Batched book codes
+
+Follow C16 for the Gutenberg files, BOOKS directory and environment. Also put Karpathy's char-rnn data/tinyshakespeare/input.txt in BOOKS as shake890. All three hashes are checked. Set PYTHONPATH=source and run python -m unittest discover -s tests, python source/run.py development, python source/run.py fresh and python source/check.py.
+
+Use C23's three-text training and LOG1 packets. The joint control includes the same validation-calibrated output correction. Grouped inference dispatches by inferred book. Batched inference selects per-example input and output gains or input offsets and broadcasts across tokens. One trunk executes per batch. The reference loader reconstructs copies before consolidation. Timing excludes loading and RAM savings are unmeasured. Batch state is local to a serial evaluator, unsuitable for concurrent requests.
+
+Per layer and token the shared FFN consumes 4096 MACs plus 32 gain multiplies or 16 vector additions. Each example uses 768 selector lookups plus accumulation, argmax and logit correction. Mixed batches interleave books. FP32 CPU, one thread, five warm calls followed by 51 timed last-token calls per size with rotating method order. P95 is the 49th sorted observation. All-token NLL is evaluated separately. The comparison changes execution of identical exports. Numerical differences in the last decimals do not establish quality differences.
