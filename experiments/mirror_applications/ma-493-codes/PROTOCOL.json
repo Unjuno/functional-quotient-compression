@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-493",
+  "title": "Online functional codebook growth",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "26bbfc93eec9cf7d906f7aff1651e690bf26e146",
+  "hypothesis": "Online signed growth retains >=95% at <=70% unsigned bytes and beats fixed16 retention within .01 of explicit.",
+  "physical_object": "shared 16D tanh decoder with codebook",
+  "mirror_coordinate": "signed running centroid index",
+  "logical_multiplicity": "256 sequential skills",
+  "prior_art_refs": [
+    "PA91",
+    "PA90"
+  ],
+  "controls": [
+    "explicit",
+    "unsigned",
+    "fixed16",
+    "mirror",
+    "nomerge"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      493000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      493011,
+      493012,
+      493013
+    ],
+    "locked_before_access": true,
+    "selection": "Four waves of 64 uniformly sampled from first 6/12/18/24 Gaussian atoms SD 1 with random polarity and private SD .08 or stress .4. Observe code noise SD .1. Birth above nearest MSE .045, fixed16 caps signed births. Merge nearest below .06 after each wave except nomerge and explicit. Audit clean tanh(xW+b) 64 Gaussian probes W SD .25, retained if MSE <.025. Median 11 warm reload executions."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 W and codes",
+      "int16 signed IDs except explicit, counts recoverable from IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if retention below .95 or no unsigned savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic supplied sequential skill IDs."
+  ]
+}
