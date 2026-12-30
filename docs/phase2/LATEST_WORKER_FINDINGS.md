@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-814 · PROMISING · 2026-12-29
+
+MA-814 PROMISING Online motor code adaptation intervention screen.
+
+Synthetic policy only. [Report](../../experiments/mirror_applications/ma-814-policy/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-814-policy/VERIFICATION.json)
+
 ### MA-812 · PROMISING · 2026-12-29
 
 MA-812 PROMISING Ordered motor option composition intervention screen.

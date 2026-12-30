@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-812
+## Current handoff — 2026-12-29, MA-814
+
+MA-814 PROMISING Online motor code adaptation intervention screen. Synthetic policy only.
+
+MA-815 robot policy function-cost frontier.
+
+## Previous handoff — 2026-12-29, MA-812
 
 MA-812 PROMISING Ordered motor option composition intervention screen. Synthetic policy only.
 
