@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-523
+H Rank4 plus top quarter residuals lowers NLL vs rank8 and random by .02 at no more bytes than rank9 and fewer than full.
+T [523011, 523012, 523013]. NLL 7.55190 vs rank8 7.55573, random 7.57348, full 7.56006. Bank 2180 vs rank8 2176, replacement 2052 B. Gate wins 1/3. Means (NLL, accuracy, last eight NLL, total bytes, bank bytes, ms per 480) {('full', 'aligned'): (7.56006, 0.206944, 9.58837, 115561.0, 4224.0, 4.09738), ('full', 'stress'): (4.74274, 0.110417, 4.77451, 115561.0, 4224.0, 4.9101), ('rank4', 'aligned'): (7.56972, 0.206944, 9.62803, 112489.0, 1152.0, 4.27403), ('rank4', 'stress'): (4.78331, 0.108333, 4.83891, 112489.0, 1152.0, 4.10748), ('rank8', 'aligned'): (7.55573, 0.204861, 9.57634, 113513.0, 2176.0, 4.21862), ('rank8', 'stress'): (4.73506, 0.1125, 4.76137, 113513.0, 2176.0, 4.0093), ('rank9', 'aligned'): (7.55817, 0.20625, 9.58007, 113769.0, 2432.0, 4.05325), ('rank9', 'stress'): (4.73692, 0.111806, 4.76364, 113769.0, 2432.0, 4.0635), ('random', 'aligned'): (7.57348, 0.209028, 9.65979, 113517.0, 2180.0, 4.0836), ('random', 'stress'): (4.75863, 0.110417, 4.80481, 113517.0, 2180.0, 4.32562), ('eighth', 'aligned'): (7.54322, 0.210417, 9.52206, 113005.0, 1668.0, 3.87502), ('eighth', 'stress'): (4.78484, 0.109722, 4.8302, 113005.0, 1668.0, 3.9824), ('mirror', 'aligned'): (7.5519, 0.208333, 9.55345, 113517.0, 2180.0, 4.54992), ('mirror', 'stress'): (4.76148, 0.111806, 4.79754, 113517.0, 2180.0, 4.00239), ('half', 'aligned'): (7.55946, 0.209722, 9.60509, 114541.0, 3204.0, 4.14122), ('half', 'stress'): (4.74954, 0.1125, 4.79809, 114541.0, 3204.0, 4.24653), ('replace', 'aligned'): (7.5519, 0.208333, 9.55345, 113389.0, 2052.0, 3.97316), ('replace', 'stress'): (4.76148, 0.111806, 4.79754, 113389.0, 2052.0, 4.14977)}
+D NOT ESTABLISHED for auxiliary vector reconstruction.
+C Even full vectors leave the query position affected by the dummy first token in block one. Poor reference accuracy limits all task claims. Hidden residual norm need not predict loss. Direct replacement drops redundant coefficients. The frozen embeddings also permit exact regeneration.
+U In-context function extraction and natural tasks.
