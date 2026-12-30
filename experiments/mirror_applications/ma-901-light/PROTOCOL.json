@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-901",
+  "title": "Camera and illumination",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "bf3b75f0bea508356e3f947798c2936727562c64",
+  "hypothesis": "Rank four spatial lighting plus camera gains reaches >=35 dB on novel viewpoints, beats global gain by 3 dB with <=50% dense bytes.",
+  "physical_object": "shared sphere geometry and RGB surface map",
+  "mirror_coordinate": "light basis coefficients times calibrated camera gain",
+  "logical_multiplicity": "four cameras and 12 illuminants",
+  "prior_art_refs": [
+    "PA247",
+    "PA246"
+  ],
+  "controls": [
+    "mirror",
+    "dense",
+    "gain",
+    "plane",
+    "rank2",
+    "joint"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      901000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      901011,
+      901012,
+      901013
+    ],
+    "locked_before_access": true,
+    "selection": "32x64 sphere texels. Positive directional ambient plus linear normal lighting or independent spatial shadow stress. Four known RGB camera gains. Hold out light+camera mod4 zero. Fit from complete observed calibrated texture maps. Novel orthographic yaw per light, 48x48 foreground PSNR. Compare SVD shading, unrestricted RGB plane factorization rank four, joint rank four with camera mean fallback. Median seven warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 texture factors and gains. Unit sphere analytic renderer."
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known geometry synthetic rendering only."
+  ]
+}
