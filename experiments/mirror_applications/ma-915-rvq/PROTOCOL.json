@@ -1,0 +1,56 @@
+{
+  "experiment_id": "MA-915",
+  "title": "Speaker conditioned acoustic RVQ",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6f1cf2ceafcbabf650b65575f54db30a526649b5",
+  "hypothesis": "Speaker mean code reduces held-out mel cepstral distortion by 3% vs shared, within 5% of private RVQ at <=30% model bytes.",
+  "physical_object": "two stage 16-entry acoustic RVQ",
+  "mirror_coordinate": "speaker centroid",
+  "logical_multiplicity": "six speakers",
+  "prior_art_refs": [
+    "PA259",
+    "PA92"
+  ],
+  "controls": [
+    "mirror",
+    "shared",
+    "private",
+    "scale",
+    "rank2",
+    "wrong"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      915000
+    ],
+    "selection_metric": "smoke only on repetitions 5-14"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      915011,
+      915012,
+      915013
+    ],
+    "locked_before_access": true,
+    "selection": "FSDD master zip 63938a0ef8dee8870149d18fd455ff86e5edb1c7a783b87dd39f23a730cb6d53. Train reps 15-49. Fresh 0-4 digits 0-7, stress 8-9 excluded from training. 25ms frames hop 10ms, 13 MFCC, 12 Lloyd steps per stage using 2048 sampled frames per speaker. 1 byte speaker ID per file plus one packed byte per frame. Report MCD excluding energy, centered utterance speaker centroid cosine and nearest speaker accuracy. Median 7 warm codec calls."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP32 codebooks and speaker factors",
+      "packed symbols plus speaker ID"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "MFCC feature codec only. No waveform or listening claim."
+  ]
+}
