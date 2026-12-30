@@ -1,0 +1,23 @@
+{
+  "experiment_id": "C24",
+  "parents": [
+    "C23"
+  ],
+  "development": [
+    1430000
+  ],
+  "fresh": [
+    1430011,
+    1430012,
+    1430013
+  ],
+  "controls": [
+    "joint",
+    "widepair",
+    "wideprex"
+  ],
+  "hypothesis": "At batch 32, vectorized gain is >=15% lower median time than grouped and <=1.20x corrected joint, beats corrected joint by .002 NLL. Both code families match grouped logits within 1e-5 and identical bytes.",
+  "gate": "PROMISING on mean and >=2/3 seeds else FAIL",
+  "training": "C23 training, validation rule, 256-byte prefix only. Mixed interleaved books. 51 warm serial CPU last-token forwards in rotating order at batch 1 and 32. All 768 test windows for NLL. No tuning.",
+  "metrics": "NLL, max logit discrepancy, serialized bytes, fit wall seconds, latency median and p95. Primary batch 32."
+}
