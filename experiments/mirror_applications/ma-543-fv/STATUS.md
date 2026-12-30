@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-543
+H Recurrent function vector achieves accuracy within .01 of context recomputation and beats last cue by .05 with fewer persisted bytes than context.
+T [543011, 543012, 543013]. Accuracy EMA 0.77478, context 0.77478, last 0.76428, votes 0.91431. State 96 vs context 256 B. Gate wins 0/3. Means (accuracy, early, late, bytes, ms per batch) {('oracle', 'aligned'): (1.0, 1.0, 1.0, 30560.0, 81.9153), ('oracle', 'stress'): (1.0, 1.0, 1.0, 30560.0, 129.594), ('last', 'aligned'): (0.764282, 0.774802, 0.756076, 30560.0, 82.5157), ('last', 'stress'): (0.764323, 0.767697, 0.764431, 30560.0, 104.729), ('context', 'aligned'): (0.77478, 0.448909, 0.803385, 30816.0, 185.358), ('context', 'stress'): (0.649536, 0.452173, 0.785156, 30816.0, 204.226), ('mirror', 'aligned'): (0.77478, 0.448909, 0.803385, 30656.0, 82.8045), ('mirror', 'stress'): (0.649536, 0.452173, 0.785156, 30656.0, 95.3282), ('fast', 'aligned'): (0.483398, 0.349206, 0.593316, 32096.0, 113.868), ('fast', 'stress'): (0.405721, 0.3806, 0.435655, 32096.0, 103.282), ('votes', 'aligned'): (0.914307, 0.588294, 0.953125, 30592.0, 114.326), ('votes', 'stress'): (0.797404, 0.59207, 0.930556, 30592.0, 104.24)}
+D FAIL on frozen synthetic nanoGPT.
+C Linearity guarantees equivalence to full weighted history. An eight-entry vote state can avoid embedding interpolation at lower cost.
+U Natural contexts and unknown switch distributions.
