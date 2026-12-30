@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-559 · PROMISING · 2026-12-29
+
+MA-559 PROMISING Nested shared and private neuron bands intervention screen.
+
+Synthetic nested FFN only. [Report](../../experiments/mirror_applications/ma-559-elastic/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-559-elastic/VERIFICATION.json)
+
 ### MA-555 · FAIL · 2026-12-29
 
 MA-555 FAIL Conditional LayerNorm only intervention screen.

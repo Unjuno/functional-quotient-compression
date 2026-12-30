@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-555
+## Current handoff — 2026-12-29, MA-559
+
+MA-559 PROMISING Nested shared and private neuron bands intervention screen. Synthetic nested FFN only.
+
+MA-563 task-conditioned elastic Mirror subnetwork.
+
+## Previous handoff — 2026-12-29, MA-555
 
 MA-555 FAIL Conditional LayerNorm only intervention screen. Synthetic normalization only.
 
