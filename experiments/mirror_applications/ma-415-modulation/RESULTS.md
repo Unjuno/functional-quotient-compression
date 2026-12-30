@@ -1,0 +1,6 @@
+# MA-415
+H Scale then pair rotation then four cross-pair shears improves aligned NMSE by .01 over every single and pair at <=20% dense bytes. Require positive excess improvement over summed singles >.001 for synergy claim.
+T Isolated gates passed on seeds 415101-103. Joint [415011, 415012, 415013]. Joint NMSE 4.144e-15, best single 0.12458, best pair 0.05502, excess improvement 0.04061. 1920 vs dense 16512 B. Means (aligned NMSE, stress NMSE, bytes, multiplies/example, ms per 8192) {'dense': (3.96272e-15, 3.70063e-15, 16512.0, 256.0, 0.0376463), 'h': (0.359595, 0.257865, 384.0, 4.0, 0.204838), 'id': (0.397687, 0.261581, 128.0, 0.0, 0.0148227), 'mirror': (4.14421e-15, 0.242386, 1920.0, 52.0, 0.696994), 'r': (0.124583, 0.260342, 640.0, 32.0, 0.440398), 'rh': (0.0711558, 0.256723, 896.0, 36.0, 0.651766), 's': (0.351806, 0.247083, 1152.0, 16.0, 0.080302), 'sh': (0.313676, 0.243357, 1408.0, 20.0, 0.27841), 'sr': (0.0550198, 0.24601, 1664.0, 48.0, 0.497358)}.
+D PROMISING for combination. Additive improvement contrast above .001: True.
+C The teacher uses this exact ordered factorization. Omitted-factor fits are structured extractions, not globally optimized alternatives.
+U Unknown topology and natural tasks.
