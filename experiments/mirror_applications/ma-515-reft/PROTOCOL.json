@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-515",
+  "title": "Quantized task interventions",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "2d538f92e7b5959a4464e2a6a0e4171dff58120b",
+  "hypothesis": "Product VQ on task codes saves bytes vs scalar4 and stays within .02 NLL of FP32 and scalar4.",
+  "physical_object": "frozen nanoGPT one layer width24 heads2 context8 vocab16 plus shared 16 rank-one interventions",
+  "mirror_coordinate": "four 4-bit subvector IDs per task",
+  "logical_multiplicity": "64 task rules",
+  "prior_art_refs": [
+    "PA96",
+    "PA91"
+  ],
+  "controls": [
+    "full",
+    "scalar8",
+    "scalar4",
+    "scalar2",
+    "flat",
+    "mirror",
+    "sharedvq"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      515000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      515011,
+      515012,
+      515013
+    ],
+    "locked_before_access": true,
+    "selection": "Pretrain cyclic +1 200 batches32 Adam .005. 64 affine rules (odd multipliers 1..7 and all offsets modulo16) or stress permutations. Train 16 atoms Adam .03 160 steps Gaussian init SD .1 on 64 random prefixes. Audit 128 new prefixes. Post-training global min-max scalar or 16-center farthest-first Lloyd 20 rounds on full codes or four disjoint groups. Median 7 warm batches including code reload. Also pool all four groups into one shared 16-center codebook as secondary control."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch frozen state config and shared factors",
+      "128 byte code header and FP32 centroids or range plus packed task IDs"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no scalar4 byte savings or gap >.02 vs either else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic existing task bank only. Include codebook overhead even at small scale."
+  ]
+}
