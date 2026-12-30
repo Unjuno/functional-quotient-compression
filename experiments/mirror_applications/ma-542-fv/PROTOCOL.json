@@ -1,0 +1,57 @@
+{
+  "experiment_id": "MA-542",
+  "title": "Attention-head function vector compression",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "970a6a091a6fb95bf68c18767ffcf44ae7d5297c",
+  "hypothesis": "Rank3 SVD replay recovers >=90% of full mean patch gain at smaller payload than int8; full gain >=.3.",
+  "physical_object": "MA541 native Transformer, two pre-projection attention heads",
+  "mirror_coordinate": "rank3 mean head output factors FP16",
+  "logical_multiplicity": "8 random permutations over 16 states",
+  "prior_art_refs": [
+    "PA99"
+  ],
+  "controls": [
+    "clean",
+    "wrong",
+    "exact",
+    "full",
+    "h0",
+    "h1",
+    "mirror",
+    "int8",
+    "shuffle"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      542000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      542011,
+      542012,
+      542013
+    ],
+    "locked_before_access": true,
+    "selection": "MA541 native Adam .005 500 full batch steps. Average preprojection state token heads over first 8 inputs per task. Replay on remaining eight with wrong operator offset 1 or 4. Symmetric per-row int8. Median 7 warm forwards."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, raw FP32 executor, FP32 vectors or FP16 factors or int8 plus FP32 scales"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "NOT ESTABLISHED if full gain below .3 else FAIL on mean gate miss",
+  "boundaries": [
+    "Known primitives; held out from extraction only. Exact replay is oracle."
+  ]
+}
