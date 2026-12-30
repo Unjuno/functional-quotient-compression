@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-774
+H Learned invertible pair mixing before fixed nonlinearity matches task output within .02 relative error, improves .1 over gauge and halves total bytes.
+T [774011, 774012, 774013]. Relative error 2.5015e-07, gauge 1.0482. Gauge change 8.459e-08. Stress error 1.3287. Bytes 5760 vs full 102528. Gate wins 3/3. Means (error, change, bytes, multiplies, fit and inference seconds) {('full', 'aligned'): (0.0, 1.048144, 102528.0, 2048.0, 0.0001247593, 0.0003362177), ('full', 'stress'): (0.0, 1.417366, 102528.0, 2048.0, 0.0002036297, 0.0003183683), ('mirror', 'aligned'): (2.501521e-07, 1.048144, 5760.0, 1088.0, 0.9311269, 0.001322099), ('mirror', 'stress'): (1.328712, 1.312313, 5760.0, 1088.0, 0.6023401, 0.001393111), ('gauge', 'aligned'): (1.048172, 8.459079e-08, 5760.0, 1152.0, 5.843933e-05, 0.002305184), ('gauge', 'stress'): (1.4168, 8.569814e-08, 5760.0, 1152.0, 5.847967e-05, 0.002450778), ('tied', 'aligned'): (1.048172, 0.0, 4224.0, 1024.0, 5.8301e-05, 0.000187578), ('tied', 'stress'): (1.4168, 0.0, 4224.0, 1024.0, 5.063833e-05, 0.000160599), ('dense', 'aligned'): (0.0005820104, 1.048144, 102528.0, 2048.0, 0.359042, 0.000327638), ('dense', 'stress'): (1.405597e-06, 1.417366, 102528.0, 2048.0, 0.3575989, 0.0003254083), ('gain', 'aligned'): (0.7738659, 0.7119918, 7296.0, 1056.0, 0.3339111, 0.0003617523), ('gain', 'stress'): (0.9893596, 1.02222, 7296.0, 1056.0, 0.3373343, 0.0003018877)}
+D PROMISING for matched channel pairs.
+C Ordinary Givens rotations provide the same function. Uncancelled rotation changes the input to a fixed nonlinear readout.
+U Learned channel pairing and likelihood quality.
