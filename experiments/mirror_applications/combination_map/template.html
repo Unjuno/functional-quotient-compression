@@ -3,7 +3,7 @@
 body{max-width:960px;margin:auto;background:#f5f7f6;color:#172e35;font:15px/1.65 system-ui;padding:4vw}h1{font-size:clamp(23px,4vw,36px);margin:0}nav{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}button,select{border:1px solid #bdcfcf;padding:8px 13px;border-radius:6px;background:white;color:inherit;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#153e42;color:white}article{background:white;border:1px solid #d6e2df;border-radius:14px;padding:3%}h2{font-size:19px;margin:0}small{font-size:13px;color:#41615d}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{text-align:right;padding:8px;border-bottom:1px solid #e5ebe9}td:first-child,th:first-child{text-align:left}tr.front{color:#00624e;background:#e8f8f1}label{display:inline-block;margin:10px 15px 10px 0}.scroll{overflow:auto}summary{cursor:pointer}p{max-width:78ch}
 </style>
 <h1>Mirror 組み合わせ実験</h1>
-<p>各方式の平均（C10は初期値3通り×バッチ3通り、C25〜C33は6シード、他は3シード）を比較できます。緑の行は同じ実験内で、誤差・保存容量・処理時間の3指標すべてで同等以上かつ少なくとも1指標で上回る方式がなかったものです。</p>
+<p>各方式の平均（C10は初期値3通り×バッチ3通り、C25〜C34は6シード、他は3シード）を比較できます。緑の行は同じ実験内で、誤差・保存容量・処理時間の3指標すべてで同等以上かつ少なくとも1指標で上回る方式がなかったものです。</p>
 <nav></nav><article>
 <h2></h2><small id="scope"></small><p id="finding"></p><div id="grid"></div>
 <label>並べ替え <select id="sort"><option value="e">誤差</option><option value="b">保存容量</option><option value="t">処理時間</option></select></label>
@@ -45,7 +45,8 @@ const findings=[
 '作品名なしの方式のみ表示。診断で出力補正の作品名を正すと平均NLLが0.00221改善。内部ゲインも正しく指定した場合とほぼ一致しました。',
 '隣接バイト128組を加えると識別率が10.51ポイント上昇。平均NLLの改善は0.00038にとどまりました。',
 '単一バイトの混合補正は隣接32組を使う単一選択に及ばず。隣接32組と混合補正の併用が平均NLL最小でした。',
-'隣接32組と混合補正の併用が全6シードで基準を達成。最良の対照からの改善幅は0.00060〜0.00083でした。']
+'隣接32組と混合補正の併用が全6シードで基準を達成。最良の対照からの改善幅は0.00060〜0.00083でした。',
+'別の3作品では識別率90.72%。混合による平均NLL改善は0.000032で、6件とも基準未達でした。']
 const $=s=>document.querySelector(s)
 let idx=data.length-1
 function update(){
@@ -58,6 +59,12 @@ function update(){
    const gains=diff('widepair@4-batch'),offsets=diff('wideprex@4-batch')
    const cell=x=>'<td style="background:'+(x>=.002?'#d9f3ed':x<0?'#fce7d6':'#f5f7f6')+'">'+(x>0?'+':'')+x.toFixed(5)+'</td>'
    grid.innerHTML='<b>出力補正のみと比べたNLLの改善量</b><p>緑は0.002以上の改善、橙は悪化。色は品質だけを示します。</p><div class="scroll"><table><thead><tr><th>シード順</th><th>ゲイン</th><th>入力ベクトル</th></tr></thead><tbody id="paired">'+gains.map((v,i)=>'<tr><th>'+(i+1)+'</th>'+cell(v)+cell(offsets[i])+'</tr>').join('')+'</tbody></table></div>'
+ }
+ if(['C32','C33','C34'].includes(a.id)){
+   const per=m=>a.rows.find(r=>r.m===m).per
+   const best=per('soft32').map((x,i)=>Math.min(...['hard0','hard32','soft0'].map(m=>per(m)[i]))-x)
+   const cell=v=>'<td style="background:'+(v>=.0005?'#d9f3ed':v<0?'#fce7d6':'#f5f7f6')+'">'+(v>0?'+':'')+v.toFixed(6)+'</td>'
+   grid.innerHTML='<b>併用によるNLLの改善量</b><p>各シードの最良の対照と比較。緑は0.0005以上の改善、橙は悪化。C32は探索結果です。</p><div class="scroll"><table><thead><tr><th>シード順</th><th>併用の改善量</th></tr></thead><tbody id="combo">'+best.map((v,i)=>'<tr><th>'+(i+1)+'</th>'+cell(v)+'</tr>').join('')+'</tbody></table></div>'
  }
  if(a.id==='C10'){
    const get=m=>a.rows.find(r=>r.m===m).per

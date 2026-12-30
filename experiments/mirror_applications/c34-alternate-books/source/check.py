@@ -112,7 +112,7 @@ Path("VERIFICATION.json").write_text(
             decision=status,
             gate_wins=wins,
             front=front,
-            freeze="FROZEN",
+            freeze="cc6051d026add2d9d50d6b2a489edf88e4485aa7",
             sha256={f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files},
         ),
         indent=2,
