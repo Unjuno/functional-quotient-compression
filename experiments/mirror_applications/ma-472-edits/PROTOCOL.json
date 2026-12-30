@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-472",
+  "title": "Compositional rank-one edits",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f89a607d1dd205b051014f906c028a7749145284",
+  "hypothesis": "Summed four-dimensional edit codes reach >=95% success at RMSE <.05, order drift <1e-6 and fewer bytes than full additive residuals.",
+  "physical_object": "64x32 linear FFN output and orthonormal 32x4 edit basis",
+  "mirror_coordinate": "four residual coefficients per key",
+  "logical_multiplicity": "12 concurrent associations",
+  "prior_art_refs": [
+    "PA87"
+  ],
+  "controls": [
+    "sequential",
+    "add",
+    "joint",
+    "mirror",
+    "dedup"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      472000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      472011,
+      472012,
+      472013
+    ],
+    "locked_before_access": true,
+    "selection": "12 normalized Gaussian keys with common component .2, Gaussian base SD .125. Gaussian latent shifts in QR basis. Stress append four contradictory edits on first keys. Test forward and reversed edits; last write target per unique key. Success L2 <.1. Sequential ROME-style isotropic rank one, additive full vs projected codes, joint minimum norm last write and deduplicated code sum. 256 random unit probes. Median 11 warm reload evaluations."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header",
+      "FP32 base unless folded, edit keys, residuals and basis if used"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if aligned success below .95 or no savings vs add else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic associative memory. Sequential and joint folded into base. No language editing claim."
+  ]
+}
