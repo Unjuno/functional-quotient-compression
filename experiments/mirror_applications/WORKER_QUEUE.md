@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-590
+## Current handoff — 2026-12-29, MA-593
+
+MA-593 FAIL Holographic prompt pool intervention screen. Synthetic prefix only.
+
+MA-595 factorized prompt x adapter Mirror coordinate.
+
+## Previous handoff — 2026-12-29, MA-590
 
 MA-590 FAIL Structured prefix generation intervention screen. Synthetic prefix only.
 

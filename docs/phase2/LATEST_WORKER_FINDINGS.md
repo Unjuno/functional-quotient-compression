@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-593 · FAIL · 2026-12-29
+
+MA-593 FAIL Holographic prompt pool intervention screen.
+
+Synthetic prefix only. [Report](../../experiments/mirror_applications/ma-593-prefix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-593-prefix/VERIFICATION.json)
+
 ### MA-590 · FAIL · 2026-12-29
 
 MA-590 FAIL Structured prefix generation intervention screen.
