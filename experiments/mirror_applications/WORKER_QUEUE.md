@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-814
+## Current handoff — 2026-12-29, MA-815
+
+MA-815 PROMISING Motor skill cost frontier intervention screen. Synthetic policy only.
+
+MA-820 factorized system x regime Mirror equilibrium code.
+
+## Previous handoff — 2026-12-29, MA-814
 
 MA-814 PROMISING Online motor code adaptation intervention screen. Synthetic policy only.
 

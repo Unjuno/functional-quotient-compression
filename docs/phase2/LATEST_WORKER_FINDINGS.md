@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-815 · PROMISING · 2026-12-29
+
+MA-815 PROMISING Motor skill cost frontier intervention screen.
+
+Synthetic policy only. [Report](../../experiments/mirror_applications/ma-815-policy/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-815-policy/VERIFICATION.json)
+
 ### MA-814 · PROMISING · 2026-12-29
 
 MA-814 PROMISING Online motor code adaptation intervention screen.
