@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-548
+H Rank3 intervention bank with selected layer and token improves accuracy by .05 vs best global site at lower bytes than full selected vectors.
+T [548011, 548012, 548013]. Accuracy global 0.86458, selected 0.77083, rank3 0.59375, int8 0.77083. Code 194 vs full 770 B. Gate wins 0/3. Means (accuracy, NLL, bytes, ms per batch) {('off', 'aligned'): (0.208333, 5.86606, 58496.0, 0.58436), ('off', 'stress'): (0.0416667, 10.5861, 58496.0, 0.709066), ('global', 'aligned'): (0.864583, 0.864876, 59266.0, 0.555111), ('global', 'stress'): (0.75, 1.53377, 59266.0, 0.612485), ('full', 'aligned'): (0.770833, 1.54785, 59266.0, 0.516477), ('full', 'stress'): (0.666667, 2.47115, 59266.0, 0.609198), ('mirror', 'aligned'): (0.59375, 2.33754, 58690.0, 0.69256), ('mirror', 'stress'): (0.4375, 3.84266, 58690.0, 0.597615), ('int8', 'aligned'): (0.770833, 1.54335, 58722.0, 0.689674), ('int8', 'stress'): (0.666667, 2.47177, 58722.0, 0.550536), ('random', 'aligned'): (0.375, 3.90334, 59266.0, 0.667147), ('random', 'stress'): (0.270833, 5.56184, 59266.0, 0.494334)}
+D FAIL on frozen synthetic nanoGPT.
+C A global site may suffice. Four validation states per task may give noisy placement choices. SVD preserves vector energy without targeting task effect.
+U Larger validation pools, natural tasks and LoReFT transformations.
