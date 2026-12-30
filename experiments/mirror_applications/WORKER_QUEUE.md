@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-593
+## Current handoff — 2026-12-29, MA-595
+
+MA-595 FAIL Joint task codes for prompts and adapters intervention screen. Synthetic prefix only.
+
+MA-605 low-rank dynamic weight + Mirror coordinate.
+
+## Previous handoff — 2026-12-29, MA-593
 
 MA-593 FAIL Holographic prompt pool intervention screen. Synthetic prefix only.
 

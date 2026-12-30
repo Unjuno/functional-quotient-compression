@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-595 · FAIL · 2026-12-29
+
+MA-595 FAIL Joint task codes for prompts and adapters intervention screen.
+
+Synthetic prefix only. [Report](../../experiments/mirror_applications/ma-595-prefix/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-595-prefix/VERIFICATION.json)
+
 ### MA-593 · FAIL · 2026-12-29
 
 MA-593 FAIL Holographic prompt pool intervention screen.
