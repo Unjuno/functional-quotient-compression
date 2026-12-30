@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-543",
+  "title": "Dynamic function-vector update as fast state",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "600603b21dc6e1344b2b803179e8b917d8e9f237",
+  "hypothesis": "Recurrent function vector achieves accuracy within .01 of context recomputation and beats last cue by .05 with fewer persisted bytes than context.",
+  "physical_object": "frozen one-layer nanoGPT 24D heads2",
+  "mirror_coordinate": "exponential update of task embedding at rate .35",
+  "logical_multiplicity": "8 changing permutation tasks",
+  "prior_art_refs": [
+    "PA99",
+    "PA25"
+  ],
+  "controls": [
+    "oracle",
+    "last",
+    "context",
+    "mirror",
+    "fast",
+    "votes"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      543000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      543011,
+      543012,
+      543013
+    ],
+    "locked_before_access": true,
+    "selection": "Train clean next token on task token then state, 500 Adam .005 full batches. Freeze. 32 streams 256 turns switch every 32 or stress 8 turns. 25% random other cue. Context recomputes exponential embedding from all uint8 cues. Fast delta memory per state, votes exponential one-hot. Median 3 warm stream runs."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, raw FP32 model, final serialized state per stream, history length from payload"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Known synthetic permutations, no online parameter updates."
+  ]
+}
