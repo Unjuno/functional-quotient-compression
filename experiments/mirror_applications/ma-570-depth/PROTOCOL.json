@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-570",
+  "title": "State-conditioned recurrent Transformer",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "6855d0ad7b9493fb375431b86bf2df719abf7039",
+  "hypothesis": "State-conditioned rank4 step modulation lowers final NMSE 15% vs best static step LoRA or tied at identical four steps and costs less than independent step LoRA.",
+  "physical_object": "one frozen recurrent Transformer width16 heads2 FF32",
+  "mirror_coordinate": "state-generated diagonal gains over shared rank4 factors",
+  "logical_multiplicity": "four recurrent transitions",
+  "prior_art_refs": [
+    "PA123",
+    "PA06"
+  ],
+  "controls": [
+    "tied",
+    "static",
+    "independent",
+    "mirror",
+    "input",
+    "halt"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      570000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      570011,
+      570012,
+      570013
+    ],
+    "locked_before_access": true,
+    "selection": "Random frozen pre-LN Transformer. Teacher rank4 post-block correction conditioned on current token or stress static step. 256 Gaussian sequences length4 train, 512 test. Adam .02 250 updates using cached teacher states all steps. Free rollout four steps; halt control oracle best exit per sequence on tied path. Median 7 warm batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte header, FP32 block and correction parameters"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Planted recurrence, oracle halting diagnostic cannot deploy."
+  ]
+}
