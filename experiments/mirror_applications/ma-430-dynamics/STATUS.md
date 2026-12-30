@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-430
+H Secant gain reduces mean active steps by 20% vs unit early exit and constant 1.5 while MSE <=1e-7 and latency <= unit exit.
+T [430011, 430012, 430013]. Steps 20.35 vs early 39.06, gain 26.23. ms Mirror/early/gain/fixed 6.326,7.269,4.927,1.651. MSE 3.78e-10. Stress 4.49e-10. Gate wins 3/3. Means (MSE, steps, bytes, ms total, halt, modulation per 512) {('early', 'aligned'): (4.793622427064619e-10, 39.063151041666664, 4224, 7.2689, 4.4644, 0.8719), ('early', 'stress'): (2.3446891599529674e-10, 44.533203125, 4224, 8.1898, 6.0635, 0.9968), ('fixed64', 'aligned'): (7.70136050946485e-11, 64.0, 4224, 1.6506, 0, 0), ('fixed64', 'stress'): (1.4183871397477546e-10, 64.0, 4224, 1.5217, 0, 0), ('gain', 'aligned'): (4.4012760210204695e-10, 26.231770833333332, 4224, 4.927, 3.353, 0.6847), ('gain', 'stress'): (6.096141375371283, 64.0, 4224, 11.9186, 8.0908, 1.216), ('mirror', 'aligned'): (3.775565108641209e-10, 20.348307291666668, 4224, 6.3264, 2.5676, 2.8359), ('mirror', 'stress'): (4.4891049165355464e-10, 28.16796875, 4224, 8.8225, 3.188, 3.5057), ('time', 'aligned'): (4.580143368933645e-10, 30.526692708333332, 4224, 5.981, 3.585, 0.6832), ('time', 'stress'): (0.5726784166388579, 61.390625, 4224, 10.6808, 5.8857, 1.1701)}
+D PROMISING on CPU for the preregistered early-exit comparison only.
+C Secant acceleration reduces matrix work but fragmented batches and gain generation can erase savings. A constant overrelaxation or dense loop can win on latency.
+U Fused kernels and learned recurrent blocks.
