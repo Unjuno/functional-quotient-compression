@@ -1,0 +1,55 @@
+{
+  "experiment_id": "MA-443",
+  "title": "Support-conditioned meta initialization",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f518f8ac1fc3d34c32084121ad7bb30e6914913d",
+  "hypothesis": "Support encoder meta-fit through one step lowers query MSE by 5% vs encoder alone and MAML constant and comes within 10% of ridge.",
+  "physical_object": "fixed Gaussian QR 16x4 feature projection",
+  "mirror_coordinate": "four regression coefficients",
+  "logical_multiplicity": "512 held tasks",
+  "prior_art_refs": [
+    "PA75",
+    "PA76"
+  ],
+  "controls": [
+    "maml",
+    "encoder",
+    "ablate",
+    "ridge",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      443000
+    ],
+    "selection_metric": "Smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      443011,
+      443012,
+      443013
+    ],
+    "locked_before_access": true,
+    "selection": "2048 meta tasks, 512 held. Gaussian features and codes. Eight support labels SD .2 noise or stress SD 1 at test, 16 clean queries. Linear encoder on XTy/8. Exact outer LS through one .25 gradient step on half mean support square. Ablate removes step from same encoder. Ridge .04."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 byte solver header",
+      "FP32 projection and encoder or initialization"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if aligned no improvement over encoder or MAML or >1.1x ridge else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic linear few-shot regression only. Median 11 warm reload and adaptation times."
+  ]
+}
