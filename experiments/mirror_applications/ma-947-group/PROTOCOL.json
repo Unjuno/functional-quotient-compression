@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-947",
+  "title": "Group decoder compression",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "de602b3b4c17669bbc070b1a5b68124c77a34468",
+  "hypothesis": "Rank three decoder views save 25% total bytes vs discrete SIEDD heads within .5 dB at <=1.5x random seek latency.",
+  "physical_object": "shared Fourier coordinate MLP and discrete RGB heads",
+  "mirror_coordinate": "three coefficients per group",
+  "logical_multiplicity": "12 groups of 11 frames",
+  "prior_art_refs": [
+    "PA274"
+  ],
+  "controls": [
+    "mirror",
+    "full",
+    "mean",
+    "rank1",
+    "rank6",
+    "shared"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      947000
+    ],
+    "selection_metric": "noise smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      947011,
+      947012,
+      947013
+    ],
+    "locked_before_access": true,
+    "selection": "MA-940 vtest 132 RGB 32x24 frames. Contiguous groups or interleaved stress. Train official SIEDD BatchLinear final head from commit 69c91fdbb02b51d3da2d189c86125fd7c2c094d7 plus shared Fourier MLP 30-32-32. Adam .01 500 steps 128 pixels/group. Compare centered SVD postfit vs independent, mean and jointly trained tied. FP16 encoder and head records individually DEFLATE level9 with length framing. Median 7 warm runs of 24 random seeks including head decompression."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "128 header FP16 encoder and per-group zlib streams with length directory"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if mean misses else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "One video with official decoder layer only."
+  ]
+}
