@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-465 · FAIL · 2026-12-29
+
+MA-465 FAIL Distill stochastic adapter views adapter screen.
+
+Synthetic stochastic adapters only. [Report](../../experiments/mirror_applications/ma-465-peft/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-465-peft/VERIFICATION.json)
+
 ### MA-460 · FAIL · 2026-12-29
 
 MA-460 FAIL Module merging after specialization routing screen.

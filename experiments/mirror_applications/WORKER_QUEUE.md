@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-460
+## Current handoff — 2026-12-29, MA-465
+
+MA-465 FAIL Distill stochastic adapter views adapter screen. Synthetic stochastic adapters only.
+
+MA-467 Mirror gate predicts PEFT mechanism.
+
+## Previous handoff — 2026-12-29, MA-460
 
 MA-460 FAIL Module merging after specialization routing screen. Synthetic module merging only.
 
