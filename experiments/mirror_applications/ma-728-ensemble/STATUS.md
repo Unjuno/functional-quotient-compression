@@ -1,23 +1,6 @@
-# MA-XXX status
-
-- Status: SCREENING
-- Branch: `research/ma-xxx-short-name-YYYYMMDD`
-- Base commit:
-- Last verified commit:
-- Development complete: no
-- Fresh/audit opened: no
-- Results committed: no
-- Verification committed: no
-- Registry row updated: no
-
-## Next action
-
-<exactly one action>
-
-## Blockers
-
-None.
-
-## Decisions / rulings
-
-Record deviations from the original protocol here.
+# MA-728
+H Four diversity-selected codes stay within .01 NLL and .02 ECE of all 16 codes on ID and OOD, with lower bytes and quarter forward MAC.
+T [728011, 728012, 728013]. NLL gap 0.009182, OOD -0.0058872. ECE 0.041087. Bytes 15032 vs full codes 15224 and raw four 12000. Gate wins 0/3. Means (NLL, ECE, variance, bytes, forward MAC, seconds) {('full', 'aligned'): (1.245679, 0.03357422, 0.001209384, 15224.0, 11264.0, 0.005279272), ('full', 'stress'): (1.199016, 0.05780595, 0.001948896, 15224.0, 11264.0, 0.005468882), ('mirror', 'aligned'): (1.254861, 0.04108683, 0.002743953, 15032.0, 2816.0, 0.001005419), ('mirror', 'stress'): (1.193129, 0.03551238, 0.003693779, 15032.0, 2816.0, 0.0009699757), ('best', 'aligned'): (1.247501, 0.03649967, 0.0001380737, 15032.0, 2816.0, 0.000950536), ('best', 'stress'): (1.212941, 0.07816584, 0.0002754993, 15032.0, 2816.0, 0.0009218277), ('random', 'aligned'): (1.248124, 0.04326586, 0.0003694806, 15032.0, 2816.0, 0.0009792297), ('random', 'stress'): (1.211522, 0.0716287, 0.0008522292, 15032.0, 2816.0, 0.001000043), ('raw', 'aligned'): (1.256972, 0.03747885, 0.003175169, 12000.0, 2816.0, 0.0009170633), ('raw', 'stress'): (1.19448, 0.03062282, 0.004282069, 12000.0, 2816.0, 0.00089374), ('swa', 'aligned'): (1.246024, 0.03339066, 0.0, 3096.0, 704.0, 0.000242828), ('swa', 'stress'): (1.208883, 0.07096894, 0.0, 3096.0, 704.0, 0.0002478573)}
+D FAIL for predictive pruning.
+C The basis dominates bytes. Four raw snapshots avoid reconstruction altogether.
+U Natural shifts and wider posterior banks.
