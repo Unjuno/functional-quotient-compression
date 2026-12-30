@@ -1,0 +1,54 @@
+{
+  "experiment_id": "MA-535",
+  "title": "Factorized transcoder feature programs",
+  "status": "SCREENING",
+  "evidence_lane": "MECHANISM",
+  "base_commit": "f1bc9a386dc1c825d33056f862115e512e51f5fe",
+  "hypothesis": "Rank-3 multiplicative task/layer/context programs reduce unseen causal delta NMSE by 10% vs best additive, pairwise or MLP at less storage than table.",
+  "physical_object": "fixed synthetic sparse transcoder 12 to 24 top4 to 12",
+  "mirror_coordinate": "CP rank 3 per atom",
+  "logical_multiplicity": "6 tasks x 4 layer sites x 6 contexts",
+  "prior_art_refs": [
+    "PA103"
+  ],
+  "controls": [
+    "off",
+    "table",
+    "add",
+    "pair",
+    "mlp",
+    "mirror"
+  ],
+  "development": {
+    "worlds_or_seeds": [
+      535000
+    ],
+    "selection_metric": "smoke only"
+  },
+  "fresh": {
+    "worlds_or_seeds": [
+      535011,
+      535012,
+      535013
+    ],
+    "locked_before_access": true,
+    "selection": "Hold out sum of ids mod 4 == 0. Planted rank3 program vs independent stress. Fixed random residual sites, target interventions modulate active atom outputs. Train 32 inputs per seen triple, test 128 new per unseen. Adam .04 500 updates. MLP width 28 ReLU. Median 7 warm loaded batches."
+  },
+  "storage": {
+    "authority": "actual serialized inference payload bytes",
+    "paid_objects": [
+      "torch serialized program and transcoder, configuration and layer transforms"
+    ]
+  },
+  "compute": {
+    "report_tokens_or_examples": true,
+    "report_optimizer_updates": true,
+    "report_active_compute_proxy": true,
+    "report_isolated_wall_clock": true
+  },
+  "success_gate": "PROMISING if hypothesis on aligned mean and >=2 worlds",
+  "failure_gate": "FAIL if no mean improvement or no savings else NOT ESTABLISHED outside success",
+  "boundaries": [
+    "Synthetic planted structure. CP is conventional tensor factorization. No semantic interpretability claim."
+  ]
+}
