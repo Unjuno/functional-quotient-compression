@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-412
+## Current handoff — 2026-12-29, MA-414
+
+MA-414 PROMISING Continuous attribute rotation modulation screen. Synthetic feature modulation only.
+
+MA-415 independent modulation axes before joint testing.
+
+## Previous handoff — 2026-12-29, MA-412
 
 MA-412 PROMISING Sparse binding refinement modulation screen. Synthetic feature modulation only.
 
