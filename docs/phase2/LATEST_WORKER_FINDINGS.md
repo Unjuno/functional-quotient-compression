@@ -1,5 +1,11 @@
 # Latest Worker Findings — active Mirror application evidence
 
+### MA-1061 · NOT ESTABLISHED · 2026-12-29
+
+MA-1061 NOT ESTABLISHED Forecast horizon frontier intervention screen.
+
+ETT CPU subset only. [Report](../../experiments/mirror_applications/ma-1061-forecast/RESULTS.md) · [Verification](../../experiments/mirror_applications/ma-1061-forecast/VERIFICATION.json)
+
 ### MA-967 · PROMISING · 2026-12-29
 
 MA-967 PROMISING Spike budget control intervention screen.

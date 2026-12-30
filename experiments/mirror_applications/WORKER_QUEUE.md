@@ -1,4 +1,10 @@
-## Current handoff — 2026-12-29, MA-967
+## Current handoff — 2026-12-29, MA-1061
+
+MA-1061 NOT ESTABLISHED Forecast horizon frontier intervention screen. ETT CPU subset only.
+
+MA-1068 item transfer and MA-1069 session conditioning after TT-Rec GPU blocker.
+
+## Previous handoff — 2026-12-29, MA-967
 
 MA-967 PROMISING Spike budget control intervention screen. Rate-coded digits only.
 
